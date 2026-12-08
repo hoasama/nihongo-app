@@ -62,6 +62,23 @@ export const VERB_INFO: Record<string, FormInfo> = {
     rules: { g1: "Hàng い + ました: 書きました", g2: "Bỏ る + ました: 食べました", g3: "しました, 来（き）ました" },
     grammar: ["〜ました / 〜ませんでした"],
   },
+  masendeshita: {
+    use: "Phủ định quá khứ lịch sự: đã không làm gì. Thêm でした sau 〜ません.",
+    rules: { g1: "Hàng い + ませんでした: 書きませんでした", g2: "Bỏ る + ませんでした: 食べませんでした", g3: "しませんでした, 来（き）ませんでした" },
+    grammar: ["〜ました / 〜ませんでした"],
+  },
+  mashou: {
+    use: "Rủ rê, đề nghị cùng làm (lịch sự): \"cùng ... nhé\". 〜ましょうか: \"để tôi ... nhé?\".",
+    rules: { g1: "Hàng い + ましょう: 書きましょう", g2: "Bỏ る + ましょう: 食べましょう", g3: "しましょう, 来（き）ましょう" },
+    note: "Thể thường tương ứng là thể ý chí (書こう).",
+    grammar: ["〜ましょう", "〜ましょうか"],
+  },
+  tai: {
+    use: "Muốn làm gì (của người nói). 〜たい chia tiếp như tính từ い: たくない, たかった.",
+    rules: { g1: "Hàng い + たい: 書きたい", g2: "Bỏ る + たい: 食べたい", g3: "したい, 来（き）たい" },
+    note: "Tân ngữ có thể dùng を hoặc が: 水を/が飲みたい. Nói về người khác dùng 〜たがる.",
+    grammar: ["〜たいです"],
+  },
   te: {
     use: "Nối các hành động, nhờ vả (〜てください), diễn tả trạng thái đang diễn ra (〜ている)...",
     rules: {
@@ -78,6 +95,16 @@ export const VERB_INFO: Record<string, FormInfo> = {
     note: "Ngoại lệ: 行く → 行った.",
     grammar: ["〜た", "〜たことがある", "〜たり〜たりする", "〜後で"],
   },
+  tari: {
+    use: "Liệt kê vài hành động tiêu biểu: 〜たり〜たりする (lúc thì ..., lúc thì ...). Thể た + り.",
+    rules: { g1: "書いたり, 飲んだり", g2: "食べたり", g3: "したり, 来（き）たり" },
+    grammar: ["〜たり〜たりする"],
+  },
+  nagara: {
+    use: "Vừa làm A vừa làm B, cùng một người làm. Hành động chính đứng sau.",
+    rules: { g1: "Hàng い + ながら: 書きながら", g2: "Bỏ る + ながら: 食べながら", g3: "しながら, 来（き）ながら" },
+    grammar: ["〜ながら"],
+  },
   nai: {
     use: "Thể thường phủ định.",
     rules: { g1: "Đổi âm cuối sang hàng あ + ない: 書かない. Đuôi う → わない: 買わない", g2: "Bỏ る + ない: 食べない", g3: "しない, 来（こ）ない" },
@@ -88,6 +115,18 @@ export const VERB_INFO: Record<string, FormInfo> = {
     use: "Phủ định quá khứ thể thường: đổi ない → なかった.",
     rules: { g1: "書かなかった", g2: "食べなかった", g3: "しなかった, 来（こ）なかった" },
     grammar: ["〜ない"],
+  },
+  nakute: {
+    use: "Dạng て của phủ định: nêu lý do (\"vì không ...\") và dùng trong 〜なくてもいい, 〜なくてはいけない.",
+    rules: { g1: "Hàng あ + なくて: 書かなくて", g2: "Bỏ る + なくて: 食べなくて", g3: "しなくて, 来（こ）なくて" },
+    note: "Khác 〜ないで: なくて nêu lý do, ないで là \"không làm mà ...\" hoặc nhờ \"đừng ...\".",
+    grammar: ["〜なくてもいい", "〜なければならない / 〜なくてはいけない"],
+  },
+  nakereba: {
+    use: "Điều kiện phủ định: \"nếu không ...\". Hay gặp nhất trong 〜なければならない (phải ...).",
+    rules: { g1: "Hàng あ + なければ: 書かなければ", g2: "Bỏ る + なければ: 食べなければ", g3: "しなければ, 来（こ）なければ" },
+    note: "Khẩu ngữ hay rút gọn なければ → なきゃ.",
+    grammar: ["〜なければならない / 〜なくてはいけない"],
   },
   pot: {
     use: "Diễn tả khả năng: có thể làm gì. Tân ngữ thường đổi を → が.",
@@ -108,6 +147,17 @@ export const VERB_INFO: Record<string, FormInfo> = {
     use: "Điều kiện \"nếu / khi ... thì\". Thể た + ら.",
     rules: { g1: "書いたら, 飲んだら", g2: "食べたら", g3: "したら, 来（き）たら" },
     grammar: ["〜たら", "〜たらどう"],
+  },
+  naide: {
+    use: "Làm B mà không làm A (書かないで出す), hoặc nhờ \"đừng ...\" (〜ないでください).",
+    rules: { g1: "Hàng あ + ないで: 書かないで", g2: "Bỏ る + ないで: 食べないで", g3: "しないで, 来（こ）ないで" },
+    note: "Văn viết dùng 〜ずに với nghĩa \"không làm mà ...\".",
+    grammar: ["〜ないで", "〜ないでください"],
+  },
+  nasai: {
+    use: "Mệnh lệnh nhẹ của người trên với người dưới (cha mẹ, giáo viên), hay gặp trong đề bài.",
+    rules: { g1: "Hàng い + なさい: 書きなさい", g2: "Bỏ る + なさい: 食べなさい", g3: "しなさい, 来（き）なさい" },
+    grammar: ["〜なさい"],
   },
   pass: {
     use: "Bị động: bị / được ai đó làm gì. Cũng dùng làm kính ngữ.",
@@ -142,6 +192,12 @@ export const VERB_INFO: Record<string, FormInfo> = {
     rules: { g1: "Hàng あ + ず: 書かず", g2: "Bỏ る + ず: 食べず", g3: "する → せず, 来（こ）ず" },
     grammar: ["〜ずに"],
   },
+  zuni: {
+    use: "Văn viết của 〜ないで: làm B mà không làm A (朝ご飯を食べずに出かけた).",
+    rules: { g1: "Hàng あ + ずに: 書かずに", g2: "Bỏ る + ずに: 食べずに", g3: "する → せずに, 来（こ）ずに" },
+    note: "する → せずに (không phải しずに).",
+    grammar: ["〜ずに"],
+  },
 };
 
 export const ADJ_INFO: Record<string, FormInfo> = {
@@ -161,16 +217,33 @@ export const ADJ_INFO: Record<string, FormInfo> = {
     note: "いい → よくない (chia theo よい).",
     grammar: ["〜くない / 〜かった / 〜くなかった", "〜じゃありません"],
   },
+  politeneg: {
+    use: "Phủ định lịch sự.",
+    rules: { i: "Bỏ い + くないです (hoặc くありません): 高くないです", na: "+ じゃありません (hoặc じゃないです; văn viết: ではありません)" },
+    note: "いい → よくないです.",
+    grammar: ["〜じゃありません", "〜くない / 〜かった / 〜くなかった"],
+  },
   past: {
     use: "Quá khứ.",
     rules: { i: "Bỏ い + かった: 高かった", na: "+ だった: 静かだった" },
     note: "いい → よかった.",
     grammar: ["〜くない / 〜かった / 〜くなかった", "〜でした"],
   },
+  politepast: {
+    use: "Quá khứ lịch sự.",
+    rules: { i: "Bỏ い + かったです: 高かったです", na: "+ でした: 静かでした" },
+    note: "Tính từ い không dùng 〜でした (sai: 高いでした). いい → よかったです.",
+    grammar: ["〜でした", "〜くない / 〜かった / 〜くなかった"],
+  },
   pastneg: {
     use: "Phủ định quá khứ.",
     rules: { i: "Bỏ い + くなかった: 高くなかった", na: "+ じゃなかった: 静かじゃなかった" },
     grammar: ["〜くない / 〜かった / 〜くなかった"],
+  },
+  politepastneg: {
+    use: "Phủ định quá khứ lịch sự.",
+    rules: { i: "Bỏ い + くなかったです (hoặc くありませんでした): 高くなかったです", na: "+ じゃありませんでした (hoặc じゃなかったです)" },
+    grammar: ["〜じゃありません", "〜でした"],
   },
   attr: {
     use: "Đứng trước danh từ để bổ nghĩa.",
@@ -187,10 +260,28 @@ export const ADJ_INFO: Record<string, FormInfo> = {
     rules: { i: "Bỏ い + く: 高く", na: "+ に: 静かに" },
     grammar: ["〜くなる / 〜になる"],
   },
+  naru: {
+    use: "Trở nên ..., thay đổi trạng thái: 寒くなる (trời trở lạnh), 元気になる (khoẻ lên).",
+    rules: { i: "Bỏ い + くなる: 高くなる", na: "+ になる: 静かになる" },
+    note: "いい → よくなる. Danh từ cũng dùng 〜になる: 先生になる.",
+    grammar: ["〜くなる / 〜になる"],
+  },
+  nakute: {
+    use: "Dạng て của phủ định: nêu lý do \"vì không ...\" hoặc nối câu.",
+    rules: { i: "Bỏ い + くなくて: 高くなくて", na: "+ じゃなくて: 静かじゃなくて" },
+    note: "いい → よくなくて.",
+    grammar: ["〜くて / 〜で"],
+  },
   ba: {
     use: "Điều kiện \"nếu ...\".",
     rules: { i: "Bỏ い + ければ: 高ければ", na: "+ なら: 静かなら" },
     grammar: ["〜ば", "〜なら"],
+  },
+  nakereba: {
+    use: "Điều kiện phủ định: \"nếu không ...\".",
+    rules: { i: "Bỏ い + くなければ: 高くなければ", na: "+ じゃなければ (văn viết: でなければ)" },
+    note: "いい → よくなければ.",
+    grammar: ["〜ば"],
   },
   tara: {
     use: "Điều kiện \"nếu / khi ...\".",
@@ -208,6 +299,12 @@ export const ADJ_INFO: Record<string, FormInfo> = {
     rules: { i: "Bỏ い + すぎる: 高すぎる", na: "+ すぎる: 静かすぎる" },
     note: "いい → よすぎる.",
     grammar: ["〜すぎる"],
+  },
+  sa: {
+    use: "Biến tính từ thành danh từ chỉ mức độ: 高さ (độ cao), 便利さ (sự tiện lợi).",
+    rules: { i: "Bỏ い + さ: 高さ, 長さ", na: "+ さ: 静かさ, 便利さ" },
+    note: "いい → よさ. Không phải tính từ nào cũng dùng tự nhiên với さ.",
+    grammar: ["〜さ"],
   },
 };
 

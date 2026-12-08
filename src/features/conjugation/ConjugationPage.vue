@@ -165,7 +165,7 @@ const mixFormIds = computed(() =>
             ]"
           />
           <div class="mt-4">
-            <ConjPractice :kind="kind" :form-ids="mixFormIds" :default-level="mixLevel" />
+            <ConjPractice :kind="kind" :form-ids="mixFormIds" :default-level="mixLevel" hide-level />
           </div>
         </template>
       </div>

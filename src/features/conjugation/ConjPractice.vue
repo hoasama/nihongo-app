@@ -8,7 +8,7 @@ import type { ConjKind, ConjLevel } from "../dictionary/conjugate";
 import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import { isCorrect, pickQuestion, practicePool, type Question } from "./practice";
 
-const props = defineProps<{ kind: ConjKind; formIds: string[]; defaultLevel: ConjLevel }>();
+const props = defineProps<{ kind: ConjKind; formIds: string[]; defaultLevel: ConjLevel; hideLevel?: boolean }>();
 
 const LEVELS = ["N5", "N4", "N3"].map((v) => ({ value: v, label: `Từ ${v}` }));
 const level = ref<ConjLevel>(props.defaultLevel);
@@ -55,7 +55,7 @@ function submit() {
   <div class="rounded-xl border border-line p-4">
     <div class="mb-3 flex flex-wrap items-center gap-3">
       <h3 class="text-xs font-semibold uppercase tracking-wide text-muted">Luyện tập</h3>
-      <a-select v-model:value="level" :options="LEVELS" class="w-28" size="small" />
+      <a-select v-if="!hideLevel" v-model:value="level" :options="LEVELS" class="w-28" size="small" />
       <span class="ml-auto text-sm tabular-nums text-muted">
         Đúng {{ score.right }}/{{ score.total }}
       </span>
