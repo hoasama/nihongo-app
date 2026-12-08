@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Tag cấp JLPT dùng chung cho mọi trang: N5 hồng, N4 lilac, N3 Tiffany (theo palette);
+// Tag cấp JLPT dùng chung cho mọi trang: N5 hồng, N4 lilac, N3 Tiffany, N2 xanh dương, N1 periwinkle;
 // ở dark, cấp không có trong DARK dùng Tiffany (để khác badge loại từ màu xám bên cạnh).
 import { computed } from "vue";
 import { useSettings } from "./settingsStore";
@@ -12,6 +12,8 @@ const COLORS: Record<string, string> = { N5: "magenta", N4: "purple", N3: "cyan"
 const DARK: Record<string, { background: string; color: string }> = {
   N5: { background: "#ffc8dd", color: "#4a1f33" },
   N4: { background: "#cdb4db", color: "#2e1f3d" },
+  N2: { background: "#a2d2ff", color: "#0f2c4a" },
+  N1: { background: "#b8c0ff", color: "#1f2350" },
 };
 const darkStyle = computed(() =>
   settings.theme === "dark" && props.level
