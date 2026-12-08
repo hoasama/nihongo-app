@@ -6,7 +6,7 @@ import { getDb } from "../../db/client";
 import { listByLevel, searchKanji } from "../../db/kanji.repo";
 import { useDebounce } from "../../shared/useDebounce";
 
-const LEVELS = ["N5", "N4", "N3"].map((v) => ({ value: v, label: v }));
+const LEVELS = ["N5", "N4", "N3", "N2", "N1"].map((v) => ({ value: v, label: v }));
 const level = ref("N5");
 const query = ref("");
 const q = useDebounce(

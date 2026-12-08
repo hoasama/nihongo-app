@@ -1,0 +1,4656 @@
+# Nghĩa tiếng Việt cho từ JLPT N2–N1 (bổ sung sau khi thêm N2/N1 từ OpenJLPT).
+# Dịch tự động (Claude) từ nghĩa tiếng Anh của JMdict, ưu tiên nghĩa thường gặp — cần người kiểm tra lại.
+# Gồm cả các entry JMdict khác cách đọc của cùng chữ, do cấp JLPT gán theo cách viết.
+# kanji|kana|nghĩa
+うっかり|うっかり|lơ đễnh, vô ý, sơ ý
+うろうろ|うろうろ|lảng vảng, đi loanh quanh; luống cuống
+お参り|おまいり|đi viếng (đền, chùa, mộ), đi lễ
+お手伝いさん|おてつだいさん|người giúp việc
+ぎっしり|ぎっしり|chật ních, đầy ắp, kín mít
+こっそり|こっそり|lén lút, lặng lẽ, bí mật
+さっさと|さっさと|nhanh chóng, mau lẹ, không chần chừ
+しゃがむ|しゃがむ|ngồi xổm, khom người
+しゃぶる|しゃぶる|mút, ngậm, liếm
+すっきり|すっきり|nhẹ nhõm, sảng khoái; gọn gàng, thon gọn
+ずらす|ずらす|dịch chuyển, xê dịch; lùi (lịch hẹn), dời
+ずれる|ずれる|bị lệch, trượt, xô lệch; chênh lệch
+せめて|せめて|ít nhất, tối thiểu, chí ít
+そそっかしい|そそっかしい|hấp tấp, cẩu thả, bộp chộp
+点々|ちょぼちょぼ|lác đác, lấm tấm; ngang ngửa
+どうせ|どうせ|đằng nào cũng, dù sao thì
+どっと|どっと|ồ lên (cười), ào ào; ập đến, đổ dồn
+のろのろ|のろのろ|chậm chạp, lề mề
+はきはき|はきはき|nhanh nhẹn, rành mạch, dứt khoát
+ぶつかる|ぶつかる|va vào, đụng phải; gặp phải, đối mặt
+ぶつぶつ|ぶつぶつ|lẩm bẩm, càu nhàu; nổi mụn lấm tấm
+まあまあ|まあまあ|tàm tạm, kha khá; thôi nào, nào nào
+まごまご|まごまご|lúng túng, bối rối, luống cuống
+めっきり|めっきり|rõ rệt, đáng kể, thấy rõ
+アイデア|アイデア|ý tưởng
+アクセント|アクセント|trọng âm, ngữ điệu; giọng (địa phương); điểm nhấn
+アンテナ|アンテナ|ăng-ten; kênh thu thập thông tin
+イコール|イコール|bằng, tương đương; dấu bằng
+インタビュー|インタビュー|phỏng vấn
+ウーマン|ウーマン|phụ nữ
+ウール|ウール|len
+エチケット|エチケット|phép lịch sự, nghi thức xã giao
+エプロン|エプロン|tạp dề
+オーケストラ|オーケストラ|dàn nhạc giao hưởng
+オートメーション|オートメーション|tự động hoá
+オーバーコート|オーバーコート|áo khoác ngoài, áo măng tô
+オイル|オイル|dầu (nhớt, dầu ăn)
+オルガン|オルガン|đàn organ
+カーブ|カーブ|khúc cua, đường cong; bóng xoáy
+カセット|カセット|băng cát-xét
+カバー|カバー|bìa bọc, vỏ bọc; bao phủ, bù đắp; hát lại (cover)
+カラー|カラー|màu sắc; nét đặc trưng; nhuộm tóc
+カロリー|カロリー|calo
+ガム|ガム|kẹo cao su
+キャンパス|キャンパス|khuôn viên trường
+ギャング|ギャング|băng đảng, côn đồ
+クーラー|クーラー|máy lạnh, điều hoà; thùng giữ lạnh
+クリーニング|クリーニング|giặt là, giặt khô
+コース|コース|lộ trình, tuyến; khoá học; làn (chạy, bơi)
+コーラス|コーラス|hợp xướng, đồng ca
+コック|コック|đầu bếp
+コレクション|コレクション|bộ sưu tập; sưu tầm
+コンクール|コンクール|cuộc thi
+コンセント|コンセント|ổ cắm điện
+サークル|サークル|câu lạc bộ, nhóm sinh hoạt; vòng tròn
+サイレン|サイレン|còi báo động
+サラリーマン|サラリーマン|nhân viên văn phòng, người làm công ăn lương
+サンプル|サンプル|mẫu, hàng mẫu
+シーズン|シーズン|mùa (thi đấu, du lịch...)
+シーツ|シーツ|ga trải giường
+シャッター|シャッター|màn trập (máy ảnh); cửa cuốn
+ショップ|ショップ|cửa hàng
+シリーズ|シリーズ|loạt, bộ, xê-ri
+ジャーナリスト|ジャーナリスト|nhà báo
+スカーフ|スカーフ|khăn quàng (mỏng)
+スクール|スクール|trường học
+スケジュール|スケジュール|lịch trình, kế hoạch
+スタート|スタート|bắt đầu, xuất phát
+スチュワーデス|スチュワーデス|nữ tiếp viên hàng không
+ステージ|ステージ|sân khấu; buổi biểu diễn; giai đoạn
+ストッキング|ストッキング|tất da, vớ dài
+ストップ|ストップ|dừng lại
+スピーカー|スピーカー|loa; người phát biểu
+スマート|スマート|thanh lịch, sành điệu; thon thả; khéo léo
+スライド|スライド|phim chiếu, slide; trượt
+セメント|セメント|xi măng
+センチ|センチ|xăng-ti-mét
+ゼミ|ゼミ|xê-mi-na, lớp chuyên đề
+ダイヤモンド|ダイヤモンド|kim cương
+ダイヤル|ダイヤル|mặt số, núm xoay; quay số
+ダブル|ダブル|đôi, gấp đôi; phòng giường đôi
+ダム|ダム|đập nước
+チップ|チップ|tiền boa
+チョーク|チョーク|phấn viết
+テーマ|テーマ|chủ đề, đề tài
+テニスコート|テニスコート|sân quần vợt
+テンポ|テンポ|nhịp độ, tiết tấu
+トレーニング|トレーニング|luyện tập, huấn luyện, tập thể lực
+ナイロン|ナイロン|ni lông
+ナンバー|ナンバー|số; biển số xe
+ネックレス|ネックレス|vòng cổ, dây chuyền
+ハンドル|ハンドル|tay cầm; vô lăng; ghi đông
+バック|バック|phía sau; phông nền; hậu thuẫn; lùi
+バランス|バランス|sự cân bằng
+バンド|バンド|ban nhạc; dây đeo, đai
+パターン|パターン|mẫu, kiểu, khuôn mẫu
+パンツ|パンツ|quần lót; quần dài
+ビタミン|ビタミン|vitamin
+ビニール|ビニール|nhựa vinyl, ni lông
+ビルディング|ビルディング|toà nhà cao tầng
+ピストル|ピストル|súng lục
+ピンク|ピンク|màu hồng; khiêu dâm
+ファスナー|ファスナー|khoá kéo
+フライパン|フライパン|chảo rán
+フリー|フリー|tự do; miễn phí; làm tự do (freelance)
+ふわふわ|ふわふわ|bồng bềnh, lơ lửng; mềm mại, xốp; lơ đãng
+ブラウス|ブラウス|áo sơ mi nữ
+ブローチ|ブローチ|ghim cài áo
+プラスチック|プラスチック|nhựa, chất dẻo
+プラットホーム|プラットホーム|sân ga
+プリント|プリント|in ấn, bản in; tài liệu phát tay
+プログラム|プログラム|chương trình; tờ chương trình; chương trình máy tính
+ヘリコプター|ヘリコプター|trực thăng
+ベテラン|ベテラン|người kỳ cựu, người dày dạn kinh nghiệm
+ペンチ|ペンチ|kìm
+ボーナス|ボーナス|tiền thưởng
+ポスター|ポスター|áp phích
+マイナス|マイナス|trừ, âm; thâm hụt, bất lợi
+マスク|マスク|khẩu trang, mặt nạ; diện mạo
+マフラー|マフラー|khăn quàng cổ; ống giảm thanh
+マラソン|マラソン|ma-ra-tông
+マンション|マンション|chung cư, căn hộ
+ミシン|ミシン|máy may
+ミリ|ミリ|mi-li-mét; mi-li
+メーター|メーター|đồng hồ đo; mét
+メニュー|メニュー|thực đơn; danh mục
+モーター|モーター|động cơ, mô-tơ
+モダン|モダン|hiện đại
+モデル|モデル|mô hình; người mẫu; mẫu (xe, máy)
+モノレール|モノレール|tàu một ray
+ラッシュアワー|ラッシュアワー|giờ cao điểm
+ランチ|ランチ|bữa trưa; suất cơm trưa
+ランニング|ランニング|chạy bộ; áo ba lỗ
+リズム|リズム|nhịp điệu
+リットル|リットル|lít
+リボン|リボン|ruy băng, nơ
+レインコート|レインコート|áo mưa
+レジャー|レジャー|giải trí, thư giãn
+レベル|レベル|trình độ, cấp độ, mức
+レンズ|レンズ|thấu kính, ống kính
+ロッカー|ロッカー|tủ có khoá
+ロビー|ロビー|sảnh, hành lang
+ワンピース|ワンピース|váy liền, đầm
+圧縮|あっしゅく|nén, ép; rút gọn
+安易|あんい|dễ dàng; dễ dãi, hời hợt
+案外|あんがい|ngoài dự đoán, không ngờ
+以後|いご|từ nay về sau; sau đó
+以降|いこう|từ ... trở đi, kể từ
+偉い|えらい|vĩ đại, giỏi giang, đáng khâm phục; có địa vị cao
+威張る|いばる|lên mặt, ra vẻ ta đây, kiêu ngạo
+意義|いぎ|ý nghĩa
+意地悪|いじわる|xấu tính, hay chơi xấu
+慰める|なぐさめる|an ủi, vỗ về
+為替|かわせ|ngoại hối, tỷ giá; phiếu chuyển tiền
+移転|いてん|chuyển đi, di dời; chuyển nhượng
+緯度|いど|vĩ độ
+衣食住|いしょくじゅう|ăn mặc ở, nhu cầu thiết yếu
+井戸|いど|giếng nước
+育児|いくじ|nuôi dạy con
+一応|いちおう|tạm thời, đại khái, dù sao cũng
+一休み|ひとやすみ|nghỉ một chút
+一斉|いっせい|đồng loạt, cùng lúc
+一旦|いったん|một khi; tạm thời
+一通り|ひととおり|qua loa, đại khái; tất cả những gì cơ bản
+一定|いってい|nhất định, cố định, ổn định
+一流|いちりゅう|hạng nhất, hàng đầu; phong cách riêng
+引き返す|ひきかえす|quay lại, trở lại
+引っ込む|ひっこむ|rút lui, thụt vào, lõm vào; ở ẩn
+引力|いんりょく|lực hút, lực hấp dẫn
+雨戸|あまど|cửa chớp chắn mưa
+運河|うんが|kênh đào
+映る|うつる|phản chiếu, in bóng; hiện lên (màn hình); trông hợp
+英文|えいぶん|văn tiếng Anh, câu tiếng Anh
+英和|えいわ|Anh-Nhật; từ điển Anh-Nhật
+液体|えきたい|chất lỏng
+円周|えんしゅう|chu vi hình tròn
+園芸|えんげい|nghề làm vườn
+宴会|えんかい|tiệc, yến tiệc
+延長|えんちょう|kéo dài, gia hạn
+演劇|えんげき|kịch, sân khấu
+煙い|けむい|đầy khói, cay khói
+煙突|えんとつ|ống khói
+艶|つや|độ bóng, nước bóng; vẻ tươi tắn
+遠足|えんそく|dã ngoại, đi chơi xa (của trường)
+汚す|よごす|làm bẩn, làm ô uế; làm nhục
+凹む|へこむ|bị lõm, móp; nản lòng, chán nản
+往復|おうふく|khứ hồi, đi về; vé khứ hồi
+応援|おうえん|cổ vũ; ủng hộ, trợ giúp
+応接|おうせつ|tiếp khách
+応対|おうたい|tiếp đón, ứng đối (khách hàng)
+応用|おうよう|ứng dụng
+王女|おうじょ|công chúa
+襖|ふすま|cửa kéo giấy (fusuma)
+屋外|おくがい|ngoài trời
+卸す|おろす|bán buôn; mài, nạo; lọc (cá)
+恩恵|おんけい|ân huệ, lợi ích
+温室|おんしつ|nhà kính
+温泉|おんせん|suối nước nóng
+温帯|おんたい|vùng ôn đới
+下降|かこう|đi xuống, suy giảm
+下車|げしゃ|xuống xe
+下旬|げじゅん|hạ tuần (cuối tháng)
+下書き|したがき|bản nháp
+下水|げすい|nước thải, cống rãnh
+下線|かせん|gạch chân
+下駄|げた|guốc gỗ (geta)
+下町|したまち|khu phố cổ, khu bình dân
+下品|げひん|thô tục, hạ lưu
+仮定|かてい|giả định, giả thuyết
+仮名遣い|かなづかい|cách viết kana
+何分|なにぶん|dù sao thì; một chút; xin vui lòng
+何分|なんぷん|mấy phút
+加速|かそく|tăng tốc
+加速度|かそくど|gia tốc
+加熱|かねつ|đun nóng, gia nhiệt
+可決|かけつ|thông qua (nghị quyết)
+家屋|かおく|nhà cửa
+家主|やぬし|chủ nhà
+果実|かじつ|quả, trái cây; thành quả
+架空|かくう|hư cấu, tưởng tượng; trên không
+歌謡|かよう|bài hát, ca khúc
+火口|かこう|miệng núi lửa
+火山|かざん|núi lửa
+花嫁|はなよめ|cô dâu
+花火|はなび|pháo hoa
+課税|かぜい|đánh thuế
+課程|かてい|chương trình học, khoá học
+貨物|かもつ|hàng hoá
+過失|かしつ|sơ suất, lỗi
+過剰|かじょう|dư thừa, quá mức
+過程|かてい|quá trình
+過半数|かはんすう|quá bán, đa số
+蚊|か|con muỗi
+解散|かいさん|giải tán
+解説|かいせつ|giải thích, bình luận
+解答|かいとう|lời giải, đáp án
+解放|かいほう|giải phóng
+回り道|まわりみち|đường vòng
+回数|かいすう|số lần
+回数券|かいすうけん|vé tập, vé nhiều lượt
+回転|かいてん|quay, xoay vòng; vận hành (đầu óc); vòng quay vốn
+回答|かいとう|trả lời, hồi đáp
+快晴|かいせい|trời quang đãng
+悔やむ|くやむ|hối hận, tiếc nuối; thương tiếc
+改めて|あらためて|lại lần nữa; một cách chính thức
+改める|あらためる|thay đổi, sửa đổi; cải thiện; kiểm tra
+改札|かいさつ|soát vé; cửa soát vé
+改正|かいせい|sửa đổi (luật)
+改造|かいぞう|cải tạo, sửa chữa
+海水浴|かいすいよく|tắm biển
+海洋|かいよう|đại dương
+灰色|はいいろ|màu xám
+絵の具|えのぐ|màu vẽ
+開会|かいかい|khai mạc
+開通|かいつう|thông tuyến, khai thông
+開放|かいほう|mở cửa, mở ra; mở cửa cho công chúng
+貝|かい|sò, ốc; vỏ sò
+外れる|はずれる|bị tuột, lệch ra; trượt, không trúng
+外科|げか|ngoại khoa
+外部|がいぶ|bên ngoài
+概論|がいろん|khái luận, nhập môn
+蓋|ふた|nắp, vung
+街角|まちかど|góc phố
+垣根|かきね|hàng rào; ranh giới
+各自|かくじ|mỗi người, từng người
+各地|かくち|các nơi
+拡充|かくじゅう|mở rộng, tăng cường
+拡張|かくちょう|mở rộng, khuếch trương
+格別|かくべつ|đặc biệt, khác thường
+殻|から|vỏ (trứng, hạt), mai
+確率|かくりつ|xác suất
+角度|かくど|góc độ
+隔てる|へだてる|ngăn cách, chia cách
+学科|がっか|môn học; khoa (đại học)
+学会|がっかい|hội học thuật, hội thảo khoa học
+学級|がっきゅう|lớp học
+学術|がくじゅつ|học thuật
+学年|がくねん|năm học; khối lớp
+学部|がくぶ|khoa (đại học)
+学力|がくりょく|học lực
+楽器|がっき|nhạc cụ
+裂く|さく|xé, xé toạc; chia cắt
+括弧|かっこ|dấu ngoặc
+活字|かつじ|chữ in, con chữ in
+活躍|かつやく|hoạt động tích cực, thể hiện xuất sắc
+活力|かつりょく|sức sống, sinh lực
+渇く|かわく|khát; khao khát
+釜|かま|nồi gang, nồi nấu cơm
+瓦|かわら|ngói
+乾かす|かわかす|làm khô, phơi khô
+乾燥|かんそう|khô ráo, làm khô; khô khan
+乾電池|かんでんち|pin khô
+寒帯|かんたい|vùng hàn đới
+勘違い|かんちがい|hiểu lầm, nhầm lẫn
+巻く|まく|cuốn, quấn, cuộn
+官庁|かんちょう|cơ quan nhà nước
+感激|かんげき|xúc động, cảm kích
+感想|かんそう|cảm tưởng, cảm nghĩ
+換気|かんき|thông gió
+漢和|かんわ|Hán-Nhật; từ điển Hán-Nhật
+甘やかす|あまやかす|nuông chiều, làm hư
+看板|かんばん|biển hiệu; điểm thu hút, bộ mặt
+看病|かんびょう|chăm sóc người bệnh
+緩い|ゆるい|lỏng; dễ dãi; thoai thoải
+缶詰|かんづめ|đồ hộp; bị nhốt (để làm việc)
+観測|かんそく|quan sát, đo đạc; dự đoán
+観念|かんねん|quan niệm, khái niệm; ý thức; cam chịu
+鑑賞|かんしょう|thưởng thức (nghệ thuật)
+間隔|かんかく|khoảng cách, khoảng thời gian
+間接|かんせつ|gián tiếp
+関西|かんさい|vùng Kansai
+関東|かんとう|vùng Kanto
+含める|ふくめる|bao gồm, tính cả
+危うい|あやうい|nguy hiểm, nguy ngập; bấp bênh
+器具|きぐ|dụng cụ, thiết bị
+基礎|きそ|cơ sở, nền tảng
+基地|きち|căn cứ
+基盤|きばん|nền tảng, cơ sở
+寄せる|よせる|đưa lại gần; tập hợp; gửi đến; dồn về
+幾分|いくぶん|phần nào, ít nhiều
+期限|きげん|thời hạn, hạn chót
+機関車|きかんしゃ|đầu máy xe lửa
+帰す|かえす|cho về, để về
+気圧|きあつ|khí áp, áp suất không khí
+気体|きたい|chất khí
+気配|けはい|dấu hiệu, cảm giác (có ai đó)
+規律|きりつ|kỷ luật, quy tắc
+記号|きごう|ký hiệu
+起床|きしょう|thức dậy
+飢える|うえる|đói khát; khao khát
+儀式|ぎしき|nghi thức, nghi lễ
+詰まる|つまる|bị nhét đầy; bị tắc; bí, ngắc ngứ
+却って|かえって|ngược lại, trái lại
+客間|きゃくま|phòng khách
+客席|きゃくせき|ghế khán giả, ghế khách
+逆さ|さかさ|ngược, lộn ngược
+休業|きゅうぎょう|nghỉ kinh doanh, đóng cửa tạm thời
+休講|きゅうこう|nghỉ dạy, hoãn buổi học
+休息|きゅうそく|nghỉ ngơi
+休養|きゅうよう|nghỉ dưỡng, tĩnh dưỡng
+汲む|くむ|múc, xách (nước); rót; thấu hiểu (tâm ý)
+給与|きゅうよ|tiền lương; trợ cấp
+漁業|ぎょぎょう|ngư nghiệp
+漁師|りょうし|ngư dân
+競馬|けいば|đua ngựa
+境界|きょうかい|ranh giới, biên giới
+強引|ごういん|cưỡng ép, ép buộc
+強化|きょうか|tăng cường, củng cố
+強気|つよき|tự tin, cứng rắn; lạc quan (thị trường)
+恐縮|きょうしゅく|ngại quá, xin lỗi vì làm phiền; rất biết ơn
+挟まる|はさまる|bị kẹp, mắc vào giữa
+教わる|おそわる|được dạy, học
+教養|きょうよう|học thức, sự hiểu biết, giáo dưỡng
+響く|ひびく|vang lên, vọng lại; ảnh hưởng đến
+驚かす|おどろかす|làm ngạc nhiên, làm giật mình
+曲げる|まげる|bẻ cong, uốn; nghiêng; bóp méo (sự thật)
+曲線|きょくせん|đường cong
+努める|つとめる|cố gắng, nỗ lực
+琴|こと|đàn koto
+近寄る|ちかよる|đến gần, tiếp cận
+金魚|きんぎょ|cá vàng
+句読点|くとうてん|dấu câu
+区域|くいき|khu vực
+区分|くぶん|phân chia, phân loại
+苦情|くじょう|lời phàn nàn, khiếu nại
+苦心|くしん|khổ công, dày công
+空っぽ|からっぽ|trống rỗng
+空想|くうそう|tưởng tượng, mộng tưởng
+空中|くうちゅう|trên không, giữa không trung
+偶数|ぐうすう|số chẵn
+櫛|くし|cái lược
+屑|くず|rác, mảnh vụn; đồ vô dụng
+掘る|ほる|đào, khai quật
+群れ|むれ|bầy, đàn, nhóm
+郡|ぐん|quận, huyện
+形式|けいしき|hình thức; thể thức
+形容詞|けいようし|tính từ (đuôi i)
+形容動詞|けいようどうし|tính từ đuôi na
+敬う|うやまう|kính trọng, tôn kính
+敬語|けいご|kính ngữ
+稽古|けいこ|luyện tập, tập dượt
+系統|けいとう|hệ thống; dòng dõi; nhóm, hệ
+経度|けいど|kinh độ
+継続|けいぞく|tiếp tục, duy trì
+繋がり|つながり|mối liên hệ, quan hệ
+繋がる|つながる|được nối, kết nối; dẫn đến
+繋げる|つなげる|nối, kết nối
+警備|けいび|canh gác, bảo vệ
+芸能|げいのう|nghệ thuật biểu diễn, giới giải trí
+激増|げきぞう|tăng vọt
+隙間|すきま|khe hở, kẽ hở; lúc rảnh
+桁|けた|xà ngang; hàng (chữ số)
+傑作|けっさく|kiệt tác; buồn cười
+血圧|けつあつ|huyết áp
+血液|けつえき|máu
+月給|げっきゅう|lương tháng
+月日|つきひ|ngày tháng, thời gian
+月末|げつまつ|cuối tháng
+兼ねる|かねる|kiêm, kết hợp; khó mà (làm gì)
+献立|こんだて|thực đơn
+研修|けんしゅう|tập huấn, đào tạo
+県庁|けんちょう|văn phòng tỉnh
+見下ろす|みおろす|nhìn xuống; coi thường
+見学|けんがく|tham quan học tập, kiến tập
+見出し|みだし|tiêu đề, đầu đề; mục từ
+見送る|みおくる|tiễn; nhìn theo; bỏ qua, gác lại
+見直す|みなおす|xem lại, xem xét lại; đánh giá lại
+見舞う|みまう|thăm hỏi (người ốm); gặp phải (tai hoạ)
+見本|みほん|hàng mẫu; tấm gương
+謙虚|けんきょ|khiêm tốn
+謙遜|けんそん|khiêm nhường
+険しい|けわしい|dốc đứng, hiểm trở; nghiêm khắc
+顕微鏡|けんびきょう|kính hiển vi
+原稿|げんこう|bản thảo
+原産|げんさん|nguồn gốc xuất xứ
+原始|げんし|nguyên thuỷ
+原理|げんり|nguyên lý
+原料|げんりょう|nguyên liệu
+厳重|げんじゅう|nghiêm ngặt
+現に|げんに|thực tế là, quả thực
+言い出す|いいだす|bắt đầu nói; đề xuất, nói ra
+言葉遣い|ことばづかい|cách dùng từ, cách ăn nói
+限度|げんど|giới hạn, hạn độ
+個体|こたい|cá thể
+古典|こてん|cổ điển, tác phẩm kinh điển
+呼び出す|よびだす|gọi ra, triệu tập; gọi điện
+固まる|かたまる|đông cứng; được củng cố; tụ lại
+戸棚|とだな|tủ, kệ tủ
+枯れる|かれる|khô héo, chết (cây); già dặn
+糊|のり|hồ dán, keo; hồ (vải)
+胡椒|こしょう|hạt tiêu
+五十音|ごじゅうおん|bảng 50 âm tiếng Nhật
+娯楽|ごらく|giải trí, tiêu khiển
+後輩|こうはい|đàn em, hậu bối
+御中|おんちゅう|kính gửi (cơ quan, công ty)
+御免|ごめん|xin lỗi; xin phép
+碁|ご|cờ vây
+交差|こうさ|giao nhau, cắt nhau
+交通機関|こうつうきかん|phương tiện giao thông
+交流|こうりゅう|giao lưu; dòng điện xoay chiều
+光線|こうせん|tia sáng
+公害|こうがい|ô nhiễm môi trường
+公共|こうきょう|công cộng
+公式|こうしき|chính thức; công thức
+公衆|こうしゅう|công chúng
+公正|こうせい|công bằng, công chính
+公表|こうひょう|công bố
+公務|こうむ|công vụ
+功績|こうせき|công lao, thành tích
+効力|こうりょく|hiệu lực
+厚かましい|あつかましい|trơ trẽn, mặt dày
+口紅|くちべに|son môi
+口実|こうじつ|cái cớ
+好き嫌い|すききらい|thích và ghét; kén chọn
+孝行|こうこう|hiếu thảo
+工員|こういん|công nhân
+工芸|こうげい|thủ công mỹ nghệ
+工事|こうじ|công trình, thi công
+工夫|くふう|tìm tòi, sáng tạo, tìm cách; mẹo
+工夫|こうふ|công nhân, người lao động
+広さ|ひろさ|diện tích, độ rộng
+広める|ひろめる|lan truyền, phổ biến; mở rộng
+広場|ひろば|quảng trường
+攻める|せめる|tấn công
+更ける|ふける|về khuya
+校舎|こうしゃ|toà nhà trường học
+校庭|こうてい|sân trường
+構造|こうぞう|cấu trúc, kết cấu
+綱|つな|dây thừng
+耕す|たがやす|cày, canh tác
+耕地|こうち|đất canh tác
+肯定|こうてい|khẳng định
+荒い|あらい|thô bạo, dữ dội; hoang phí
+行事|ぎょうじ|sự kiện, lễ hội
+行列|ぎょうれつ|hàng người, đám rước; ma trận
+講師|こうし|giảng viên
+鉱物|こうぶつ|khoáng vật
+項目|こうもく|hạng mục, mục
+香水|こうすい|nước hoa
+高める|たかめる|nâng cao
+高級|こうきゅう|cao cấp
+高層|こうそう|cao tầng
+高度|こうど|độ cao; cao độ, tiên tiến
+高等|こうとう|cao đẳng, cao cấp
+合同|ごうどう|liên hợp, chung
+合理|ごうり|hợp lý
+合流|ごうりゅう|hợp lưu; nhập vào, hội quân
+刻む|きざむ|băm, thái nhỏ; khắc; tích tắc
+国王|こくおう|quốc vương
+国籍|こくせき|quốc tịch
+国立|こくりつ|quốc lập
+腰掛ける|こしかける|ngồi xuống
+腰掛け|こしかけ|ghế ngồi; công việc tạm thời
+恨み|うらみ|mối hận, oán hận
+恨む|うらむ|oán hận, căm ghét
+混ぜる|まぜる|trộn, khuấy
+混合|こんごう|hỗn hợp, pha trộn
+紺|こん|xanh đậm, xanh hải quân
+差し引き|さしひき|khấu trừ; số dư
+座布団|ざぶとん|đệm ngồi (zabuton)
+座敷|ざしき|phòng trải chiếu tatami; tiệc trong phòng tatami
+催し|もよおし|sự kiện, buổi tổ chức
+催促|さいそく|thúc giục, đòi
+再三|さいさん|nhiều lần, lặp đi lặp lại
+採点|さいてん|chấm điểm
+災難|さいなん|tai hoạ, tai nạn
+砕く|くだく|đập vỡ, nghiền nát
+砕ける|くだける|vỡ vụn; trở nên thân mật, dễ hiểu
+祭る|まつる|thờ cúng, thờ phụng
+祭日|さいじつ|ngày lễ
+裁縫|さいほう|may vá
+在学|ざいがく|đang theo học
+材木|ざいもく|gỗ xây dựng
+作者|さくしゃ|tác giả
+作成|さくせい|soạn thảo, lập (tài liệu, kế hoạch)
+作製|さくせい|chế tạo, sản xuất
+削る|けずる|gọt, bào; cắt giảm
+削る|はつる|đẽo, gọt; ăn bớt
+削除|さくじょ|xoá bỏ
+索引|さくいん|mục lục tra cứu
+刷る|する|in
+撮影|さつえい|chụp ảnh, quay phim
+擦る|こする|chà, cọ xát
+雑音|ざつおん|tạp âm, tiếng ồn
+雑巾|ぞうきん|giẻ lau
+錆びる|さびる|bị gỉ
+三角|さんかく|tam giác
+三日月|みかづき|trăng lưỡi liềm
+山林|さんりん|rừng núi
+撒く|まく|rắc, rải, tưới; phát (tờ rơi); cắt đuôi
+散らかす|ちらかす|bày bừa, vứt lung tung
+散らかる|ちらかる|bừa bộn, vương vãi
+散らす|ちらす|rải, làm tan; phân tán
+散る|ちる|rơi, rụng; tản ra
+産地|さんち|nơi sản xuất
+算数|さんすう|số học
+酸性|さんせい|tính axit
+斬る|きる|chém
+仕上がる|しあがる|hoàn thành, xong
+刺さる|ささる|bị đâm, cắm vào
+刺す|さす|đâm, chích; đốt (côn trùng)
+刺身|さしみ|gỏi cá sống (sashimi)
+司会|しかい|chủ trì; người dẫn chương trình
+四つ角|よつかど|ngã tư
+四角|しかく|hình vuông, tứ giác
+四角い|しかくい|vuông
+四季|しき|bốn mùa
+四捨五入|ししゃごにゅう|làm tròn số
+初めに|はじめに|trước tiên, đầu tiên; lời nói đầu
+始終|しじゅう|suốt, từ đầu đến cuối
+姿勢|しせい|tư thế; thái độ
+子孫|しそん|con cháu
+思い込む|おもいこむ|tin chắc, đinh ninh
+思いっきり|おもいっきり|hết sức, thoả thích
+指定|してい|chỉ định
+死体|したい|xác chết
+氏名|しめい|họ tên
+私鉄|してつ|đường sắt tư nhân
+私立|しりつ|tư lập, tư thục
+紙幣|しへい|tiền giấy
+紫|むらさき|màu tím
+脂|あぶら|mỡ
+脂|やに|nhựa cây; nhựa thuốc lá; ghèn mắt
+至急|しきゅう|khẩn cấp, gấp
+資料|しりょう|tài liệu, tư liệu
+歯車|はぐるま|bánh răng
+児童|じどう|nhi đồng, trẻ em
+寺院|じいん|chùa chiền, đền thờ
+持参|じさん|mang theo
+時間割|じかんわり|thời khoá biểu
+時速|じそく|tốc độ mỗi giờ
+次ぐ|つぐ|tiếp theo, đứng sau
+治める|おさめる|cai trị, quản lý; dẹp yên
+磁石|じしゃく|nam châm; la bàn
+自衛|じえい|tự vệ
+自治|じち|tự trị
+自習|じしゅう|tự học
+自然科学|しぜんかがく|khoa học tự nhiên
+執筆|しっぴつ|viết, chấp bút
+失恋|しつれん|thất tình
+湿る|しめる|ẩm ướt; ủ rũ
+湿気|しっけ|hơi ẩm
+湿度|しつど|độ ẩm
+実る|みのる|kết trái, chín; có kết quả
+実感|じっかん|cảm nhận thực sự
+実習|じっしゅう|thực tập
+実績|じっせき|thành tích thực tế
+実物|じつぶつ|vật thật
+実用|じつよう|thực dụng
+実力|じつりょく|thực lực
+実例|じつれい|ví dụ thực tế
+縞|しま|sọc, vằn
+写る|うつる|được chụp, hiện lên (ảnh)
+写生|しゃせい|vẽ phác hoạ
+射す|さす|chiếu (ánh sáng)
+斜め|ななめ|nghiêng, chéo
+煮える|にえる|được nấu chín, sôi
+煮る|にる|nấu, ninh, luộc
+社会科学|しゃかいかがく|khoa học xã hội
+社説|しゃせつ|xã luận
+車庫|しゃこ|nhà để xe
+車掌|しゃしょう|nhân viên soát vé (trên tàu)
+車輪|しゃりん|bánh xe
+蛇口|じゃぐち|vòi nước
+酌む|くむ|rót (rượu); thông cảm, thấu hiểu
+弱点|じゃくてん|điểm yếu
+主語|しゅご|chủ ngữ
+主役|しゅやく|vai chính
+取り出す|とりだす|lấy ra
+取り消す|とりけす|huỷ bỏ, rút lại
+取り入れる|とりいれる|thu vào; tiếp thu, áp dụng
+手首|てくび|cổ tay
+手洗い|てあらい|rửa tay; nhà vệ sinh
+手前|てまえ|phía trước mặt; phía bên này
+手入れ|ていれ|chăm sóc, bảo dưỡng; đột kích (cảnh sát)
+酒場|さかば|quán rượu
+受け持つ|うけもつ|đảm nhiệm, phụ trách
+受験|じゅけん|dự thi
+受話器|じゅわき|ống nghe điện thoại
+寿命|じゅみょう|tuổi thọ
+周辺|しゅうへん|xung quanh, vùng lân cận
+就任|しゅうにん|nhậm chức
+修繕|しゅうぜん|sửa chữa
+終点|しゅうてん|ga cuối, điểm cuối
+終了|しゅうりょう|kết thúc
+習字|しゅうじ|tập viết chữ, thư pháp
+蹴る|ける|đá; từ chối
+集会|しゅうかい|cuộc họp, buổi tụ tập
+集金|しゅうきん|thu tiền
+集合|しゅうごう|tập hợp
+醜い|みにくい|xấu xí; đáng xấu hổ
+従姉妹|いとこ|chị em họ
+汁|しる|nước canh, nước ép
+重たい|おもたい|nặng; nặng nề
+重なる|かさなる|chồng lên nhau; trùng nhau
+重ねる|かさねる|chồng lên; lặp lại nhiều lần
+重点|じゅうてん|trọng điểm
+重役|じゅうやく|giám đốc, ban lãnh đạo
+重量|じゅうりょう|trọng lượng
+重力|じゅうりょく|trọng lực
+祝日|しゅくじつ|ngày lễ
+縮む|ちぢむ|co lại, rút lại
+縮める|ちぢめる|thu ngắn, rút ngắn
+縮れる|ちぢれる|xoăn, quăn
+縮小|しゅくしょう|thu nhỏ, cắt giảm
+熟語|じゅくご|từ ghép kanji; thành ngữ
+出勤|しゅっきん|đi làm
+出迎え|でむかえ|đón tiếp
+出迎える|でむかえる|ra đón
+出張|しゅっちょう|công tác
+出入り|でいり|ra vào
+出来上がり|できあがり|hoàn thành; thành phẩm
+出来上がる|できあがる|hoàn thành, xong
+述語|じゅつご|vị ngữ
+循環|じゅんかん|tuần hoàn
+純情|じゅんじょう|ngây thơ, trong sáng
+純粋|じゅんすい|thuần khiết, nguyên chất
+巡る|めぐる|đi vòng quanh; xoay quanh (vấn đề)
+巡査|じゅんさ|cảnh sát tuần tra
+順々|じゅんじゅん|lần lượt
+順序|じゅんじょ|thứ tự, trình tự
+初級|しょきゅう|sơ cấp
+初旬|しょじゅん|thượng tuần (10 ngày đầu tháng)
+書籍|しょせき|sách vở
+書店|しょてん|hiệu sách
+書道|しょどう|thư pháp
+助かる|たすかる|được cứu; được giúp đỡ, đỡ vất vả
+助教授|じょきょうじゅ|phó giáo sư
+女の人|おんなのひと|người phụ nữ
+女房|にょうぼう|vợ
+勝敗|しょうはい|thắng bại
+勝負|しょうぶ|thắng thua; trận đấu
+商業|しょうぎょう|thương mại
+商社|しょうしゃ|công ty thương mại
+商店|しょうてん|cửa hàng
+将棋|しょうぎ|cờ tướng Nhật (shogi)
+小学生|しょうがくせい|học sinh tiểu học
+小遣い|こづかい|tiền tiêu vặt
+小指|こゆび|ngón út
+小数|しょうすう|số thập phân
+床の間|とこのま|hốc tường trang trí (tokonoma)
+承る|うけたまわる|nghe, được biết (khiêm nhường); nhận (đơn hàng)
+消化|しょうか|tiêu hoá; tiếp thu
+消極的|しょうきょくてき|tiêu cực, thụ động
+消毒|しょうどく|khử trùng
+消防署|しょうぼうしょ|trạm cứu hoả
+焦がす|こがす|làm cháy, làm khét
+焦げる|こげる|bị cháy, bị khét
+焦点|しょうてん|tiêu điểm
+照らす|てらす|chiếu sáng; đối chiếu
+照る|てる|chiếu sáng
+省略|しょうりゃく|lược bỏ, viết tắt
+賞金|しょうきん|tiền thưởng
+賞品|しょうひん|giải thưởng (hiện vật)
+鐘|かね|chuông
+障子|しょうじ|cửa giấy kéo (shoji)
+上り|のぼり|đi lên; chuyến tàu lên (về trung tâm)
+上る|のぼる|leo lên, đi lên
+上下|うえした|trên dưới
+上下|じょうげ|trên dưới; lên xuống
+上級|じょうきゅう|cao cấp
+上旬|じょうじゅん|thượng tuần (10 ngày đầu tháng)
+乗車|じょうしゃ|lên xe
+畳む|たたむ|gấp; đóng cửa (tiệm)
+蒸し暑い|むしあつい|oi bức
+蒸す|むす|hấp; oi nồng
+蒸気|じょうき|hơi nước
+蒸発|じょうはつ|bốc hơi; biến mất
+飾り|かざり|đồ trang trí
+拭く|ふく|lau
+職人|しょくにん|thợ thủ công
+食塩|しょくえん|muối ăn
+食器|しょっき|bát đĩa
+信ずる|しんずる|tin, tin tưởng
+侵入|しんにゅう|xâm nhập
+唇|くちびる|môi
+心身|しんしん|thân tâm
+心当たり|こころあたり|biết manh mối, có ý niệm
+心得る|こころえる|hiểu, nắm rõ
+振り仮名|ふりがな|chữ phiên âm furigana
+新幹線|しんかんせん|tàu siêu tốc Shinkansen
+森林|しんりん|rừng
+深まる|ふかまる|sâu sắc thêm
+深夜|しんや|đêm khuya
+申請|しんせい|xin, đăng ký
+真っ暗|まっくら|tối om; tuyệt vọng
+真っ先|まっさき|trước tiên, đầu tiên
+真空|しんくう|chân không
+真似る|まねる|bắt chước
+神様|かみさま|thần, Chúa
+神話|しんわ|thần thoại
+親指|おやゆび|ngón cái
+親類|しんるい|họ hàng
+診る|みる|khám (bệnh)
+診断|しんだん|chẩn đoán
+身分|みぶん|thân phận, địa vị
+針金|はりがね|dây thép
+針路|しんろ|hướng đi
+人造|じんぞう|nhân tạo
+人通り|ひとどおり|người qua lại
+人文科学|じんぶんかがく|khoa học nhân văn
+人命|じんめい|sinh mạng
+甚だしい|はなはだしい|quá mức, nghiêm trọng
+酢|す|giấm
+図鑑|ずかん|sách tranh minh hoạ
+図形|ずけい|hình vẽ, hình học
+図表|ずひょう|biểu đồ
+吹雪|ふぶき|bão tuyết
+垂直|すいちょく|thẳng đứng, vuông góc
+推定|すいてい|ước tính, suy đoán
+水蒸気|すいじょうき|hơi nước
+水素|すいそ|hiđrô
+水滴|すいてき|giọt nước
+水筒|すいとう|bình nước
+水分|すいぶん|nước, độ ẩm
+水平|すいへい|nằm ngang
+水平線|すいへいせん|đường chân trời
+水曜|すいよう|thứ Tư
+炊事|すいじ|nấu nướng
+酔っ払い|よっぱらい|người say rượu
+随筆|ずいひつ|tuỳ bút
+杉|すぎ|cây tuyết tùng
+澄む|すむ|trong (nước, không khí)
+寸法|すんぽう|kích thước; kế hoạch
+瀬戸物|せともの|đồ gốm sứ
+制作|せいさく|sáng tác, sản xuất (tác phẩm)
+姓|せい|họ
+性質|せいしつ|tính chất, tính cách
+性能|せいのう|tính năng
+性別|せいべつ|giới tính
+成分|せいぶん|thành phần
+成立|せいりつ|thành lập; được thông qua
+政党|せいとう|chính đảng
+整数|せいすう|số nguyên
+整備|せいび|bảo dưỡng; hoàn thiện, chỉnh trang
+正方形|せいほうけい|hình vuông
+正味|しょうみ|thực (trọng lượng, thời gian)
+正面|しょうめん|chính diện, mặt trước
+正面|まとも|đứng đắn, tử tế; trực diện
+正門|せいもん|cổng chính
+清い|きよい|trong sạch, thanh khiết
+清書|せいしょ|chép sạch
+清掃|せいそう|dọn dẹp, vệ sinh
+生える|はえる|mọc
+生ずる|しょうずる|sinh ra, phát sinh
+生意気|なまいき|hỗn xược, láo
+生存|せいぞん|sinh tồn
+生長|せいちょう|sinh trưởng (cây)
+生年月日|せいねんがっぴ|ngày tháng năm sinh
+盛る|さかる|thịnh vượng, sôi nổi; động dục
+盛る|もる|xới, bày (thức ăn); chất đống
+製作|せいさく|chế tạo, sản xuất
+西暦|せいれき|Tây lịch, dương lịch
+誓う|ちかう|thề
+青少年|せいしょうねん|thanh thiếu niên
+青白い|あおじろい|xanh xao
+税関|ぜいかん|hải quan
+惜しい|おしい|tiếc; quý giá
+積む|つむ|chất đống; chất hàng; tích luỹ
+赤道|せきどう|xích đạo
+接する|せっする|tiếp xúc; giáp với
+接近|せっきん|tiến gần, tiếp cận
+接続|せつぞく|kết nối; nối chuyến
+絶えず|たえず|không ngừng, liên tục
+先祖|せんぞ|tổ tiên
+先端|せんたん|đầu nhọn; tiên phong
+占う|うらなう|bói toán
+宣伝|せんでん|quảng cáo, tuyên truyền
+専制|せんせい|chuyên chế
+尖る|とがる|nhọn; cáu kỉnh
+扇子|せんす|quạt xếp
+扇風機|せんぷうき|quạt điện
+洗剤|せんざい|chất tẩy rửa
+炒る|いる|rang
+線路|せんろ|đường ray
+羨ましい|うらやましい|ghen tị, đáng ghen tị
+羨む|うらやむ|ghen tị
+船便|ふなびん|gửi đường biển
+前後|ぜんご|trước sau; khoảng
+全集|ぜんしゅう|tuyển tập
+全身|ぜんしん|toàn thân
+全般|ぜんぱん|toàn bộ, nói chung
+狙い|ねらい|mục đích, mục tiêu
+狙う|ねらう|nhắm vào
+祖先|そせん|tổ tiên
+粗い|あらい|thô, ráp
+素質|そしつ|tố chất
+素人|しろうと|người nghiệp dư
+素直|すなお|ngoan ngoãn; thật thà
+組み立てる|くみたてる|lắp ráp
+遡る|さかのぼる|ngược dòng; truy ngược về
+創作|そうさく|sáng tác
+倉庫|そうこ|nhà kho
+挿す|さす|cắm vào
+掻く|かく|gãi; đổ (mồ hôi)
+早口|はやくち|nói nhanh
+早速|さっそく|ngay lập tức
+争う|あらそう|tranh giành, cạnh tranh; cãi nhau
+相違|そうい|sự khác nhau
+相撲|すもう|vật sumo
+窓口|まどぐち|quầy giao dịch; đầu mối liên hệ
+総理大臣|そうりだいじん|thủ tướng
+草履|ぞうり|dép xỏ ngón truyền thống
+葬式|そうしき|đám tang
+送り仮名|おくりがな|kana đi kèm kanji (okurigana)
+送別|そうべつ|tiễn biệt
+送料|そうりょう|phí gửi
+騒がしい|さわがしい|ồn ào; náo loạn
+増減|ぞうげん|tăng giảm
+増大|ぞうだい|tăng lên
+憎い|にくい|đáng ghét
+憎む|にくむ|ghét, căm ghét
+憎らしい|にくらしい|đáng ghét
+造船|ぞうせん|đóng tàu
+測定|そくてい|đo lường
+測量|そくりょう|đo đạc
+足る|たる|đủ; đáng
+足袋|たび|tất tabi
+速達|そくたつ|chuyển phát nhanh
+速力|そくりょく|tốc độ
+属する|ぞくする|thuộc về
+揃う|そろう|đầy đủ, tề tựu; đồng đều
+揃える|そろえる|sắp xếp; chuẩn bị đầy đủ
+存じる|ぞんじる|biết; nghĩ (khiêm nhường)
+損得|そんとく|lời lỗ, thiệt hơn
+太鼓|たいこ|trống
+妥当|だとう|thích đáng, hợp lý
+楕円|だえん|hình elip
+体系|たいけい|hệ thống
+体制|たいせい|thể chế, cơ cấu
+体積|たいせき|thể tích
+体操|たいそう|thể dục
+対策|たいさく|biện pháp đối phó
+対照|たいしょう|đối chiếu, tương phản
+対立|たいりつ|đối lập
+待ち合わせる|まちあわせる|hẹn gặp
+待合室|まちあいしつ|phòng chờ
+怠る|おこたる|lơ là, sao nhãng
+貸家|かしや|nhà cho thuê
+退ける|しりぞける|bác bỏ; đẩy lùi
+退ける|のける|dẹp sang bên, loại bỏ
+代名詞|だいめいし|đại từ; điển hình
+大して|たいして|(không) lắm
+大学院|だいがくいん|cao học
+大工|だいく|thợ mộc
+大小|だいしょう|lớn nhỏ, kích cỡ
+大層|たいそう|rất, vô cùng; phóng đại
+大通り|おおどおり|đại lộ
+大木|たいぼく|cây to
+題名|だいめい|tiêu đề
+滝|たき|thác nước
+濁る|にごる|vẩn đục
+但し|ただし|tuy nhiên, với điều kiện
+脱線|だっせん|trật bánh; lạc đề
+単数|たんすう|số ít
+担ぐ|かつぐ|vác, gánh; tôn lên; trêu
+探る|さぐる|mò tìm; dò xét
+淡水|たんすい|nước ngọt
+短期|たんき|ngắn hạn
+短所|たんしょ|nhược điểm
+団地|だんち|khu chung cư
+断水|だんすい|cúp nước
+断定|だんてい|khẳng định, kết luận
+段階|だんかい|giai đoạn; cấp bậc
+知人|ちじん|người quen
+地質|ちしつ|địa chất
+地帯|ちたい|vùng, khu vực
+地点|ちてん|địa điểm
+地盤|じばん|nền đất; địa bàn
+地味|じみ|giản dị, mộc mạc
+地名|ちめい|địa danh
+竹|たけ|tre
+着せる|きせる|mặc cho; đổ (tội)
+着替え|きがえ|thay quần áo; quần áo để thay
+中間|ちゅうかん|ở giữa, trung gian
+中旬|ちゅうじゅん|trung tuần
+中世|ちゅうせい|trung cổ
+中性|ちゅうせい|trung tính
+中途|ちゅうと|giữa chừng
+中年|ちゅうねん|trung niên
+中間|ちゅうげん|người hầu võ sĩ
+仲直り|なかなおり|làm lành
+仲良し|なかよし|bạn thân
+抽象|ちゅうしょう|trừu tượng
+昼寝|ひるね|ngủ trưa
+著す|あらわす|viết, xuất bản
+貯蔵|ちょぞう|dự trữ, cất giữ
+張り切る|はりきる|hăng hái
+彫る|ほる|chạm khắc; xăm
+彫刻|ちょうこく|điêu khắc
+調整|ちょうせい|điều chỉnh
+調節|ちょうせつ|điều tiết
+調味料|ちょうみりょう|gia vị
+超過|ちょうか|vượt quá
+跳ねる|はねる|nhảy; bắn (nước, dầu)
+長所|ちょうしょ|ưu điểm
+長女|ちょうじょ|con gái cả
+長短|ちょうたん|dài ngắn; ưu nhược điểm
+長男|ちょうなん|con trai cả
+長方形|ちょうほうけい|hình chữ nhật
+頂点|ちょうてん|đỉnh
+直角|ちょっかく|góc vuông
+直後|ちょくご|ngay sau
+直線|ちょくせん|đường thẳng
+直前|ちょくぜん|ngay trước
+直通|ちょくつう|đi thẳng, trực tiếp
+直流|ちょくりゅう|dòng điện một chiều
+追い越す|おいこす|vượt qua
+追加|ついか|bổ sung, thêm
+通貨|つうか|tiền tệ
+通勤|つうきん|đi làm
+通知|つうち|thông báo
+通帳|つうちょう|sổ tiết kiệm
+通訳|つうやく|phiên dịch; phiên dịch viên
+通用|つうよう|thông dụng, có hiệu lực
+通路|つうろ|lối đi
+潰す|つぶす|đè bẹp; làm phá sản; giết (thời gian)
+潰れる|つぶれる|bị bẹp; phá sản
+爪|つめ|móng
+吊る|つる|treo
+釣り合う|つりあう|cân bằng; xứng đôi
+低下|ていか|suy giảm
+停止|ていし|dừng lại, đình chỉ
+停車|ていしゃ|dừng xe
+停電|ていでん|mất điện
+剃刀|かみそり|dao cạo
+定員|ていいん|số người quy định
+定価|ていか|giá niêm yết
+定期券|ていきけん|vé tháng
+定規|じょうぎ|thước kẻ
+定休日|ていきゅうび|ngày nghỉ định kỳ
+梯子|はしご|cái thang; đi nhiều quán liền
+釘|くぎ|cái đinh
+的確|てきかく|chính xác
+鉄橋|てっきょう|cầu sắt
+鉄砲|てっぽう|súng
+展開|てんかい|triển khai, phát triển
+転がす|ころがす|lăn
+転がる|ころがる|lăn; ngã
+点数|てんすう|điểm số
+伝わる|つたわる|được truyền đi, lan truyền
+伝記|でんき|tiểu sử
+伝染|でんせん|lây nhiễm
+田植え|たうえ|cấy lúa
+田んぼ|たんぼ|ruộng lúa
+電球|でんきゅう|bóng đèn
+電池|でんち|pin
+電柱|でんちゅう|cột điện
+電波|でんぱ|sóng điện
+電流|でんりゅう|dòng điện
+電力|でんりょく|điện năng
+吐き気|はきけ|buồn nôn
+登場|とうじょう|xuất hiện, ra mắt
+都心|としん|trung tâm thành phố
+凍える|こごえる|lạnh cóng
+投書|とうしょ|thư gửi báo, thư góp ý
+東西|とうざい|đông tây
+東洋|とうよう|phương Đông
+盗難|とうなん|mất trộm
+湯気|ゆげ|hơi nước bốc lên
+灯台|とうだい|ngọn hải đăng
+灯油|とうゆ|dầu hoả
+当日|とうじつ|ngày hôm đó
+当番|とうばん|phiên trực, người trực
+等分|とうぶん|chia đều
+統一|とういつ|thống nhất
+統計|とうけい|thống kê
+逃がす|にがす|thả ra; bỏ lỡ
+透き通る|すきとおる|trong suốt; trong trẻo (giọng)
+透明|とうめい|trong suốt
+頭脳|ずのう|đầu óc, trí tuệ
+動作|どうさ|động tác, cử chỉ; vận hành
+同格|どうかく|ngang hàng; đồng vị (ngữ pháp)
+憧れる|あこがれる|ngưỡng mộ, khao khát
+瞳|ひとみ|con ngươi, đôi mắt
+童話|どうわ|truyện cổ tích, truyện thiếu nhi
+峠|とうげ|đèo; đỉnh điểm
+特殊|とくしゅ|đặc thù, đặc biệt
+特色|とくしょく|đặc sắc, nét đặc trưng
+特長|とくちょう|ưu điểm nổi bật
+特定|とくてい|đặc định, xác định cụ thể
+特売|とくばい|bán giảm giá
+独り言|ひとりごと|nói một mình
+突き当たり|つきあたり|cuối đường
+突き当たる|つきあたる|đâm vào; đến cuối đường; gặp phải
+突く|つく|đâm, chọc; chống (gậy)
+突く|つつく|chọc nhẹ; mổ; bới móc
+突っ込む|つっこむ|nhét vào; lao vào; vặn vẹo, bắt bẻ
+内科|ないか|nội khoa
+内線|ないせん|máy lẻ điện thoại
+南極|なんきょく|Nam Cực
+南米|なんべい|Nam Mỹ
+南北|なんぼく|nam bắc
+虹|にじ|cầu vồng
+日の出|ひので|mặt trời mọc
+日の入り|ひのいり|mặt trời lặn
+日陰|ひかげ|bóng râm
+日課|にっか|việc hằng ngày
+日帰り|ひがえり|đi về trong ngày
+日時|にちじ|ngày giờ
+日程|にってい|lịch trình
+日用品|にちようひん|đồ dùng hằng ngày
+入社|にゅうしゃ|vào công ty
+濡らす|ぬらす|làm ướt
+熱する|ねっする|đun nóng; hăng say
+年度|ねんど|năm tài chính, năm học
+捻る|ひねる|vặn, xoắn; trẹo; vắt óc
+濃度|のうど|nồng độ
+能率|のうりつ|năng suất, hiệu suất
+農産物|のうさんぶつ|nông sản
+農村|のうそん|nông thôn
+農薬|のうやく|thuốc trừ sâu
+覗く|のぞく|nhìn trộm, ngó vào
+派手|はで|loè loẹt, phô trương
+破れる|やぶれる|bị rách; đổ vỡ
+破片|はへん|mảnh vỡ
+俳句|はいく|thơ haiku
+拝む|おがむ|chắp tay vái, cầu khấn
+背負う|せおう|cõng, đeo trên lưng; gánh vác
+配る|くばる|phân phát
+売り切れ|うりきれ|bán hết
+売り切れる|うりきれる|bán hết
+売店|ばいてん|quầy hàng, ki-ốt
+売買|ばいばい|mua bán
+這う|はう|bò, trườn
+秤|はかり|cái cân
+剥く|むく|gọt, bóc vỏ
+泊める|とめる|cho ở nhờ
+薄める|うすめる|pha loãng
+薄暗い|うすぐらい|tối mờ
+迫る|せまる|đến gần, cận kề; thúc ép
+縛る|しばる|buộc, trói; ràng buộc
+肌着|はだぎ|đồ lót
+鉢|はち|bát, chậu
+発揮|はっき|phát huy
+発射|はっしゃ|bắn, phóng
+発想|はっそう|ý tưởng, cách nghĩ
+発電|はつでん|phát điện
+発売|はつばい|phát hành, bán ra
+討つ|うつ|đánh, tiêu diệt; báo thù
+判子|はんこ|con dấu
+判事|はんじ|thẩm phán
+半径|はんけい|bán kính
+半島|はんとう|bán đảo
+反る|そる|cong, vênh; ưỡn người
+反省|はんせい|tự kiểm điểm, hối lỗi
+番地|ばんち|số nhà
+卑怯|ひきょう|hèn nhát; chơi xấu
+比較的|ひかくてき|tương đối
+皮肉|ひにく|mỉa mai, châm biếm; trớ trêu
+皮膚|ひふ|da
+被せる|かぶせる|che phủ, đội lên; đổ (tội)
+美容|びよう|làm đẹp
+肘|ひじ|khuỷu tay
+必需品|ひつじゅひん|nhu yếu phẩm
+筆記|ひっき|ghi chép; thi viết
+筆者|ひっしゃ|người viết, tác giả
+標識|ひょうしき|biển báo, ký hiệu
+標準|ひょうじゅん|tiêu chuẩn
+標本|ひょうほん|mẫu vật, tiêu bản
+表紙|ひょうし|bìa sách
+評論|ひょうろん|bình luận, phê bình
+不運|ふうん|bất hạnh, xui xẻo
+不規則|ふきそく|bất quy tắc, không đều
+不潔|ふけつ|bẩn thỉu
+不通|ふつう|gián đoạn (giao thông, liên lạc)
+付近|ふきん|vùng lân cận
+夫妻|ふさい|vợ chồng
+敷く|しく|trải, lót; ban hành
+敷地|しきち|khu đất
+普及|ふきゅう|phổ cập
+浮かべる|うかべる|thả nổi; hiện lên (nét mặt); nhớ lại
+浮く|うく|nổi; lỏng ra; dư ra
+浮かぶ|うかぶ|nổi lên; hiện ra (trong đầu)
+父母|ふぼ|cha mẹ
+符号|ふごう|ký hiệu, mã
+撫でる|なでる|vuốt ve
+部首|ぶしゅ|bộ thủ
+部品|ぶひん|linh kiện
+風船|ふうせん|bóng bay
+風呂敷|ふろしき|khăn gói đồ (furoshiki)
+副詞|ふくし|phó từ
+複写|ふくしゃ|sao chép
+複数|ふくすう|nhiều; số nhiều
+払い込む|はらいこむ|nộp tiền
+払い戻す|はらいもどす|hoàn tiền
+物語る|ものがたる|kể lại; nói lên, chứng tỏ
+物差し|ものさし|thước đo; tiêu chuẩn
+物凄い|ものすごい|kinh khủng, ghê gớm
+物騒|ぶっそう|nguy hiểm, bất an
+物置|ものおき|nhà kho
+分解|ぶんかい|tháo rời, phân giải
+分数|ぶんすう|phân số
+分布|ぶんぷ|phân bố
+分量|ぶんりょう|lượng, phân lượng
+分類|ぶんるい|phân loại
+噴火|ふんか|phun trào núi lửa
+噴水|ふんすい|đài phun nước
+文芸|ぶんげい|văn nghệ
+文献|ぶんけん|tài liệu, văn hiến
+文体|ぶんたい|văn phong
+文房具|ぶんぼうぐ|văn phòng phẩm
+文脈|ぶんみゃく|văn cảnh, ngữ cảnh
+兵隊|へいたい|quân đội; binh lính
+平気|へいき|bình thản; không sao
+平日|へいじつ|ngày thường
+平凡|へいぼん|bình thường, tầm thường
+平野|へいや|đồng bằng
+並行|へいこう|song song; đồng thời
+閉会|へいかい|bế mạc
+別荘|べっそう|biệt thự nghỉ dưỡng
+片道|かたみち|một chiều
+片付く|かたづく|được dọn dẹp; được giải quyết
+編む|あむ|đan; biên soạn
+便所|べんじょ|nhà vệ sinh
+便箋|びんせん|giấy viết thư
+保健|ほけん|bảo vệ sức khoẻ, y tế
+捕る|とる|bắt (thú, cá)
+補う|おぎなう|bù đắp, bổ sung
+募集|ぼしゅう|tuyển dụng, chiêu mộ
+包装|ほうそう|đóng gói
+崩す|くずす|phá đổ; làm rối; đổi tiền lẻ
+崩れる|くずれる|sụp đổ; mất dáng; xấu đi (thời tiết)
+放る|ほうる|ném; bỏ mặc
+放れる|はなれる|được thả ra
+方角|ほうがく|phương hướng
+方言|ほうげん|phương ngữ
+方針|ほうしん|phương châm
+方程式|ほうていしき|phương trình
+方面|ほうめん|hướng, khu vực; lĩnh vực
+法則|ほうそく|quy luật
+縫う|ぬう|may, khâu; luồn lách
+坊さん|ぼうさん|nhà sư
+坊や|ぼうや|cậu bé
+妨げる|さまたげる|cản trở
+暴れる|あばれる|quậy phá, nổi loạn
+望遠鏡|ぼうえんきょう|kính viễn vọng
+膨らます|ふくらます|thổi phồng, làm căng
+膨らむ|ふくらむ|phồng lên
+防止|ぼうし|phòng chống
+防犯|ぼうはん|phòng chống tội phạm
+北極|ほっきょく|Bắc Cực
+墨|すみ|mực tàu
+牧畜|ぼくちく|chăn nuôi
+堀|ほり|hào, kênh
+本部|ほんぶ|trụ sở chính
+本来|ほんらい|vốn dĩ, bản chất
+盆|ぼん|khay; lễ Obon
+盆地|ぼんち|lòng chảo
+摩擦|まさつ|ma sát; xích mích
+埋める|うずめる|vùi, chôn; lấp đầy
+埋める|うめる|chôn; lấp đầy; bù đắp
+枚数|まいすう|số tờ, số tấm
+毎度|まいど|mỗi lần; cảm ơn quý khách
+枕|まくら|gối
+万歳|まんざい|hài kịch manzai (biểu diễn dịp năm mới)
+満員|まんいん|chật kín người
+味わう|あじわう|nếm, thưởng thức; trải qua
+未満|みまん|chưa đến, dưới
+民間|みんかん|dân gian; tư nhân
+民謡|みんよう|dân ca
+無限|むげん|vô hạn
+無数|むすう|vô số
+無地|むじ|trơn, không hoa văn
+矛盾|むじゅん|mâu thuẫn
+名作|めいさく|kiệt tác
+名刺|めいし|danh thiếp
+名詞|めいし|danh từ
+名所|めいしょ|danh lam thắng cảnh
+名物|めいぶつ|đặc sản
+命ずる|めいずる|ra lệnh; bổ nhiệm
+明け方|あけがた|rạng sáng
+迷信|めいしん|mê tín
+銘々|めいめい|mỗi người
+鳴らす|ならす|làm kêu, rung (chuông); nổi tiếng
+姪|めい|cháu gái
+免税|めんぜい|miễn thuế
+面積|めんせき|diện tích
+面接|めんせつ|phỏng vấn
+茂る|しげる|um tùm, rậm rạp
+毛糸|けいと|len sợi
+毛皮|けがわ|da lông thú
+儲かる|もうかる|có lãi
+儲ける|もうける|kiếm lời
+木材|もくざい|gỗ
+目安|めやす|tiêu chuẩn, mốc ước lượng
+目印|めじるし|dấu hiệu, mốc
+目下|めした|cấp dưới, người dưới
+目下|もっか|hiện tại
+目指す|めざす|nhắm tới, hướng tới
+目次|もくじ|mục lục
+目上|めうえ|người trên, cấp trên
+目立つ|めだつ|nổi bật
+餅|もち|bánh dày mochi
+問答|もんどう|vấn đáp
+夜間|やかん|ban đêm
+矢印|やじるし|mũi tên
+役者|やくしゃ|diễn viên
+役所|やくしょ|cơ quan hành chính
+役人|やくにん|viên chức
+役目|やくめ|nhiệm vụ, vai trò
+薬局|やっきょく|nhà thuốc
+薬指|くすりゆび|ngón áp út
+薬品|やくひん|thuốc; hoá chất
+訳す|やくす|dịch
+油断|ゆだん|lơ là, chủ quan
+輸血|ゆけつ|truyền máu
+輸送|ゆそう|vận chuyển
+勇ましい|いさましい|dũng cảm; hùng tráng
+友好|ゆうこう|hữu nghị
+有難い|ありがたい|biết ơn, quý giá
+有無|うむ|có hay không
+有料|ゆうりょう|có thu phí
+遊園地|ゆうえんち|công viên giải trí
+郵送|ゆうそう|gửi bưu điện
+夕刊|ゆうかん|báo buổi chiều
+夕日|ゆうひ|mặt trời lặn, nắng chiều
+夕立|ゆうだち|mưa rào buổi chiều
+予備|よび|dự phòng, dự bị
+余る|あまる|thừa, dư
+余計|よけい|thừa, không cần thiết; càng thêm
+預かる|あずかる|trông giữ, nhận giữ
+幼児|ようじ|trẻ nhỏ
+幼稚|ようち|ấu trĩ, trẻ con
+幼稚園|ようちえん|nhà trẻ, mẫu giáo
+容器|ようき|đồ đựng
+容積|ようせき|dung tích
+溶かす|とかす|làm tan, hoà tan
+溶く|とく|hoà, khuấy tan
+溶ける|とける|tan chảy, hoà tan
+溶け込む|とけこむ|hoà tan vào; hoà nhập
+溶岩|ようがん|dung nham
+用語|ようご|thuật ngữ
+用途|ようと|công dụng
+羊毛|ようもう|lông cừu
+要旨|ようし|ý chính, tóm tắt
+要領|ようりょう|điểm chính; bí quyết, mẹo
+欲張り|よくばり|tham lam
+来日|らいにち|đến Nhật
+頼もしい|たのもしい|đáng tin cậy; đầy hứa hẹn
+落第|らくだい|thi trượt, lưu ban
+乱暴|らんぼう|thô bạo, bạo lực
+欄|らん|cột, mục (báo); ô (biểu mẫu)
+利害|りがい|lợi hại, lợi ích
+理科|りか|môn khoa học tự nhiên
+裏口|うらぐち|cửa sau; đi cửa sau (bất chính)
+裏返す|うらがえす|lộn trái, lật ngược
+立ち止まる|たちどまる|dừng chân
+略す|りゃくす|viết tắt, lược bỏ
+流域|りゅういき|lưu vực
+流行る|はやる|thịnh hành; lan rộng (bệnh)
+流石|さすが|quả đúng là, không hổ danh
+溜める|ためる|tích trữ, dồn lại
+溜まる|たまる|đọng lại, tích tụ
+留守番|るすばん|trông nhà
+粒|つぶ|hạt
+寮|りょう|ký túc xá
+涼む|すずむ|hóng mát
+領事|りょうじ|lãnh sự
+領収|りょうしゅう|nhận tiền, biên nhận
+力強い|ちからづよい|mạnh mẽ; yên tâm
+臨時|りんじ|tạm thời, lâm thời
+例外|れいがい|ngoại lệ
+冷ます|さます|làm nguội; làm giảm hứng
+冷める|さめる|nguội đi; giảm nhiệt tình
+冷やす|ひやす|làm lạnh; bình tĩnh lại
+冷凍|れいとう|đông lạnh
+鈴|すず|chuông nhỏ
+零点|れいてん|điểm không
+列島|れっとう|quần đảo
+恋しい|こいしい|nhớ nhung
+煉瓦|れんが|gạch
+連合|れんごう|liên hiệp, liên minh
+朗らか|ほがらか|vui vẻ, tươi tắn
+蝋燭|ろうそく|nến
+録音|ろくおん|ghi âm
+論ずる|ろんずる|bàn luận, tranh luận
+和英|わえい|Nhật-Anh
+和服|わふく|trang phục Nhật
+椀|わん|bát gỗ
+碗|わん|bát sứ
+丼|どんぶり|bát tô; cơm bát (donburi)
+嗅ぐ|かぐ|ngửi
+囁く|ささやく|thì thầm; đồn đại
+箒|ほうき|cái chổi
+揉む|もむ|xoa bóp, vò; tranh cãi
+洒落|しゃらく|phóng khoáng
+洒落|しゃれ|câu chơi chữ; sành điệu
+睨む|にらむ|lườm, trừng mắt; nhắm chừng
+逸れる|それる|lệch hướng; lạc đề
+仮名|かめい|tên giả, bút danh
+火傷|やけど|bỏng
+冠|かんむり|mũ miện
+近々|ちかぢか|sắp tới, nay mai
+傾く|かたむく|nghiêng; có khuynh hướng; suy tàn
+紅葉|こうよう|lá đỏ mùa thu
+小便|しょうべん|nước tiểu, đi tiểu
+消耗|しょうもう|tiêu hao, kiệt sức
+寝台|しんだい|giường
+真っ白|まっしろ|trắng tinh; trống trơn
+足跡|あしあと|dấu chân
+中指|なかゆび|ngón giữa
+剃る|そる|cạo
+天皇|てんのう|Thiên hoàng
+銅|どう|đồng (kim loại)
+凸凹|でこぼこ|lồi lõm, gồ ghề; chênh lệch
+鈍い|にぶい|cùn; chậm hiểu; đục, mờ
+燃やす|もやす|đốt; hăng say
+白髪|しらが|tóc bạc
+武士|ぶし|võ sĩ, samurai
+牧場|ぼくじょう|trang trại chăn nuôi
+末っ子|すえっこ|con út
+夜行|やこう|đi đêm; tàu đêm
+浴衣|ゆかた|áo yukata
+両側|りょうがわ|hai bên
+佚|いつ|an nhàn
+匙|さじ|cái thìa
+宛名|あてな|tên người nhận
+怪しい|あやしい|đáng ngờ; không chắc chắn
+生け花|いけばな|nghệ thuật cắm hoa
+入れ物|いれもの|đồ đựng
+植木|うえき|cây trồng trong vườn, cây cảnh
+映す|うつす|chiếu, phản chiếu
+売れ行き|うれゆき|tình hình bán hàng
+落し物|おとしもの|đồ đánh rơi
+会館|かいかん|hội trường
+書留|かきとめ|thư bảo đảm
+掛け算|かけざん|phép nhân
+塊|かたまり|khối, cục
+仮名|かな|chữ kana
+乾杯|かんぱい|cạn ly
+飢饉|ききん|nạn đói
+基準|きじゅん|tiêu chuẩn
+区切る|くぎる|chia, ngăn; ngắt câu
+悔しい|くやしい|cay cú, ấm ức, tiếc
+蛍光灯|けいこうとう|đèn huỳnh quang
+言付ける|ことづける|nhắn gửi
+逆さま|さかさま|lộn ngược
+差し支え|さしつかえ|trở ngại
+錆|さび|gỉ sét
+静まる|しずまる|lắng xuống, yên tĩnh lại
+絞る|しぼる|vắt; thu hẹp
+締め切る|しめきる|đóng kín; khoá sổ, hết hạn
+知り合い|しりあい|người quen
+退く|どく|tránh sang bên
+退く|しりぞく|lùi lại; rút lui
+退く|ひく|lùi; rút xuống
+芯|しん|lõi, tim, ruột
+重体|じゅうたい|nguy kịch
+好き好き|すきずき|tuỳ sở thích
+住まい|すまい|chỗ ở
+擦る|する|chà, quẹt (diêm); tiêu sạch (tiền)
+折角|せっかく|mất công; hiếm có
+先々月|せんせんげつ|tháng trước nữa
+先頭|せんとう|đầu hàng, dẫn đầu
+相互|そうご|tương hỗ, lẫn nhau
+騒々しい|そうぞうしい|ồn ào
+率直|そっちょく|thẳng thắn
+算盤|そろばん|bàn tính
+続々|ぞくぞく|liên tiếp
+炊く|たく|nấu (cơm)
+焚く|たく|đốt (lửa)
+蓄える|たくわえる|tích trữ
+建つ|たつ|được xây dựng
+例える|たとえる|ví như
+炭鉱|たんこう|mỏ than
+短編|たんぺん|truyện ngắn
+着々|ちゃくちゃく|đều đặn, vững chắc
+直径|ちょっけい|đường kính
+付き合う|つきあう|giao thiệp; hẹn hò; đi cùng
+手帳|てちょう|sổ tay
+手続き|てつづき|thủ tục
+点々|てんてん|lác đác, rải rác
+問い合わせ|といあわせ|hỏi thông tin
+所々|ところどころ|đây đó
+整う|ととのう|được chuẩn bị, ngăn nắp
+飛び込む|とびこむ|nhảy vào; lao vào
+採る|とる|áp dụng; hái; tuyển
+中身|なかみ|nội dung, ruột
+何々|なになに|cái gì; vân vân
+並木|なみき|hàng cây
+倣う|ならう|bắt chước, noi theo
+匂う|におう|toả hương; bốc mùi
+俄|にわか|đột ngột; tạm bợ
+呑気|のんき|vô tư, thong thả
+挟む|はさむ|kẹp; chen vào
+歯磨き|はみがき|đánh răng; kem đánh răng
+反映|はんえい|phản ánh
+万歳|ばんざい|vạn tuế, hoan hô
+日当たり|ひあたり|đón nắng
+引き受ける|ひきうける|đảm nhận, nhận lời
+引き止める|ひきとめる|giữ lại, níu kéo
+日差し|ひざし|ánh nắng
+ひっくり返す|ひっくりかえす|lật ngược; làm đổ
+人差し指|ひとさしゆび|ngón trỏ
+響き|ひびき|tiếng vang, âm hưởng
+広げる|ひろげる|mở rộng, trải ra
+広々|ひろびろ|rộng rãi
+塞がる|ふさがる|bị chặn, bị tắc; bận
+塞ぐ|ふさぐ|bịt, chặn
+踏切|ふみきり|chỗ chắn tàu
+増やす|ふやす|tăng lên
+振舞う|ふるまう|cư xử; chiêu đãi
+編集|へんしゅう|biên tập
+別々|べつべつ|riêng rẽ
+包帯|ほうたい|băng gạc
+干す|ほす|phơi khô; uống cạn
+膨大|ぼうだい|khổng lồ
+混ざる|まざる|bị trộn lẫn
+混じる|まじる|lẫn vào, trà trộn
+真っ黒|まっくろ|đen kịt; rám nắng
+真っ青|まっさお|xanh thẫm; tái mét
+稀|まれ|hiếm
+満点|まんてん|điểm tuyệt đối
+見慣れる|みなれる|quen mắt
+元々|もともと|vốn dĩ, từ đầu
+薬缶|やかん|ấm đun nước
+悠々|ゆうゆう|thong dong, ung dung
+余所|よそ|nơi khác; người ngoài
+蘇る|よみがえる|hồi sinh, sống lại
+分かれる|わかれる|chia ra, rẽ nhánh
+若々しい|わかわかしい|trẻ trung
+湧く|わく|phun trào, trào ra; nảy sinh
+詫びる|わびる|xin lỗi
+割引|わりびき|giảm giá
+上下|しょうか|trên dưới; người trên kẻ dưới
+扇ぐ|あおぐ|quạt; kích động
+生き生き|いきいき|sinh động, tươi tỉnh
+嫌がる|いやがる|tỏ ra ghét
+打ち消す|うちけす|phủ nhận; át đi
+応ずる|おうずる|đáp ứng
+欧米|おうべい|Âu Mỹ
+貸間|かしま|phòng cho thuê
+月日|がっぴ|ngày tháng
+感ずる|かんずる|cảm thấy
+潜る|くぐる|chui qua
+潜る|もぐる|lặn; chui vào
+咥える|くわえる|ngậm
+注す|さす|rót, nhỏ (thuốc)
+塩辛い|しおからい|mặn
+水産|すいさん|thuỷ sản
+思いがけない|おもいがけない|bất ngờ, không ngờ tới
+長引く|ながびく|kéo dài
+生る|なる|ra quả
+捩る|ねじる|vặn, xoắn
+残らず|のこらず|tất cả, không sót
+麓|ふもと|chân núi
+ブラシ|ブラシ|bàn chải
+纏まる|まとまる|được giải quyết; tập hợp lại; mạch lạc
+岬|みさき|mũi đất
+道順|みちじゅん|lộ trình
+恵まれる|めぐまれる|được ưu đãi, may mắn có
+申し訳ない|もうしわけない|thật có lỗi, xin lỗi
+お帰り|おかえり|về rồi à (chào người về nhà)
+お代わり|おかわり|thêm một suất
+艶|えん|quyến rũ
+地下水|ちかすい|nước ngầm
+養分|ようぶん|chất dinh dưỡng
+無沙汰|ぶさた|lâu không liên lạc
+転々|てんてん|chuyển hết nơi này đến nơi khác
+火口|ひぐち|đầu đốt, vòi phun; nơi phát hoả
+地味|ちみ|độ màu mỡ của đất
+洋品店|ようひんてん|cửa hàng quần áo, phụ kiện kiểu Tây
+先々週|せんせんしゅう|tuần trước nữa
+店屋|みせや|cửa hàng
+栓|せん|nút chai; vòi nước
+割と|わりと|tương đối, khá
+存ずる|ぞんずる|biết; nghĩ (khiêm nhường)
+茶色い|ちゃいろい|màu nâu
+通ずる|つうずる|thông tới, dẫn tới; hiểu thấu; thông thạo
+破く|やぶく|xé rách
+バイバイ|バイバイ|tạm biệt
+うんと|うんと|rất nhiều, thật nhiều
+ずらり|ずらり|thành hàng dài
+せっせと|せっせと|chăm chỉ, cần mẫn
+それなのに|それなのに|thế mà, vậy mà
+手前|てめえ|mày (thô lỗ); tao
+斜|はす|chéo, xiên
+擦る|なする|bôi, trét; đổ lỗi
+襖|あお|áo mặc thường ngày thời cổ
+殻|がら|xương gà (nấu nước dùng); bã, phần thừa
+下水|したみず|nước chảy ngầm
+混じる|こんじる|lẫn vào
+綱|こう|lớp (phân loại sinh học)
+実物|みもの|cây cảnh lấy quả
+姓|かばね|tước hiệu thế tập thời cổ
+琴|きん|đàn cầm (Trung Quốc)
+冠|かぶり|thứ hạng
+貝|バイ|ốc hương Nhật
+伯父さん|おじさん|bác, chú; ông chú
+殻|かく|lớp vỏ (electron)
+帰す|きす|quy về; quy cho
+放る|ひる|bài tiết
+蒔く|まく|gieo hạt
+前後|まえしりえ|trước sau
+来日|らいじつ|ngày sau
+載る|のる|được đặt lên; được đăng (báo)
+洒落|しゃら|hỗn láo; sành điệu
+火口|ほくち|bùi nhùi
+放る|まる|bài tiết
+放る|はなる|được thả
+香水|こうずい|nước thơm cúng Phật
+便所|びんしょ|phòng chải tóc (nhà quý tộc xưa)
+傾く|かぶく|nghiêng; ăn mặc lập dị
+捩る|もじる|nhại lại; chơi chữ
+逸れる|はぐれる|lạc (mất nhau); lỡ dịp
+よる|よる|dám (làm gì, thô)
+各々|おのおの|mỗi người, từng
+墨|ぼく|Mexico; mực
+地質|じしつ|chất vải
+役所|やくどころ|vai trò phù hợp
+亡くす|なくす|mất (người thân)
+天皇|すめらぎ|Thiên hoàng
+鈍い|のろい|chậm chạp; đần độn
+住居|じゅうきょ|nơi ở, nhà ở
+マラソン|マラソン|thuốc trừ sâu malathion
+欄|おばしま|lan can
+境界|けいかい|ranh giới đất
+赤道|あかみち|đường công cộng (trên bản đồ địa chính)
+銅|ドン|đồng (tiền Việt Nam)
+退ける|どける|dẹp sang bên
+チップ|チップ|chip (vi mạch); thẻ chơi bạc
+カーブ|カーブ|hầm rượu
+カラー|カラー|cổ áo
+カラー|カラー|hoa rum
+ランチ|ランチ|xuồng máy
+ランチ|ランチ|trang trại
+チョーク|チョーク|cái chèn bánh xe
+チョーク|チョーク|đòn siết cổ; bướm gió (động cơ)
+メーター|メーター|hoạ sĩ hoạt hình
+武士|もののふ|võ sĩ
+インキ|インキ|mực
+治す|なおす|chữa bệnh
+発つ|たつ|khởi hành, lên đường
+紅葉|もみじ|cây phong; lá đỏ mùa thu
+ブローチ|ブローチ|dao chuốt (dụng cụ cắt)
+捩る|よじる|vặn, xoắn
+名所|などころ|tên các bộ phận; danh thắng
+ぼろ|ぼろ|to lớn, khổng lồ
+一定|いちじょう|chắc chắn
+火傷|かしょう|bỏng
+為す|なす|làm, thực hiện
+レベル|レベル|kẻ nổi loạn
+コック|コック|vòi; gà trống
+揚げる|あげる|chiên, rán; thả (diều), kéo (cờ)
+挙げる|あげる|nêu (ví dụ); tổ chức (lễ cưới); dốc hết sức
+ロッカー|ロッカー|dân chơi nhạc rock
+境界|きょうがい|cảnh ngộ, số phận
+梯子|ていし|cái thang
+務める|つとめる|đảm nhiệm, giữ vai trò
+レベル|レベル|Revell (hãng mô hình)
+統一|とういつ|Giáo hội Thống nhất
+ワンピース|ワンピース|One Piece (truyện tranh)
+坊っちゃん|ぼっちゃん|Botchan (tiểu thuyết)
+明白|めいはく|rõ ràng, hiển nhiên
+明白|あからさま|lộ liễu, thẳng thừng
+あっさり|あっさり|dễ dàng, nhanh gọn; thanh đạm
+あべこべ|あべこべ|ngược lại, trái ngược
+あやふや|あやふや|mơ hồ, không rõ ràng
+あら|あら|ôi!, ồ!
+如何にも|いかにも|quả thật, đúng là
+いざ|いざ|nào; khi đến lúc
+うんざり|うんざり|chán ngấy
+おっかない|おっかない|đáng sợ
+お宮|おみや|đền thần đạo
+お供|おとも|người đi theo
+お産|おさん|sinh con
+お使い|おつかい|việc vặt, đi mua giúp
+お手上げ|おてあげ|bó tay
+お世辞|おせじ|lời nịnh
+がっくり|がっくり|thất vọng, suy sụp
+がっしり|がっしり|chắc chắn, vạm vỡ
+がっちり|がっちり|vững chắc; chặt; tính toán chi li
+きちっと|きちっと|chỉnh tề, chính xác
+きっかり|きっかり|đúng, chính xác
+きっちり|きっちり|chính xác; vừa khít
+きっぱり|きっぱり|dứt khoát
+くっきり|くっきり|rõ nét
+ぐっと|ぐっと|một mạch; hẳn, nhiều; cố sức
+げっそり|げっそり|chán nản; gầy rộc
+悉く|ことごとく|toàn bộ, tất cả
+さん|さん|anh, chị, ông, bà (hậu tố)
+しくじる|しくじる|thất bại, làm hỏng
+しぶとい|しぶとい|lì lợm, dai dẳng
+しょっちゅう|しょっちゅう|thường xuyên
+じっくり|じっくり|kỹ lưỡng, từ tốn
+すんなり|すんなり|thon thả; suôn sẻ
+ずぶ濡れ|ずぶぬれ|ướt sũng
+ずらっと|ずらっと|thành hàng
+ずるずる|ずるずる|lê lết; kéo dài dây dưa
+ずれ|ずれ|độ lệch, chênh lệch
+ぞんざい|ぞんざい|cẩu thả, thô lỗ
+たった|たった|chỉ, vỏn vẹn
+丈|だけ|chỉ; đến mức
+だぶだぶ|だぶだぶ|rộng thùng thình; nhão
+だらけ|だらけ|đầy, toàn là
+怠い|だるい|uể oải, mệt mỏi
+ちやほや|ちやほや|chiều chuộng, tâng bốc
+ちょくちょく|ちょくちょく|thỉnh thoảng, thường
+ちらっと|ちらっと|thoáng qua
+てっきり|てっきり|đinh ninh là
+てんで|てんで|hoàn toàn (không)
+でかい|でかい|to, khổng lồ
+と|と|và; với; hễ ... thì
+どうにか|どうにか|bằng cách nào đó, vừa đủ
+どうやら|どうやら|có vẻ như; bằng cách nào đó
+なんか|なんか|như là, những thứ như
+和やか|にこやか|tươi cười
+ねじ回し|ねじまわし|tua vít
+延いては|ひいては|rộng hơn nữa, kéo theo
+ひょっと|ひょっと|biết đâu; tình cờ
+びっしょり|びっしょり|ướt đẫm
+ふんだん|ふんだん|dồi dào
+ぶかぶか|ぶかぶか|rộng thùng thình
+ぶらぶら|ぶらぶら|lủng lẳng; đi dạo; vật vờ
+ほっと|ほっと|nhẹ nhõm
+ぼつぼつ|ぼつぼつ|dần dần; sắp; lấm tấm
+ぼやく|ぼやく|càu nhàu
+ぼやける|ぼやける|mờ đi
+忠実|ちゅうじつ|trung thành; trung thực
+ややこしい|ややこしい|rắc rối, phức tạp
+ゆとり|ゆとり|dư dả, thong thả
+アクセル|アクセル|chân ga
+アップ|アップ|tăng; tải lên; cận cảnh
+アプローチ|アプローチ|cách tiếp cận
+アマチュア|アマチュア|nghiệp dư
+アラブ|アラブ|Ả Rập
+アルミ|アルミ|nhôm
+アワー|アワー|giờ
+アンケート|アンケート|bảng khảo sát
+アンコール|アンコール|đề nghị diễn lại
+イエス|イエス|Chúa Giê-su
+インターチェンジ|インターチェンジ|nút giao thông
+インターナショナル|インターナショナル|quốc tế
+インテリ|インテリ|người trí thức
+インフォメーション|インフォメーション|thông tin
+インフレ|インフレ|lạm phát
+エアメール|エアメール|thư máy bay
+エレガント|エレガント|thanh lịch
+エンジニア|エンジニア|kỹ sư
+オートマチック|オートマチック|tự động
+オープン|オープン|khai trương; cởi mở
+オリエンテーション|オリエンテーション|định hướng
+オレンジ|オレンジ|quả cam; màu cam
+オンライン|オンライン|trực tuyến
+カーペット|カーペット|thảm
+カクテル|カクテル|cocktail
+カット|カット|cắt; cắt bỏ; cắt tóc
+カムバック|カムバック|trở lại
+カメラマン|カメラマン|nhiếp ảnh gia; quay phim
+カルテ|カルテ|bệnh án
+カンニング|カンニング|quay cóp
+ガイド|ガイド|hướng dẫn viên
+ガイドブック|ガイドブック|sách hướng dẫn
+ガレージ|ガレージ|ga-ra
+キャッチ|キャッチ|bắt, nắm bắt
+キャリア|キャリア|sự nghiệp; kinh nghiệm
+クイズ|クイズ|câu đố
+クラブ|クラブ|câu lạc bộ; hộp đêm; gậy golf
+クレーン|クレーン|cần cẩu
+グラフ|グラフ|đồ thị
+グレー|グレー|màu xám
+ゲスト|ゲスト|khách mời
+コーナー|コーナー|góc; mục, chuyên mục; quầy
+コマーシャル|コマーシャル|quảng cáo
+コミュニケーション|コミュニケーション|giao tiếp
+コメント|コメント|bình luận
+コンタクト|コンタクト|liên lạc; kính áp tròng
+コンテスト|コンテスト|cuộc thi
+コントラスト|コントラスト|độ tương phản
+コントロール|コントロール|kiểm soát
+コンパス|コンパス|com-pa; la bàn
+サイクル|サイクル|chu kỳ
+サイズ|サイズ|kích cỡ
+サボる|サボる|trốn học, lười làm
+サンキュー|サンキュー|cảm ơn
+サンタクロース|サンタクロース|ông già Noel
+シート|シート|ghế ngồi
+システム|システム|hệ thống
+シック|シック|sang trọng, thanh lịch
+シナリオ|シナリオ|kịch bản
+ショー|ショー|buổi trình diễn; triển lãm
+ショック|ショック|sốc, cú sốc
+ジャズ|ジャズ|nhạc jazz
+ジャンパー|ジャンパー|áo khoác gió
+ジャンプ|ジャンプ|nhảy
+ジャンボ|ジャンボ|cỡ lớn; máy bay jumbo
+ジャンル|ジャンル|thể loại
+スタジオ|スタジオ|phòng thu, studio
+スチーム|スチーム|hơi nước
+ストライキ|ストライキ|đình công
+ストレス|ストレス|căng thẳng
+ストロー|ストロー|ống hút
+ストロボ|ストロボ|đèn flash
+スピード|スピード|tốc độ
+スプリング|スプリング|lò xo; mùa xuân
+スペース|スペース|khoảng trống
+スポーツカー|スポーツカー|xe thể thao
+スラックス|スラックス|quần âu
+セール|セール|đợt giảm giá
+セクション|セクション|bộ phận, phần
+セックス|セックス|quan hệ tình dục; giới tính
+セレモニー|セレモニー|nghi lễ
+センス|センス|gu thẩm mỹ, khiếu
+仙|セント|xu (cent)
+ゼリー|ゼリー|thạch
+ソース|ソース|nước sốt
+ソックス|ソックス|tất
+ソロ|ソロ|đơn ca, độc tấu
+タイトル|タイトル|tiêu đề
+タイピスト|タイピスト|nhân viên đánh máy
+タイマー|タイマー|hẹn giờ
+タイミング|タイミング|thời điểm
+タイム|タイム|thời gian; hội ý
+タイムリー|タイムリー|đúng lúc
+タイヤ|タイヤ|lốp xe
+タイル|タイル|gạch men
+タレント|タレント|người nổi tiếng trên truyền hình; tài năng
+タワー|タワー|tháp
+ダウン|ダウン|giảm; bị hạ gục; ốm
+ダンプ|ダンプ|xe ben
+チームワーク|チームワーク|làm việc nhóm
+チェンジ|チェンジ|thay đổi
+チャイム|チャイム|chuông
+ティッシュペーパー|ティッシュペーパー|giấy ăn
+テレックス|テレックス|telex
+データ|データ|dữ liệu
+デコレーション|デコレーション|trang trí
+デザート|デザート|món tráng miệng
+デザイン|デザイン|thiết kế
+デッサン|デッサン|phác thảo
+デモンストレーション|デモンストレーション|biểu tình; trình diễn
+トーン|トーン|tông, giọng
+トラブル|トラブル|rắc rối, sự cố
+ドライ|ドライ|khô; lạnh lùng, thực dụng
+ドライクリーニング|ドライクリーニング|giặt khô
+ドライバー|ドライバー|tài xế; tua vít
+ドライブイン|ドライブイン|trạm dừng ven đường
+ドリル|ドリル|mũi khoan; bài luyện tập
+ナイター|ナイター|trận đấu đêm
+ナプキン|ナプキン|khăn ăn; băng vệ sinh
+ナンセンス|ナンセンス|vô lý
+ニュー|ニュー|mới
+ニュアンス|ニュアンス|sắc thái
+ネガ|ネガ|phim âm bản; tiêu cực
+ノイローゼ|ノイローゼ|suy nhược thần kinh
+ハンガー|ハンガー|móc áo
+バー|バー|quán bar; thanh ngang
+バッジ|バッジ|huy hiệu
+バット|バット|gậy bóng chày
+パジャマ|パジャマ|đồ ngủ
+パチンコ|パチンコ|trò pachinko; súng cao su
+パトカー|パトカー|xe cảnh sát
+パンク|パンク|thủng lốp; quá tải
+ヒント|ヒント|gợi ý
+ビジネス|ビジネス|kinh doanh
+ファイト|ファイト|cố lên!; tinh thần chiến đấu
+ファイル|ファイル|tập hồ sơ; tệp
+ファン|ファン|người hâm mộ; quạt
+フィルター|フィルター|bộ lọc
+フェリー|フェリー|phà
+フォーム|フォーム|hình thức; tư thế
+フロント|フロント|quầy lễ tân; mặt trước
+ブーツ|ブーツ|ủng, bốt
+ブーム|ブーム|cơn sốt, trào lưu
+ブザー|ブザー|chuông báo
+ブルー|ブルー|màu xanh lam; buồn
+ベース|ベース|nền tảng; căn cứ
+ベスト|ベスト|tốt nhất
+ベストセラー|ベストセラー|sách bán chạy
+ペア|ペア|cặp, đôi
+ホース|ホース|ống nước
+ホール|ホール|hội trường; khu ăn uống
+ボイコット|ボイコット|tẩy chay
+ボルト|ボルト|vôn
+ポーズ|ポーズ|tư thế, dáng
+ポイント|ポイント|điểm mấu chốt; điểm số
+ポジション|ポジション|vị trí
+ポット|ポット|ấm; phích nước
+ポンプ|ポンプ|máy bơm
+マーク|マーク|ký hiệu, nhãn; đánh dấu
+マスコミ|マスコミ|truyền thông đại chúng
+マッサージ|マッサージ|mát-xa
+ミスプリント|ミスプリント|lỗi in
+ミセス|ミセス|bà (đã có chồng)
+ミュージック|ミュージック|âm nhạc
+ムード|ムード|bầu không khí, tâm trạng
+メーカー|メーカー|nhà sản xuất
+メッセージ|メッセージ|tin nhắn, thông điệp
+メディア|メディア|phương tiện truyền thông
+メロディー|メロディー|giai điệu
+モーテル|モーテル|nhà nghỉ
+モニター|モニター|màn hình; người dùng thử
+ヤング|ヤング|trẻ; giới trẻ
+ユニーク|ユニーク|độc đáo
+ユニフォーム|ユニフォーム|đồng phục
+ライス|ライス|cơm
+ラベル|ラベル|nhãn
+ランプ|ランプ|đèn
+ルーズ|ルーズ|cẩu thả, lỏng lẻo
+ルール|ルール|luật lệ
+レース|レース|cuộc đua; ren
+レギュラー|レギュラー|chính thức, thường xuyên
+レクリエーション|レクリエーション|giải trí
+レッスン|レッスン|bài học
+レディー|レディー|quý cô
+レバー|レバー|gan
+レンジ|レンジ|bếp; lò vi sóng
+レンタカー|レンタカー|xe thuê
+レントゲン|レントゲン|chụp X-quang
+ロープ|ロープ|dây thừng
+露|ろ|Nga
+ロマンチック|ロマンチック|lãng mạn
+ワット|ワット|oát
+亜科|あか|phân họ
+悪|あく|cái ác; vai phản diện
+悪|わる|kẻ xấu; đứa trẻ hư
+悪化|あっか|xấu đi, trở nặng
+悪者|わるもの|kẻ xấu
+葦|あし|cây sậy
+圧迫|あっぱく|áp lực; áp bức
+圧力|あつりょく|áp lực
+扱い|あつかい|đối xử; cách sử dụng
+宛てる|あてる|gửi đến
+安っぽい|やすっぽい|rẻ tiền
+安静|あんせい|nghỉ ngơi yên tĩnh
+暗殺|あんさつ|ám sát
+暗算|あんざん|tính nhẩm
+暗示|あんじ|ám chỉ, gợi ý
+案じる|あんじる|lo lắng; nghĩ ra
+案の定|あんのじょう|quả nhiên
+闇|やみ|bóng tối; mờ ám
+以て|もって|bằng; vì; tính đến
+依然|いぜん|vẫn còn
+委託|いたく|uỷ thác
+尉|じょう|úy (cấp bậc); ông lão
+意気込む|いきごむ|hăng hái
+意図|いと|ý đồ
+意地|いじ|bướng bỉnh, sĩ diện
+易い|やすい|dễ
+異議|いぎ|phản đối
+異見|いけん|ý kiến khác
+異性|いせい|người khác giới
+異動|いどう|thuyên chuyển
+異論|いろん|ý kiến phản đối
+移行|いこう|chuyển đổi
+移住|いじゅう|di cư
+移民|いみん|di dân
+萎びる|しなびる|héo, teo
+衣装|いしょう|trang phục
+衣料|いりょう|quần áo
+違える|ちがえる|thay đổi; nhầm; thất hứa
+遺跡|いせき|di tích
+域外|いきがい|ngoài khu vực
+育ち|そだち|sự lớn lên; giáo dưỡng
+一概に|いちがいに|một cách vơ đũa cả nắm
+一括|いっかつ|gộp lại
+一気|いっき|một hơi
+一見|いっけん|thoáng nhìn; bề ngoài
+一頃|ひところ|có thời
+一心|いっしん|đồng lòng; một lòng
+一切|いっさい|tất cả; hoàn toàn (không)
+一息|ひといき|một hơi; nghỉ một chút
+一帯|いったい|cả vùng
+一同|いちどう|tất cả mọi người
+一敗|いっぱい|một trận thua
+一部|いちぶ|một phần; một bản
+一部分|いちぶぶん|một phần
+一別|いちべつ|chia tay
+一変|いっぺん|thay đổi hoàn toàn
+一面|いちめん|một mặt; khắp mặt; trang nhất
+一目|ひとめ|một cái nhìn; nhìn bao quát
+一様|いちよう|đồng đều
+一律|いちりつ|đồng loạt
+一連|いちれん|một loạt
+逸らす|そらす|đánh lạc hướng; né tránh
+稲光|いなびかり|tia chớp
+印鑑|いんかん|con dấu
+員|いん|thành viên
+引き起こす|ひきおこす|gây ra
+引き取る|ひきとる|nhận về; nhận nuôi
+引きずる|ひきずる|kéo lê; kéo dài
+引っ掛ける|ひっかける|treo, móc; lừa
+陰気|いんき|u ám
+隠居|いんきょ|nghỉ hưu, ẩn cư
+雨具|あまぐ|đồ đi mưa
+雨天|うてん|trời mưa
+渦|うず|xoáy nước
+嘘つき|うそつき|kẻ nói dối
+運営|うんえい|vận hành, quản lý
+運賃|うんちん|giá vé, cước vận chuyển
+運搬|うんぱん|vận chuyển
+運命|うんめい|vận mệnh
+運輸|うんゆ|vận tải
+運用|うんよう|vận dụng, quản lý (vốn)
+営む|いとなむ|kinh doanh; tiến hành
+映写|えいしゃ|chiếu phim
+映像|えいぞう|hình ảnh, video
+栄える|さかえる|phồn vinh
+英字|えいじ|chữ cái tiếng Anh
+英雄|えいゆう|anh hùng
+衛生|えいせい|vệ sinh
+液|えき|chất lỏng
+閲覧|えつらん|đọc, xem
+円満|えんまん|êm ấm, hoà thuận
+園|その|vườn
+延べ|のべ|tổng cộng
+沿う|そう|dọc theo; theo
+沿岸|えんがん|ven biển
+沿線|えんせん|dọc tuyến đường
+演じる|えんじる|diễn, đóng vai
+演ずる|えんずる|diễn, đóng vai
+演習|えんしゅう|luyện tập, diễn tập
+演出|えんしゅつ|đạo diễn, dàn dựng
+煙たい|けむたい|khói mù; ngại ngùng
+煙る|けむる|bốc khói; mờ ảo
+縁側|えんがわ|hiên nhà
+縁談|えんだん|chuyện mai mối
+遠ざかる|とおざかる|xa dần
+遠回り|とおまわり|đường vòng
+遠方|えんぽう|nơi xa
+鉛|なまり|chì
+汚らわしい|けがらわしい|ghê tởm
+汚れ|けがれ|ô uế
+甥|おい|cháu trai
+応急|おうきゅう|cấp cứu, ứng phó khẩn cấp
+応募|おうぼ|ứng tuyển
+押し寄せる|おしよせる|ùa tới
+押し込む|おしこむ|nhét vào; đột nhập
+横綱|よこづな|đại vô địch sumo
+黄金|おうごん|vàng
+臆病|おくびょう|nhát gan
+乙|おつ|thứ hai; độc đáo
+乙|きのと|Ất (thiên can)
+下位|かい|thứ hạng thấp
+下火|したび|lửa tàn; suy giảm
+下取り|したどり|đổi cũ lấy mới
+下心|したごころ|ý đồ
+下地|したじ|nền tảng
+下調べ|したしらべ|điều tra trước
+下番|かばん|hết ca trực
+下吏|かり|quan lại cấp thấp
+下痢|げり|tiêu chảy
+化ける|ばける|biến hình
+化する|かする|biến thành
+化合|かごう|hoá hợp
+化石|かせき|hoá thạch
+化繊|かせん|sợi tổng hợp
+仮|け|hư danh
+仮|かり|tạm thời; giả định
+何だか|なんだか|không hiểu sao
+何て|なんて|biết bao!
+何と|なんと|cái gì; thật là!
+何なり|なんなり|bất cứ thứ gì
+何より|なにより|hơn hết
+何卒|なにとぞ|xin vui lòng
+佳句|かく|câu văn hay
+加工|かこう|gia công
+加入|かにゅう|gia nhập
+加味|かみ|nêm nếm; tính đến
+家計|かけい|kinh tế gia đình
+家出|いえで|bỏ nhà đi
+家畜|かちく|gia súc
+家来|けらい|gia thần, thuộc hạ
+科|か|khoa; ngành; họ (sinh học)
+果たす|はたす|hoàn thành, thực hiện
+果て|はて|tận cùng; kết cục
+果てる|はてる|kết thúc; chết; ... hoàn toàn
+河川|かせん|sông ngòi
+火花|ひばな|tia lửa
+火星|かせい|sao Hoả
+ヶ月|かげつ|tháng (đếm số tháng)
+花びら|はなびら|cánh hoa
+花粉|かふん|phấn hoa
+荷|に|hàng hoá; gánh nặng
+荷造り|にづくり|đóng gói hành lý
+華美|かび|xa hoa, lộng lẫy
+華奢|きゃしゃ|mảnh mai; mỏng manh
+課外|かがい|ngoại khoá
+課題|かだい|đề tài; bài tập; vấn đề cần giải quyết
+貨幣|かへい|tiền tệ
+過ぎ|すぎ|quá (giờ); quá mức
+過ち|あやまち|lỗi lầm
+過疎|かそ|thưa dân
+過多|かた|quá nhiều
+過密|かみつ|quá đông, dày đặc
+過労|かろう|làm việc quá sức
+霞む|かすむ|mờ sương; mờ đi; bị lu mờ
+画|かく|nét (chữ Hán)
+画期|かっき|bước ngoặt thời đại
+雅致|がち|tao nhã
+介護|かいご|chăm sóc, điều dưỡng
+介入|かいにゅう|can thiệp
+介抱|かいほう|chăm sóc
+会見|かいけん|họp báo, gặp mặt
+会談|かいだん|hội đàm
+解除|かいじょ|huỷ bỏ; dỡ bỏ (lệnh cấm)
+解剖|かいぼう|giải phẫu
+回収|かいしゅう|thu hồi
+回送|かいそう|chuyển tiếp; chạy rỗng về bến
+回覧|かいらん|chuyền tay nhau đọc
+回路|かいろ|mạch điện
+快い|こころよい|dễ chịu, sảng khoái
+怪獣|かいじゅう|quái vật
+懐く|なつく|quấn quýt, thân thiết
+改まる|あらたまる|được đổi mới; trang trọng
+改悪|かいあく|sửa đổi theo hướng xấu
+改革|かいかく|cải cách
+改修|かいしゅう|sửa chữa, tu bổ
+改定|かいてい|sửa đổi (quy định, giá)
+改訂|かいてい|hiệu đính (văn bản)
+改良|かいりょう|cải tiến
+海運|かいうん|vận tải biển
+海峡|かいきょう|eo biển
+海抜|かいばつ|độ cao so với mực nước biển
+海流|かいりゅう|hải lưu
+海路|かいろ|đường biển
+開催|かいさい|tổ chức (hội nghị, sự kiện)
+開拓|かいたく|khai hoang; khai phá
+開発|かいはつ|phát triển, khai thác
+階|かい|tầng
+階級|かいきゅう|giai cấp; cấp bậc
+階層|かいそう|tầng lớp
+貝殻|かいがら|vỏ sò
+外貨|がいか|ngoại tệ; hàng nhập khẩu
+外観|がいかん|bề ngoài
+外相|がいしょう|bộ trưởng ngoại giao
+外来|がいらい|ngoại lai; ngoại trú
+崖|がけ|vách đá
+概説|がいせつ|khái quát
+概念|がいねん|khái niệm
+概略|がいりゃく|tóm lược
+街頭|がいとう|đường phố
+街道|かいどう|quốc lộ, đường cái
+該当|がいとう|tương ứng, thuộc về
+各種|かくしゅ|các loại
+拡散|かくさん|khuếch tán, lan rộng
+格|かく|địa vị, đẳng cấp
+格差|かくさ|chênh lệch
+核|かく|hạt nhân; lõi; vũ khí hạt nhân
+獲得|かくとく|giành được
+獲物|えもの|con mồi; chiến lợi phẩm
+確信|かくしん|tin chắc
+確定|かくてい|xác định, quyết định
+確保|かくほ|đảm bảo, giữ được
+確立|かくりつ|xác lập
+覚え|おぼえ|trí nhớ; sự tự tin; tín nhiệm
+隔たる|へだたる|cách xa
+革新|かくしん|đổi mới
+革命|かくめい|cách mạng
+学芸|がくげい|văn học nghệ thuật
+学士|がくし|cử nhân
+学説|がくせつ|học thuyết
+学歴|がくれき|học vấn, bằng cấp
+楽観|らっかん|lạc quan
+楽譜|がくふ|bản nhạc
+顎|あご|cằm, hàm
+掛け|かけ|mua chịu; móc treo
+活発|かっぱつ|hoạt bát, sôi nổi
+滑らか|なめらか|trơn nhẵn; trôi chảy
+滑稽|こっけい|hài hước; lố bịch
+且つ|かつ|và, hơn nữa
+叶う|かなう|thành hiện thực
+叶える|かなえる|thực hiện (ước mơ)
+株式|かぶしき|cổ phần, cổ phiếu
+噛み切る|かみきる|cắn đứt
+粥|かゆ|cháo
+干し物|ほしもの|đồ phơi
+寒気|さむけ|ớn lạnh
+刊行|かんこう|phát hành, xuất bản
+勘弁|かんべん|tha thứ
+勧め|すすめ|lời khuyên, gợi ý
+勧告|かんこく|khuyến cáo
+勧誘|かんゆう|mời chào, chiêu mộ
+巻|まき|cuộn; tập (sách)
+耐える|たえる|chịu đựng
+官僚|かんりょう|quan chức
+寛容|かんよう|khoan dung
+干渉|かんしょう|can thiệp
+幹線|かんせん|tuyến chính
+幹部|かんぶ|cán bộ lãnh đạo
+感慨|かんがい|cảm khái
+感触|かんしょく|cảm giác khi chạm; ấn tượng
+感染|かんせん|lây nhiễm
+感度|かんど|độ nhạy
+感無量|かんむりょう|vô cùng xúc động
+慣らす|ならす|làm cho quen; thuần hoá
+慣れ|なれ|sự quen thuộc
+慣行|かんこう|tập quán
+慣習|かんしゅう|phong tục, tập quán
+慣用|かんよう|thông dụng
+慣例|かんれい|lệ thường, tiền lệ
+換算|かんさん|quy đổi
+敢えて|あえて|dám, cố tình
+歓声|かんせい|tiếng reo hò
+漢語|かんご|từ Hán-Nhật
+甘える|あまえる|làm nũng; lợi dụng lòng tốt
+甘口|あまくち|vị ngọt, dịu
+監視|かんし|giám sát
+看護|かんご|điều dưỡng
+竿|さお|cây sào
+簡易|かんい|đơn giản
+簡潔|かんけつ|ngắn gọn, súc tích
+簡素|かんそ|giản dị
+緩む|ゆるむ|lỏng ra; lơ là
+緩める|ゆるめる|nới lỏng
+緩やか|ゆるやか|thoai thoải; chậm; khoan dung
+緩和|かんわ|nới lỏng, giảm nhẹ
+観|かん|quan điểm; diện mạo
+観衆|かんしゅう|khán giả
+観点|かんてん|quan điểm
+観覧|かんらん|xem, tham quan
+貫く|つらぬく|xuyên qua; quán triệt
+貫禄|かんろく|uy nghi, phong thái
+還元|かんげん|hoàn lại; khử (hoá học)
+還暦|かんれき|tuổi 60
+間柄|あいだがら|mối quan hệ
+関税|かんぜい|thuế quan
+関与|かんよ|tham dự, liên quan
+館|やかた|dinh thự
+丸っきり|まるっきり|hoàn toàn
+丸める|まるめる|vo tròn; làm tròn (số); dụ dỗ
+丸ごと|まるごと|nguyên cả
+癌|がん|ung thư
+眼科|がんか|khoa mắt
+眼球|がんきゅう|nhãn cầu
+岩石|がんせき|nham thạch
+頑固|がんこ|cứng đầu
+頑丈|がんじょう|chắc chắn, vạm vỡ
+願書|がんしょ|đơn xin
+企画|きかく|kế hoạch, dự án
+危ぶむ|あやぶむ|lo ngại
+危害|きがい|nguy hại
+危機|きき|khủng hoảng
+喜劇|きげき|hài kịch
+器|うつわ|đồ đựng; tầm cỡ
+器官|きかん|cơ quan (cơ thể)
+基金|ききん|quỹ
+奇数|きすう|số lẻ
+寄与|きよ|đóng góp
+幾多|いくた|nhiều
+既婚|きこん|đã kết hôn
+期|き|thời kỳ
+期日|きじつ|ngày hẹn; hạn chót
+期末|きまつ|cuối kỳ
+棄権|きけん|bỏ phiếu trắng; bỏ cuộc
+機|はた|khung cửi
+機構|きこう|cơ cấu, tổ chức
+帰京|ききょう|trở về Tokyo
+気楽|きらく|thoải mái, vô tư
+気軽|きがる|thoải mái, dễ dàng
+気兼ね|きがね|ngại ngùng
+気質|きしつ|khí chất
+気象|きしょう|khí tượng
+気障|きざ|màu mè, kiểu cách
+気品|きひん|phẩm cách thanh cao
+気風|きふう|khí phách, phong cách
+気立て|きだて|tính tình
+気流|きりゅう|luồng không khí
+汽船|きせん|tàu hơi nước
+祈り|いのり|lời cầu nguyện
+季刊|きかん|ấn phẩm hàng quý
+規格|きかく|quy cách, tiêu chuẩn
+規制|きせい|quy chế, hạn chế
+規定|きてい|quy định
+規模|きぼ|quy mô
+規約|きやく|điều lệ
+記す|しるす|ghi chép
+記載|きさい|ghi chép
+記述|きじゅつ|mô tả
+記名|きめい|ký tên
+貴族|きぞく|quý tộc
+起点|きてん|điểm xuất phát
+起伏|きふく|nhấp nhô; thăng trầm
+軌道|きどう|quỹ đạo; đường ray
+偽造|ぎぞう|làm giả
+戯曲|ぎきょく|kịch bản
+技|わざ|kỹ thuật, tuyệt chiêu
+技能|ぎのう|kỹ năng
+欺く|あざむく|lừa dối
+犠牲|ぎせい|hy sinh; nạn nhân
+疑惑|ぎわく|nghi ngờ
+義理|ぎり|nghĩa vụ, đạo lý; quan hệ thông gia
+議案|ぎあん|dự luật
+議決|ぎけつ|nghị quyết
+議事堂|ぎじどう|toà nhà quốc hội
+議題|ぎだい|chủ đề thảo luận
+掬う|すくう|múc, vớt; ngáng chân
+鞠|まり|quả bóng
+喫茶|きっさ|uống trà; quán trà
+詰る|なじる|trách móc
+客観|きゃっかん|khách quan
+脚色|きゃくしょく|chuyển thể; thêm thắt
+脚本|きゃくほん|kịch bản
+逆転|ぎゃくてん|đảo ngược tình thế
+逆立ち|さかだち|trồng cây chuối
+丘陵|きゅうりょう|đồi núi
+久しい|ひさしい|lâu
+休める|やすめる|cho nghỉ
+休学|きゅうがく|bảo lưu, nghỉ học
+休戦|きゅうせん|đình chiến
+及び|および|và
+及ぶ|およぶ|đạt tới, lan tới
+宮殿|きゅうでん|cung điện
+弓|ゆみ|cung (vũ khí); vĩ (đàn)
+急かす|せかす|hối thúc
+救い|すくい|sự cứu giúp
+救援|きゅうえん|cứu viện
+救済|きゅうさい|cứu tế
+朽ちる|くちる|mục nát
+球根|きゅうこん|củ (cây)
+究極|きゅうきょく|tối thượng, cuối cùng
+窮屈|きゅうくつ|chật chội; gò bó
+窮乏|きゅうぼう|nghèo khổ
+給う|たまう|ban cho
+給仕|きゅうじ|phục vụ bàn
+給食|きゅうしょく|bữa ăn tập thể (trường học)
+旧知|きゅうち|người quen cũ
+居住|きょじゅう|cư trú
+拒絶|きょぜつ|cự tuyệt
+拒否|きょひ|từ chối
+許容|きょよう|cho phép, chấp nhận
+距離|きょり|khoảng cách
+漁船|ぎょせん|thuyền đánh cá
+漁村|ぎょそん|làng chài
+享受|きょうじゅ|hưởng thụ
+共|ども|chúng tôi, bọn (hậu tố số nhiều)
+共稼ぎ|ともかせぎ|vợ chồng cùng đi làm
+共学|きょうがく|học chung nam nữ
+共感|きょうかん|đồng cảm
+共産|きょうさん|cộng sản
+共働き|ともばたらき|vợ chồng cùng đi làm
+共鳴|きょうめい|cộng hưởng; đồng tình
+凶作|きょうさく|mất mùa
+協会|きょうかい|hiệp hội
+協議|きょうぎ|thảo luận, bàn bạc
+協調|きょうちょう|hợp tác
+協定|きょうてい|hiệp định
+叫び|さけび|tiếng kêu
+境遇|きょうぐう|hoàn cảnh
+強いて|しいて|cố ép
+強いる|しいる|ép buộc
+強まる|つよまる|mạnh lên
+強める|つよめる|tăng cường
+強硬|きょうこう|cứng rắn
+強行|きょうこう|cưỡng hành
+強制|きょうせい|cưỡng chế
+強請る|ねだる|vòi vĩnh
+強烈|きょうれつ|mãnh liệt
+怯える|おびえる|sợ hãi
+恐れ|おそれ|nỗi sợ; nguy cơ
+恐れ入る|おそれいる|xin lỗi; cảm ơn; khâm phục
+教え|おしえ|lời dạy
+教員|きょういん|giáo viên
+教科|きょうか|môn học
+教訓|きょうくん|bài học
+教材|きょうざい|giáo trình
+教習|きょうしゅう|huấn luyện
+教職|きょうしょく|nghề dạy học
+橋渡し|はしわたし|cầu nối, trung gian
+脅す|おどす|đe doạ
+脅迫|きょうはく|uy hiếp
+興じる|きょうじる|vui chơi
+興業|こうぎょう|chấn hưng công nghiệp
+興奮|こうふん|hưng phấn, kích động
+郷愁|きょうしゅう|nỗi nhớ quê
+郷里|きょうり|quê hương
+驚き|おどろき|sự ngạc nhiên
+驚異|きょうい|kỳ diệu
+仰ぐ|あおぐ|ngước nhìn; tôn kính; xin (chỉ thị)
+凝らす|こごらす|làm đông; tập trung
+凝らす|こらす|tập trung (tâm trí)
+凝る|こごる|đông lại
+凝る|こる|cứng (cơ); say mê
+業|ごう|nghiệp (Phật giáo)
+業|わざ|việc làm
+業者|ぎょうしゃ|doanh nghiệp, nhà cung cấp
+業績|ぎょうせき|thành tích, kết quả kinh doanh
+業務|ぎょうむ|nghiệp vụ, công việc
+局限|きょくげん|giới hạn
+曲|きょく|bản nhạc, bài hát
+極めて|きわめて|cực kỳ
+極楽|ごくらく|cực lạc
+極端|きょくたん|cực đoan
+桐|きり|cây ngô đồng
+勤め先|つとめさき|nơi làm việc
+勤勉|きんべん|cần cù
+勤務|きんむ|làm việc
+勤労|きんろう|lao động
+均衡|きんこう|cân bằng
+禁じる|きんじる|cấm
+禁ずる|きんずる|cấm
+禁物|きんもつ|điều cấm kỵ
+緊急|きんきゅう|khẩn cấp
+近眼|きんがん|cận thị
+近郊|きんこう|ngoại ô
+近視|きんし|cận thị
+吟味|ぎんみ|xem xét kỹ
+区|く|quận; khu vực
+区間|くかん|đoạn, khoảng
+区切り|くぎり|chỗ ngắt; mốc
+苦しめる|くるしめる|làm khổ
+駆けっこ|かけっこ|chạy thi
+駆ける|かける|chạy
+駆け足|かけあし|chạy nhanh; vội vàng
+愚か|おろか|ngu ngốc
+愚痴|ぐち|than vãn
+空腹|くうふく|đói bụng
+屈折|くっせつ|khúc xạ; uốn cong; méo mó
+君主|くんしゅ|quân chủ
+群|ぐん|nhóm, bầy
+群がる|むらがる|tụ tập
+軍艦|ぐんかん|tàu chiến
+軍事|ぐんじ|quân sự
+軍備|ぐんび|quân bị
+軍服|ぐんぷく|quân phục
+傾ける|かたむける|nghiêng; dồn hết (sức)
+傾斜|けいしゃ|độ nghiêng, dốc
+刑|けい|hình phạt
+刑罰|けいばつ|hình phạt
+契る|ちぎる|thề ước
+契機|けいき|cơ hội, động lực
+形勢|けいせい|tình thế
+形成|けいせい|hình thành
+形態|けいたい|hình thái
+恵み|めぐみ|ân huệ
+恵む|めぐむ|ban ơn; bố thí
+掲げる|かかげる|treo lên; nêu cao
+掲載|けいさい|đăng tải
+携わる|たずさわる|tham gia, liên quan
+携帯|けいたい|mang theo; điện thoại di động
+敬具|けいぐ|kính thư
+系|けい|hệ
+経る|へる|trải qua
+経緯|けいい|đầu đuôi sự việc
+経過|けいか|trôi qua; diễn biến
+経費|けいひ|kinh phí
+経歴|けいれき|lý lịch
+経路|けいろ|lộ trình; quá trình
+継ぐ|つぐ|kế thừa; vá
+継ぎ目|つぎめ|chỗ nối
+茎|くき|thân cây
+計器|けいき|đồng hồ đo
+警戒|けいかい|cảnh giác
+警部|けいぶ|thanh tra cảnh sát
+軽快|けいかい|nhẹ nhàng, nhanh nhẹn
+軽減|けいげん|giảm nhẹ
+軽蔑|けいべつ|khinh miệt
+軽率|けいそつ|khinh suất
+劇団|げきだん|đoàn kịch
+激励|げきれい|khích lệ
+欠く|かく|làm sứt; thiếu
+欠乏|けつぼう|thiếu hụt
+決意|けつい|quyết tâm
+決議|けつぎ|nghị quyết
+決行|けっこう|tiến hành
+決算|けっさん|quyết toán
+決勝|けっしょう|chung kết
+決断|けつだん|quyết đoán
+結び|むすび|kết thúc; nút thắt
+結核|けっかく|bệnh lao
+結合|けつごう|kết hợp
+結晶|けっしょう|kết tinh
+結成|けっせい|thành lập
+結束|けっそく|đoàn kết
+血管|けっかん|mạch máu
+月謝|げっしゃ|học phí hàng tháng
+月賦|げっぷ|trả góp hàng tháng
+月並み|つきなみ|tầm thường, sáo rỗng
+件|くだん|việc nói trên
+件|けん|vụ việc
+倹約|けんやく|tiết kiệm
+健やか|すこやか|khoẻ mạnh
+健在|けんざい|vẫn khoẻ
+健全|けんぜん|lành mạnh
+兼用|けんよう|dùng chung
+圏|けん|vùng, khu vực
+嫌らしい|いやらしい|khó chịu; dâm đãng
+懸賞|けんしょう|giải thưởng
+捲る|まくる|xắn lên; làm liên tục
+捲る|めくる|lật (trang)
+検事|けんじ|công tố viên
+権|けん|quyền
+権威|けんい|uy quyền; chuyên gia
+権限|けんげん|thẩm quyền
+権力|けんりょく|quyền lực
+見すぼらしい|みすぼらしい|tồi tàn
+見せびらかす|みせびらかす|khoe khoang
+見苦しい|みぐるしい|khó coi
+見合い|みあい|xem mắt
+見合わせる|みあわせる|nhìn nhau; tạm hoãn
+見晴らし|みはらし|tầm nhìn, quang cảnh
+見地|けんち|quan điểm
+見渡す|みわたす|nhìn bao quát
+見方|みかた|cách nhìn
+見落とす|みおとす|bỏ sót
+賢明|けんめい|sáng suốt
+軒並み|のきなみ|dãy nhà; đồng loạt
+やり遂げる|やりとげる|hoàn thành
+遣り通す|やりとおす|làm đến cùng
+元首|げんしゅ|nguyên thủ
+元年|がんねん|năm đầu (niên hiệu)
+元来|がんらい|vốn dĩ
+原っぱ|はらっぱ|bãi đất trống
+原形|げんけい|nguyên dạng
+原作|げんさく|nguyên tác
+原子|げんし|nguyên tử
+原書|げんしょ|nguyên bản
+原則|げんそく|nguyên tắc
+原典|げんてん|nguyên văn
+原点|げんてん|điểm xuất phát; gốc toạ độ
+原爆|げんばく|bom nguyên tử
+原文|げんぶん|nguyên văn
+原油|げんゆ|dầu thô
+厳か|おごそか|trang nghiêm
+厳密|げんみつ|nghiêm ngặt, chặt chẽ
+減少|げんしょう|giảm
+減点|げんてん|trừ điểm
+源|みなもと|nguồn gốc
+玄人|くろうと|chuyên gia
+現行|げんこう|hiện hành
+現像|げんぞう|rửa ảnh
+現地|げんち|tại chỗ, địa phương
+言伝|ことづて|lời nhắn
+言論|げんろん|ngôn luận
+限定|げんてい|giới hạn
+個|こ|cái, chiếc; cá nhân
+個性|こせい|cá tính
+個別|こべつ|riêng lẻ
+古|いにしえ|thời xưa
+古|ふる|đồ cũ
+古代|こだい|cổ đại
+呼び止める|よびとめる|gọi lại
+固める|かためる|làm cứng; củng cố
+固体|こたい|chất rắn
+固定|こてい|cố định
+固有|こゆう|vốn có, đặc thù
+孤児|こじ|trẻ mồ côi
+孤独|こどく|cô độc
+孤立|こりつ|cô lập
+戸籍|こせき|hộ tịch
+故|こ|cố (người đã mất)
+故|ゆえ|lý do; vì
+故人|こじん|người đã khuất
+誇る|ほこる|tự hào
+誇張|こちょう|phóng đại
+雇用|こよう|tuyển dụng
+顧みる|かえりみる|nhìn lại; quan tâm
+後回し|あとまわし|để sau
+後悔|こうかい|hối hận
+後退|こうたい|thoái lui
+悟る|さとる|nhận ra; giác ngộ
+碁盤|ごばん|bàn cờ vây
+語句|ごく|từ ngữ
+語源|ごげん|từ nguyên
+語彙|ごい|từ vựng
+誤る|あやまる|sai lầm
+誤差|ごさ|sai số
+誤魔化す|ごまかす|lừa dối, gian lận; lấp liếm
+護衛|ごえい|hộ vệ
+交える|まじえる|pha trộn; trao đổi; giao (kiếm)
+交わる|まじわる|giao nhau; giao du
+交易|こうえき|giao thương
+交互|こうご|luân phiên, xen kẽ
+交渉|こうしょう|đàm phán; quan hệ
+交付|こうふ|cấp phát, giao
+光沢|こうたく|độ bóng
+光熱費|こうねつひ|tiền điện, ga
+公|おおやけ|công, chính thức; công khai
+公演|こうえん|công diễn
+公開|こうかい|công khai, công bố; công chiếu
+公然|こうぜん|công khai
+公団|こうだん|công ty nhà nước
+公認|こうにん|công nhận chính thức
+公募|こうぼ|tuyển công khai
+公用|こうよう|việc công
+公立|こうりつ|công lập
+効率|こうりつ|hiệu suất
+口ずさむ|くちずさむ|ngân nga
+口述|こうじゅつ|đọc cho chép; trình bày miệng
+口頭|こうとう|bằng lời, vấn đáp
+向き|むき|hướng; phù hợp cho; khuynh hướng
+向け|むけ|dành cho
+向上|こうじょう|nâng cao, cải thiện
+垢|あか|ghét bẩn
+いい加減|いいかげん|tuỳ tiện, vô trách nhiệm; vừa phải
+好ましい|このましい|đáng mong muốn, dễ mến
+好意|こうい|thiện ý; cảm tình
+好況|こうきょう|kinh tế thịnh vượng
+好調|こうちょう|thuận lợi, tốt đẹp
+好評|こうひょう|được đánh giá tốt
+工学|こうがく|kỹ thuật học
+工作|こうさく|thủ công; xây dựng; vận động ngầm
+巧み|たくみ|khéo léo
+巧妙|こうみょう|khéo léo, tinh vi
+広まる|ひろまる|lan rộng
+抗議|こうぎ|kháng nghị, phản đối
+抗争|こうそう|đấu tranh, xung đột
+拘束|こうそく|câu thúc, ràng buộc
+控える|ひかえる|kiềm chế; ghi lại; chờ sẵn; sắp tới
+控除|こうじょ|khấu trừ
+攻め|せめ|tấn công
+構え|かまえ|cấu trúc; tư thế; sự sẵn sàng
+構える|かまえる|lập (nhà, cửa hàng); thủ thế
+構想|こうそう|ý tưởng, kế hoạch
+洪水|こうずい|lũ lụt
+溝|こう|10^32
+皇居|こうきょ|hoàng cung
+耕作|こうさく|canh tác
+考古学|こうこがく|khảo cổ học
+航海|こうかい|hàng hải
+荒っぽい|あらっぽい|thô bạo; cẩu thả
+荒らす|あらす|tàn phá; đột nhập; quấy phá (mạng)
+荒廃|こうはい|hoang tàn
+行|ぎょう|dòng (văn bản)
+行為|こうい|hành vi
+行員|こういん|nhân viên ngân hàng
+行進|こうしん|diễu hành
+行政|ぎょうせい|hành chính
+講習|こうしゅう|khoá học ngắn hạn
+講読|こうどく|đọc giải nghĩa
+購読|こうどく|đặt mua (báo)
+購入|こうにゅう|mua
+購買|こうばい|mua sắm; căng tin trường
+鉱業|こうぎょう|khai khoáng
+鉱山|こうざん|mỏ
+降水|こうすい|lượng mưa
+降伏|こうふく|đầu hàng
+香辛料|こうしんりょう|gia vị
+高まる|たかまる|dâng cao
+高原|こうげん|cao nguyên
+高尚|こうしょう|cao thượng, tao nhã
+号|ごう|số (ấn phẩm); bút danh
+合わす|あわす|hợp lại; khớp với
+合わせ|あわせ|ghép lại
+合意|ごうい|thoả thuận
+合間|あいま|lúc rảnh; khoảng hở
+合議|ごうぎ|hội ý
+合唱|がっしょう|hợp xướng
+合成|ごうせい|tổng hợp, ghép
+合致|がっち|phù hợp
+告げる|つげる|báo, thông báo
+告白|こくはく|thú nhận; tỏ tình
+国交|こっこう|quan hệ ngoại giao
+国産|こくさん|sản xuất trong nước
+国定|こくてい|quốc gia quy định
+国土|こくど|lãnh thổ
+国防|こくぼう|quốc phòng
+国有|こくゆう|quốc hữu
+国連|こくれん|Liên Hợp Quốc
+黒字|くろじ|thặng dư, có lãi
+骨董品|こっとうひん|đồ cổ
+込める|こめる|nạp (đạn); dồn (tâm huyết); bao gồm
+今更|いまさら|bây giờ mới (thì đã muộn)
+昆虫|こんちゅう|côn trùng
+根回し|ねまわし|vận động hậu trường
+根気|こんき|kiên nhẫn
+根拠|こんきょ|căn cứ
+根底|こんてい|gốc rễ, nền tảng
+混血|こんけつ|con lai
+混同|こんどう|lẫn lộn
+差し引く|さしひく|khấu trừ
+差し掛かる|さしかかる|tiến đến gần, sắp tới
+差し支える|さしつかえる|gây trở ngại
+差し出す|さしだす|đưa ra; nộp
+差異|さい|khác biệt
+差額|さがく|khoản chênh lệch
+砂利|じゃり|sỏi
+詐欺|さぎ|lừa đảo
+座談会|ざだんかい|toạ đàm
+催す|もよおす|tổ chức; cảm thấy (buồn ngủ, buồn nôn)
+再|さい|tái, lại
+再会|さいかい|gặp lại
+再建|さいけん|tái thiết
+再建|さいこん|xây lại (chùa, đền)
+再現|さいげん|tái hiện
+再生|さいせい|tái sinh; tái chế; phát lại
+再発|さいはつ|tái phát
+最善|さいぜん|tốt nhất
+最早|もはや|đã; không còn nữa
+採掘|さいくつ|khai thác (mỏ)
+採決|さいけつ|biểu quyết
+採算|さいさん|lợi nhuận
+採集|さいしゅう|thu thập
+採択|さいたく|chọn, thông qua
+採用|さいよう|tuyển dụng; áp dụng
+栽培|さいばい|trồng trọt
+歳|さい|tuổi
+済ます|すます|làm xong; xoay xở
+災害|さいがい|thảm hoạ
+細やか|こまやか|chu đáo, tỉ mỉ; đậm
+細やか|ささやか|nhỏ bé, khiêm tốn
+細菌|さいきん|vi khuẩn
+細工|さいく|chế tác; mánh khoé
+細胞|さいぼう|tế bào
+裁く|さばく|phán xử
+在庫|ざいこ|hàng tồn kho
+財|ざい|của cải
+財源|ざいげん|nguồn tài chính
+財政|ざいせい|tài chính
+冴える|さえる|trong trẻo; minh mẫn; khéo léo
+作|さく|tác phẩm; vụ mùa
+作り|つくり|cách làm; cấu trúc
+作戦|さくせん|chiến lược, tác chiến
+作用|さよう|tác dụng
+削減|さくげん|cắt giảm
+柵|さく|hàng rào
+策|さく|sách lược
+錯覚|さっかく|ảo giác; ngộ nhận
+錯誤|さくご|sai lầm
+冊|さつ|quyển (đếm sách)
+察する|さっする|đoán, thấu hiểu
+殺人|さつじん|giết người
+雑|ざつ|cẩu thả; linh tinh
+雑貨|ざっか|tạp hoá
+雑談|ざつだん|tán gẫu
+雑木|ぞうき|cây tạp
+参議院|さんぎいん|Thượng viện
+参照|さんしょう|tham khảo
+参上|さんじょう|đến thăm (khiêm nhường)
+山岳|さんがく|núi non
+山腹|さんぷく|sườn núi
+山脈|さんみゃく|dãy núi
+桟橋|さんばし|cầu tàu
+産休|さんきゅう|nghỉ thai sản
+産後|さんご|sau sinh
+産出|さんしゅつ|sản xuất, khai thác
+産婦人科|さんふじんか|khoa sản phụ
+産物|さんぶつ|sản vật; kết quả
+賛美|さんび|ca ngợi
+酸|さん|axit; vị chua
+酸化|さんか|ô-xy hoá
+残金|ざんきん|tiền còn lại
+残高|ざんだか|số dư
+残酷|ざんこく|tàn khốc
+仕える|つかえる|phục vụ
+仕掛ける|しかける|bắt đầu; gây ra; đặt bẫy
+仕上がり|しあがり|kết quả hoàn thiện
+仕上げる|しあげる|hoàn thành
+仕切る|しきる|ngăn chia; quản lý
+仕入れる|しいれる|nhập hàng
+仕付ける|しつける|quen làm; dạy dỗ
+仕様|しよう|cách làm; thông số kỹ thuật
+仕立てる|したてる|may đo; đào tạo
+使い道|つかいみち|cách dùng, công dụng
+使命|しめい|sứ mệnh
+使用人|しようにん|người làm thuê
+刺|し|danh thiếp
+刺繍|ししゅう|thêu
+司る|つかさどる|cai quản, phụ trách
+司法|しほう|tư pháp
+始発|しはつ|chuyến đầu tiên
+始末|しまつ|xử lý; đầu đuôi; tình cảnh
+子息|しそく|con trai (người khác)
+市街|しがい|phố phường
+志|こころざし|chí hướng; tấm lòng
+志す|こころざす|hướng tới, lập chí
+志向|しこう|định hướng
+志望|しぼう|nguyện vọng
+思考|しこう|tư duy
+指揮|しき|chỉ huy
+指差す|ゆびさす|chỉ tay
+指示|しじ|chỉ thị
+指図|さしず|chỉ thị, sai khiến
+指摘|してき|chỉ ra
+指令|しれい|chỉ lệnh
+支持|しじ|ủng hộ
+施す|ほどこす|bố thí; thi hành; áp dụng
+施設|しせつ|cơ sở, thiết bị
+死|し|cái chết
+死刑|しけい|tử hình
+私物|しぶつ|đồ riêng
+私有|しゆう|tư hữu
+私用|しよう|việc riêng
+脂肪|しぼう|mỡ
+至って|いたって|vô cùng
+視覚|しかく|thị giác
+視察|しさつ|thị sát
+視点|してん|góc nhìn
+視野|しや|tầm nhìn
+試み|こころみ|thử nghiệm
+試みる|こころみる|thử
+諮る|はかる|tham khảo ý kiến
+資格|しかく|tư cách, bằng cấp
+資金|しきん|vốn
+資産|しさん|tài sản
+賜る|たまわる|được ban; ban cho
+雌|めす|con cái
+飼育|しいく|chăn nuôi
+歯科|しか|nha khoa
+事業|じぎょう|sự nghiệp, kinh doanh
+事項|じこう|hạng mục
+事前|じぜん|trước
+事柄|ことがら|sự việc
+似通う|にかよう|giống nhau
+侍|さむらい|võ sĩ samurai
+児|じ|trẻ con
+字体|じたい|kiểu chữ
+持てる|もてる|được yêu thích; có thể mang
+持続|じぞく|duy trì, bền vững
+時刻表|じこくひょう|bảng giờ tàu xe
+時差|じさ|chênh lệch múi giờ
+次いで|ついで|tiếp theo
+治まる|おさまる|lắng xuống; yên ổn
+治安|ちあん|trị an
+治療|ちりょう|điều trị
+磁器|じき|đồ sứ
+磁気|じき|từ tính
+耳鼻科|じびか|khoa tai mũi họng
+自ずから|おのずから|tự nhiên
+自我|じが|bản ngã
+自覚|じかく|tự giác
+自己|じこ|bản thân
+自惚れ|うぬぼれ|tự phụ
+自在|じざい|tự do, tuỳ ý
+自主|じしゅ|tự chủ
+自首|じしゅ|đầu thú
+自信|じしん|tự tin
+自尊心|じそんしん|lòng tự trọng
+自転|じてん|tự quay
+自動詞|じどうし|tự động từ
+自立|じりつ|tự lập
+辞職|じしょく|từ chức
+辞退|じたい|từ chối, rút lui
+式場|しきじょう|nơi tổ chức lễ
+軸|じく|trục
+失格|しっかく|mất tư cách
+失調|しっちょう|mất cân bằng
+嫉妬|しっと|ghen tị
+室|しつ|phòng
+室|むろ|hầm, nhà kính
+湿気る|しける|bị ẩm
+質疑|しつぎ|chất vấn
+質素|しっそ|giản dị
+実業家|じつぎょうか|doanh nhân
+実質|じっしつ|thực chất
+実践|じっせん|thực tiễn
+実態|じったい|thực trạng
+実費|じっぴ|chi phí thực tế
+芝|しば|cỏ
+写し|うつし|bản sao
+斜面|しゃめん|mặt dốc
+社|やしろ|đền
+社交|しゃこう|xã giao
+社宅|しゃたく|nhà công ty
+謝絶|しゃぜつ|từ chối
+遮る|さえぎる|chắn, cắt ngang
+借り|かり|nợ
+若しくは|もしくは|hoặc
+若干|じゃっかん|một chút, một số
+弱|じゃく|hơi ít hơn; yếu
+弱まる|よわまる|yếu đi
+弱める|よわめる|làm yếu
+弱る|よわる|yếu đi; bối rối
+主演|しゅえん|đóng vai chính
+主観|しゅかん|chủ quan
+主権|しゅけん|chủ quyền
+主催|しゅさい|tổ chức, chủ trì
+主食|しゅしょく|lương thực chính
+主人公|しゅじんこう|nhân vật chính
+主体|しゅたい|chủ thể
+主題|しゅだい|chủ đề
+主導|しゅどう|chủ đạo
+主任|しゅにん|chủ nhiệm, trưởng
+取り扱う|とりあつかう|xử lý; sử dụng; đối xử
+取り巻く|とりまく|vây quanh
+取り寄せる|とりよせる|đặt hàng
+取り混ぜる|とりまぜる|trộn lẫn
+取り次ぐ|とりつぐ|chuyển lời; làm trung gian
+取り除く|とりのぞく|loại bỏ
+取り組む|とりくむ|nỗ lực giải quyết
+取り調べる|とりしらべる|điều tra
+取り締まる|とりしまる|quản lý; trấn áp
+取り戻す|とりもどす|lấy lại
+取り立てる|とりたてる|thu nợ; đề bạt
+取材|しゅざい|lấy tin
+守衛|しゅえい|bảo vệ
+守備|しゅび|phòng thủ
+手回し|てまわし|quay tay; chuẩn bị
+手近|てぢか|gần tầm tay
+手軽|てがる|đơn giản, dễ dàng
+手芸|しゅげい|thủ công
+手元|てもと|trong tay
+手際|てぎわ|tay nghề
+手順|てじゅん|trình tự
+手錠|てじょう|còng tay
+手数|てすう|phiền phức
+手遅れ|ておくれ|quá muộn
+手配|てはい|sắp xếp; truy nã
+手分け|てわけ|chia việc
+手法|しゅほう|thủ pháp
+手本|てほん|mẫu, gương
+殊に|ことに|đặc biệt
+腫れる|はれる|sưng
+趣|おもむき|phong vị; ý nghĩa
+趣旨|しゅし|ý chính, mục đích
+首飾り|くびかざり|vòng cổ
+首脳|しゅのう|lãnh đạo
+首輪|くびわ|vòng cổ (thú)
+受かる|うかる|đỗ (kỳ thi)
+受け継ぐ|うけつぐ|kế thừa
+受け止める|うけとめる|đỡ lấy; tiếp nhận
+受け入れ|うけいれ|tiếp nhận
+受け入れる|うけいれる|chấp nhận
+受け付ける|うけつける|tiếp nhận
+受身|うけみ|bị động
+授ける|さずける|ban cho; truyền dạy
+樹木|じゅもく|cây cối
+樹立|じゅりつ|thiết lập
+収まる|おさまる|vừa vặn; ổn định
+収益|しゅうえき|lợi nhuận
+収支|しゅうし|thu chi
+収容|しゅうよう|thu nhận, chứa
+周|しゅう|vòng; nhà Chu
+周期|しゅうき|chu kỳ
+就業|しゅうぎょう|làm việc
+修学|しゅうがく|học tập
+修士|しゅうし|thạc sĩ
+修飾|しゅうしょく|tu sức, bổ nghĩa
+修了|しゅうりょう|hoàn thành khoá học
+終始|しゅうし|từ đầu đến cuối
+終日|しゅうじつ|cả ngày
+衆|しゅう|đám đông
+衆議院|しゅうぎいん|Hạ viện
+襲う|おそう|tấn công
+襲撃|しゅうげき|tập kích
+蹴飛ばす|けとばす|đá văng; bác bỏ
+集計|しゅうけい|tổng hợp
+住|じゅう|cư trú
+充実|じゅうじつ|đầy đủ, phong phú
+十字路|じゅうじろ|ngã tư
+従業員|じゅうぎょういん|nhân viên
+従事|じゅうじ|tham gia (công việc)
+従来|じゅうらい|từ trước đến nay
+柔軟|じゅうなん|linh hoạt, mềm dẻo
+渋い|しぶい|chát; trang nhã; keo kiệt
+獣|けもの|thú vật
+重|え|lớp, tầng
+重んじる|おもんじる|coi trọng
+重んずる|おもんずる|coi trọng
+宿命|しゅくめい|định mệnh
+祝賀|しゅくが|chúc mừng
+縮まる|ちぢまる|rút ngắn
+塾|じゅく|trường luyện thi
+出くわす|でくわす|tình cờ gặp
+出演|しゅつえん|biểu diễn, xuất hiện
+出血|しゅっけつ|chảy máu
+出産|しゅっさん|sinh nở
+出社|しゅっしゃ|đến công ty
+出世|しゅっせ|thăng tiến
+出切る|できる|hết sạch
+出題|しゅつだい|ra đề
+出直し|でなおし|làm lại từ đầu
+出動|しゅつどう|xuất quân, điều động
+出費|しゅっぴ|chi phí
+出品|しゅっぴん|trưng bày, đăng bán
+準じる|じゅんじる|căn cứ theo
+準ずる|じゅんずる|căn cứ theo
+準急|じゅんきゅう|tàu bán tốc hành
+潤う|うるおう|ẩm; được lợi
+盾|たて|cái khiên; lá chắn
+処置|しょち|xử lý; điều trị
+処罰|しょばつ|xử phạt
+処分|しょぶん|vứt bỏ; xử lý; xử phạt
+初|はつ|đầu tiên
+始め|はじめ|khởi đầu
+初耳|はつみみ|lần đầu nghe
+初版|しょはん|bản in đầu
+所在|しょざい|vị trí
+所持|しょじ|sở hữu, mang theo
+所属|しょぞく|trực thuộc
+所定|しょてい|quy định sẵn
+所得|しょとく|thu nhập
+庶民|しょみん|thường dân
+庶務|しょむ|tổng vụ
+書き取る|かきとる|ghi chép
+書評|しょひょう|bình sách
+諸|しょ|các, nhiều
+諸君|しょくん|các bạn, quý vị
+助|じょ|trợ
+助|すけ|người giúp
+助け|たすけ|sự giúp đỡ
+助詞|じょし|trợ từ
+助動詞|じょどうし|trợ động từ
+女史|じょし|bà (kính xưng)
+徐行|じょこう|đi chậm
+徐々|じょじょ|dần dần
+除外|じょがい|loại trừ
+勝利|しょうり|thắng lợi
+召す|めす|gọi; dùng (ăn, mặc - kính ngữ)
+商|しょう|thương; thương số
+唱える|となえる|niệm; hô; đề xướng
+奨励|しょうれい|khuyến khích
+小児科|しょうにか|khoa nhi
+小切手|こぎって|séc
+小銭|こぜに|tiền lẻ
+小柄|こがら|nhỏ người
+少数|しょうすう|thiểu số
+尚更|なおさら|càng thêm
+承諾|しょうだく|chấp thuận
+招き|まねき|lời mời
+昇進|しょうしん|thăng chức
+梢|こずえ|ngọn cây
+沼|ぬま|đầm lầy
+消去|しょうきょ|xoá
+消息|しょうそく|tin tức
+焦る|あせる|nóng vội
+照り返す|てりかえす|phản chiếu
+照合|しょうごう|đối chiếu
+照明|しょうめい|chiếu sáng
+症|しょう|chứng bệnh
+称する|しょうする|gọi là; tự xưng
+衝撃|しょうげき|cú sốc, va chạm
+証|あかし|bằng chứng
+証拠|しょうこ|chứng cứ
+証言|しょうげん|lời khai
+証人|しょうにん|nhân chứng
+詳細|しょうさい|chi tiết
+象徴|しょうちょう|biểu tượng
+障る|さわる|có hại, cản trở
+上がり|あがり|tăng; thu nhập; xong
+上位|じょうい|thứ hạng cao
+上演|じょうえん|công diễn
+上回る|うわまわる|vượt quá
+上空|じょうくう|trên không
+上司|じょうし|cấp trên
+上昇|じょうしょう|tăng lên
+上陸|じょうりく|lên bờ; đổ bộ
+丈|たけ|chiều cao; chiều dài
+乗っ取る|のっとる|chiếm đoạt
+乗り込む|のりこむ|lên xe; tiến vào
+城下|じょうか|quanh thành
+嬢|じょう|cô (gái)
+情|じょう|tình cảm
+情け|なさけ|lòng thương
+情勢|じょうせい|tình hình
+情熱|じょうねつ|nhiệt huyết
+条約|じょうやく|hiệp ước
+杖|つえ|gậy
+状|じょう|hình dạng; tình trạng; thư
+蒸留|じょうりゅう|chưng cất
+譲歩|じょうほ|nhượng bộ
+植わる|うわる|được trồng
+植民地|しょくみんち|thuộc địa
+織物|おりもの|hàng dệt
+職員|しょくいん|nhân viên
+職務|しょくむ|chức vụ
+色彩|しきさい|màu sắc
+食い違う|くいちがう|không khớp, bất đồng
+信者|しんじゃ|tín đồ
+信任|しんにん|tín nhiệm
+侵す|おかす|xâm phạm
+寝かせる|ねかせる|cho ngủ; đặt nằm; để ủ
+審議|しんぎ|thẩm nghị
+審査|しんさ|thẩm tra
+心強い|こころづよい|yên tâm
+心細い|こころぼそい|lo lắng, cô đơn
+心情|しんじょう|tâm tình
+心地|ここち|cảm giác
+心中|しんじゅう|tự tử chung
+心得|こころえ|hiểu biết; điều cần lưu ý
+振り|ふり|vung, lắc; dáng vẻ; giả vờ
+振り|ぶり|cách thức; sau (bao lâu) mới
+振興|しんこう|chấn hưng
+振動|しんどう|chấn động, dao động
+新|しん|mới
+新興|しんこう|mới nổi
+新婚|しんこん|tân hôn
+新人|しんじん|người mới
+新築|しんちく|nhà mới xây
+新入生|しんにゅうせい|tân sinh viên
+浸す|ひたす|ngâm, nhúng
+深める|ふかめる|làm sâu sắc thêm
+申し出る|もうしでる|đề nghị, xin
+申し入れる|もうしいれる|đề xuất
+申し分|もうしぶん|chỗ chê; điều muốn nói
+申告|しんこく|khai báo
+真っ二つ|まっぷたつ|làm đôi
+真ん丸い|まんまるい|tròn vo
+真ん前|まんまえ|ngay trước mặt
+真下|ました|ngay bên dưới
+真実|しんじつ|sự thật
+真珠|しんじゅ|ngọc trai
+真上|まうえ|ngay bên trên
+真心|まごころ|chân thành
+真相|しんそう|chân tướng
+真理|しんり|chân lý
+神聖|しんせい|thần thánh
+神殿|しんでん|đền thờ
+神秘|しんぴ|thần bí
+紳士|しんし|quý ông
+親しむ|したしむ|thân thiết; quen thuộc
+親善|しんぜん|thân thiện, hữu nghị
+診療|しんりょう|khám chữa bệnh
+身なり|みなり|cách ăn mặc
+身近|みぢか|gần gũi
+身振り|みぶり|cử chỉ
+辛うじて|かろうじて|vừa kịp, suýt soát
+辛抱|しんぼう|nhẫn nại
+進み|すすみ|tiến độ
+進化|しんか|tiến hoá
+進行|しんこう|tiến triển
+進出|しんしゅつ|tiến vào, mở rộng
+進呈|しんてい|biếu tặng
+進展|しんてん|tiến triển
+進度|しんど|tiến độ
+進路|しんろ|con đường, hướng đi
+震わせる|ふるわせる|làm rung
+人格|じんかく|nhân cách
+人材|じんざい|nhân tài
+人質|ひとじち|con tin
+人情|にんじょう|tình người
+人体|じんたい|cơ thể người
+人体|じんてい|dáng vẻ
+人柄|ひとがら|tính cách
+人民|じんみん|nhân dân
+刃|は|lưỡi dao
+刃|やいば|lưỡi kiếm
+甚だ|はなはだ|rất
+尽きる|つきる|cạn kiệt
+尽くす|つくす|dùng hết; tận tuỵ
+迅速|じんそく|nhanh chóng
+吹奏|すいそう|thổi (nhạc cụ)
+垂れる|たれる|rủ xuống; nhỏ giọt
+推進|すいしん|thúc đẩy
+推測|すいそく|suy đoán
+推理|すいり|suy luận; trinh thám
+水気|みずけ|độ ẩm
+水源|すいげん|nguồn nước
+水洗|すいせん|xả nước
+水田|すいでん|ruộng nước
+粋|いき|sành điệu; tâm lý
+衰える|おとろえる|suy yếu
+遂げる|とげる|đạt được
+崇拝|すうはい|sùng bái
+嵩む|かさむ|tăng lên, chồng chất
+嵩張る|かさばる|cồng kềnh
+数詞|すうし|số từ
+雛|ひよこ|gà con; người non nớt
+据える|すえる|đặt, lắp đặt
+据え付ける|すえつける|lắp đặt
+裾|すそ|gấu áo; chân núi
+澄ます|すます|làm trong; lắng tai; làm ra vẻ
+世辞|せじ|lời nịnh
+世帯|せたい|hộ gia đình
+世代|せだい|thế hệ
+是正|ぜせい|sửa chữa, chấn chỉnh
+制|せい|chế độ
+制する|せいする|kiềm chế; chế ngự
+制裁|せいさい|chế tài
+制定|せいてい|ban hành
+制服|せいふく|đồng phục
+制約|せいやく|hạn chế
+勢力|せいりょく|thế lực
+姓名|せいめい|họ tên
+征服|せいふく|chinh phục
+成り立つ|なりたつ|được hình thành; được thành lập
+成果|せいか|thành quả
+成熟|せいじゅく|trưởng thành
+成年|せいねん|tuổi thành niên
+政権|せいけん|chính quyền
+政策|せいさく|chính sách
+整える|ととのえる|sắp xếp; chuẩn bị
+整然|せいぜん|ngăn nắp
+整列|せいれつ|xếp hàng
+星座|せいざ|chòm sao
+晴天|せいてん|trời quang
+正しく|まさしく|chắc chắn, đích thị
+正解|せいかい|đáp án đúng
+正規|せいき|chính quy
+正義|せいぎ|chính nghĩa
+正常|せいじょう|bình thường
+正当|せいとう|chính đáng
+清らか|きよらか|trong sạch
+清算|せいさん|thanh toán; chấm dứt
+清純|せいじゅん|trong trắng
+清濁|せいだく|trong đục
+生やす|はやす|để mọc
+生まれつき|うまれつき|bẩm sinh
+生育|せいいく|sinh trưởng
+生計|せいけい|sinh kế
+生死|せいし|sống chết
+生臭い|なまぐさい|tanh
+生真面目|きまじめ|quá nghiêm túc
+生身|なまみ|thân xác bằng xương bằng thịt
+生理|せいり|sinh lý; kinh nguyệt
+盛り上がる|もりあがる|phồng lên; sôi nổi
+盛装|せいそう|ăn mặc lộng lẫy
+盛大|せいだい|long trọng, hoành tráng
+精巧|せいこう|tinh xảo
+精密|せいみつ|tinh vi, chính xác
+聖書|せいしょ|Kinh Thánh
+声明|せいめい|tuyên bố
+製|せい|chế tạo, sản xuất tại
+製鉄|せいてつ|luyện sắt
+製法|せいほう|cách chế biến
+西日|にしび|nắng chiều
+誠実|せいじつ|thành thật
+青春|せいしゅん|tuổi xuân
+静止|せいし|tĩnh lặng, đứng yên
+静的|せいてき|tĩnh
+税務署|ぜいむしょ|cục thuế
+脆い|もろい|giòn, dễ vỡ; mau nước mắt
+惜しむ|おしむ|tiếc; tiết kiệm
+責務|せきむ|trách nhiệm
+赤らむ|あからむ|ửng đỏ
+赤字|あかじ|thâm hụt; chữ đỏ
+跡継ぎ|あとつぎ|người thừa kế
+切ない|せつない|đau lòng, day dứt
+切り|きり|chỗ dừng; giới hạn
+切開|せっかい|mổ
+切実|せつじつ|thiết thực; cấp bách
+接ぐ|つぐ|nối; ghép (cây)
+接触|せっしょく|tiếp xúc
+接続詞|せつぞくし|liên từ
+折り返す|おりかえす|gấp lại; quay lại; gọi lại
+折衷|せっちゅう|chiết trung
+設ける|もうける|chuẩn bị; thiết lập
+設置|せっち|lắp đặt; thành lập
+設定|せってい|thiết lập, cài đặt
+設立|せつりつ|thành lập
+説く|とく|giảng giải; thuyết phục
+説得|せっとく|thuyết phục
+雪崩|なだれ|tuyết lở
+絶える|たえる|tuyệt diệt; dứt
+絶版|ぜっぱん|tuyệt bản
+絶望|ぜつぼう|tuyệt vọng
+仙|せん|tiên
+先に|さきに|trước đây; trước
+先に|せんに|trước đây
+先行|せんこう|đi trước
+先代|せんだい|đời trước
+先だって|せんだって|hôm trước
+先着|せんちゃく|đến trước
+先天的|せんてんてき|bẩm sinh
+占領|せんりょう|chiếm lĩnh
+宣教|せんきょう|truyền giáo
+宣言|せんげん|tuyên ngôn
+専ら|もっぱら|chủ yếu, chuyên
+専修|せんしゅう|chuyên ngành
+戦災|せんさい|thiệt hại chiến tranh
+戦術|せんじゅつ|chiến thuật
+戦闘|せんとう|chiến đấu
+戦力|せんりょく|sức chiến đấu
+浅ましい|あさましい|đê tiện
+染まる|そまる|bị nhuộm; nhiễm
+染みる|しみる|thấm; xót
+染みる|じみる|có vẻ như; lấm bẩn
+染める|そめる|nhuộm
+潜水|せんすい|lặn
+潜入|せんにゅう|thâm nhập
+煽てる|おだてる|tâng bốc
+繊維|せんい|sợi
+船舶|せんぱく|tàu thuyền
+選挙|せんきょ|bầu cử
+選考|せんこう|tuyển chọn
+鮮やか|あざやか|tươi sáng; điêu luyện
+前置き|まえおき|lời mở đầu
+前提|ぜんてい|tiền đề
+前途|ぜんと|tiền đồ
+前例|ぜんれい|tiền lệ
+善良|ぜんりょう|lương thiện
+然も|さも|thật như
+全快|ぜんかい|khỏi hẳn
+全盛|ぜんせい|cực thịnh
+全滅|ぜんめつ|bị tiêu diệt hoàn toàn
+禅|ぜん|thiền
+繕う|つくろう|vá; chỉnh trang
+膳|ぜん|mâm cơm
+措置|そち|biện pháp
+疎か|おろそか|lơ là
+素材|そざい|nguyên liệu
+素早い|すばやい|nhanh nhẹn
+素朴|そぼく|chất phác
+組み合わせる|くみあわせる|kết hợp
+組み込む|くみこむ|đưa vào, gắn vào
+訴え|うったえ|đơn kiện
+訴訟|そしょう|tố tụng
+阻む|はばむ|ngăn cản
+阻止|そし|ngăn chặn
+僧|そう|nhà sư
+創刊|そうかん|số đầu tiên
+創造|そうぞう|sáng tạo
+創立|そうりつ|sáng lập
+壮大|そうだい|hùng vĩ
+捜査|そうさ|điều tra
+捜索|そうさく|tìm kiếm, lục soát
+操る|あやつる|điều khiển; thao túng; thông thạo
+操縦|そうじゅう|lái, điều khiển
+漕ぐ|こぐ|chèo; đạp (xe)
+争い|あらそい|tranh chấp
+相|あい|cùng nhau
+相|そう|tướng mạo
+相応|そうおう|tương xứng
+相応しい|ふさわしい|xứng đáng
+相場|そうば|giá thị trường
+相対|あいたい|trực tiếp
+相対|そうたい|tương đối
+総|そう|tổng
+総会|そうかい|đại hội
+葬る|ほうむる|chôn cất; ỉm đi
+装飾|そうしょく|trang trí
+装備|そうび|trang bị
+走行|そうこう|chạy (xe)
+送金|そうきん|chuyển tiền
+遭難|そうなん|gặp nạn
+騒動|そうどう|náo loạn
+像|ぞう|tượng; hình ảnh
+増強|ぞうきょう|tăng cường
+増進|ぞうしん|tăng tiến
+憎しみ|にくしみ|lòng căm ghét
+蔵相|ぞうしょう|bộ trưởng tài chính
+促す|うながす|thúc giục
+促進|そくしん|xúc tiến
+側|そば|bên cạnh
+側面|そくめん|mặt bên
+即する|そくする|phù hợp với
+即座に|そくざに|ngay lập tức
+束縛|そくばく|trói buộc
+足し算|たしざん|phép cộng
+揃い|そろい|bộ; đồng bộ
+存続|そんぞく|tồn tại tiếp
+損失|そんしつ|tổn thất
+他意|たい|ý đồ khác
+他動詞|たどうし|tha động từ
+他方|たほう|mặt khác
+多数決|たすうけつ|biểu quyết theo đa số
+多忙|たぼう|bận rộn
+多様|たよう|đa dạng
+唾|つば|nước bọt
+妥協|だきょう|thoả hiệp
+妥結|だけつ|thoả thuận
+打ち切る|うちきる|chấm dứt
+打開|だかい|đột phá
+打撃|だげき|cú đánh; thiệt hại
+駄作|ださく|tác phẩm dở
+体格|たいかく|thể hình
+体験|たいけん|trải nghiệm
+体裁|ていさい|thể diện; hình thức
+体力|たいりょく|thể lực
+対して|たいして|đối với
+対応|たいおう|ứng phó; tương ứng
+対決|たいけつ|đối đầu
+対抗|たいこう|đối kháng
+対処|たいしょ|xử lý
+対談|たいだん|đối thoại
+対等|たいとう|ngang hàng
+対比|たいひ|so sánh, đối chiếu
+対面|たいめん|gặp mặt
+対話|たいわ|đối thoại
+帯びる|おびる|đeo; mang (nhiệm vụ); mang màu sắc
+待ち遠しい|まちどおしい|mong đợi
+待ち合わせ|まちあわせ|hẹn gặp
+待ち望む|まちのぞむ|mong chờ
+待遇|たいぐう|đãi ngộ
+待望|たいぼう|mong đợi
+怠慢|たいまん|chểnh mảng
+態勢|たいせい|tư thế, sẵn sàng
+滞る|とどこおる|đình trệ; quá hạn
+滞納|たいのう|nợ đọng
+退化|たいか|thoái hoá
+退学|たいがく|thôi học
+退治|たいじ|tiêu diệt
+退職|たいしょく|nghỉ việc
+代|しろ|vật thay thế; tiền
+代弁|だいべん|nói thay
+代用|だいよう|thay thế
+台本|だいほん|kịch bản
+台無し|だいなし|hỏng bét
+大概|たいがい|đa phần; thường
+大筋|おおすじ|đại cương
+大金|たいきん|món tiền lớn
+大空|おおぞら|bầu trời
+大衆|たいしゅう|đại chúng
+大水|おおみず|lũ lụt
+大胆|だいたん|táo bạo
+大部|たいぶ|đồ sộ; phần lớn
+大幅|おおはば|lớn, đáng kể
+大柄|おおがら|to con
+大便|だいべん|phân
+大方|おおかた|phần lớn; công chúng
+第|だい|thứ (số thứ tự)
+達者|たっしゃ|khoẻ mạnh; giỏi
+達成|たっせい|đạt được
+脱する|だっする|thoát khỏi
+脱出|だっしゅつ|thoát ra
+脱退|だったい|rút khỏi
+辿る|たどる|lần theo
+単一|たんいつ|đơn nhất
+単調|たんちょう|đơn điệu
+単独|たんどく|đơn độc
+嘆く|なげく|than thở
+担架|たんか|cáng
+旦那|だんな|chồng; ông chủ
+炭素|たんそ|các-bon
+短歌|たんか|thơ tanka
+短気|たんき|nóng tính
+短縮|たんしゅく|rút ngắn
+短大|たんだい|cao đẳng
+短波|たんぱ|sóng ngắn
+綻びる|ほころびる|sứt chỉ; hé nở; mỉm cười
+鍛える|きたえる|rèn luyện
+団結|だんけつ|đoàn kết
+団扇|うちわ|quạt tròn
+壇|だん|bục; giới (văn đàn)
+弾む|はずむ|nảy; rộn ràng; chi mạnh tay
+弾力|だんりょく|đàn hồi
+断言|だんげん|quả quyết
+断然|だんぜん|dứt khoát; hơn hẳn
+断面|だんめん|mặt cắt
+値打ち|ねうち|giá trị
+知性|ちせい|trí tuệ
+知的|ちてき|trí thức
+地形|ちけい|địa hình
+地元|じもと|địa phương, quê nhà
+地獄|じごく|địa ngục
+地主|じぬし|địa chủ
+弛み|たるみ|chùng; uể oải
+弛む|たるむ|chùng; lơ là
+恥|はじ|nỗi xấu hổ
+恥じらう|はじらう|e thẹn
+恥じる|はじる|xấu hổ
+遅くとも|おそくとも|muộn nhất
+遅らす|おくらす|trì hoãn
+遅れ|おくれ|chậm trễ
+築く|きずく|xây dựng
+畜産|ちくさん|chăn nuôi
+畜生|ちくしょう|chết tiệt; súc sinh
+蓄積|ちくせき|tích luỹ
+秩序|ちつじょ|trật tự
+窒息|ちっそく|ngạt thở
+茶の間|ちゃのま|phòng khách
+茶の湯|ちゃのゆ|trà đạo
+着工|ちゃっこう|khởi công
+着手|ちゃくしゅ|bắt tay vào
+着飾る|きかざる|ăn diện
+着色|ちゃくしょく|tô màu
+着席|ちゃくせき|ngồi vào chỗ
+着目|ちゃくもく|chú ý
+着陸|ちゃくりく|hạ cánh
+中継|ちゅうけい|tiếp sóng, truyền hình trực tiếp
+中傷|ちゅうしょう|vu khống
+中枢|ちゅうすう|trung tâm
+中断|ちゅうだん|gián đoạn
+中毒|ちゅうどく|ngộ độc; nghiện
+中腹|ちゅうふく|lưng chừng núi
+中立|ちゅうりつ|trung lập
+中和|ちゅうわ|trung hoà
+仲人|なこうど|người mai mối
+宙返り|ちゅうがえり|nhào lộn
+忠告|ちゅうこく|lời khuyên
+抽選|ちゅうせん|bốc thăm
+昼飯|ひるめし|cơm trưa
+柱|はしら|cột; trụ cột
+著しい|いちじるしい|đáng kể, rõ rệt
+著書|ちょしょ|tác phẩm
+著名|ちょめい|nổi tiếng
+丁目|ちょうめ|khu phố
+帳|ちょう|sổ
+庁|ちょう|cơ quan
+張り紙|はりがみ|giấy dán thông báo
+徴収|ちょうしゅう|thu (thuế, phí)
+懲りる|こりる|rút kinh nghiệm, chừa
+挑む|いどむ|thách thức
+挑戦|ちょうせん|thử thách
+朝寝坊|あさねぼう|ngủ dậy muộn
+潮|しお|thuỷ triều
+聴覚|ちょうかく|thính giác
+聴講|ちょうこう|dự giờ
+聴診器|ちょうしんき|ống nghe
+腸|ちょう|ruột
+蝶|ちょう|bướm
+調べ|しらべ|điều tra; giai điệu
+調印|ちょういん|ký kết
+調停|ちょうてい|hoà giải
+調理|ちょうり|nấu ăn
+調和|ちょうわ|hài hoà
+超|ちょう|siêu
+長|ちょう|trưởng
+長官|ちょうかん|trưởng quan
+長閑|のどか|yên bình
+長編|ちょうへん|truyện dài
+頂|いただき|đỉnh
+鳥居|とりい|cổng torii
+捗る|はかどる|tiến triển thuận lợi
+直感|ちょっかん|trực giác
+直面|ちょくめん|đối mặt
+沈める|しずめる|đánh chìm
+沈殿|ちんでん|lắng đọng
+沈没|ちんぼつ|chìm
+沈黙|ちんもく|im lặng
+賃金|ちんぎん|tiền công
+陳列|ちんれつ|trưng bày
+津波|つなみ|sóng thần
+墜落|ついらく|rơi (máy bay)
+追い込む|おいこむ|dồn vào
+追い出す|おいだす|đuổi ra
+追及|ついきゅう|truy cứu
+追跡|ついせき|truy đuổi
+追放|ついほう|trục xuất
+痛む|いたむ|đau; hỏng
+痛める|いためる|làm đau; lo lắng
+痛感|つうかん|cảm nhận sâu sắc
+痛切|つうせつ|thấm thía
+通|つう|người sành; bức (thư)
+通常|つうじょう|thông thường
+辻褄|つじつま|mạch lạc
+綴じる|とじる|đóng (tập)
+釣鐘|つりがね|chuông chùa
+停滞|ていたい|đình trệ
+堤防|ていぼう|đê
+定まる|さだまる|được định
+定める|さだめる|quy định
+定義|ていぎ|định nghĩa
+定食|ていしょく|suất ăn cố định
+定年|ていねん|tuổi nghỉ hưu
+提供|ていきょう|cung cấp; tài trợ
+提携|ていけい|hợp tác
+提示|ていじ|xuất trình; đưa ra
+訂正|ていせい|đính chính
+諦め|あきらめ|cam chịu
+邸宅|ていたく|dinh thự
+摘む|つむ|hái; tỉa
+的|てき|tính (hậu tố)
+的|まと|mục tiêu
+適応|てきおう|thích ứng
+適宜|てきぎ|thích hợp, tuỳ ý
+適性|てきせい|năng khiếu
+鉄鋼|てっこう|gang thép
+鉄棒|てつぼう|xà đơn
+天津|あまつ|thiên (thuộc trời)
+天井|てんじょう|trần nhà
+天国|てんごく|thiên đường
+天才|てんさい|thiên tài
+天災|てんさい|thiên tai
+天体|てんたい|thiên thể
+展示|てんじ|triển lãm
+展望|てんぼう|triển vọng
+添う|そう|đáp ứng; đi kèm
+纏まり|まとまり|sự thống nhất
+転じる|てんじる|chuyển
+転回|てんかい|quay
+転換|てんかん|chuyển đổi
+転居|てんきょ|chuyển nhà
+転勤|てんきん|chuyển công tác
+転校|てんこう|chuyển trường
+転任|てんにん|chuyển nhiệm
+転落|てんらく|rơi; sa sút
+点火|てんか|đốt
+点検|てんけん|kiểm tra
+点線|てんせん|đường chấm
+伝説|でんせつ|truyền thuyết
+伝達|でんたつ|truyền đạt
+伝来|でんらい|du nhập; truyền lại
+殿|しんがり|hậu vệ
+殿|との|lãnh chúa
+殿様|とのさま|lãnh chúa
+田園|でんえん|điền viên
+電源|でんげん|nguồn điện
+電線|でんせん|dây điện
+兎角|とかく|đủ thứ; hay có xu hướng; dù sao
+妬む|ねたむ|ghen tị
+徒歩|とほ|đi bộ
+渡り鳥|わたりどり|chim di cư
+登校|とうこう|đến trường
+登録|とうろく|đăng ký
+賭ける|かける|đánh cược
+途上|とじょう|trên đường; đang trong quá trình
+途絶える|とだえる|đứt đoạn
+努めて|つとめて|cố gắng hết sức
+土手|どて|bờ đê
+土台|どだい|nền móng; vốn dĩ
+土俵|どひょう|võ đài sumo
+土木|どぼく|xây dựng dân dụng
+奴|やっこ|đầy tớ; đậu phụ lạnh
+奴|やつ|gã, thằng; cái
+怒り|いかり|cơn giận
+倒産|とうさん|phá sản
+冬眠|とうみん|ngủ đông
+投げ出す|なげだす|vứt ra; bỏ dở
+投資|とうし|đầu tư
+投入|とうにゅう|bỏ vào; đầu tư
+棟|とう|toà nhà
+棟|むね|nóc nhà
+盗み|ぬすみ|trộm cắp
+当たり|あたり|trúng; thành công
+当て|あて|mục đích; chỗ trông cậy
+当て字|あてじ|chữ mượn âm
+当人|とうにん|người trong cuộc
+当選|とうせん|trúng cử; trúng giải
+等級|とうきゅう|đẳng cấp
+筒|つつ|ống
+統合|とうごう|hợp nhất
+統治|とうち|thống trị
+統制|とうせい|kiểm soát
+統率|とうそつ|chỉ huy
+到達|とうたつ|đạt tới
+到底|とうてい|không thể nào
+討議|とうぎ|thảo luận
+討論|とうろん|tranh luận
+踏まえる|ふまえる|dựa trên
+逃げ出す|にげだす|bỏ chạy
+逃す|のがす|bỏ lỡ; thả đi
+逃れる|のがれる|trốn thoát
+逃走|とうそう|tẩu thoát
+逃亡|とうぼう|đào tẩu
+陶器|とうき|đồ gốm
+動き|うごき|chuyển động; động thái
+動員|どういん|huy động
+動機|どうき|động cơ
+動向|どうこう|xu hướng
+動的|どうてき|động
+動揺|どうよう|rung lắc; dao động, xao xuyến
+動力|どうりょく|động lực
+同|どう|cùng, như trên
+同い年|おないどし|cùng tuổi
+同意|どうい|đồng ý
+同感|どうかん|đồng cảm
+同級|どうきゅう|cùng lớp
+同居|どうきょ|sống chung
+同士|どうし|người cùng ...; bạn
+同志|どうし|đồng chí
+同情|どうじょう|thương cảm
+同調|どうちょう|đồng điệu, hùa theo
+同等|どうとう|ngang bằng
+同封|どうふう|gửi kèm
+導く|みちびく|dẫn dắt
+導入|どうにゅう|đưa vào
+憧れ|あこがれ|niềm khao khát
+胴|どう|thân mình
+道場|どうじょう|võ đường
+得点|とくてん|điểm số
+特技|とくぎ|kỹ năng đặc biệt
+特許|とっきょ|bằng sáng chế
+特権|とっけん|đặc quyền
+特産|とくさん|đặc sản
+特集|とくしゅう|chuyên đề
+特派|とくは|đặc phái
+特有|とくゆう|đặc trưng
+独裁|どくさい|độc tài
+独自|どくじ|riêng, độc đáo
+独占|どくせん|độc chiếm
+独創|どくそう|độc sáng
+読み上げる|よみあげる|đọc to
+読者|どくしゃ|độc giả
+突如|とつじょ|đột ngột
+突破|とっぱ|đột phá
+鈍感|どんかん|chậm hiểu, vô tâm
+内閣|ないかく|nội các
+内臓|ないぞう|nội tạng
+内部|ないぶ|nội bộ
+内訳|うちわけ|chi tiết
+内乱|ないらん|nội loạn
+内陸|ないりく|nội địa
+馴れ馴れしい|なれなれしい|suồng sã
+難|なん|khó khăn; tai nạn; khuyết điểm
+賑わう|にぎわう|nhộn nhịp
+肉親|にくしん|người ruột thịt
+肉体|にくたい|thể xác
+日の丸|ひのまる|quốc kỳ Nhật
+日向|ひなた|chỗ có nắng
+日頃|ひごろ|thường ngày
+日取り|ひどり|ngày ấn định
+日当|にっとう|lương ngày
+日夜|にちや|ngày đêm
+乳|ちち|sữa; ngực
+入手|にゅうしゅ|có được
+入賞|にゅうしょう|đoạt giải
+入浴|にゅうよく|tắm
+如何に|いかに|thế nào; dù ... đến đâu
+尿|にょう|nước tiểu
+任す|まかす|giao phó
+任務|にんむ|nhiệm vụ
+任命|にんめい|bổ nhiệm
+妊娠|にんしん|mang thai
+認識|にんしき|nhận thức
+熱意|ねつい|nhiệt tình
+熱湯|ねっとう|nước sôi
+熱量|ねつりょう|nhiệt lượng
+年鑑|ねんかん|niên giám
+年号|ねんごう|niên hiệu
+年頃|としごろ|tuổi chừng; tuổi cập kê
+年生|ねんせい|học sinh năm thứ
+年長|ねんちょう|lớn tuổi hơn
+年輪|ねんりん|vòng gỗ; kinh nghiệm
+念|ねん|ý niệm; sự chú ý
+燃焼|ねんしょう|đốt cháy
+燃料|ねんりょう|nhiên liệu
+粘り|ねばり|độ dính; sự bền bỉ
+粘る|ねばる|dính; kiên trì
+乃至|ないし|từ ... đến; hoặc
+悩ましい|なやましい|khêu gợi; nan giải
+悩ます|なやます|làm phiền não
+悩み|なやみ|nỗi phiền muộn
+納入|のうにゅう|nộp; giao hàng
+脳|のう|não
+農耕|のうこう|nông canh
+農場|のうじょう|nông trại
+農地|のうち|đất nông nghiệp
+把握|はあく|nắm bắt
+派|は|phái
+派遣|はけん|phái cử; nhân viên phái cử
+破壊|はかい|phá huỷ
+破棄|はき|huỷ bỏ
+破損|はそん|hư hỏng
+破裂|はれつ|nổ, vỡ
+罵る|ののしる|chửi rủa
+馬鹿馬鹿しい|ばかばかしい|vớ vẩn, ngớ ngẩn
+廃れる|すたれる|lỗi thời, suy tàn
+廃棄|はいき|vứt bỏ, huỷ
+廃止|はいし|bãi bỏ
+拝啓|はいけい|kính gửi
+拝借|はいしゃく|mượn (khiêm nhường)
+排除|はいじょ|loại trừ
+排水|はいすい|thoát nước
+敗戦|はいせん|thua trận
+杯|さかずき|chén rượu
+背く|そむく|làm trái, chống lại
+背景|はいけい|bối cảnh
+背後|はいご|phía sau
+肺|はい|phổi
+配給|はいきゅう|phân phối
+配偶者|はいぐうしゃ|vợ/chồng
+配置|はいち|bố trí
+配布|はいふ|phân phát
+配分|はいぶん|phân bổ
+配慮|はいりょ|quan tâm, chu đáo
+配列|はいれつ|sắp xếp; mảng
+倍率|ばいりつ|độ phóng đại; tỷ lệ chọi
+売り出す|うりだす|tung ra thị trường
+賠償|ばいしょう|bồi thường
+剥げる|はげる|bong tróc; phai
+白状|はくじょう|thú nhận
+薄弱|はくじゃく|yếu ớt
+迫害|はくがい|bức hại
+漠然|ばくぜん|mơ hồ
+爆弾|ばくだん|bom
+爆破|ばくは|phá nổ
+発|はつ|khởi hành từ; phát (đạn)
+発育|はついく|phát triển cơ thể
+発芽|はつが|nảy mầm
+発掘|はっくつ|khai quật; phát hiện
+発言|はつげん|phát ngôn
+発作|ほっさ|cơn (bệnh)
+発生|はっせい|phát sinh
+発病|はつびょう|phát bệnh
+罰|ばち|quả báo
+罰|ばつ|hình phạt
+抜かす|ぬかす|bỏ sót; vượt qua
+抜け出す|ぬけだす|thoát ra; dẫn đầu
+伴う|ともなう|đi kèm
+判|はん|con dấu; khổ (giấy)
+判決|はんけつ|phán quyết
+判定|はんてい|phán định
+半端|はんぱ|dở dang; lẻ
+反|たん|tấm vải
+反|はん|phản
+反する|はんする|trái với
+反り|そり|độ cong
+反応|はんのう|phản ứng
+反感|はんかん|ác cảm
+反響|はんきょう|tiếng vang; phản hồi
+反撃|はんげき|phản công
+反射|はんしゃ|phản xạ
+反発|はんぱつ|phản đối; bật lại
+反乱|はんらん|nổi loạn
+斑|むら|loang lổ; thất thường
+氾濫|はんらん|lũ tràn; tràn lan
+版|はん|ấn bản
+版画|はんが|tranh khắc gỗ
+犯す|おかす|phạm (tội, lỗi)
+班|はん|nhóm, tổ
+繁栄|はんえい|phồn vinh
+繁殖|はんしょく|sinh sôi
+繁盛|はんじょう|thịnh vượng
+煩わしい|わずらわしい|phiền phức
+番目|ばんめ|thứ (số thứ tự)
+卑しい|いやしい|hèn hạ; thấp kém
+否決|ひけつ|bác bỏ
+悲観|ひかん|bi quan
+悲惨|ひさん|bi thảm
+悲鳴|ひめい|tiếng hét
+扉|とびら|cánh cửa
+非難|ひなん|chỉ trích
+比重|ひじゅう|tỷ trọng
+比率|ひりつ|tỷ lệ
+比例|ひれい|tỷ lệ thuận
+疲労|ひろう|mệt mỏi
+秘書|ひしょ|thư ký
+肥料|ひりょう|phân bón
+費|ひ|chi phí
+費やす|ついやす|tiêu tốn
+避難|ひなん|lánh nạn
+非|ひ|lỗi; phi, không
+非行|ひこう|hành vi sai trái
+備え付ける|そなえつける|trang bị
+尾|お|đuôi
+微笑|びしょう|mỉm cười
+微塵|みじん|hạt bụi; chút nào
+微量|びりょう|lượng rất nhỏ
+眉|まゆ|lông mày
+美|び|cái đẹp
+美術|びじゅつ|mỹ thuật
+匹敵|ひってき|sánh ngang
+必修|ひっしゅう|bắt buộc
+必然|ひつぜん|tất yếu
+標語|ひょうご|khẩu hiệu
+漂う|ただよう|trôi nổi; thoảng
+票|ひょう|phiếu
+描写|びょうしゃ|miêu tả
+病|やまい|bệnh
+病む|やむ|bị bệnh
+苗|なえ|cây giống
+品質|ひんしつ|chất lượng
+品種|ひんしゅ|giống, chủng loại
+浜|はま|bãi biển
+浜辺|はまべ|bờ biển
+貧困|ひんこん|nghèo khó
+貧弱|ひんじゃく|nghèo nàn, yếu ớt
+貧乏|びんぼう|nghèo
+頻繁|ひんぱん|thường xuyên
+敏感|びんかん|nhạy cảm
+不意|ふい|bất ngờ
+不可欠|ふかけつ|không thể thiếu
+不吉|ふきつ|điềm gở
+不況|ふきょう|suy thoái
+不景気|ふけいき|kinh tế ảm đạm
+不在|ふざい|vắng mặt
+不順|ふじゅん|thất thường
+不審|ふしん|nghi ngờ
+不振|ふしん|trì trệ
+不調|ふちょう|không tốt, trục trặc
+不当|ふとう|bất công
+不動産|ふどうさん|bất động sản
+不評|ふひょう|tiếng xấu
+不服|ふふく|bất mãn
+不明|ふめい|không rõ
+不良|ふりょう|kém, lỗi; côn đồ
+付け加える|つけくわえる|thêm vào
+富|とみ|của cải
+富む|とむ|giàu
+富豪|ふごう|phú hào
+布巾|ふきん|khăn lau bát
+布告|ふこく|tuyên cáo
+扶養|ふよう|nuôi dưỡng
+浮気|うわき|ngoại tình; lăng nhăng
+浮力|ふりょく|lực đẩy nổi
+腐敗|ふはい|thối rữa; tham nhũng
+負う|おう|cõng; gánh vác; mang ơn
+負かす|まかす|đánh bại
+負債|ふさい|nợ
+負傷|ふしょう|bị thương
+負担|ふたん|gánh nặng
+赴く|おもむく|đi đến
+赴任|ふにん|đến nhận chức
+侮辱|ぶじょく|lăng mạ
+武装|ぶそう|vũ trang
+武力|ぶりょく|vũ lực
+舞う|まう|múa; bay lượn
+部|ぶ|bộ phận; câu lạc bộ
+部下|ぶか|cấp dưới
+部門|ぶもん|bộ môn, ngành
+封|ふう|niêm phong
+封建|ほうけん|phong kiến
+封鎖|ふうさ|phong toả
+風習|ふうしゅう|phong tục
+風俗|ふうぞく|phong tục; dịch vụ tình dục
+風土|ふうど|phong thổ
+復活|ふっかつ|phục hồi; phục sinh
+復旧|ふっきゅう|khôi phục
+復興|ふっこう|phục hưng
+福|ふく|phúc
+福祉|ふくし|phúc lợi
+腹立ち|はらだち|tức giận
+複合|ふくごう|phức hợp
+覆す|くつがえす|lật đổ
+覆面|ふくめん|mặt nạ; ẩn danh
+沸騰|ふっとう|sôi
+仏像|ぶつぞう|tượng Phật
+物議|ぶつぎ|dư luận
+物好き|ものずき|tò mò; người có sở thích lạ
+物資|ぶっし|vật tư
+物足りない|ものたりない|chưa thoả mãn
+物体|ぶったい|vật thể
+分業|ぶんぎょう|phân công lao động
+分散|ぶんさん|phân tán
+分子|ぶんし|phân tử; tử số
+分担|ぶんたん|phân chia
+分配|ぶんぱい|phân phối
+分母|ぶんぼ|mẫu số
+分離|ぶんり|tách rời
+分裂|ぶんれつ|phân liệt
+噴出|ふんしゅつ|phun ra
+憤慨|ふんがい|phẫn nộ
+奮闘|ふんとう|phấn đấu
+粉末|ふんまつ|bột
+紛らわしい|まぎらわしい|dễ nhầm lẫn
+紛れる|まぎれる|lẫn vào; khuây khoả
+紛失|ふんしつ|thất lạc
+紛争|ふんそう|tranh chấp
+文化財|ぶんかざい|di sản văn hoá
+文語|ぶんご|văn viết
+聞き取り|ききとり|nghe hiểu
+然も|しかも|hơn nữa
+兵器|へいき|vũ khí
+兵士|へいし|binh sĩ
+平たい|ひらたい|bằng phẳng; dễ hiểu
+平常|へいじょう|bình thường
+平方|へいほう|bình phương
+並びに|ならびに|và
+並列|へいれつ|song song
+閉口|へいこう|bó tay; ngán
+閉鎖|へいさ|đóng cửa
+偏|へん|bộ bên trái
+偏見|へんけん|định kiến
+変革|へんかく|biến cách, cải cách
+変遷|へんせん|biến chuyển
+変動|へんどう|biến động
+片言|かたこと|nói bập bẹ
+片付け|かたづけ|dọn dẹp
+編|へん|biên soạn; tập
+返る|かえる|trở lại
+返還|へんかん|hoàn trả
+返済|へんさい|trả nợ
+返答|へんとう|trả lời
+便宜|べんぎ|tiện lợi
+弁解|べんかい|bào chữa
+弁護|べんご|biện hộ
+弁償|べんしょう|bồi thường
+弁論|べんろん|biện luận
+保つ|たもつ|giữ gìn
+保育|ほいく|nuôi dạy trẻ
+保温|ほおん|giữ nhiệt
+保管|ほかん|bảo quản
+保険|ほけん|bảo hiểm
+保護|ほご|bảo hộ
+保守|ほしゅ|bảo trì; bảo thủ
+保養|ほよう|nghỉ dưỡng
+舗装|ほそう|lát đường
+捕獲|ほかく|bắt giữ
+捕鯨|ほげい|săn cá voi
+捕虜|ほりょ|tù binh
+歩|ふ|con tốt
+歩|ほ|bước
+歩み|あゆみ|bước đi; quá trình
+歩む|あゆむ|bước đi
+補給|ほきゅう|bổ sung
+補強|ほきょう|gia cố
+補充|ほじゅう|bổ sung
+補助|ほじょ|hỗ trợ; trợ cấp
+補償|ほしょう|bồi thường
+補足|ほそく|bổ sung
+穂|ほ|bông lúa; ngọn
+募る|つのる|tăng lên; quyên góp
+募金|ぼきん|quyên góp
+慕う|したう|nhớ thương; kính mến
+母校|ぼこう|trường cũ
+呆気ない|あっけない|chóng vánh
+呆然|ぼうぜん|sững sờ
+報じる|ほうじる|báo; đền đáp
+報ずる|ほうずる|báo; đền đáp
+報酬|ほうしゅう|thù lao
+報道|ほうどう|đưa tin
+奉仕|ほうし|phục vụ
+峰|みね|đỉnh núi
+崩壊|ほうかい|sụp đổ
+捧げる|ささげる|dâng hiến
+放り込む|ほうりこむ|ném vào
+放り出す|ほうりだす|ném ra; bỏ dở
+放棄|ほうき|từ bỏ
+放射|ほうしゃ|phóng xạ, bức xạ
+放射能|ほうしゃのう|phóng xạ
+放出|ほうしゅつ|giải phóng, thải ra
+放置|ほうち|bỏ mặc
+方策|ほうさく|phương sách
+方式|ほうしき|phương thức
+法案|ほうあん|dự luật
+法学|ほうがく|luật học
+法廷|ほうてい|toà án
+蜂蜜|はちみつ|mật ong
+褒美|ほうび|phần thưởng
+訪れる|おとずれる|thăm; đến
+豊作|ほうさく|được mùa
+飽和|ほうわ|bão hoà
+妨害|ぼうがい|cản trở
+暴動|ぼうどう|bạo động
+暴風|ぼうふう|bão
+暴力|ぼうりょく|bạo lực
+望ましい|のぞましい|đáng mong muốn
+冒頭|ぼうとう|phần mở đầu
+紡績|ぼうせき|kéo sợi
+防衛|ぼうえい|phòng vệ
+防火|ぼうか|phòng cháy
+頬っぺた|ほっぺた|má
+牧師|ぼくし|mục sư
+没収|ぼっしゅう|tịch thu
+没落|ぼつらく|suy sụp
+本音|ほんね|ý thật
+本格|ほんかく|chính thống
+本館|ほんかん|toà nhà chính
+本気|ほんき|nghiêm túc
+本質|ほんしつ|bản chất
+本場|ほんば|nơi gốc, chính hiệu
+本体|ほんたい|bản thể; thân máy
+本能|ほんのう|bản năng
+本名|ほんみょう|tên thật
+麻|あさ|cây gai; vải lanh
+埋め込む|うめこむ|chôn, gắn vào
+埋蔵|まいぞう|chôn giấu; trữ lượng
+枚|まい|tờ, tấm
+毎|ごと|mỗi
+毎|まい|mỗi
+膜|まく|màng
+末期|まつご|lúc lâm chung
+満たす|みたす|thoả mãn; làm đầy
+満月|まんげつ|trăng tròn
+満場|まんじょう|toàn hội trường
+味わい|あじわい|hương vị; ý vị
+味覚|みかく|vị giác
+未|ひつじ|Mùi (con dê)
+未開|みかい|chưa khai hoá
+未婚|みこん|chưa kết hôn
+未熟|みじゅく|non nớt
+未知|みち|chưa biết
+未定|みてい|chưa định
+未練|みれん|lưu luyến
+密集|みっしゅう|tập trung dày đặc
+密接|みっせつ|mật thiết
+密度|みつど|mật độ
+脈|みゃく|mạch
+民主|みんしゅ|dân chủ
+民宿|みんしゅく|nhà trọ dân
+眠たい|ねむたい|buồn ngủ
+無闇に|むやみに|bừa bãi; quá mức
+無意味|むいみ|vô nghĩa
+無言|むごん|im lặng
+無効|むこう|vô hiệu
+無口|むくち|ít nói
+無邪気|むじゃき|ngây thơ
+無線|むせん|vô tuyến
+無駄遣い|むだづかい|lãng phí
+無断|むだん|tự ý
+無知|むち|vô tri
+無茶|むちゃ|vô lý; liều lĩnh
+無茶苦茶|むちゃくちゃ|lung tung; cực kỳ
+無難|ぶなん|an toàn
+無念|むねん|tiếc nuối
+無能|むのう|vô năng
+無用|むよう|vô dụng; không cần
+無礼|ぶれい|vô lễ
+無論|むろん|đương nhiên
+婿|むこ|chú rể; con rể
+名高い|なだかい|nổi tiếng
+名札|なふだ|bảng tên
+名産|めいさん|đặc sản
+名残|なごり|dấu vết; lưu luyến
+名称|めいしょう|tên gọi
+名付ける|なづける|đặt tên
+名簿|めいぼ|danh sách
+名誉|めいよ|danh dự
+命中|めいちゅう|trúng đích
+明かす|あかす|thức trắng (đêm); tiết lộ; chứng minh
+明くる|あくる|kế tiếp (ngày, sáng)
+明瞭|めいりょう|rõ ràng
+明朗|めいろう|vui tươi; minh bạch
+滅亡|めつぼう|diệt vong
+免除|めんじょ|miễn
+面する|めんする|hướng ra, đối diện
+面会|めんかい|gặp mặt, thăm
+面目|めんぼく|thể diện
+模型|もけい|mô hình
+模索|もさく|tìm tòi
+模範|もはん|mô phạm, gương mẫu
+模倣|もほう|mô phỏng, bắt chước
+猛烈|もうれつ|mãnh liệt
+盲点|もうてん|điểm mù
+網|あみ|lưới
+目覚める|めざめる|thức dậy; thức tỉnh
+目方|めかた|cân nặng
+目録|もくろく|mục lục, danh mục
+目論見|もくろみ|kế hoạch, ý đồ
+問い合わせる|といあわせる|hỏi thông tin
+問う|とう|hỏi; truy cứu
+夜具|やぐ|chăn đệm
+野外|やがい|ngoài trời
+野心|やしん|dã tâm, tham vọng
+野生|やせい|hoang dã
+野党|やとう|đảng đối lập
+矢|や|mũi tên
+役場|やくば|uỷ ban (thị trấn)
+役職|やくしょく|chức vụ
+役立つ|やくだつ|có ích
+油絵|あぶらえ|tranh sơn dầu
+優|やさ|dịu dàng
+優|ゆう|xuất sắc (điểm A); ưu việt
+優位|ゆうい|ưu thế
+優越|ゆうえつ|ưu việt
+優勢|ゆうせい|ưu thế
+優先|ゆうせん|ưu tiên
+優美|ゆうび|duyên dáng
+勇敢|ゆうかん|dũng cảm
+幽霊|ゆうれい|hồn ma
+有する|ゆうする|có, sở hữu
+有様|ありさま|tình trạng, cảnh tượng
+有益|ゆうえき|có ích
+有機|ゆうき|hữu cơ
+有望|ゆうぼう|đầy triển vọng
+有力|ゆうりょく|có thế lực; có khả năng cao
+誘導|ゆうどう|dẫn dắt
+誘惑|ゆうわく|cám dỗ
+遊牧|ゆうぼく|du mục
+融資|ゆうし|cho vay vốn
+夕焼け|ゆうやけ|ráng chiều
+夕暮れ|ゆうぐれ|chạng vạng
+予め|あらかじめ|trước
+予感|よかん|linh cảm
+予想|よそう|dự đoán
+余暇|よか|thời gian rảnh
+余興|よきょう|tiết mục văn nghệ
+余地|よち|chỗ trống; dư địa
+与党|よとう|đảng cầm quyền
+預金|よきん|tiền gửi
+容易い|たやすい|dễ dàng
+揺さぶる|ゆさぶる|lay động, rung chuyển
+揺らぐ|ゆらぐ|lung lay
+様式|ようしき|kiểu thức
+様相|ようそう|diện mạo, tình hình
+洋風|ようふう|kiểu Tây
+溶液|ようえき|dung dịch
+用件|ようけん|việc cần
+用紙|ようし|mẫu giấy
+用品|ようひん|đồ dùng
+用法|ようほう|cách dùng
+要する|ようする|cần
+要因|よういん|nguyên nhân chính
+要請|ようせい|yêu cầu
+要望|ようぼう|nguyện vọng
+遥か|はるか|xa xôi
+養う|やしなう|nuôi dưỡng
+養成|ようせい|đào tạo
+抑圧|よくあつ|áp bức, kìm nén
+抑制|よくせい|kiềm chế
+欲深い|よくぶかい|tham lam
+欲望|よくぼう|dục vọng
+浴室|よくしつ|phòng tắm
+裸足|はだし|chân trần
+絡む|からむ|quấn; dính líu; gây sự
+落ち込む|おちこむ|suy sụp; sụt giảm
+落ち着き|おちつき|điềm tĩnh
+落下|らっか|rơi xuống
+酪農|らくのう|chăn nuôi bò sữa
+乱す|みだす|làm rối loạn
+乱れる|みだれる|rối loạn
+利子|りし|tiền lãi
+利潤|りじゅん|lợi nhuận
+利息|りそく|tiền lãi
+利点|りてん|ưu điểm
+履歴|りれき|lý lịch; lịch sử
+理性|りせい|lý trí
+理論|りろん|lý luận
+裏返し|うらがえし|lộn trái; mặt trái
+率いる|ひきいる|dẫn dắt, chỉ huy
+立ち寄る|たちよる|ghé qua
+立体|りったい|lập thể
+立方|たちかた|vũ công
+立方|りっぽう|lập phương
+立法|りっぽう|lập pháp
+略語|りゃくご|từ viết tắt
+流|りゅう|kiểu, phong cách; trường phái
+流し|ながし|bồn rửa
+流通|りゅうつう|lưu thông
+溜まり|たまり|chỗ đọng
+旅客|りょかく|hành khách
+旅券|りょけん|hộ chiếu
+了|りょう|kết thúc
+了解|りょうかい|hiểu rõ, đồng ý
+両極|りょうきょく|hai cực
+両立|りょうりつ|cân bằng cả hai
+凌ぐ|しのぐ|chịu đựng; vượt qua
+料|りょう|phí
+良好|りょうこう|tốt
+良識|りょうしき|lương tri
+良質|りょうしつ|chất lượng tốt
+良心|りょうしん|lương tâm
+領域|りょういき|lĩnh vực; lãnh thổ
+領地|りょうち|lãnh địa
+領土|りょうど|lãnh thổ
+林業|りんぎょう|lâm nghiệp
+臨む|のぞむ|nhìn ra; đối mặt
+類|るい|loại
+類似|るいじ|tương tự
+類推|るいすい|suy luận tương tự
+冷やかす|ひやかす|trêu chọc; xem mà không mua
+冷酷|れいこく|lạnh lùng tàn nhẫn
+冷蔵|れいぞう|bảo quản lạnh
+冷淡|れいたん|lãnh đạm
+励ます|はげます|động viên
+励む|はげむ|nỗ lực
+暦|こよみ|lịch
+裂ける|さける|bị rách, nứt
+恋愛|れんあい|tình yêu
+練る|ねる|nhào; trau chuốt
+蓮|はす|hoa sen
+連なる|つらなる|nối tiếp nhau; tham dự
+連ねる|つらねる|xếp hàng; ghi tên
+連休|れんきゅう|kỳ nghỉ dài
+連帯|れんたい|đoàn kết; liên đới
+連中|れんちゅう|bọn, đám
+連日|れんじつ|ngày này qua ngày khác
+連邦|れんぽう|liên bang
+連盟|れんめい|liên minh
+露|つゆ|sương
+露|あらわ|lộ ra
+露骨|ろこつ|lộ liễu
+労る|いたわる|an ủi, chăm sóc
+労力|ろうりょく|công sức
+弄る|いじる|nghịch, mân mê
+朗読|ろうどく|đọc diễn cảm
+浪費|ろうひ|lãng phí
+漏る|もる|rò rỉ
+老いる|おいる|già đi
+老ける|ふける|già đi
+老衰|ろうすい|già yếu
+論議|ろんぎ|tranh luận
+論理|ろんり|logic
+和|わ|tổng; hoà; Nhật Bản
+和やか|なごやか|êm ả, hoà nhã
+和らげる|やわらげる|làm dịu
+和風|わふう|kiểu Nhật
+和文|わぶん|văn tiếng Nhật
+賄う|まかなう|chi trả; cung cấp
+惑星|わくせい|hành tinh
+枠|わく|khung; hạn mức
+詫び|わび|lời xin lỗi
+藁|わら|rơm
+腕前|うでまえ|tay nghề
+几帳面|きちょうめん|ngăn nắp, cẩn thận
+咎める|とがめる|trách
+呟く|つぶやく|lẩm bẩm
+咄嗟|とっさ|tức thì
+嗚呼|ああ|ôi; vâng
+嗜好|しこう|sở thích
+嘴|くちばし|mỏ chim
+あざ笑う|あざわらう|chế nhạo
+囀る|さえずる|líu lo
+夥しい|おびただしい|vô số
+婉曲|えんきょく|uyển chuyển, nói tránh
+抓る|つねる|véo
+拗れる|こじれる|rắc rối thêm
+揉める|もめる|tranh cãi
+檻|おり|cũi, chuồng
+鬱陶しい|うっとうしい|u ám; phiền phức
+毟る|むしる|nhổ, vặt
+洒落る|しゃれる|ăn diện; chơi chữ
+涸れる|かれる|khô cạn
+滲む|にじむ|loang; nhoè; rỉ ra
+炒める|いためる|xào
+皺|しわ|nếp nhăn
+碌に|ろくに|(không) ra hồn
+煌びやか|きらびやか|lộng lẫy
+聳える|そびえる|sừng sững
+蕾|つぼみ|nụ hoa
+誂える|あつらえる|đặt làm
+貶す|けなす|chê bai
+踵|かかと|gót chân
+躾|しつけ|giáo dục, dạy dỗ
+軋む|きしむ|kêu cót két
+辟易|へきえき|chán ngán
+逞しい|たくましい|vạm vỡ; kiên cường
+鼾|いびき|tiếng ngáy
+愛想|あいそ|niềm nở
+愛憎|あいぞう|yêu ghét
+悪日|あくにち|ngày xấu
+依存|いぞん|phụ thuộc
+一筋|ひとすじ|một sợi; một lòng
+卯|う|Mão (con mèo/thỏ)
+円滑|えんかつ|trôi chảy
+俺|おれ|tao, tôi (nam)
+音色|ねいろ|âm sắc
+乾|けん|quẻ Càn
+幹|みき|thân cây
+寄贈|きぞう|biếu tặng
+旧事|きゅうじ|chuyện cũ
+共|とも|cùng; cả
+共存|きょうぞん|cùng tồn tại
+兼業|けんぎょう|kiêm nghề
+公|こう|công; công tước
+溝|みぞ|rãnh; khoảng cách
+甲|こう|mai; hạng nhất; mu bàn chân
+行き違い|いきちがい|lỡ nhau; hiểu lầm
+合併|がっぺい|sáp nhập
+魂|たましい|linh hồn
+三味線|しゃみせん|đàn shamisen
+施行|しこう|thi hành
+修業|しゅうぎょう|tu nghiệp, học tập
+重複|ちょうふく|trùng lặp
+重宝|ちょうほう|tiện dụng
+出生|しゅっしょう|sinh ra
+出来物|できもの|mụn nhọt
+出来物|できぶつ|người tài
+瞬き|まばたき|chớp mắt
+助言|じょげん|lời khuyên
+情緒|じょうちょ|cảm xúc; không khí
+誠|まこと|sự thật; chân thành
+人目|ひとめ|con mắt người đời
+早急|そうきゅう|khẩn cấp
+側|がわ|phía, bên
+打ち込む|うちこむ|đóng vào; dốc sức; nhập liệu
+濯ぐ|すすぐ|súc, xả
+値|あたい|giá; giá trị
+天地|てんち|trời đất
+伝言|でんごん|lời nhắn
+等|など|vân vân
+等|とう|hạng; v.v.
+鈍る|にぶる|cùn đi; yếu đi
+難い|かたい|khó
+剥ぐ|はぐ|lột
+発足|ほっそく|ra đời, thành lập
+斑|ぶち|đốm
+匹|ひき|con (đếm thú nhỏ)
+付き|つき|kèm theo; vẻ
+風車|ふうしゃ|cối xay gió
+文書|ぶんしょ|văn bản
+墓地|ぼち|nghĩa trang
+奉る|たてまつる|dâng
+乏しい|とぼしい|thiếu thốn
+本文|ほんぶん|nội dung chính
+埋まる|うまる|bị chôn; lấp đầy
+万人|ばんにん|mọi người
+万能|ばんのう|vạn năng
+免れる|まぬがれる|thoát khỏi
+問屋|とんや|nhà bán buôn
+融通|ゆうずう|cho vay; linh hoạt
+予言|よげん|tiên tri
+来場|らいじょう|đến dự
+落ち葉|おちば|lá rụng
+歪む|ゆがむ|méo, cong vênh
+瞑る|つぶる|nhắm (mắt)
+言い訳|いいわけ|lời bào chữa
+生かす|いかす|tận dụng; để sống
+戦|いくさ|chiến tranh
+育成|いくせい|nuôi dưỡng, đào tạo
+意向|いこう|ý hướng
+意欲|いよく|ý chí, động lực
+威力|いりょく|uy lực
+打ち合わせる|うちあわせる|bàn bạc trước
+打ち消し|うちけし|phủ định
+売り出し|うりだし|bán giảm giá
+運送|うんそう|vận tải
+云々|うんぬん|vân vân; bàn tán
+襟|えり|cổ áo
+大げさ|おおげさ|phóng đại
+行い|おこない|hành động
+雄|おす|con đực
+主なる|おもなる|chủ yếu
+温和|おんわ|ôn hoà
+賭け|かけ|vụ cá cược
+箇所|かしょ|chỗ, điểm
+箇条書き|かじょうがき|liệt kê theo mục
+微か|かすか|mờ nhạt
+片思い|かたおもい|yêu đơn phương
+偏る|かたよる|nghiêng lệch
+傍ら|かたわら|bên cạnh; đồng thời
+花壇|かだん|bồn hoa
+交わす|かわす|trao đổi; giao nhau
+代わる代わる|かわるがわる|lần lượt
+肝心|かんじん|quan trọng
+完璧|かんぺき|hoàn hảo
+効き目|ききめ|hiệu quả
+起源|きげん|khởi nguồn
+兆し|きざし|dấu hiệu
+規範|きはん|quy phạm
+気まぐれ|きまぐれ|thất thường
+切り替える|きりかえる|chuyển đổi
+切れ目|きれめ|khe hở; chỗ ngắt
+区画|くかく|khu, lô
+蔵|くら|nhà kho
+群集|ぐんしゅう|đám đông
+元素|げんそ|nguyên tố
+小売|こうり|bán lẻ
+個々|ここ|từng cái
+粉々|こなごな|vụn nát
+些事|さじ|chuyện vặt
+仕上げ|しあげ|khâu hoàn thiện
+仕掛け|しかけ|cơ cấu; mánh khoé
+仕組み|しくみ|cơ chế
+凝る|しこる|cứng lại
+収集|しゅうしゅう|thu thập, sưu tầm
+執着|しゅうちゃく|chấp niệm, bám víu
+種々|しゅじゅ|đủ loại
+侵略|しんりゃく|xâm lược
+実情|じつじょう|tình hình thực tế
+清々しい|すがすがしい|sảng khoái
+擦れる|すれる|cọ xát; mòn; mất ngây thơ
+専用|せんよう|chuyên dụng
+総合|そうごう|tổng hợp
+添える|そえる|thêm vào, kèm
+損なう|そこなう|làm hại; lỡ
+素っ気ない|そっけない|lạnh nhạt
+備わる|そなわる|được trang bị; vốn có
+建前|たてまえ|lập trường bề ngoài
+仮令|たとえ|cho dù
+探検|たんけん|thám hiểm
+着|ちゃく|đến; bộ (quần áo); hạng
+丁々|ちょうちょう|lách cách
+貯蓄|ちょちく|tiết kiệm
+慎む|つつしむ|thận trọng; kiêng
+摘む|つまむ|nhón; nhặt ăn
+徹する|てっする|thấm; chuyên tâm
+手引き|てびき|hướng dẫn
+尊い|とうとい|quý giá; cao quý
+尊ぶ|とうとぶ|tôn trọng
+時折|ときおり|thỉnh thoảng
+研ぐ|とぐ|mài; vo (gạo)
+刺|とげ|gai; dằm
+取っ手|とって|tay cầm
+取りあえず|とりあえず|trước mắt, tạm thời
+取り扱い|とりあつかい|xử lý, sử dụng
+取り替え|とりかえ|thay thế
+取り締まり|とりしまり|quản lý, kiểm soát
+堂々|どうどう|đường hoàng
+同盟|どうめい|đồng minh
+長々|ながなが|dài dòng
+情け深い|なさけぶかい|nhân hậu
+何気ない|なにげない|vô tình; bình thường
+担う|になう|gánh vác
+値引き|ねびき|giảm giá
+飲み込む|のみこむ|nuốt; hiểu
+映える|はえる|nổi bật
+図る|はかる|mưu tính
+華々しい|はなばなしい|rực rỡ
+華やか|はなやか|lộng lẫy
+早める|はやめる|đẩy sớm
+暴露|ばくろ|phơi bày
+引き上げる|ひきあげる|kéo lên; tăng; rút về
+引き下げる|ひきさげる|hạ xuống
+左利き|ひだりきき|thuận tay trái
+日々|ひび|ngày ngày
+日焼け|ひやけ|cháy nắng
+膨れる|ふくれる|phồng; giận dỗi
+付属|ふぞく|trực thuộc
+不憫|ふびん|đáng thương
+普遍|ふへん|phổ biến
+振り出し|ふりだし|điểm xuất phát
+付録|ふろく|phụ lục
+謙る|へりくだる|khiêm nhường
+保母|ほぼ|cô nuôi dạy trẻ
+滅びる|ほろびる|diệt vong
+滅ぼす|ほろぼす|tiêu diệt
+前売り|まえうり|bán trước
+前もって|まえもって|trước
+勝る|まさる|vượt trội
+麻酔|ますい|gây mê
+末期|まっき|giai đoạn cuối
+麻痺|まひ|tê liệt
+間々|まま|đôi khi
+丸々|まるまる|tròn trịa; toàn bộ
+見込み|みこみ|triển vọng; dự tính
+見通し|みとおし|tầm nhìn; triển vọng
+見逃す|みのがす|bỏ lỡ; bỏ qua
+民族|みんぞく|dân tộc
+民俗|みんぞく|dân tục
+申し込み|もうしこみ|đăng ký
+腿|もも|đùi
+漏らす|もらす|làm rò; tiết lộ
+漏れる|もれる|rò rỉ; bị sót
+屋敷|やしき|dinh thự
+憂鬱|ゆううつ|u sầu
+世|よ|thế gian; đời
+養護|ようご|chăm sóc
+夜更かし|よふかし|thức khuya
+夜更け|よふけ|đêm khuya
+世論|よろん|dư luận
+理屈|りくつ|lý lẽ
+略奪|りゃくだつ|cướp bóc
+了承|りょうしょう|chấp thuận
+割り当て|わりあて|phân bổ
+割り込む|わりこむ|chen ngang
+隔週|かくしゅう|cách tuần
+値する|あたいする|đáng
+一挙に|いっきょに|một lần
+害する|がいする|làm hại
+恋する|こいする|yêu
+心中|しんちゅう|trong lòng
+沿い|ぞい|dọc theo
+頼み|たのみ|nhờ vả; chỗ dựa
+長大|ちょうだい|to lớn
+突っ張る|つっぱる|căng; khăng khăng
+増し|まし|còn hơn; tăng thêm
+間違う|まちがう|sai
+持ち|もち|có, sở hữu; độ bền
+汚れ|よごれ|vết bẩn
+領海|りょうかい|lãnh hải
+碌な|ろくな|ra hồn
+密か|ひそか|bí mật
+衣類|いるい|quần áo
+片言|へんげん|vài lời
+共和|きょうわ|cộng hoà
+がる|がる|tỏ ra
+高|たか|lượng
+問|もん|câu (hỏi)
+座標|ざひょう|toạ độ
+蜜|みつ|mật
+対辺|たいへん|cạnh đối
+刷り|すり|in
+空き間|あきま|phòng trống
+捕吏|ほり|bộ khoái
+碑|いしぶみ|bia đá
+一見|いちげん|khách lần đầu
+小柄|こづか|dao nhỏ gắn bao kiếm
+宝器|ほうき|bảo vật
+利根|りこん|thông minh
+鉄片|てっぺん|mảnh sắt
+金槌|かなづち|búa; người không biết bơi
+泊|はく|đêm (lưu trú)
+館|かん|toà nhà
+巻|かん|tập, cuộn
+如何にも|どうにも|không cách nào
+代|だい|phí; thế hệ; đời
+源|げん|nguồn
+宛|ずつ|mỗi
+違える|たがえる|thay đổi; làm trái
+社|しゃ|công ty
+杯|はい|chén, cốc (đếm)
+初|ウブ|ngây thơ
+機|き|cơ hội; máy
+小柄|しょうへい|cuống bào tử
+等|ら|các, những
+戦|せん|trận
+件|くだり|đoạn văn
+奴|め|đồ (khinh miệt)
+治安|じあん|niên hiệu Jian
+着|ぎ|quần áo
+重|じゅう|hộp nhiều tầng
+器|き|dụng cụ
+柵|しがらみ|ràng buộc
+西日|せいにち|Tây Ban Nha-Nhật
+丈|じょう|trượng (3,03m)
+歩|ぶ|bu (đơn vị diện tích); phần trăm
+掛け|がけ|khoác; đang lúc
+皺|しぼ|vân nhăn (vải)
+業|ぎょう|nghề nghiệp
+魂|こん|hồn
+高|こう|cao; trung học
+声明|しょうみょう|thanh minh (tụng kinh)
+値|ち|giá trị
+獣|しし|thú săn
+世|せい|thế hệ
+苗|ミャオ|người Mèo (H'Mông)
+柵|き|thành luỹ
+蔵|ぞう|sở hữu; Tây Tạng
+甲|かん|âm cao
+未|み|chưa
+相|しょう|bộ trưởng
+格|きゃく|điều luật bổ sung
+尾|び|sao Vĩ; con (đếm cá)
+流|る|lưu đày
+杖|じょう|đánh trượng
+長官|かみ|trưởng quan
+校|こう|trường; hiệu đính
+新|さら|mới tinh
+作り|づくり|việc làm ra, trồng; dáng vẻ
+行|こう|chuyến đi; hành động; ngân hàng
+垢|く|phiền não (Phật giáo)
+幹|から|thân, cán
+甲|きのえ|Giáp (thiên can)
+擦れる|こすれる|bị cọ xát
+荷|か|gánh (đếm)
+柱|ちゅう|ngựa đàn; lăng trụ
+柱|じゅう|phím đàn biwa
+竿|かん|cây (đếm sào, cột)
+雑|ぞう|thơ tạp
+根本|ねほん|kịch bản kabuki
+接ぐ|はぐ|ghép, nối (vải, gỗ)
+網|もう|mạng lưới
+志|シリング|đồng shilling
+点火|とぼし|đèn
+階|きざはし|bậc thang
+伝言|つてこと|lời nhắn; tin đồn
+帳|とばり|rèm, màn
+共|ごと|kể cả, cả
+熱湯|あつゆ|nước tắm nóng
+直面|ひためん|diễn không đeo mặt nạ
+曲|くせ|đoạn cao trào (kịch Noh)
+いっそ|いっそ|thà ... còn hơn
+部|べ|bộ (nhóm nghề thời Yamato)
+名簿|みょうぶ|giấy chứng thân phận
+単|たん|đơn
+長|おさ|người đứng đầu
+長|なが|dài
+弓|きゅう|cung
+弓|たらし|cung (của quý tộc)
+大柄|おおへい|kiêu ngạo
+脳|なずき|não, đầu
+救済|くさい|cứu độ (Phật giáo)
+群|むら|đám, bầy
+諸|もろ|cả hai; nhiều
+病|びょう|bệnh
+剥げる|へげる|bong ra
+雄|お|đực; dũng mãnh
+雌|め|cái
+対面|トイメン|người ngồi đối diện
+華奢|かしゃ|xa hoa
+仲人|なかびと|người mai mối
+難い|にくい|khó (làm gì)
+事によると|ことによると|có lẽ
+冊|さく|chiếu phong tước
+垢|アカ|tài khoản (mạng)
+含嗽|がんそう|súc miệng
+一目|いちもく|liếc nhìn; một quân cờ
+頼み|だのみ|dựa vào
+予言|かねごと|lời hứa; lời tiên đoán
+無口|むこう|không có miệng
+正しく|ただしく|một cách đúng đắn
+堪える|こらえる|chịu đựng; kìm nén
+忠実|まめ|chăm chỉ; khoẻ mạnh
+斑|まだら|lốm đốm
+強請る|ゆする|tống tiền
+疎か|おろか|chưa nói đến; lơ là
+発|ハツ|quân phát xanh (mạt chược)
+筒|ピン|quân đồng (mạt chược)
+平行|へいこう|song song
+科|しな|cây đoạn Nhật
+値|ね|giá
+省みる|かえりみる|tự xét lại
+雄|ゆう|kiệt xuất; người tài
+傑|けつ|người xuất sắc
+側|そく|nét chấm (thư pháp)
+杯|はた|chén (đếm)
+弛み|たゆみ|lơi lỏng
+黄金|こがね|vàng
+ホール|ホール|lỗ (golf)
+ホール|ホール|toàn bộ
+アクセル|アクセル|cú nhảy Axel
+ランプ|ランプ|đường dốc dẫn
+ランプ|ランプ|thịt mông bò
+給う|たもう|ban cho
+期|ご|thời điểm; lúc lâm chung
+バット|バット|khay
+ソース|ソース|nguồn; mã nguồn
+イエス|イエス|vâng, có
+ビールス|ビールス|vi-rút
+ファン|ファン|vui
+日向|ひゅうが|Hyuga (địa danh)
+ベース|ベース|âm trầm; đàn bass
+主体|チュチェ|tư tưởng Juche
+パンク|パンク|nhạc punk
+クラブ|クラブ|con cua
+歪む|ひずむ|cong vênh, méo
+雛|ひな|chim non; búp bê hina
+無礼|なめ|vô lễ
+根本|こんぽん|căn bản, gốc rễ
+レース|レース|ren
+レース|レース|máy tiện
+粋|すい|tinh tuý; sành điệu
+ペア|ペア|quả lê tây
+映える|ばえる|ăn ảnh, đáng đăng mạng
+混む|こむ|đông đúc
+湿気る|しける|bị ẩm
+シート|シート|tấm; bảng tính
+キャリア|キャリア|nhà mạng; người mang mầm bệnh
+施行|せぎょう|bố thí
+溝|どぶ|cống rãnh
+ボルト|ボルト|bu lông
+おおい|おおい|này!, ê!
+園|えん|vườn; nhà trẻ
+偏|かたほ|không hoàn hảo
+レバー|レバー|cần gạt
+ホース|ホース|ngựa
+フォーム|フォーム|bọt
+ベスト|ベスト|áo gi-lê
+丁々|とうとう|cốp cốp (tiếng chặt)
+シック|シック|miếng vải đáy quần
+経緯|たてぬき|sợi dọc sợi ngang
+ポーズ|ポーズ|tạm dừng
+証|しょう|chứng cứ; giấy chứng nhận
+殿|でん|điện
+タイム|タイム|cỏ xạ hương
+ハンガー|ハンガー|nhà chứa máy bay
+ハンガー|ハンガー|cơn đói
+終日|ひねもす|suốt ngày
+終日|ひもすがら|suốt ngày
+筒|とう|ống
+腸|はらわた|ruột gan
+腸|わた|lòng ruột
+デザート|デザート|sa mạc
+侍|さぶらい|người hầu cận
+遠方|おちかた|nơi xa
+顎|がく|hàm
+寒気|かんき|khí lạnh
+潮|うしお|thuỷ triều; canh hải sản
+生身|しょうじん|thân Phật
+難い|がたい|khó mà
+若干|そこばく|một ít; khá nhiều
+弄る|まさぐる|mò mẫm
+館|たち|dinh thự; thành nhỏ
+真に|しんに|thật sự
+種々|くさぐさ|đủ loại
+えい|えい|hây!; chết tiệt!
+滑らか|すべらか|mượt mà
+尿|いばり|nước tiểu
+尿|しい|nước tiểu
+尿|ばり|nước tiểu
+と|と|tốt phong cấp (shogi)
+経緯|いきさつ|đầu đuôi sự việc
+ダース|ダース|Darth (Star Wars)
+長大|ながだい|ĐH Nagano/Nagaoka (viết tắt)
+沈黙|ちんもく|Im lặng (tiểu thuyết)
+天津|てんしん|Thiên Tân
+学芸|がくげい|ĐH Tokyo Gakugei (viết tắt)
+同盟|どうめい|Tổng liên đoàn Lao động Nhật (Domei)
+長大|ちょうだい|ĐH Nagasaki (viết tắt)

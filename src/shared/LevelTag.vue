@@ -7,7 +7,7 @@ import { useSettings } from "./settingsStore";
 const props = defineProps<{ level: string | null | undefined }>();
 const settings = useSettings();
 
-const COLORS: Record<string, string> = { N5: "magenta", N4: "purple", N3: "cyan" };
+const COLORS: Record<string, string> = { N5: "magenta", N4: "purple", N3: "cyan", N2: "blue", N1: "geekblue" };
 // Dark: preset antd ra nền gần đen, chữ mờ → dùng pastel của palette, chữ đậm cho sáng rõ.
 const DARK: Record<string, { background: string; color: string }> = {
   N5: { background: "#ffc8dd", color: "#4a1f33" },

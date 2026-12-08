@@ -6,10 +6,14 @@ const PRESET_DECKS: Omit<Deck, "id">[] = [
   { name: "N5 Từ vựng", category: "vocab", kind: "jlpt_vocab", level: "N5" },
   { name: "N4 Từ vựng", category: "vocab", kind: "jlpt_vocab", level: "N4" },
   { name: "N3 Từ vựng", category: "vocab", kind: "jlpt_vocab", level: "N3" },
+  { name: "N2 Từ vựng", category: "vocab", kind: "jlpt_vocab", level: "N2" },
+  { name: "N1 Từ vựng", category: "vocab", kind: "jlpt_vocab", level: "N1" },
   { name: "Từ vựng đã lưu", category: "vocab", kind: "bookmarks_vocab", level: null },
   { name: "N5 Kanji", category: "kanji", kind: "jlpt_kanji", level: "N5" },
   { name: "N4 Kanji", category: "kanji", kind: "jlpt_kanji", level: "N4" },
   { name: "N3 Kanji", category: "kanji", kind: "jlpt_kanji", level: "N3" },
+  { name: "N2 Kanji", category: "kanji", kind: "jlpt_kanji", level: "N2" },
+  { name: "N1 Kanji", category: "kanji", kind: "jlpt_kanji", level: "N1" },
   { name: "Kanji đã lưu", category: "kanji", kind: "bookmarks_kanji", level: null },
 ];
 
@@ -32,7 +36,7 @@ export async function listDecks(
   category: DeckCategory,
 ): Promise<Deck[]> {
   return db.select<Deck>(
-    // N5 → N4 → N3 rồi deck đã lưu (level NULL); deck thêm sau vẫn đứng đúng chỗ.
+    // N5 → N1 rồi deck đã lưu (level NULL); deck thêm sau vẫn đứng đúng chỗ.
     "SELECT id, name, category, kind, level FROM decks WHERE category = ? ORDER BY level IS NULL, level DESC, id",
     [category],
   );
