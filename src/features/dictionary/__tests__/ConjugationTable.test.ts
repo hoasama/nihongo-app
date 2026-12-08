@@ -2,6 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "@vue/test-utils";
 import ConjugationTable from "../ConjugationTable.vue";
+import { VERB_FORMS } from "../conjugate";
 
 const SpeakButton = { props: ["text"], template: "<button />" };
 const mountWith = (headword: string, reading_kana: string, pos: string) =>
@@ -16,7 +17,7 @@ describe("ConjugationTable", () => {
     expect(w.text()).toContain("Chia động từ");
     expect(w.text()).toContain("Nhóm II");
     expect(w.text()).toContain("食べて");
-    expect(w.findAll("tr")).toHaveLength(18);
+    expect(w.findAll("tr")).toHaveLength(VERB_FORMS.length);
   });
 
   it("không render gì với danh từ", () => {

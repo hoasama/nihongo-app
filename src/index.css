@@ -89,12 +89,14 @@ body {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  flex: none;
   width: 24px;
   height: 24px;
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.1);
-  font-size: 14px;
-  line-height: 1;
+  /* !important: khi sidebar thu gọn antd đổi font-size/line-height của icon */
+  font-size: 14px !important;
+  line-height: 1 !important;
 }
 /* Mục menu đang chọn: ô icon kanji đổi sang nền accent + chữ tối (như mockup) */
 .ant-menu-item-selected .nav-ico {

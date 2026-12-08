@@ -43,37 +43,54 @@ export const VERB_FORMS: [string, string, ConjLevel, [Row, string], string, stri
   ["masu", "Lịch sự (ます形)", "N5", [I, "ます"], "ます", "します", ["き", "ます"]],
   ["masen", "Phủ định lịch sự", "N5", [I, "ません"], "ません", "しません", ["き", "ません"]],
   ["mashita", "Quá khứ lịch sự", "N5", [I, "ました"], "ました", "しました", ["き", "ました"]],
+  ["masendeshita", "Phủ định quá khứ lịch sự", "N5", [I, "ませんでした"], "ませんでした", "しませんでした", ["き", "ませんでした"]],
+  ["mashou", "Rủ rê (ましょう)", "N5", [I, "ましょう"], "ましょう", "しましょう", ["き", "ましょう"]],
+  ["tai", "Muốn (たい)", "N5", [I, "たい"], "たい", "したい", ["き", "たい"]],
   ["te", "Thể て", "N5", [TE, ""], "て", "して", ["き", "て"]],
   ["ta", "Thể た (quá khứ)", "N5", [TA, ""], "た", "した", ["き", "た"]],
+  ["tari", "Liệt kê (たり)", "N5", [TA, "り"], "たり", "したり", ["き", "たり"]],
+  ["nagara", "Vừa … vừa (ながら)", "N5", [I, "ながら"], "ながら", "しながら", ["き", "ながら"]],
   ["nai", "Thể ない (phủ định)", "N5", [A, "ない"], "ない", "しない", ["こ", "ない"]],
   ["nakatta", "Phủ định quá khứ", "N5", [A, "なかった"], "なかった", "しなかった", ["こ", "なかった"]],
+  ["nakute", "Phủ định nối câu (なくて)", "N5", [A, "なくて"], "なくて", "しなくて", ["こ", "なくて"]],
+  ["nakereba", "Phủ định điều kiện (なければ)", "N5", [A, "なければ"], "なければ", "しなければ", ["こ", "なければ"]],
   ["pot", "Khả năng (可能形)", "N4", [E, "る"], "られる", "できる", ["こ", "られる"]],
   ["vol", "Ý chí (意向形)", "N4", [O, "う"], "よう", "しよう", ["こ", "よう"]],
   ["ba", "Điều kiện ば", "N4", [E, "ば"], "れば", "すれば", ["く", "れば"]],
   ["tara", "Điều kiện たら", "N4", [TA, "ら"], "たら", "したら", ["き", "たら"]],
+  ["naide", "Không làm mà … (ないで)", "N4", [A, "ないで"], "ないで", "しないで", ["こ", "ないで"]],
+  ["nasai", "Mệnh lệnh nhẹ (なさい)", "N4", [I, "なさい"], "なさい", "しなさい", ["き", "なさい"]],
   ["pass", "Bị động (受身形)", "N4", [A, "れる"], "られる", "される", ["こ", "られる"]],
   ["caus", "Sai khiến (使役形)", "N4", [A, "せる"], "させる", "させる", ["こ", "させる"]],
   ["causpass", "Sai khiến bị động", "N4", [A, "される"], "させられる", "させられる", ["こ", "させられる"]],
   ["imp", "Mệnh lệnh (命令形)", "N4", [E, ""], "ろ", "しろ", ["こ", "い"]],
   ["proh", "Cấm chỉ (禁止形)", "N4", [U, "な"], "るな", "するな", ["く", "るな"]],
   ["zu", "Phủ định văn viết (〜ず)", "N3", [A, "ず"], "ず", "せず", ["こ", "ず"]],
+  ["zuni", "Không làm mà … (〜ずに)", "N3", [A, "ずに"], "ずに", "せずに", ["こ", "ずに"]],
 ];
 // ある không dùng các dạng này
-const ARU_SKIP = new Set(["pot", "vol", "pass", "caus", "causpass", "imp", "proh"]);
+const ARU_SKIP = new Set(["pot", "vol", "pass", "caus", "causpass", "imp", "proh", "mashou", "tai", "nasai", "zuni"]);
 
 export const ADJ_FORMS: [string, string, ConjLevel][] = [
   ["plain", "Thể thường", "N5"],
   ["polite", "Lịch sự", "N5"],
   ["neg", "Phủ định", "N5"],
+  ["politeneg", "Phủ định lịch sự", "N5"],
   ["past", "Quá khứ", "N5"],
+  ["politepast", "Quá khứ lịch sự", "N5"],
   ["pastneg", "Phủ định quá khứ", "N5"],
+  ["politepastneg", "Phủ định quá khứ lịch sự", "N5"],
   ["attr", "Bổ nghĩa danh từ", "N5"],
   ["te", "Nối câu (て / で)", "N5"],
   ["adv", "Phó từ (く / に)", "N5"],
+  ["naru", "Trở nên (なる)", "N5"],
+  ["nakute", "Phủ định nối câu (なくて)", "N4"],
   ["ba", "Điều kiện ば / なら", "N4"],
+  ["nakereba", "Phủ định điều kiện (なければ)", "N4"],
   ["tara", "Điều kiện たら", "N4"],
   ["sou", "Trông có vẻ (そう)", "N4"],
   ["sugi", "Quá … (すぎる)", "N4"],
+  ["sa", "Danh từ hoá (〜さ)", "N4"],
 ];
 
 type Kind = "godan" | "ichidan" | "suru" | "kuru";
@@ -89,7 +106,8 @@ function godan(s: string, row: Row, suffix: string, f: Flags): string {
   if (row === U) return s + suffix;
   let part = GODAN[s.slice(-1)]?.[row];
   if (part === undefined) return s + suffix;
-  if (f.honor && (row === I || (row === E && suffix === ""))) part = "い";
+  // くださる…: chỉ trước ます/ません/ました… mới là い (くださいます), còn lại vẫn り (くださりたい)
+  if (f.honor && ((row === I && suffix.startsWith("ま")) || (row === E && suffix === ""))) part = "い";
   if (f.iku && (row === TE || row === TA)) part = row === TE ? "って" : "った";
   if (f.uS && (row === TE || row === TA)) part = row === TE ? "うて" : "うた";
   return s.slice(0, -1) + part + suffix;
@@ -99,7 +117,8 @@ function verbForms(w: string, k: string, kind: Kind, f: Flags): ConjForm[] {
   return VERB_FORMS.filter(([id]) => !(f.aru && ARU_SKIP.has(id))).map(
     ([id, name, level, g1, g2, suru, ku]) => {
       let fw: string, fk: string;
-      if (f.aru && (id === "nai" || id === "nakatta")) fw = fk = id === "nai" ? "ない" : "なかった";
+      // ある: phủ định là ない (không phải あらない) → ない, なかった, なくて, なければ, ないで
+      if (f.aru && g1[0] === A && g1[1].startsWith("な")) fw = fk = g1[1];
       else if (kind === "godan") {
         // sai khiến bị động: dạng ngắn 〜される, riêng đuôi す dùng 〜させられる (話させられる)
         const suf = id === "causpass" && k.endsWith("す") ? "せられる" : g1[1];
@@ -124,7 +143,9 @@ function verbForms(w: string, k: string, kind: Kind, f: Flags): ConjForm[] {
 function adjForms(w: string, k: string, na: boolean): ConjForm[] {
   const NA: Record<string, string> = {
     plain: "だ", polite: "です", neg: "じゃない", past: "だった", pastneg: "じゃなかった",
-    attr: "な", te: "で", adv: "に", ba: "なら", tara: "だったら", sou: "そう", sugi: "すぎる",
+    politeneg: "じゃありません", politepast: "でした", politepastneg: "じゃありませんでした",
+    attr: "な", te: "で", adv: "に", naru: "になる", nakute: "じゃなくて", ba: "なら",
+    nakereba: "じゃなければ", tara: "だったら", sou: "そう", sugi: "すぎる", sa: "さ",
   };
   // いい/良い chia theo よい
   const ii = k === "いい" || k === "よい";
@@ -132,7 +153,9 @@ function adjForms(w: string, k: string, na: boolean): ConjForm[] {
   const bk = ii ? "よ" : k.slice(0, -1);
   const I_SUF: Record<string, string> = {
     neg: "くない", past: "かった", pastneg: "くなかった", te: "くて", adv: "く",
-    ba: "ければ", tara: "かったら", sou: ii ? "さそう" : "そう", sugi: "すぎる",
+    politeneg: "くないです", politepast: "かったです", politepastneg: "くなかったです",
+    naru: "くなる", nakute: "くなくて", nakereba: "くなければ",
+    ba: "ければ", tara: "かったら", sou: ii ? "さそう" : "そう", sugi: "すぎる", sa: "さ",
   };
   return ADJ_FORMS.map(([id, name, level]) => {
     if (na) return { id, name, level, w: w + NA[id], k: k + NA[id] };

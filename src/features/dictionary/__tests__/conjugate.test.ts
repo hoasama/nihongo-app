@@ -44,6 +44,33 @@ describe("conjugate", () => {
     expect(f("来る", "くる", "&vk;", "zu")?.k).toBe("こず");
   });
 
+  it("thể bổ sung của động từ, kể cả ngoại lệ ある / くださる / する / 来る", () => {
+    expect(f("書く", "かく", "&v5k;", "masendeshita")?.w).toBe("書きませんでした");
+    expect(f("飲む", "のむ", "&v5m;", "mashou")?.w).toBe("飲みましょう");
+    expect(f("食べる", "たべる", "&v1;", "tai")?.w).toBe("食べたい");
+    expect(f("行く", "いく", "&v5k-s;", "tari")?.w).toBe("行ったり");
+    expect(f("聞く", "きく", "&v5k;", "nagara")?.w).toBe("聞きながら");
+    expect(f("買う", "かう", "&v5u;", "nakereba")?.w).toBe("買わなければ");
+    expect(f("来る", "くる", "&vk;", "naide")?.k).toBe("こないで");
+    expect(f("来る", "くる", "&vk;", "nasai")?.k).toBe("きなさい");
+    expect(f("為る", "する", "&vs-i;", "zuni")?.k).toBe("せずに");
+    expect(f("有る", "ある", "&v5r-i;", "nakute")?.k).toBe("なくて");
+    expect(f("有る", "ある", "&v5r-i;", "nakereba")?.k).toBe("なければ");
+    expect(f("有る", "ある", "&v5r-i;", "tai")).toBeUndefined();
+    expect(f("下さる", "くださる", "&v5aru;", "masendeshita")?.k).toBe("くださいませんでした");
+    expect(f("下さる", "くださる", "&v5aru;", "nagara")?.k).toBe("くださりながら");
+  });
+
+  it("thể bổ sung của tính từ い / な", () => {
+    expect(f("高い", "たかい", "&adj-i;", "politepast")?.w).toBe("高かったです");
+    expect(f("いい", "いい", "&adj-ix;", "politeneg")?.w).toBe("よくないです");
+    expect(f("いい", "いい", "&adj-ix;", "sa")?.w).toBe("よさ");
+    expect(f("寒い", "さむい", "&adj-i;", "naru")?.w).toBe("寒くなる");
+    expect(f("静か", "しずか", "&adj-na;", "politepastneg")?.w).toBe("静かじゃありませんでした");
+    expect(f("元気", "げんき", "&adj-na;", "naru")?.w).toBe("元気になる");
+    expect(f("静か", "しずか", "&adj-na;", "nakereba")?.w).toBe("静かじゃなければ");
+  });
+
   it("tính từ い (kể cả いい → よ) và な", () => {
     expect(f("高い", "たかい", "&adj-i;", "pastneg")?.w).toBe("高くなかった");
     expect(f("いい", "いい", "&adj-ix;", "neg")?.w).toBe("よくない");

@@ -73,6 +73,10 @@ export function antdThemeConfig(mode: Theme) {
         primaryColor: pastel.text,
         primaryShadow: "none",
       },
+      // Tooltip nền tối: trả chữ về trắng (colorTextLightSolid toàn cục là màu chữ tối cho nền Tiffany)
+      Tooltip: {
+        colorTextLightSolid: "#ffffff",
+      },
       Card: {
         borderRadiusLG: 16,
       },
