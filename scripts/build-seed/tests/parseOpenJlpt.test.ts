@@ -40,14 +40,14 @@ describe("parseOpenJlpt", () => {
     expect(parseOpenJlpt(json)).toHaveLength(0);
   });
 
-  it("chỉ giữ cấp N5/N4, bỏ cấp khác", () => {
+  it("giữ cấp N5–N1, bỏ cấp lạ", () => {
     const json = JSON.stringify([
       { word: "会う", reading: "あう", level: "N5", examples: [] },
       { word: "難解", reading: "なんかい", level: "N1", examples: [] },
+      { word: "謎", reading: "なぞ", level: "N0", examples: [] },
     ]);
     const recs = parseOpenJlpt(json);
-    expect(recs).toHaveLength(1);
-    expect(recs[0].level).toBe("N5");
+    expect(recs.map((r) => r.level)).toEqual(["N5", "N1"]);
   });
 
   it("chuẩn hoá example thiếu field (en/furigana/tatoeba_id = null)", () => {
@@ -68,14 +68,16 @@ describe("parseOpenJlpt", () => {
 });
 
 describe("parseOpenJlptKanji", () => {
-  it("lấy character + level, chỉ giữ N5/N4", () => {
+  it("lấy character + level, giữ N5–N1, bỏ cấp lạ", () => {
     const json = JSON.stringify([
       { character: "日", level: "N5", strokes: 4 },
       { character: "持", level: "N4", strokes: 9 },
       { character: "鬱", level: "N1", strokes: 29 },
+      { character: "謎", level: "N0", strokes: 17 },
     ]);
     const recs = parseOpenJlptKanji(json);
-    expect(recs).toHaveLength(2);
+    expect(recs).toHaveLength(3);
+    expect(recs[2]).toEqual({ character: "鬱", level: "N1" });
     expect(recs[0]).toEqual({ character: "日", level: "N5" });
     expect(recs[1]).toEqual({ character: "持", level: "N4" });
   });

@@ -24,19 +24,19 @@ const paths = {
   schema: join(here, "schema.sql"),
   out: join(base, "seed.sqlite"),
   // Thứ tự nạp quyết định id ngữ pháp (bookmark, ghi chú lưu theo id): chỉ thêm file mới vào CUỐI.
-  grammar: ["n5", "n4", "n3", "n5-openjlpt"].map((l) => join(base, `content/grammar-${l}.json`)),
+  grammar: ["n5", "n4", "n3", "n5-openjlpt", "n2", "n1"].map((l) => join(base, `content/grammar-${l}.json`)),
   jmdict: SAMPLE ? fx("jmdict-sample.xml") : raw("JMdict_e.xml"),
   kanjidic: SAMPLE ? fx("kanjidic-sample.xml") : raw("kanjidic2.xml"),
-  // OpenJLPT: nguồn cấp JLPT + câu ví dụ cho từ vựng. Giữ thứ tự N5 → N3 (cấp thấp thắng khi trùng).
+  // OpenJLPT: nguồn cấp JLPT + câu ví dụ cho từ vựng. Giữ thứ tự N5 → N1 (cấp thấp thắng khi trùng).
   openjlpt: SAMPLE
     ? [fx("openjlpt-sample.json")]
-    : [raw("openjlpt-n5.json"), raw("openjlpt-n4.json"), raw("openjlpt-n3.json")],
+    : ["n5", "n4", "n3", "n2", "n1"].map((l) => raw(`openjlpt-${l}.json`)),
   // OpenJLPT kanji: nguồn cấp JLPT cho kanji (thay KANJIDIC2 old-jlpt).
   openjlptKanji: SAMPLE
     ? [fx("openjlpt-kanji-sample.json")]
-    : [raw("openjlpt-kanji-n5.json"), raw("openjlpt-kanji-n4.json"), raw("openjlpt-kanji-n3.json")],
+    : ["n5", "n4", "n3", "n2", "n1"].map((l) => raw(`openjlpt-kanji-${l}.json`)),
   // Nghĩa tiếng Việt (khớp theo kanji + kana). File đứng trước thắng khi trùng: viết tay > dịch tự động.
-  vi: ["vi-curated", "vi-auto", "vi-llm"].map((f) => join(base, `content/${f}.tsv`)),
+  vi: ["vi-curated", "vi-auto", "vi-llm", "vi-llm-n2n1"].map((f) => join(base, `content/${f}.tsv`)),
   // Nghĩa tiếng Việt cho kanji (+ âm Hán-Việt sửa tay khi KANJIDIC2 sai).
   kanjiVi: join(base, "content/kanji-vi.tsv"),
 };
@@ -82,7 +82,7 @@ function main() {
     if (!vocabLevel.has(e.word)) vocabLevel.set(e.word, e.level);
   }
 
-  // Cấp kanji: từ OpenJLPT kanji (thay KANJIDIC2 old-jlpt). File xếp N5 → N3, cấp thấp thắng khi trùng.
+  // Cấp kanji: từ OpenJLPT kanji (thay KANJIDIC2 old-jlpt). File xếp N5 → N1, cấp thấp thắng khi trùng.
   const kanjiLevel = new Map<string, JlptLevel>();
   for (const p of paths.openjlptKanji) {
     const txt = readIf(p);

@@ -10,7 +10,7 @@ import NoteEditor from "../../shared/NoteEditor.vue";
 import FuriganaText from "../../shared/FuriganaText.vue";
 import LevelTag from "../../shared/LevelTag.vue";
 
-const LEVELS = ["N5", "N4", "N3"].map((v) => ({ value: v, label: v }));
+const LEVELS = ["N5", "N4", "N3", "N2", "N1"].map((v) => ({ value: v, label: v }));
 const level = ref("N5");
 const query = ref("");
 const selectedId = ref<number | null>(null);

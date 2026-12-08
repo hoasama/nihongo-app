@@ -1,0 +1,2939 @@
+[
+  {
+    "title": "〜がてら",
+    "jlpt_level": "N1",
+    "structure": "V-ます (gốc) / N + がてら",
+    "meaning_vi": "nhân tiện; tiện thể",
+    "explanation_vi": "Một lần đi mà được hai việc; vế sau thường là động từ di chuyển (「行く」, 「寄る」, 「歩く」). So sánh 「〜かたがた」 (trang trọng, chào hỏi, thăm viếng) và 「〜かたわら」 (hai hoạt động lâu dài).",
+    "examples": [
+      {
+        "jp": "散歩がてら、駅前の本屋に寄って新刊をのぞいてきた。",
+        "furigana": "{散歩|さんぽ}がてら、{駅前|えきまえ}の{本屋|ほんや}に{寄|よ}って{新刊|しんかん}をのぞいてきた。",
+        "vi": "Nhân tiện đi dạo, tôi ghé hiệu sách trước ga xem sách mới."
+      },
+      {
+        "jp": "お客さんを駅まで送りがてら、郵便局で小包を出してきた。",
+        "furigana": "お{客|きゃく}さんを{駅|えき}まで{送|おく}りがてら、{郵便|ゆうびん}{局|きょく}で{小包|こづつみ}を{出|だ}してきた。",
+        "vi": "Tiện tiễn khách ra ga, tôi gửi luôn bưu kiện ở bưu điện."
+      }
+    ]
+  },
+  {
+    "title": "〜かたわら",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển / N + の + かたわら",
+    "meaning_vi": "bên cạnh (công việc chính) còn",
+    "explanation_vi": "Hai hoạt động song song trong thời gian dài (một công việc chính và một việc phụ), không phải hành động một lần. Khi là danh từ, 「かたわら」 còn nghĩa là 'bên cạnh'.",
+    "examples": [
+      {
+        "jp": "彼女は会社勤めのかたわら、週末は日本語教室でボランティアをしている。",
+        "furigana": "{彼女|かのじょ}は{会社|かいしゃ}{勤|づと}めのかたわら、{週末|しゅうまつ}は{日本語|にほんご}{教室|きょうしつ}でボランティアをしている。",
+        "vi": "Bên cạnh công việc văn phòng, cuối tuần cô ấy còn làm tình nguyện ở lớp tiếng Nhật."
+      },
+      {
+        "jp": "祖父は農業を営むかたわら、地元の歴史を研究して三冊の本にまとめた。",
+        "furigana": "{祖父|そふ}は{農業|のうぎょう}を{営|いとな}むかたわら、{地元|じもと}の{歴史|れきし}を{研究|けんきゅう}して{三|さん}{冊|さつ}の{本|ほん}にまとめた。",
+        "vi": "Ông tôi vừa làm nông vừa nghiên cứu lịch sử địa phương và viết thành ba cuốn sách."
+      }
+    ]
+  },
+  {
+    "title": "〜が早いか",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + が早いか",
+    "meaning_vi": "vừa mới ... thì lập tức",
+    "explanation_vi": "Hành động thứ hai theo sau gần như ngay tức thì; nêu sự việc quá khứ, không dùng cho yêu cầu hay ý định. Gần nghĩa: 「〜や否や」 (trang trọng nhất), 「〜なり」 (cùng chủ ngữ, thường bất ngờ), 「〜そばから」 (lặp đi lặp lại).",
+    "examples": [
+      {
+        "jp": "子どもたちは玄関を開けるが早いか、ランドセルを放り出して遊びに行ってしまった。",
+        "furigana": "{子|こ}どもたちは{玄関|げんかん}を{開|あ}けるが{早|はや}いか、ランドセルを{放|ほう}り{出|だ}して{遊|あそ}びに{行|い}ってしまった。",
+        "vi": "Bọn trẻ vừa mở cửa đã quẳng cặp sách đi chơi mất."
+      },
+      {
+        "jp": "開店のベルが鳴るが早いか、客たちは目当ての売り場へ駆け出した。",
+        "furigana": "{開店|かいてん}のベルが{鳴|な}るが{早|はや}いか、{客|きゃく}たちは{目当|めあ}ての{売|う}り{場|ば}へ{駆|か}け{出|だ}した。",
+        "vi": "Chuông mở cửa vừa reo, khách hàng đã lao đến quầy mình nhắm sẵn."
+      },
+      {
+        "jp": "彼は給料をもらうが早いか、全部競馬につぎ込んでしまった。",
+        "furigana": "{彼|かれ}は{給料|きゅうりょう}をもらうが{早|はや}いか、{全部|ぜんぶ}{競馬|けいば}につぎ{込|こ}んでしまった。",
+        "vi": "Anh ta vừa lĩnh lương đã đổ hết vào đua ngựa."
+      }
+    ]
+  },
+  {
+    "title": "〜すら",
+    "jlpt_level": "N1",
+    "structure": "N (+ trợ từ) + すら",
+    "meaning_vi": "ngay cả; thậm chí",
+    "explanation_vi": "Dạng văn vẻ hơn của 「〜さえ」. Khác 「さえ」, không dùng trong cấu trúc 「〜さえ〜ば」 ('chỉ cần').",
+    "examples": [
+      {
+        "jp": "高熱が三日も続き、水を飲むことすらつらかった。",
+        "furigana": "{高熱|こうねつ}が{三日|みっか}も{続|つづ}き、{水|みず}を{飲|の}むことすらつらかった。",
+        "vi": "Sốt cao kéo dài ba ngày, ngay cả uống nước cũng thấy khổ sở."
+      },
+      {
+        "jp": "この漢字は、専門家ですら読み間違えることがある。",
+        "furigana": "この{漢字|かんじ}は、{専門|せんもん}{家|か}ですら{読|よ}み{間違|まちが}えることがある。",
+        "vi": "Chữ kanji này ngay cả chuyên gia đôi khi cũng đọc sai."
+      },
+      {
+        "jp": "彼は長年連れ添った妻にすら、病気のことを打ち明けなかった。",
+        "furigana": "{彼|かれ}は{長年|ながねん}{連|つ}れ{添|そ}った{妻|つま}にすら、{病気|びょうき}のことを{打|う}ち{明|あ}けなかった。",
+        "vi": "Anh ấy không thổ lộ chuyện bệnh tật ngay cả với người vợ đã gắn bó bao năm."
+      }
+    ]
+  },
+  {
+    "title": "〜ずくめ",
+    "jlpt_level": "N1",
+    "structure": "N + ずくめ",
+    "meaning_vi": "toàn là; toàn bộ",
+    "explanation_vi": "Chỉ đi với một số danh từ nhất định (「黒」, 「いいこと」, 「規則」, 「ごちそう」, 「結構」). Khác 「だらけ」 hay 「まみれ」, có thể mang nghĩa tích cực và không có nghĩa phủ đầy về vật lý.",
+    "examples": [
+      {
+        "jp": "昇進に結婚、新居の購入と、今年はいいことずくめの一年だった。",
+        "furigana": "{昇進|しょうしん}に{結婚|けっこん}、{新居|しんきょ}の{購入|こうにゅう}と、{今年|ことし}はいいことずくめの{一|いち}{年|ねん}だった。",
+        "vi": "Thăng chức, kết hôn, mua nhà mới — năm nay toàn là chuyện tốt."
+      },
+      {
+        "jp": "黒ずくめの服を着た男が、店の前をうろうろしている。",
+        "furigana": "{黒|くろ}ずくめの{服|ふく}を{着|き}た{男|おとこ}が、{店|みせ}の{前|まえ}をうろうろしている。",
+        "vi": "Một người đàn ông mặc toàn đồ đen đang lảng vảng trước cửa hàng."
+      },
+      {
+        "jp": "規則ずくめの寮生活に、入学早々うんざりしてしまった。",
+        "furigana": "{規則|きそく}ずくめの{寮|りょう}{生活|せいかつ}に、{入学|にゅうがく}{早々|そうそう}うんざりしてしまった。",
+        "vi": "Vừa nhập học tôi đã ngán cuộc sống ký túc xá toàn quy tắc."
+      }
+    ]
+  },
+  {
+    "title": "〜たら最後 / 〜が最後",
+    "jlpt_level": "N1",
+    "structure": "V-た + ら最後 / V-た + が最後",
+    "meaning_vi": "một khi đã ... thì (hết đường lui)",
+    "explanation_vi": "Kết quả xấu hoặc không thể đảo ngược, được nói với sự chắc chắn. 「〜が最後」 văn vẻ hơn chút.",
+    "examples": [
+      {
+        "jp": "この子は一度泣き出したら最後、何をしても一時間は泣きやまない。",
+        "furigana": "この{子|こ}は{一度|いちど}{泣|な}き{出|だ}したら{最後|さいご}、{何|なに}をしても{一|いち}{時間|じかん}は{泣|な}きやまない。",
+        "vi": "Đứa bé này một khi đã khóc thì làm gì cũng phải một tiếng mới nín."
+      },
+      {
+        "jp": "あの人に秘密を話したが最後、翌日には社内中に知れ渡っているだろう。",
+        "furigana": "あの{人|ひと}に{秘密|ひみつ}を{話|はな}したが{最後|さいご}、{翌日|よくじつ}には{社内|しゃない}{中|じゅう}に{知|し}れ{渡|わた}っているだろう。",
+        "vi": "Đã kể bí mật cho người đó thì hôm sau cả công ty sẽ biết."
+      },
+      {
+        "jp": "この契約書に一度判を押したら最後、後から取り消すことはできない。",
+        "furigana": "この{契約|けいやく}{書|しょ}に{一|いち}{度|ど}{判|はん}を{押|お}したら{最後|さいご}、{後|あと}から{取|と}り{消|け}すことはできない。",
+        "vi": "Một khi đã đóng dấu vào hợp đồng này thì sau đó không thể huỷ."
+      }
+    ]
+  },
+  {
+    "title": "〜てからというもの",
+    "jlpt_level": "N1",
+    "structure": "V-て + からというもの",
+    "meaning_vi": "kể từ khi (thì hẳn thay đổi)",
+    "explanation_vi": "Nhấn mạnh sự thay đổi rõ rệt, lâu dài bắt đầu từ sự kiện đó; nhiều cảm xúc hơn 「〜て以来」 trung tính.",
+    "examples": [
+      {
+        "jp": "犬を飼い始めてからというもの、父は毎朝六時に起きるようになった。",
+        "furigana": "{犬|いぬ}を{飼|か}い{始|はじ}めてからというもの、{父|ちち}は{毎朝|まいあさ}{六|ろく}{時|じ}に{起|お}きるようになった。",
+        "vi": "Kể từ khi nuôi chó, bố tôi sáng nào cũng dậy lúc sáu giờ."
+      },
+      {
+        "jp": "彼女は留学から戻ってからというもの、見違えるほど積極的になった。",
+        "furigana": "{彼女|かのじょ}は{留学|りゅうがく}から{戻|もど}ってからというもの、{見違|みちが}えるほど{積極|せっきょく}{的|てき}になった。",
+        "vi": "Kể từ khi du học về, cô ấy trở nên năng nổ khác hẳn."
+      },
+      {
+        "jp": "スマートフォンを手にしてからというもの、紙の本をほとんど読まなくなった。",
+        "furigana": "スマートフォンを{手|て}にしてからというもの、{紙|かみ}の{本|ほん}をほとんど{読|よ}まなくなった。",
+        "vi": "Kể từ khi có điện thoại thông minh, tôi hầu như không đọc sách giấy nữa."
+      }
+    ]
+  },
+  {
+    "title": "〜てやまない",
+    "jlpt_level": "N1",
+    "structure": "V-て + やまない",
+    "meaning_vi": "luôn luôn; vô cùng (mong, kính trọng, yêu)",
+    "explanation_vi": "Dùng với động từ cảm xúc như 「願う」, 「祈る」, 「愛する」, 「尊敬する」, 「期待する」. Điển hình trong diễn văn, thư từ và văn viết trang trọng.",
+    "examples": [
+      {
+        "jp": "皆様のご健康とご多幸を心より願ってやみません。",
+        "furigana": "{皆様|みなさま}のご{健康|けんこう}とご{多幸|たこう}を{心|こころ}より{願|ねが}ってやみません。",
+        "vi": "Tôi thành tâm cầu chúc quý vị luôn mạnh khoẻ và hạnh phúc."
+      },
+      {
+        "jp": "恩師は、私が今も尊敬してやまない人物だ。",
+        "furigana": "{恩師|おんし}は、{私|わたし}が{今|いま}も{尊敬|そんけい}してやまない{人物|じんぶつ}だ。",
+        "vi": "Thầy cũ là người mà tôi đến giờ vẫn vô cùng kính trọng."
+      },
+      {
+        "jp": "この作家は、生涯故郷の海を愛してやまなかったという。",
+        "furigana": "この{作家|さっか}は、{生涯|しょうがい}{故郷|こきょう}の{海|うみ}を{愛|あい}してやまなかったという。",
+        "vi": "Nghe nói nhà văn này suốt đời luôn yêu biển quê hương."
+      }
+    ]
+  },
+  {
+    "title": "〜と相まって",
+    "jlpt_level": "N1",
+    "structure": "N + と相まって / N + も相まって",
+    "meaning_vi": "kết hợp với; cộng thêm",
+    "explanation_vi": "Hai yếu tố cộng hưởng với nhau tạo hiệu quả mạnh hơn. Còn có 「AとBが相まって」 và 「〜も相まって」.",
+    "examples": [
+      {
+        "jp": "色づいた紅葉が澄んだ秋空と相まって、息をのむような景色をつくり出していた。",
+        "furigana": "{色|いろ}づいた{紅葉|こうよう}が{澄|す}んだ{秋空|あきぞら}と{相|あい}まって、{息|いき}をのむような{景色|けしき}をつくり{出|だ}していた。",
+        "vi": "Lá đỏ cùng bầu trời thu trong vắt tạo nên khung cảnh đẹp đến nghẹt thở."
+      },
+      {
+        "jp": "円安に規制緩和も相まって、訪日客の数は過去最高を記録した。",
+        "furigana": "{円安|えんやす}に{規制|きせい}{緩和|かんわ}も{相|あい}まって、{訪日|ほうにち}{客|きゃく}の{数|かず}は{過去|かこ}{最高|さいこう}を{記録|きろく}した。",
+        "vi": "Đồng yên yếu cộng với nới lỏng quy định đã đẩy lượng khách đến Nhật lên mức kỷ lục."
+      },
+      {
+        "jp": "誠実な人柄と確かな技術が相まって、彼の店は地元で厚い信頼を得ている。",
+        "furigana": "{誠実|せいじつ}な{人柄|ひとがら}と{確|たし}かな{技術|ぎじゅつ}が{相|あい}まって、{彼|かれ}の{店|みせ}は{地元|じもと}で{厚|あつ}い{信頼|しんらい}を{得|え}ている。",
+        "vi": "Tính cách chân thành cùng tay nghề vững vàng giúp cửa hàng của anh được người địa phương tin tưởng."
+      }
+    ]
+  },
+  {
+    "title": "〜ともなると / 〜ともなれば",
+    "jlpt_level": "N1",
+    "structure": "N / V-từ điển + ともなると / N / V-từ điển + ともなれば",
+    "meaning_vi": "khi đã đến mức; một khi trở thành",
+    "explanation_vi": "Danh từ chỉ địa vị, thời điểm hay số lượng đáng kể; phần sau nêu điều đương nhiên đi kèm.",
+    "examples": [
+      {
+        "jp": "大企業の社長ともなると、分刻みのスケジュールで動かなければならない。",
+        "furigana": "{大|だい}{企業|きぎょう}の{社長|しゃちょう}ともなると、{分|ふん}{刻|きざ}みのスケジュールで{動|うご}かなければならない。",
+        "vi": "Đã là giám đốc công ty lớn thì phải làm việc theo lịch tính từng phút."
+      },
+      {
+        "jp": "十二月ともなれば、この辺りの山はすっかり雪に覆われる。",
+        "furigana": "{十二月|じゅうにがつ}ともなれば、この{辺|あた}りの{山|やま}はすっかり{雪|ゆき}に{覆|おお}われる。",
+        "vi": "Đến tháng Mười hai thì núi quanh đây phủ kín tuyết."
+      },
+      {
+        "jp": "子どもが三人ともなると、毎月の食費だけでも相当な額になる。",
+        "furigana": "{子|こ}どもが{三|さん}{人|にん}ともなると、{毎月|まいつき}の{食費|しょくひ}だけでも{相当|そうとう}な{額|がく}になる。",
+        "vi": "Đã có ba con thì riêng tiền ăn mỗi tháng cũng là khoản đáng kể."
+      }
+    ]
+  },
+  {
+    "title": "〜ならでは",
+    "jlpt_level": "N1",
+    "structure": "N + ならではの + N / N + ならではだ",
+    "meaning_vi": "chỉ có ở; đặc trưng riêng của",
+    "explanation_vi": "Hầu như luôn là lời khen. Dạng văn vẻ 「AならではBない」 nghĩa là 'chỉ A mới B'.",
+    "examples": [
+      {
+        "jp": "港町ならではの新鮮な魚介料理を、心ゆくまで味わった。",
+        "furigana": "{港町|みなとまち}ならではの{新鮮|しんせん}な{魚介|ぎょかい}{料理|りょうり}を、{心|こころ}ゆくまで{味|あじ}わった。",
+        "vi": "Chúng tôi thưởng thức thoả thích hải sản tươi đặc trưng của thành phố cảng."
+      },
+      {
+        "jp": "細部まで行き届いたこの仕上がりは、熟練の職人ならではだ。",
+        "furigana": "{細部|さいぶ}まで{行|い}き{届|とど}いたこの{仕上|しあ}がりは、{熟練|じゅくれん}の{職人|しょくにん}ならではだ。",
+        "vi": "Độ hoàn thiện tỉ mỉ đến từng chi tiết này chỉ nghệ nhân lành nghề mới làm được."
+      },
+      {
+        "jp": "子どもならではの自由な発想に、大人たちは驚かされた。",
+        "furigana": "{子|こ}どもならではの{自由|じゆう}な{発想|はっそう}に、{大人|おとな}たちは{驚|おどろ}かされた。",
+        "vi": "Người lớn đã bất ngờ trước những ý tưởng tự do chỉ trẻ con mới có."
+      }
+    ]
+  },
+  {
+    "title": "〜べく",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + べく (する → すべく)",
+    "meaning_vi": "để; nhằm",
+    "explanation_vi": "Văn viết trang trọng; 「する」 thường thành 「すべく」. Vế sau không thể là yêu cầu hay mệnh lệnh.",
+    "examples": [
+      {
+        "jp": "同社は海外市場に進出すべく、現地に新たな拠点を設けた。",
+        "furigana": "{同社|どうしゃ}は{海外|かいがい}{市場|しじょう}に{進出|しんしゅつ}すべく、{現地|げんち}に{新|あら}たな{拠点|きょてん}を{設|もう}けた。",
+        "vi": "Công ty đó đã lập cơ sở mới tại địa phương nhằm thâm nhập thị trường nước ngoài."
+      },
+      {
+        "jp": "彼は医師になるべく、働きながら夜間の予備校に通っている。",
+        "furigana": "{彼|かれ}は{医師|いし}になるべく、{働|はたら}きながら{夜間|やかん}の{予備校|よびこう}に{通|かよ}っている。",
+        "vi": "Để trở thành bác sĩ, anh ấy vừa làm vừa học lớp luyện thi buổi tối."
+      },
+      {
+        "jp": "被災地の復興を支援すべく、全国から多くのボランティアが集まった。",
+        "furigana": "{被災|ひさい}{地|ち}の{復興|ふっこう}を{支援|しえん}すべく、{全国|ぜんこく}から{多|おお}くのボランティアが{集|あつ}まった。",
+        "vi": "Nhiều tình nguyện viên từ khắp nơi đã tập trung để hỗ trợ tái thiết vùng thiên tai."
+      }
+    ]
+  },
+  {
+    "title": "〜(よ)うものなら",
+    "jlpt_level": "N1",
+    "structure": "V-ý chí + ものなら",
+    "meaning_vi": "nếu lỡ mà ... thì (sẽ khủng khiếp)",
+    "explanation_vi": "Phóng đại sự nguy hiểm của một hành động. Đừng nhầm với 「〜ものなら」 (N2), đi với thể khả năng cho mong ước khó thành: 「行けるものなら行きたい」.",
+    "examples": [
+      {
+        "jp": "父の前で母の料理に文句でも言おうものなら、大変なことになる。",
+        "furigana": "{父|ちち}の{前|まえ}で{母|はは}の{料理|りょうり}に{文句|もんく}でも{言|い}おうものなら、{大変|たいへん}なことになる。",
+        "vi": "Nếu lỡ chê món mẹ nấu trước mặt bố thì sẽ to chuyện."
+      },
+      {
+        "jp": "この辺りは、少しでも雨が降ろうものなら、すぐに道路が冠水してしまう。",
+        "furigana": "この{辺|あた}りは、{少|すこ}しでも{雨|あめ}が{降|ふ}ろうものなら、すぐに{道路|どうろ}が{冠水|かんすい}してしまう。",
+        "vi": "Vùng này hễ mưa một chút là đường ngập ngay."
+      },
+      {
+        "jp": "締め切りに一日でも遅れようものなら、二度と仕事をもらえなくなるだろう。",
+        "furigana": "{締|し}め{切|き}りに{一|いち}{日|にち}でも{遅|おく}れようものなら、{二度|にど}と{仕事|しごと}をもらえなくなるだろう。",
+        "vi": "Nếu trễ hạn dù chỉ một ngày thì có lẽ sẽ không bao giờ được giao việc nữa."
+      }
+    ]
+  },
+  {
+    "title": "〜に至る / 〜に至って / 〜に至っては",
+    "jlpt_level": "N1",
+    "structure": "N / V-từ điển + に至る / N / V-từ điển + に至って / N + に至っては",
+    "meaning_vi": "đi đến; đến mức ... mới; riêng (trường hợp cực đoan) thì",
+    "explanation_vi": "「に至る」: đạt đến một mức (nghiêm trọng). 「に至って」: phải đến mức đó mới. 「に至っては」: dẫn ra ví dụ cực đoan nhất, thường tiêu cực. Liên quan: 「〜に至るまで」 'cho đến cả'.",
+    "examples": [
+      {
+        "jp": "小さな行き違いが、ついには両社の提携解消にまで至った。",
+        "furigana": "{小|ちい}さな{行|い}き{違|ちが}いが、ついには{両社|りょうしゃ}の{提携|ていけい}{解消|かいしょう}にまで{至|いた}った。",
+        "vi": "Một hiểu lầm nhỏ cuối cùng đã dẫn đến việc hai công ty chấm dứt hợp tác."
+      },
+      {
+        "jp": "死者が出るに至って、市はようやく危険な交差点の改良に乗り出した。",
+        "furigana": "{死者|ししゃ}が{出|で}るに{至|いた}って、{市|し}はようやく{危険|きけん}な{交差点|こうさてん}の{改良|かいりょう}に{乗|の}り{出|だ}した。",
+        "vi": "Phải đến khi có người chết, thành phố mới bắt tay cải tạo giao lộ nguy hiểm."
+      },
+      {
+        "jp": "最近の若者は新聞を読まないと言われるが、弟に至ってはテレビのニュースさえ見ない。",
+        "furigana": "{最近|さいきん}の{若者|わかもの}は{新聞|しんぶん}を{読|よ}まないと{言|い}われるが、{弟|おとうと}に{至|いた}ってはテレビのニュースさえ{見|み}ない。",
+        "vi": "Người ta nói giới trẻ bây giờ không đọc báo, còn em trai tôi thì đến tin tức trên TV cũng không xem."
+      }
+    ]
+  },
+  {
+    "title": "〜を禁じ得ない",
+    "jlpt_level": "N1",
+    "structure": "N + を禁じ得ない",
+    "meaning_vi": "không kìm được (cảm xúc)",
+    "explanation_vi": "Dùng với danh từ cảm xúc như 「怒り」, 「憤り」, 「同情」, 「驚き」, 「涙」, 「疑問」. Trang trọng; không hợp với cảm xúc vụn vặt thường ngày.",
+    "examples": [
+      {
+        "jp": "罪のない子どもたちが犠牲になったことに、深い憤りを禁じ得ない。",
+        "furigana": "{罪|つみ}のない{子|こ}どもたちが{犠牲|ぎせい}になったことに、{深|ふか}い{憤|いきどお}りを{禁|きん}じ{得|え}ない。",
+        "vi": "Tôi không kìm được sự phẫn nộ sâu sắc khi những đứa trẻ vô tội trở thành nạn nhân."
+      },
+      {
+        "jp": "長年の苦労の末に夢をかなえた彼の姿に、涙を禁じ得なかった。",
+        "furigana": "{長年|ながねん}の{苦労|くろう}の{末|すえ}に{夢|ゆめ}をかなえた{彼|かれ}の{姿|すがた}に、{涙|なみだ}を{禁|きん}じ{得|え}なかった。",
+        "vi": "Nhìn anh ấy thực hiện được ước mơ sau bao năm vất vả, tôi không cầm được nước mắt."
+      },
+      {
+        "jp": "当局の対応の遅さには、疑問を禁じ得ない。",
+        "furigana": "{当局|とうきょく}の{対応|たいおう}の{遅|おそ}さには、{疑問|ぎもん}を{禁|きん}じ{得|え}ない。",
+        "vi": "Tôi không khỏi nghi ngờ về sự chậm trễ trong cách xử lý của chính quyền."
+      }
+    ]
+  },
+  {
+    "title": "〜を余儀なくされる",
+    "jlpt_level": "N1",
+    "structure": "N + を余儀なくされる",
+    "meaning_vi": "buộc phải; đành phải",
+    "explanation_vi": "Danh từ thường là danh từ する chỉ hành động không mong muốn (「中止」, 「撤退」, 「変更」, 「入院」). Dạng chủ động 「〜を余儀なくさせる」 nghĩa là 'buộc (ai đó) phải'.",
+    "examples": [
+      {
+        "jp": "大型台風の接近により、多くの便が欠航を余儀なくされた。",
+        "furigana": "{大型|おおがた}{台風|たいふう}の{接近|せっきん}により、{多|おお}くの{便|びん}が{欠航|けっこう}を{余儀|よぎ}なくされた。",
+        "vi": "Do bão lớn đến gần, nhiều chuyến bay buộc phải huỷ."
+      },
+      {
+        "jp": "主力選手の相次ぐ負傷で、チームは戦術の大幅な変更を余儀なくされた。",
+        "furigana": "{主力|しゅりょく}{選手|せんしゅ}の{相次|あいつ}ぐ{負傷|ふしょう}で、チームは{戦術|せんじゅつ}の{大幅|おおはば}な{変更|へんこう}を{余儀|よぎ}なくされた。",
+        "vi": "Do các cầu thủ chủ lực liên tiếp chấn thương, đội buộc phải thay đổi chiến thuật lớn."
+      },
+      {
+        "jp": "住民たちは避難生活を余儀なくされ、今も仮設住宅で暮らしている。",
+        "furigana": "{住民|じゅうみん}たちは{避難|ひなん}{生活|せいかつ}を{余儀|よぎ}なくされ、{今|いま}も{仮設|かせつ}{住宅|じゅうたく}で{暮|く}らしている。",
+        "vi": "Cư dân buộc phải sơ tán và đến nay vẫn sống trong nhà tạm."
+      }
+    ]
+  },
+  {
+    "title": "〜あっての",
+    "jlpt_level": "N1",
+    "structure": "N + あっての + N / N + あってのことだ",
+    "meaning_vi": "có ... mới có; nhờ có ... mới",
+    "explanation_vi": "「AあってのB」: B chỉ tồn tại nhờ A, nên A là không thể thiếu. Thường bày tỏ lòng biết ơn.",
+    "examples": [
+      {
+        "jp": "お客様あっての商売ですから、どんな小さな声にも耳を傾けなければならない。",
+        "furigana": "お{客様|きゃくさま}あっての{商売|しょうばい}ですから、どんな{小|ちい}さな{声|こえ}にも{耳|みみ}を{傾|かたむ}けなければならない。",
+        "vi": "Có khách hàng mới có việc kinh doanh, nên phải lắng nghe cả những ý kiến nhỏ nhất."
+      },
+      {
+        "jp": "今日の私があるのも、支えてくれた家族あってのことだ。",
+        "furigana": "{今日|こんにち}の{私|わたし}があるのも、{支|ささ}えてくれた{家族|かぞく}あってのことだ。",
+        "vi": "Tôi có được ngày hôm nay là nhờ gia đình đã luôn ủng hộ."
+      },
+      {
+        "jp": "健康あっての人生だ。体を壊すまで働いてはいけない。",
+        "furigana": "{健康|けんこう}あっての{人生|じんせい}だ。{体|からだ}を{壊|こわ}すまで{働|はたら}いてはいけない。",
+        "vi": "Có sức khoẻ mới có cuộc sống. Đừng làm việc đến mức hại thân."
+      }
+    ]
+  },
+  {
+    "title": "〜いかんで / 〜いかんによらず",
+    "jlpt_level": "N1",
+    "structure": "N (+ の) + いかんで / N (+ の) + いかんによらず",
+    "meaning_vi": "tuỳ thuộc vào; bất kể",
+    "explanation_vi": "Rất trang trọng (「いかん」 = 'thế nào'). Biến thể: 「〜いかんによって」 / 「いかんでは」 (tuỳ thuộc); 「〜いかんにかかわらず」 / 「いかんを問わず」 (bất kể).",
+    "examples": [
+      {
+        "jp": "来季の契約は、今シーズンの成績いかんで決まる。",
+        "furigana": "{来季|らいき}の{契約|けいやく}は、{今|こん}シーズンの{成績|せいせき}いかんで{決|き}まる。",
+        "vi": "Hợp đồng mùa tới sẽ được quyết định tuỳ vào thành tích mùa này."
+      },
+      {
+        "jp": "試験の結果いかんでは、留年もあり得る。",
+        "furigana": "{試験|しけん}の{結果|けっか}いかんでは、{留年|りゅうねん}もあり{得|え}る。",
+        "vi": "Tuỳ vào kết quả thi mà cũng có thể phải học lại."
+      },
+      {
+        "jp": "理由のいかんによらず、無断欠勤は認められない。",
+        "furigana": "{理由|りゆう}のいかんによらず、{無断|むだん}{欠勤|けっきん}は{認|みと}められない。",
+        "vi": "Bất kể lý do gì, nghỉ làm không báo trước đều không được chấp nhận."
+      }
+    ]
+  },
+  {
+    "title": "〜(よ)うが / 〜(よ)うと",
+    "jlpt_level": "N1",
+    "structure": "V-ý chí + が / V-ý chí + と / Adj-い (gốc) + かろうが / Adj-な + だろうが / N + だろうが",
+    "meaning_vi": "dù có ... đi nữa",
+    "explanation_vi": "Nhấn mạnh hơn 「〜ても」; hay đi với từ để hỏi (「何を」, 「どこへ」, 「いくら」) hoặc 「どんなに」. Vế sau cho thấy kết quả không bị ảnh hưởng.",
+    "examples": [
+      {
+        "jp": "周りに何と言われようが、自分で決めた道を進むつもりだ。",
+        "furigana": "{周|まわ}りに{何|なん}と{言|い}われようが、{自分|じぶん}で{決|き}めた{道|みち}を{進|すす}むつもりだ。",
+        "vi": "Dù người xung quanh nói gì, tôi vẫn định đi con đường mình đã chọn."
+      },
+      {
+        "jp": "どんなに忙しかろうと、彼は毎晩必ず子どもに絵本を読んでやる。",
+        "furigana": "どんなに{忙|いそが}しかろうと、{彼|かれ}は{毎晩|まいばん}{必|かなら}ず{子|こ}どもに{絵本|えほん}を{読|よ}んでやる。",
+        "vi": "Dù bận đến đâu, tối nào anh ấy cũng đọc truyện tranh cho con."
+      },
+      {
+        "jp": "相手が上司だろうが、間違っていることははっきり指摘すべきだ。",
+        "furigana": "{相手|あいて}が{上司|じょうし}だろうが、{間違|まちが}っていることははっきり{指摘|してき}すべきだ。",
+        "vi": "Dù đối phương là cấp trên thì cũng nên chỉ rõ điều sai."
+      }
+    ]
+  },
+  {
+    "title": "〜(よ)うが〜まいが / 〜(よ)うと〜まいと",
+    "jlpt_level": "N1",
+    "structure": "V-ý chí + が + V-từ điển + まいが / V-ý chí + と + V-từ điển + まいと",
+    "meaning_vi": "dù có ... hay không",
+    "explanation_vi": "Lặp lại cùng một động từ. Với động từ nhóm 2 và 「する」/「来る」, 「まい」 có thể gắn vào gốc ない: 「認めまい」, 「しまい」 (hoặc 「すまい」), 「こまい」.",
+    "examples": [
+      {
+        "jp": "君が賛成しようがしまいが、この計画はもう動き出している。",
+        "furigana": "{君|きみ}が{賛成|さんせい}しようがしまいが、この{計画|けいかく}はもう{動|うご}き{出|だ}している。",
+        "vi": "Dù cậu có tán thành hay không, kế hoạch này đã bắt đầu rồi."
+      },
+      {
+        "jp": "雨が降ろうと降るまいと、試合は予定どおり行われる。",
+        "furigana": "{雨|あめ}が{降|ふ}ろうと{降|ふ}るまいと、{試合|しあい}は{予定|よてい}どおり{行|おこな}われる。",
+        "vi": "Dù trời có mưa hay không, trận đấu vẫn diễn ra theo kế hoạch."
+      },
+      {
+        "jp": "本人が認めようが認めまいが、証拠は明らかだ。",
+        "furigana": "{本人|ほんにん}が{認|みと}めようが{認|みと}めまいが、{証拠|しょうこ}は{明|あき}らかだ。",
+        "vi": "Dù anh ta có thừa nhận hay không, bằng chứng đã rõ ràng."
+      }
+    ]
+  },
+  {
+    "title": "〜(よ)うにも〜ない",
+    "jlpt_level": "N1",
+    "structure": "V-ý chí + にも + V-ない (thể khả năng của cùng động từ)",
+    "meaning_vi": "muốn ... cũng không thể",
+    "explanation_vi": "Hoàn cảnh bên ngoài ngăn cản hành động định làm. Động từ thứ hai thường là thể khả năng phủ định của cùng động từ, hoặc 「〜ようがない」.",
+    "examples": [
+      {
+        "jp": "財布を家に忘れてきたので、昼ご飯を買おうにも買えなかった。",
+        "furigana": "{財布|さいふ}を{家|いえ}に{忘|わす}れてきたので、{昼|ひる}ご{飯|はん}を{買|か}おうにも{買|か}えなかった。",
+        "vi": "Để quên ví ở nhà nên muốn mua bữa trưa cũng không mua được."
+      },
+      {
+        "jp": "大雪で電車が止まってしまい、帰ろうにも帰れない。",
+        "furigana": "{大雪|おおゆき}で{電車|でんしゃ}が{止|と}まってしまい、{帰|かえ}ろうにも{帰|かえ}れない。",
+        "vi": "Tàu ngừng chạy vì tuyết lớn, muốn về cũng không về được."
+      },
+      {
+        "jp": "当時の記録がすべて失われており、確かめようにも確かめようがない。",
+        "furigana": "{当時|とうじ}の{記録|きろく}がすべて{失|うしな}われており、{確|たし}かめようにも{確|たし}かめようがない。",
+        "vi": "Toàn bộ tài liệu thời đó đã mất nên muốn xác minh cũng không có cách nào."
+      }
+    ]
+  },
+  {
+    "title": "〜かぎりだ",
+    "jlpt_level": "N1",
+    "structure": "Adj-い / Adj-な + な + かぎりだ",
+    "meaning_vi": "vô cùng; hết sức (cảm xúc)",
+    "explanation_vi": "Diễn tả cảm xúc mạnh của chính người nói với tính từ cảm xúc (「うれしい」, 「寂しい」, 「心細い」, 「うらやましい」, 「残念な」). Không dùng cho cảm xúc của người khác.",
+    "examples": [
+      {
+        "jp": "長年の夢だった自分の店をついに開くことができ、うれしいかぎりだ。",
+        "furigana": "{長年|ながねん}の{夢|ゆめ}だった{自分|じぶん}の{店|みせ}をついに{開|ひら}くことができ、うれしいかぎりだ。",
+        "vi": "Cuối cùng cũng mở được cửa hàng riêng — ước mơ bao năm — tôi vui vô cùng."
+      },
+      {
+        "jp": "頼りにしていた先輩が来月で退職されるとは、心細いかぎりです。",
+        "furigana": "{頼|たよ}りにしていた{先輩|せんぱい}が{来月|らいげつ}で{退職|たいしょく}されるとは、{心細|こころぼそ}いかぎりです。",
+        "vi": "Nghe tin đàn anh tôi vẫn dựa vào sẽ nghỉ hưu vào tháng sau, tôi thấy chơi vơi vô cùng."
+      },
+      {
+        "jp": "若いのに三か国語を自在に操るなんて、うらやましいかぎりだ。",
+        "furigana": "{若|わか}いのに{三|さん}か{国|こく}{語|ご}を{自在|じざい}に{操|あやつ}るなんて、うらやましいかぎりだ。",
+        "vi": "Còn trẻ mà đã thông thạo ba thứ tiếng, thật ghen tị hết sức."
+      }
+    ]
+  },
+  {
+    "title": "〜かたがた",
+    "jlpt_level": "N1",
+    "structure": "N + かたがた",
+    "meaning_vi": "nhân tiện; đồng thời để",
+    "explanation_vi": "Trang trọng; thường với 「お礼」, 「ご挨拶」, 「ご報告」, 「お見舞い」 cộng động từ thăm viếng (「伺う」, 「訪ねる」). So sánh 「〜がてら」 thân mật và 「〜かたわら」 (hoạt động song song lâu dài).",
+    "examples": [
+      {
+        "jp": "先日のお礼かたがた、ご挨拶に伺いたいと存じます。",
+        "furigana": "{先日|せんじつ}のお{礼|れい}かたがた、ご{挨拶|あいさつ}に{伺|うかが}いたいと{存|ぞん}じます。",
+        "vi": "Tôi muốn đến chào hỏi, đồng thời cảm ơn về hôm trước."
+      },
+      {
+        "jp": "退院のご報告かたがた、入院中のお見舞いのお礼を申し上げます。",
+        "furigana": "{退院|たいいん}のご{報告|ほうこく}かたがた、{入院|にゅういん}{中|ちゅう}のお{見舞|みま}いのお{礼|れい}を{申|もう}し{上|あ}げます。",
+        "vi": "Xin báo tin tôi đã xuất viện, đồng thời cảm ơn quý vị đã đến thăm khi tôi nằm viện."
+      },
+      {
+        "jp": "出張かたがた、久しぶりに恩師のお宅を訪ねた。",
+        "furigana": "{出張|しゅっちょう}かたがた、{久|ひさ}しぶりに{恩師|おんし}のお{宅|たく}を{訪|たず}ねた。",
+        "vi": "Nhân chuyến công tác, lâu lắm rồi tôi mới ghé thăm nhà thầy cũ."
+      }
+    ]
+  },
+  {
+    "title": "〜かと思いきや",
+    "jlpt_level": "N1",
+    "structure": "V-thể thường / Adj-い / Adj-な / N + かと思いきや",
+    "meaning_vi": "cứ tưởng là ... nhưng hoá ra",
+    "explanation_vi": "Kết quả trái với dự đoán. Còn có 「〜と思いきや」. Hay gặp trong văn viết sinh động, tuỳ bút hơn là văn nói.",
+    "examples": [
+      {
+        "jp": "今年の冬は暖かいかと思いきや、二月に入って記録的な大雪に見舞われた。",
+        "furigana": "{今年|ことし}の{冬|ふゆ}は{暖|あたた}かいかと{思|おも}いきや、{二月|にがつ}に{入|はい}って{記録|きろく}{的|てき}な{大雪|おおゆき}に{見舞|みま}われた。",
+        "vi": "Cứ tưởng mùa đông năm nay ấm, ai ngờ sang tháng Hai lại có tuyết lớn kỷ lục."
+      },
+      {
+        "jp": "予約が取れないことで有名な店なので断られるかと思いきや、あっさり席が取れた。",
+        "furigana": "{予約|よやく}が{取|と}れないことで{有名|ゆうめい}な{店|みせ}なので{断|ことわ}られるかと{思|おも}いきや、あっさり{席|せき}が{取|と}れた。",
+        "vi": "Quán nổi tiếng khó đặt chỗ nên tưởng sẽ bị từ chối, hoá ra lấy được bàn dễ dàng."
+      },
+      {
+        "jp": "息子は宿題をしているのかと思いきや、机の下でゲームに夢中になっていた。",
+        "furigana": "{息子|むすこ}は{宿題|しゅくだい}をしているのかと{思|おも}いきや、{机|つくえ}の{下|した}でゲームに{夢中|むちゅう}になっていた。",
+        "vi": "Cứ tưởng con trai đang làm bài tập, hoá ra nó đang mải chơi game dưới gầm bàn."
+      }
+    ]
+  },
+  {
+    "title": "〜きらいがある",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển / V-ない / N + の + きらいがある",
+    "meaning_vi": "có khuynh hướng (xấu)",
+    "explanation_vi": "Luôn mang ý phê phán; hay gặp khi bình luận thói quen của người hoặc tổ chức. So sánh 「〜がち」 (văn nói) và 「〜傾向がある」 (trung tính).",
+    "examples": [
+      {
+        "jp": "彼は何事も自分一人で抱え込むきらいがある。",
+        "furigana": "{彼|かれ}は{何事|なにごと}も{自分|じぶん}{一人|ひとり}で{抱|かか}え{込|こ}むきらいがある。",
+        "vi": "Anh ấy có tật việc gì cũng ôm hết một mình."
+      },
+      {
+        "jp": "最近の報道は、視聴者の不安をいたずらにあおるきらいがある。",
+        "furigana": "{最近|さいきん}の{報道|ほうどう}は、{視聴|しちょう}{者|しゃ}の{不安|ふあん}をいたずらにあおるきらいがある。",
+        "vi": "Báo chí gần đây có khuynh hướng khuấy động nỗi lo của người xem một cách vô ích."
+      },
+      {
+        "jp": "この教授の論文は、結論を急ぎすぎるきらいがある。",
+        "furigana": "この{教授|きょうじゅ}の{論文|ろんぶん}は、{結論|けつろん}を{急|いそ}ぎすぎるきらいがある。",
+        "vi": "Các bài báo của giáo sư này có khuynh hướng vội đưa ra kết luận."
+      }
+    ]
+  },
+  {
+    "title": "〜極まる / 〜極まりない",
+    "jlpt_level": "N1",
+    "structure": "Adj-な + 極まる / Adj-な + 極まりない",
+    "meaning_vi": "hết sức; vô cùng",
+    "explanation_vi": "Hai dạng cùng nghĩa; 「極まりない」 phổ biến hơn ngày nay. Chủ yếu với tính từ đuôi な tiêu cực (「失礼」, 「危険」, 「不愉快」, 「退屈」). 「感極まる」 'xúc động tột độ' là cụm cố định.",
+    "examples": [
+      {
+        "jp": "公共の場で大声で電話をするなんて、迷惑極まりない。",
+        "furigana": "{公共|こうきょう}の{場|ば}で{大声|おおごえ}で{電話|でんわ}をするなんて、{迷惑|めいわく}{極|きわ}まりない。",
+        "vi": "Nói điện thoại ầm ĩ nơi công cộng thật là phiền hết sức."
+      },
+      {
+        "jp": "雨の夜に無灯火で自転車に乗るのは、危険極まりない行為だ。",
+        "furigana": "{雨|あめ}の{夜|よる}に{無灯火|むとうか}で{自転車|じてんしゃ}に{乗|の}るのは、{危険|きけん}{極|きわ}まりない{行為|こうい}だ。",
+        "vi": "Đạp xe không đèn vào đêm mưa là hành vi vô cùng nguy hiểm."
+      },
+      {
+        "jp": "被害者を嘲笑するような彼の発言は、不謹慎極まる。",
+        "furigana": "{被害|ひがい}{者|しゃ}を{嘲笑|ちょうしょう}するような{彼|かれ}の{発言|はつげん}は、{不謹慎|ふきんしん}{極|きわ}まる。",
+        "vi": "Phát ngôn gần như chế giễu nạn nhân của anh ta thật là thiếu tế nhị hết mức."
+      }
+    ]
+  },
+  {
+    "title": "〜の極み",
+    "jlpt_level": "N1",
+    "structure": "N + の極み",
+    "meaning_vi": "tột đỉnh của; cực kỳ",
+    "explanation_vi": "Hay đi với 「光栄」, 「感激」, 「痛恨」, 「ぜいたく」, 「疲労」. So sánh 「〜の至り」, chỉ dùng trong vài cụm cố định về cảm xúc của chính người nói.",
+    "examples": [
+      {
+        "jp": "決勝戦であのような凡ミスをしたことは、まさに痛恨の極みだ。",
+        "furigana": "{決勝|けっしょう}{戦|せん}であのような{凡|ぼん}ミスをしたことは、まさに{痛恨|つうこん}の{極|きわ}みだ。",
+        "vi": "Mắc lỗi ngớ ngẩn như thế ở trận chung kết quả là nỗi ân hận tột cùng."
+      },
+      {
+        "jp": "徹夜が三日続き、チームの全員が疲労の極みに達していた。",
+        "furigana": "{徹夜|てつや}が{三日|みっか}{続|つづ}き、チームの{全員|ぜんいん}が{疲労|ひろう}の{極|きわ}みに{達|たっ}していた。",
+        "vi": "Sau ba đêm thức trắng liên tiếp, cả đội đã mệt mỏi đến cực độ."
+      },
+      {
+        "jp": "一泊百万円のスイートとは、まさにぜいたくの極みだ。",
+        "furigana": "{一泊|いっぱく}{百|ひゃく}{万|まん}{円|えん}のスイートとは、まさにぜいたくの{極|きわ}みだ。",
+        "vi": "Phòng suite một triệu yên một đêm đúng là đỉnh cao của xa xỉ."
+      }
+    ]
+  },
+  {
+    "title": "〜ごとき / 〜ごとく",
+    "jlpt_level": "N1",
+    "structure": "N + の + ごとく / V-thể thường + (が) + ごとく / N + (の) + ごとき + N",
+    "meaning_vi": "như; giống như; (sau người) hạng như",
+    "explanation_vi": "Dạng văn vẻ của 「〜ように」 / 「〜ような」. 「ごとき」 đứng ngay sau người thể hiện sự khinh thường (「お前ごとき」), hoặc với bản thân thì khiêm nhường (「私ごとき」).",
+    "examples": [
+      {
+        "jp": "彼女は何事もなかったかのごとく、静かに微笑んでいた。",
+        "furigana": "{彼女|かのじょ}は{何事|なにごと}もなかったかのごとく、{静|しず}かに{微笑|ほほえ}んでいた。",
+        "vi": "Cô ấy mỉm cười lặng lẽ như thể chưa có chuyện gì."
+      },
+      {
+        "jp": "前述のごとく、本研究の対象は二十代の社会人に限定している。",
+        "furigana": "{前述|ぜんじゅつ}のごとく、{本|ほん}{研究|けんきゅう}の{対象|たいしょう}は{二|に}{十|じゅう}{代|だい}の{社会|しゃかい}{人|じん}に{限定|げんてい}している。",
+        "vi": "Như đã nêu ở trên, đối tượng của nghiên cứu này giới hạn ở người đi làm độ tuổi hai mươi."
+      },
+      {
+        "jp": "私ごとき若輩者が、このような大役を務めてよいのでしょうか。",
+        "furigana": "{私|わたし}ごとき{若輩|じゃくはい}{者|もの}が、このような{大役|たいやく}を{務|つと}めてよいのでしょうか。",
+        "vi": "Một kẻ non nớt như tôi có thật được đảm nhận trọng trách như thế này không?"
+      }
+    ]
+  },
+  {
+    "title": "〜こととて",
+    "jlpt_level": "N1",
+    "structure": "V-thể thường / Adj-な + な / N + の + こととて",
+    "meaning_vi": "vì (là) ... nên (xin thứ lỗi)",
+    "explanation_vi": "Cổ và trang trọng, chủ yếu dùng khi xin lỗi hoặc mong được thông cảm. Hay đi với 「ぬ」 (「知らぬこととて」 'vì không biết').",
+    "examples": [
+      {
+        "jp": "何分にも不慣れなこととて、至らぬ点があればご容赦ください。",
+        "furigana": "{何分|なにぶん}にも{不慣|ふな}れなこととて、{至|いた}らぬ{点|てん}があればご{容赦|ようしゃ}ください。",
+        "vi": "Vì còn chưa quen việc, nếu có gì thiếu sót mong quý vị bỏ qua."
+      },
+      {
+        "jp": "子どものしたこととて、今回ばかりは大目に見てやってください。",
+        "furigana": "{子|こ}どものしたこととて、{今回|こんかい}ばかりは{大目|おおめ}に{見|み}てやってください。",
+        "vi": "Là việc trẻ con làm, xin lần này hãy rộng lòng bỏ qua cho."
+      },
+      {
+        "jp": "急なこととて、十分なおもてなしもできず失礼いたしました。",
+        "furigana": "{急|きゅう}なこととて、{十分|じゅうぶん}なおもてなしもできず{失礼|しつれい}いたしました。",
+        "vi": "Vì quá đột ngột nên không tiếp đón chu đáo được, thật thất lễ."
+      }
+    ]
+  },
+  {
+    "title": "〜ことなしに",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + ことなしに",
+    "meaning_vi": "mà không (làm)",
+    "explanation_vi": "Thường theo sau là sự không thể ('không có A thì B không thể xảy ra'). Gần với 「〜ことなく」 (N2), chỉ đơn giản nghĩa là 'mà không làm'.",
+    "examples": [
+      {
+        "jp": "基礎を固めることなしに、応用力は身につかない。",
+        "furigana": "{基礎|きそ}を{固|かた}めることなしに、{応用|おうよう}{力|りょく}は{身|み}につかない。",
+        "vi": "Không củng cố nền tảng thì sẽ không có khả năng vận dụng."
+      },
+      {
+        "jp": "彼は誰にも相談することなしに、会社を辞めてしまった。",
+        "furigana": "{彼|かれ}は{誰|だれ}にも{相談|そうだん}することなしに、{会社|かいしゃ}を{辞|や}めてしまった。",
+        "vi": "Anh ấy đã nghỉ việc mà không bàn với ai."
+      },
+      {
+        "jp": "痛みを伴うことなしに、この改革を成し遂げることはできない。",
+        "furigana": "{痛|いた}みを{伴|ともな}うことなしに、この{改革|かいかく}を{成|な}し{遂|と}げることはできない。",
+        "vi": "Không chấp nhận đau đớn thì không thể hoàn thành cuộc cải cách này."
+      }
+    ]
+  },
+  {
+    "title": "〜始末だ",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + 始末だ / この + 始末だ",
+    "meaning_vi": "rốt cuộc đến nông nỗi; ra nông nỗi này",
+    "explanation_vi": "Kết cục tồi tệ sau một chuỗi sự việc, kể với vẻ bực bội, ngán ngẩm. Hay đi với 「とうとう」, 「ついには」, 「挙げ句の果てに」.",
+    "examples": [
+      {
+        "jp": "弟は遊んでばかりいて、とうとう単位が足りずに留年する始末だ。",
+        "furigana": "{弟|おとうと}は{遊|あそ}んでばかりいて、とうとう{単位|たんい}が{足|た}りずに{留年|りゅうねん}する{始末|しまつ}だ。",
+        "vi": "Em trai tôi chỉ lo chơi bời, rốt cuộc không đủ tín chỉ phải học lại."
+      },
+      {
+        "jp": "何度注意しても聞かず、ついには客の前で居眠りをする始末だった。",
+        "furigana": "{何|なん}{度|ど}{注意|ちゅうい}しても{聞|き}かず、ついには{客|きゃく}の{前|まえ}で{居眠|いねむ}りをする{始末|しまつ}だった。",
+        "vi": "Nhắc bao nhiêu lần cũng không nghe, cuối cùng còn ngủ gật trước mặt khách."
+      },
+      {
+        "jp": "あれだけ準備は万全だと言っていたのに、この始末だ。",
+        "furigana": "あれだけ{準備|じゅんび}は{万全|ばんぜん}だと{言|い}っていたのに、この{始末|しまつ}だ。",
+        "vi": "Đã bảo chuẩn bị hoàn hảo rồi, thế mà ra nông nỗi này."
+      }
+    ]
+  },
+  {
+    "title": "〜ずじまい",
+    "jlpt_level": "N1",
+    "structure": "V-ない (gốc) + ずじまい (する → せずじまい)",
+    "meaning_vi": "rốt cuộc đã không (làm được)",
+    "explanation_vi": "Tiếc nuối vì việc định làm đã không xảy ra trước khi lỡ mất cơ hội. Thường là 「〜ずじまいだった」 / 「〜ずじまいになった」.",
+    "examples": [
+      {
+        "jp": "旅行中は雨続きで、楽しみにしていた山には登らずじまいだった。",
+        "furigana": "{旅行|りょこう}{中|ちゅう}は{雨|あめ}{続|つづ}きで、{楽|たの}しみにしていた{山|やま}には{登|のぼ}らずじまいだった。",
+        "vi": "Suốt chuyến đi trời mưa liên miên nên rốt cuộc không leo được ngọn núi mong đợi."
+      },
+      {
+        "jp": "忙しさに追われ、結局恩師にお礼を言わずじまいになってしまった。",
+        "furigana": "{忙|いそが}しさに{追|お}われ、{結局|けっきょく}{恩師|おんし}にお{礼|れい}を{言|い}わずじまいになってしまった。",
+        "vi": "Bận bịu quá nên rốt cuộc tôi đã không nói lời cảm ơn thầy cũ."
+      },
+      {
+        "jp": "彼女の本当の気持ちは、とうとう聞けずじまいだった。",
+        "furigana": "{彼女|かのじょ}の{本当|ほんとう}の{気持|きも}ちは、とうとう{聞|き}けずじまいだった。",
+        "vi": "Rốt cuộc tôi đã không được nghe cảm xúc thật của cô ấy."
+      }
+    ]
+  },
+  {
+    "title": "〜ずにはおかない / 〜ないではおかない",
+    "jlpt_level": "N1",
+    "structure": "V-ない (gốc) + ずにはおかない (する → せずにはおかない) / V-ない + ではおかない",
+    "meaning_vi": "nhất định sẽ; không thể không (gây ra phản ứng)",
+    "explanation_vi": "Hai cách dùng: quyết tâm mạnh mẽ, hoặc điều gì đó tất yếu gây ra cảm xúc hay phản ứng. So sánh 「〜ずにはいられない」 (N2), thôi thúc không cưỡng được của bản thân.",
+    "examples": [
+      {
+        "jp": "彼女の力強い歌声は、聴く者の心を揺さぶらずにはおかない。",
+        "furigana": "{彼女|かのじょ}の{力強|ちからづよ}い{歌声|うたごえ}は、{聴|き}く{者|もの}の{心|こころ}を{揺|ゆ}さぶらずにはおかない。",
+        "vi": "Giọng hát mạnh mẽ của cô ấy không thể không lay động lòng người nghe."
+      },
+      {
+        "jp": "今度という今度は、真相を突き止めずにはおかないぞ。",
+        "furigana": "{今度|こんど}という{今度|こんど}は、{真相|しんそう}を{突|つ}き{止|と}めずにはおかないぞ。",
+        "vi": "Lần này thì nhất định tôi sẽ tìm ra sự thật."
+      },
+      {
+        "jp": "政府の今回の決定は、国民の反発を招かずにはおかないだろう。",
+        "furigana": "{政府|せいふ}の{今回|こんかい}の{決定|けってい}は、{国民|こくみん}の{反発|はんぱつ}を{招|まね}かずにはおかないだろう。",
+        "vi": "Quyết định lần này của chính phủ chắc chắn sẽ gây ra phản ứng gay gắt từ người dân."
+      }
+    ]
+  },
+  {
+    "title": "〜ずにはすまない / 〜ないではすまない",
+    "jlpt_level": "N1",
+    "structure": "V-ない (gốc) + ずにはすまない (する → せずにはすまない) / V-ない + ではすまない",
+    "meaning_vi": "không thể không; phải (làm) mới xong",
+    "explanation_vi": "Nghĩa vụ đến từ chuẩn mực xã hội hay hoàn cảnh, không phải mong muốn cá nhân. 「〜ずには済まされない」 là dạng mạnh hơn.",
+    "examples": [
+      {
+        "jp": "大切な花瓶を割ってしまったのだから、弁償せずにはすまないだろう。",
+        "furigana": "{大切|たいせつ}な{花瓶|かびん}を{割|わ}ってしまったのだから、{弁償|べんしょう}せずにはすまないだろう。",
+        "vi": "Đã làm vỡ chiếc bình quý thì chắc phải đền thôi."
+      },
+      {
+        "jp": "これほどの不祥事となれば、社長が責任を取らずにはすまない。",
+        "furigana": "これほどの{不祥事|ふしょうじ}となれば、{社長|しゃちょう}が{責任|せきにん}を{取|と}らずにはすまない。",
+        "vi": "Bê bối đến mức này thì giám đốc không thể không chịu trách nhiệm."
+      },
+      {
+        "jp": "取引先に迷惑をかけた以上、直接謝りに行かないではすまない。",
+        "furigana": "{取引|とりひき}{先|さき}に{迷惑|めいわく}をかけた{以上|いじょう}、{直接|ちょくせつ}{謝|あやま}りに{行|い}かないではすまない。",
+        "vi": "Đã gây phiền phức cho đối tác thì phải đích thân đến xin lỗi."
+      }
+    ]
+  },
+  {
+    "title": "〜そばから",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển / V-た + そばから",
+    "meaning_vi": "vừa ... xong thì lại (lặp đi lặp lại)",
+    "explanation_vi": "Một kiểu lặp lại mà hành động sau xoá đi hành động trước, thường kèm bực bội. Khác 「〜や否や」 hay 「〜なり」, không dùng cho sự kiện một lần.",
+    "examples": [
+      {
+        "jp": "片付けるそばから、子どもたちがおもちゃを散らかしていく。",
+        "furigana": "{片付|かたづ}けるそばから、{子|こ}どもたちがおもちゃを{散|ち}らかしていく。",
+        "vi": "Vừa dọn xong là bọn trẻ lại bày đồ chơi ra."
+      },
+      {
+        "jp": "新しい単語は、覚えたそばから忘れてしまう。",
+        "furigana": "{新|あたら}しい{単語|たんご}は、{覚|おぼ}えたそばから{忘|わす}れてしまう。",
+        "vi": "Từ mới vừa học xong là quên ngay."
+      },
+      {
+        "jp": "母がクッキーを焼くそばから、弟がつまみ食いしてしまう。",
+        "furigana": "{母|はは}がクッキーを{焼|や}くそばから、{弟|おとうと}がつまみ{食|ぐ}いしてしまう。",
+        "vi": "Mẹ vừa nướng bánh quy xong là em tôi đã bốc ăn vụng."
+      }
+    ]
+  },
+  {
+    "title": "〜たりとも",
+    "jlpt_level": "N1",
+    "structure": "N (一 + từ đếm) + たりとも",
+    "meaning_vi": "dù chỉ một ... cũng không",
+    "explanation_vi": "Gắn sau 「一」 + từ đếm (「一円」, 「一日」, 「一人」, 「一瞬」), theo sau là phủ định hoặc cấm đoán. Còn có 「何人たりとも」 'bất kỳ ai cũng không'.",
+    "examples": [
+      {
+        "jp": "税金を一円たりとも無駄にしてはならない。",
+        "furigana": "{税金|ぜいきん}を{一|いち}{円|えん}たりとも{無駄|むだ}にしてはならない。",
+        "vi": "Không được lãng phí dù chỉ một yên tiền thuế."
+      },
+      {
+        "jp": "手術中は、一瞬たりとも気を抜くことができない。",
+        "furigana": "{手術|しゅじゅつ}{中|ちゅう}は、{一瞬|いっしゅん}たりとも{気|き}を{抜|ぬ}くことができない。",
+        "vi": "Trong lúc phẫu thuật, không thể lơ là dù chỉ một khoảnh khắc."
+      },
+      {
+        "jp": "故郷で待つ家族のことを、一日たりとも忘れたことはない。",
+        "furigana": "{故郷|こきょう}で{待|ま}つ{家族|かぞく}のことを、{一|いち}{日|にち}たりとも{忘|わす}れたことはない。",
+        "vi": "Tôi chưa từng quên gia đình đang chờ ở quê dù chỉ một ngày."
+      }
+    ]
+  },
+  {
+    "title": "〜だに",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + だに / N + だに",
+    "meaning_vi": "chỉ cần ... thôi cũng; ngay cả ... cũng không",
+    "explanation_vi": "Từ cổ; chủ yếu còn trong cụm cố định: 「想像するだに」 / 「考えるだに」 ('chỉ nghĩ thôi đã'), 「微動だにしない」, 「想像だにしない」 / 「夢想だにしない」 ('chưa từng dám nghĩ').",
+    "examples": [
+      {
+        "jp": "あの事故の瞬間は、思い出すだに身震いがする。",
+        "furigana": "あの{事故|じこ}の{瞬間|しゅんかん}は、{思|おも}い{出|だ}すだに{身震|みぶる}いがする。",
+        "vi": "Chỉ cần nhớ lại khoảnh khắc tai nạn đó thôi là tôi đã rùng mình."
+      },
+      {
+        "jp": "衛兵は一時間、微動だにせず立ち続けた。",
+        "furigana": "{衛兵|えいへい}は{一|いち}{時間|じかん}、{微動|びどう}だにせず{立|た}ち{続|つづ}けた。",
+        "vi": "Người lính gác đứng suốt một tiếng không nhúc nhích."
+      },
+      {
+        "jp": "自分の書いた小説が映画化されるとは、想像だにしなかった。",
+        "furigana": "{自分|じぶん}の{書|か}いた{小説|しょうせつ}が{映画|えいが}{化|か}されるとは、{想像|そうぞう}だにしなかった。",
+        "vi": "Tôi chưa từng tưởng tượng tiểu thuyết mình viết lại được dựng thành phim."
+      }
+    ]
+  },
+  {
+    "title": "〜たる",
+    "jlpt_level": "N1",
+    "structure": "N + たる + N / N + たるもの",
+    "meaning_vi": "đã là ... thì; xứng với tư cách",
+    "explanation_vi": "Nhấn mạnh trách nhiệm hay phẩm giá mà một vai trò đòi hỏi. 「〜たる者」 / 「〜たるもの」 theo sau là điều người đó nên (không nên) làm.",
+    "examples": [
+      {
+        "jp": "教師たる者、生徒の前で模範を示さなければならない。",
+        "furigana": "{教師|きょうし}たる{者|もの}、{生徒|せいと}の{前|まえ}で{模範|もはん}を{示|しめ}さなければならない。",
+        "vi": "Đã là giáo viên thì phải làm gương trước học sinh."
+      },
+      {
+        "jp": "一国の首相たる人物が、このような軽率な発言をするとは嘆かわしい。",
+        "furigana": "{一国|いっこく}の{首相|しゅしょう}たる{人物|じんぶつ}が、このような{軽率|けいそつ}な{発言|はつげん}をするとは{嘆|なげ}かわしい。",
+        "vi": "Thật đáng buồn khi người ở cương vị thủ tướng một nước lại phát ngôn thiếu suy nghĩ như vậy."
+      },
+      {
+        "jp": "王者たる風格が、彼の立ち姿から漂っていた。",
+        "furigana": "{王者|おうじゃ}たる{風格|ふうかく}が、{彼|かれ}の{立|た}ち{姿|すがた}から{漂|ただよ}っていた。",
+        "vi": "Phong thái của một nhà vô địch toát ra từ dáng đứng của anh ấy."
+      }
+    ]
+  },
+  {
+    "title": "〜つ〜つ",
+    "jlpt_level": "N1",
+    "structure": "V-ます (gốc) + つ + V-ます (gốc) + つ",
+    "meaning_vi": "lúc ... lúc; qua lại",
+    "explanation_vi": "Chỉ dùng trong cụm cố định với động từ trái nghĩa hoặc cặp chủ động/bị động: 「行きつ戻りつ」, 「持ちつ持たれつ」, 「抜きつ抜かれつ」, 「浮きつ沈みつ」.",
+    "examples": [
+      {
+        "jp": "近所の人たちとは、持ちつ持たれつの関係でやってきた。",
+        "furigana": "{近所|きんじょ}の{人|ひと}たちとは、{持|も}ちつ{持|も}たれつの{関係|かんけい}でやってきた。",
+        "vi": "Tôi và hàng xóm vẫn luôn tương trợ lẫn nhau."
+      },
+      {
+        "jp": "彼は決心がつかず、店の前を行きつ戻りつしていた。",
+        "furigana": "{彼|かれ}は{決心|けっしん}がつかず、{店|みせ}の{前|まえ}を{行|い}きつ{戻|もど}りつしていた。",
+        "vi": "Không quyết được, anh ấy cứ đi tới đi lui trước cửa hàng."
+      },
+      {
+        "jp": "ゴール直前まで、二台の車は抜きつ抜かれつの接戦を繰り広げた。",
+        "furigana": "ゴール{直前|ちょくぜん}まで、{二|に}{台|だい}の{車|くるま}は{抜|ぬ}きつ{抜|ぬ}かれつの{接戦|せっせん}を{繰|く}り{広|ひろ}げた。",
+        "vi": "Đến tận sát đích, hai chiếc xe giằng co vượt qua vượt lại nhau."
+      }
+    ]
+  },
+  {
+    "title": "〜であれ / 〜であれ〜であれ",
+    "jlpt_level": "N1",
+    "structure": "N + であれ / Từ để hỏi + であれ / N + であれ + N + であれ",
+    "meaning_vi": "dù là gì; dù là A hay B",
+    "explanation_vi": "Dạng văn viết của 「〜でも」 / 「〜だろうと」. 「〜であろうと」 và 「〜であろうが」 là biến thể gần nghĩa.",
+    "examples": [
+      {
+        "jp": "理由が何であれ、暴力は決して許されない。",
+        "furigana": "{理由|りゆう}が{何|なん}であれ、{暴力|ぼうりょく}は{決|けっ}して{許|ゆる}されない。",
+        "vi": "Dù lý do là gì, bạo lực tuyệt đối không được chấp nhận."
+      },
+      {
+        "jp": "相手が誰であれ、礼儀をわきまえて接するべきだ。",
+        "furigana": "{相手|あいて}が{誰|だれ}であれ、{礼儀|れいぎ}をわきまえて{接|せっ}するべきだ。",
+        "vi": "Dù đối phương là ai, cũng nên cư xử đúng mực."
+      },
+      {
+        "jp": "正社員であれアルバイトであれ、安全研修は全員が受けなければならない。",
+        "furigana": "{正社員|せいしゃいん}であれアルバイトであれ、{安全|あんぜん}{研修|けんしゅう}は{全員|ぜんいん}が{受|う}けなければならない。",
+        "vi": "Dù là nhân viên chính thức hay làm thêm, ai cũng phải tham gia đào tạo an toàn."
+      }
+    ]
+  },
+  {
+    "title": "〜てしかるべきだ",
+    "jlpt_level": "N1",
+    "structure": "V-て + しかるべきだ / Adj-く + て + しかるべきだ / Adj-な + であって + しかるべきだ",
+    "meaning_vi": "lẽ ra phải; đương nhiên nên",
+    "explanation_vi": "Nêu điều đúng đắn, thường ở thể bị động và hàm ý phê phán rằng việc đó chưa xảy ra. Tính từ 「しかるべき」 còn nghĩa là 'thích đáng'.",
+    "examples": [
+      {
+        "jp": "これだけの損害を出したのだから、経営陣は責任を問われてしかるべきだ。",
+        "furigana": "これだけの{損害|そんがい}を{出|だ}したのだから、{経営|けいえい}{陣|じん}は{責任|せきにん}を{問|と}われてしかるべきだ。",
+        "vi": "Đã gây thiệt hại lớn như vậy thì ban lãnh đạo đương nhiên phải bị truy cứu trách nhiệm."
+      },
+      {
+        "jp": "長年会社に貢献してきた彼女は、もっと評価されてしかるべきだ。",
+        "furigana": "{長年|ながねん}{会社|かいしゃ}に{貢献|こうけん}してきた{彼女|かのじょ}は、もっと{評価|ひょうか}されてしかるべきだ。",
+        "vi": "Cô ấy đã cống hiến cho công ty bao năm, lẽ ra phải được đánh giá cao hơn."
+      },
+      {
+        "jp": "子どもの安全にかかわる問題なのだから、もっと早く対策が講じられてしかるべきだった。",
+        "furigana": "{子|こ}どもの{安全|あんぜん}にかかわる{問題|もんだい}なのだから、もっと{早|はや}く{対策|たいさく}が{講|こう}じられてしかるべきだった。",
+        "vi": "Vì liên quan đến an toàn của trẻ em nên lẽ ra phải có biện pháp sớm hơn nhiều."
+      }
+    ]
+  },
+  {
+    "title": "〜ではあるまいし",
+    "jlpt_level": "N1",
+    "structure": "N + ではあるまいし / V-từ điển + の + ではあるまいし",
+    "meaning_vi": "có phải là ... đâu mà",
+    "explanation_vi": "Theo sau là phán đoán, lời khuyên hoặc mệnh lệnh. Dù có 「まい」 trang trọng nhưng hay dùng trong văn nói, nhất là dạng 「〜じゃあるまいし」.",
+    "examples": [
+      {
+        "jp": "子どもではあるまいし、自分のことくらい自分で決めなさい。",
+        "furigana": "{子|こ}どもではあるまいし、{自分|じぶん}のことくらい{自分|じぶん}で{決|き}めなさい。",
+        "vi": "Có phải trẻ con đâu, chuyện của mình thì tự quyết đi."
+      },
+      {
+        "jp": "一生会えなくなるわけではあるまいし、そんなに泣かないで。",
+        "furigana": "{一生|いっしょう}{会|あ}えなくなるわけではあるまいし、そんなに{泣|な}かないで。",
+        "vi": "Có phải cả đời không gặp lại đâu, đừng khóc như thế."
+      },
+      {
+        "jp": "神様じゃあるまいし、未来のことなんか分かるわけがないよ。",
+        "furigana": "{神様|かみさま}じゃあるまいし、{未来|みらい}のことなんか{分|わ}かるわけがないよ。",
+        "vi": "Tôi có phải thần thánh đâu mà biết được tương lai."
+      }
+    ]
+  },
+  {
+    "title": "〜手前",
+    "jlpt_level": "N1",
+    "structure": "V-thể thường / N + の + 手前",
+    "meaning_vi": "vì đã (nói, ở vị trí) trước mặt người khác nên",
+    "explanation_vi": "Vì lời mình đã nói hoặc vị trí của mình trước người khác, cảm thấy buộc phải hành động theo cách nào đó. Thường theo sau là 「〜わけにはいかない」 hoặc 「〜しかない」.",
+    "examples": [
+      {
+        "jp": "部下の手前、上司の私が弱音を吐くことはできなかった。",
+        "furigana": "{部下|ぶか}の{手前|てまえ}、{上司|じょうし}の{私|わたし}が{弱音|よわね}を{吐|は}くことはできなかった。",
+        "vi": "Trước mặt cấp dưới, là sếp tôi không thể than vãn."
+      },
+      {
+        "jp": "必ず合格すると宣言した手前、今さら受験をやめるとは言えない。",
+        "furigana": "{必|かなら}ず{合格|ごうかく}すると{宣言|せんげん}した{手前|てまえ}、{今|いま}さら{受験|じゅけん}をやめるとは{言|い}えない。",
+        "vi": "Đã tuyên bố chắc chắn sẽ đỗ thì giờ không thể nói bỏ thi được."
+      },
+      {
+        "jp": "子どもたちに約束を守れと言っている手前、親が約束を破るわけにはいかない。",
+        "furigana": "{子|こ}どもたちに{約束|やくそく}を{守|まも}れと{言|い}っている{手前|てまえ}、{親|おや}が{約束|やくそく}を{破|やぶ}るわけにはいかない。",
+        "vi": "Vì luôn dạy con phải giữ lời hứa nên cha mẹ không thể thất hứa."
+      }
+    ]
+  },
+  {
+    "title": "〜てもさしつかえない",
+    "jlpt_level": "N1",
+    "structure": "V-て + もさしつかえない / Adj-く + て + もさしつかえない / Adj-な + でもさしつかえない / N + でもさしつかえない",
+    "meaning_vi": "... cũng không sao; được phép",
+    "explanation_vi": "Dạng trang trọng hơn của 「〜てもいい」 / 「〜ても構わない」, hay gặp trong công việc, thông báo và hướng dẫn chính thức. Thường viết là 「差し支えない」.",
+    "examples": [
+      {
+        "jp": "書類は鉛筆で記入してもさしつかえありません。",
+        "furigana": "{書類|しょるい}は{鉛筆|えんぴつ}で{記入|きにゅう}してもさしつかえありません。",
+        "vi": "Có thể điền giấy tờ bằng bút chì."
+      },
+      {
+        "jp": "急ぎの件でなければ、お返事は来週になってもさしつかえない。",
+        "furigana": "{急|いそ}ぎの{件|けん}でなければ、お{返事|へんじ}は{来週|らいしゅう}になってもさしつかえない。",
+        "vi": "Nếu không gấp thì tuần sau trả lời cũng không sao."
+      },
+      {
+        "jp": "応募資格は特にありませんので、未経験の方でもさしつかえありません。",
+        "furigana": "{応募|おうぼ}{資格|しかく}は{特|とく}にありませんので、{未|み}{経験|けいけん}の{方|かた}でもさしつかえありません。",
+        "vi": "Không có yêu cầu đặc biệt nên người chưa có kinh nghiệm cũng được."
+      }
+    ]
+  },
+  {
+    "title": "〜とあって",
+    "jlpt_level": "N1",
+    "structure": "V-thể thường / Adj-い / Adj-な / N + とあって",
+    "meaning_vi": "vì là (tình huống đặc biệt) nên",
+    "explanation_vi": "Nguyên nhân là một tình huống đặc biệt, đáng chú ý, và vế sau nêu kết quả tự nhiên quan sát được. Hay gặp trong tin tức; không dùng cho mong muốn hay yêu cầu của người nói.",
+    "examples": [
+      {
+        "jp": "三連休の初日とあって、高速道路はどこも大渋滞だった。",
+        "furigana": "{三|さん}{連休|れんきゅう}の{初日|しょにち}とあって、{高速|こうそく}{道路|どうろ}はどこも{大|だい}{渋滞|じゅうたい}だった。",
+        "vi": "Vì là ngày đầu kỳ nghỉ ba ngày nên đường cao tốc chỗ nào cũng tắc nghẽn."
+      },
+      {
+        "jp": "人気俳優が来店するとあって、店の前には早朝から長い行列ができた。",
+        "furigana": "{人気|にんき}{俳優|はいゆう}が{来店|らいてん}するとあって、{店|みせ}の{前|まえ}には{早朝|そうちょう}から{長|なが}い{行列|ぎょうれつ}ができた。",
+        "vi": "Vì nam diễn viên nổi tiếng sẽ đến cửa hàng nên từ sáng sớm đã có hàng dài trước cửa."
+      },
+      {
+        "jp": "十年ぶりの再会とあって、二人は夜遅くまで語り合った。",
+        "furigana": "{十|じゅう}{年|ねん}ぶりの{再会|さいかい}とあって、{二人|ふたり}は{夜|よる}{遅|おそ}くまで{語|かた}り{合|あ}った。",
+        "vi": "Vì là lần gặp lại sau mười năm nên hai người trò chuyện đến tận khuya."
+      }
+    ]
+  },
+  {
+    "title": "〜とあれば",
+    "jlpt_level": "N1",
+    "structure": "V-thể thường / N + とあれば",
+    "meaning_vi": "nếu là (vì) ... thì (sẵn sàng)",
+    "explanation_vi": "Điều kiện đặc biệt khiến người ta chấp nhận ngoại lệ hoặc làm việc khó. Hay dùng 「〜のためとあれば」.",
+    "examples": [
+      {
+        "jp": "子どもの命を救うためとあれば、どんな犠牲も惜しまない。",
+        "furigana": "{子|こ}どもの{命|いのち}を{救|すく}うためとあれば、どんな{犠牲|ぎせい}も{惜|お}しまない。",
+        "vi": "Nếu là để cứu mạng con thì hy sinh gì tôi cũng không tiếc."
+      },
+      {
+        "jp": "社長直々の頼みとあれば、断るわけにはいかない。",
+        "furigana": "{社長|しゃちょう}{直々|じきじき}の{頼|たの}みとあれば、{断|ことわ}るわけにはいかない。",
+        "vi": "Nếu là lời nhờ của chính giám đốc thì không thể từ chối."
+      },
+      {
+        "jp": "好きな作家のサイン会とあれば、多少遠くても行かずにはいられない。",
+        "furigana": "{好|す}きな{作家|さっか}のサイン{会|かい}とあれば、{多少|たしょう}{遠|とお}くても{行|い}かずにはいられない。",
+        "vi": "Nếu là buổi ký tặng của nhà văn mình thích thì dù hơi xa cũng không thể không đi."
+      }
+    ]
+  },
+  {
+    "title": "〜といい〜といい",
+    "jlpt_level": "N1",
+    "structure": "N + といい + N + といい",
+    "meaning_vi": "cả A lẫn B đều",
+    "explanation_vi": "Chọn ra hai khía cạnh làm bằng chứng cho đánh giá chung, tích cực hay tiêu cực. Khác 「〜も〜も」 đơn thuần, mang theo nhận xét của người nói.",
+    "examples": [
+      {
+        "jp": "この旅館は、料理といい接客といい、申し分ない。",
+        "furigana": "この{旅館|りょかん}は、{料理|りょうり}といい{接客|せっきゃく}といい、{申|もう}し{分|ぶん}ない。",
+        "vi": "Quán trọ này cả đồ ăn lẫn cách tiếp khách đều không chê vào đâu được."
+      },
+      {
+        "jp": "色といい形といい、この器は私の好みにぴったりだ。",
+        "furigana": "{色|いろ}といい{形|かたち}といい、この{器|うつわ}は{私|わたし}の{好|この}みにぴったりだ。",
+        "vi": "Cả màu sắc lẫn hình dáng, chiếc bát này đúng gu tôi."
+      },
+      {
+        "jp": "兄といい弟といい、あの家の息子たちはどうしてこうも時間にルーズなのだろう。",
+        "furigana": "{兄|あに}といい{弟|おとうと}といい、あの{家|いえ}の{息子|むすこ}たちはどうしてこうも{時間|じかん}にルーズなのだろう。",
+        "vi": "Cả anh lẫn em, sao con trai nhà đó lại cẩu thả giờ giấc đến thế."
+      }
+    ]
+  },
+  {
+    "title": "〜といったところだ",
+    "jlpt_level": "N1",
+    "structure": "N / V-từ điển + といったところだ",
+    "meaning_vi": "cùng lắm là; khoảng chừng",
+    "explanation_vi": "Ước lượng khiêm tốn, sơ bộ: số lượng hay mức độ không lớn. Hay đi với 「せいぜい」 hoặc 「まあ」. Còn có 「〜というところだ」.",
+    "examples": [
+      {
+        "jp": "私の料理の腕前は、せいぜいカレーが作れるといったところだ。",
+        "furigana": "{私|わたし}の{料理|りょうり}の{腕前|うでまえ}は、せいぜいカレーが{作|つく}れるといったところだ。",
+        "vi": "Tay nghề nấu ăn của tôi cùng lắm là nấu được món cà ri."
+      },
+      {
+        "jp": "通勤時間は、ドアからドアまで三十分といったところです。",
+        "furigana": "{通勤|つうきん}{時間|じかん}は、ドアからドアまで{三十分|さんじゅっぷん}といったところです。",
+        "vi": "Thời gian đi làm từ cửa đến cửa khoảng ba mươi phút."
+      },
+      {
+        "jp": "今年の売り上げは、ほぼ昨年並みといったところだ。",
+        "furigana": "{今年|ことし}の{売|う}り{上|あ}げは、ほぼ{昨年|さくねん}{並|な}みといったところだ。",
+        "vi": "Doanh số năm nay xấp xỉ năm ngoái."
+      }
+    ]
+  },
+  {
+    "title": "〜といえども",
+    "jlpt_level": "N1",
+    "structure": "V-thể thường / Adj-い / Adj-な / N + といえども",
+    "meaning_vi": "cho dù là; dù là (người như)",
+    "explanation_vi": "Dạng trang trọng của 「〜といっても」 / 「〜であっても」: ngay cả người có địa vị đó cũng không được miễn. Hay đi với 「いかなる」 hoặc 「たとえ」.",
+    "examples": [
+      {
+        "jp": "子どもといえども、一人の人間として尊重されなければならない。",
+        "furigana": "{子|こ}どもといえども、{一人|ひとり}の{人間|にんげん}として{尊重|そんちょう}されなければならない。",
+        "vi": "Dù là trẻ con cũng phải được tôn trọng như một con người."
+      },
+      {
+        "jp": "いかなる権力者といえども、法の上に立つことは許されない。",
+        "furigana": "いかなる{権力|けんりょく}{者|しゃ}といえども、{法|ほう}の{上|うえ}に{立|た}つことは{許|ゆる}されない。",
+        "vi": "Dù là kẻ quyền lực đến đâu cũng không được đứng trên pháp luật."
+      },
+      {
+        "jp": "経験豊かなベテランといえども、この天候での登山は危険だ。",
+        "furigana": "{経験|けいけん}{豊|ゆた}かなベテランといえども、この{天候|てんこう}での{登山|とざん}は{危険|きけん}だ。",
+        "vi": "Cho dù là người leo núi lão luyện, leo núi trong thời tiết này vẫn nguy hiểm."
+      }
+    ]
+  },
+  {
+    "title": "〜といったらない",
+    "jlpt_level": "N1",
+    "structure": "Adj-い / Adj-な / N + といったらない",
+    "meaning_vi": "không sao tả xiết; vô cùng",
+    "explanation_vi": "Dùng cho cả cảm xúc tích cực lẫn tiêu cực. Dạng thân mật: 「〜ったらない」, và 「〜といったらありゃしない」 (chỉ tiêu cực).",
+    "examples": [
+      {
+        "jp": "決勝戦で一点差で負けたときの悔しさといったらなかった。",
+        "furigana": "{決勝|けっしょう}{戦|せん}で{一点|いってん}{差|さ}で{負|ま}けたときの{悔|くや}しさといったらなかった。",
+        "vi": "Nỗi cay đắng khi thua chung kết chỉ một điểm thật không sao tả xiết."
+      },
+      {
+        "jp": "新しい部屋から見る夜景の美しさといったらない。",
+        "furigana": "{新|あたら}しい{部屋|へや}から{見|み}る{夜景|やけい}の{美|うつく}しさといったらない。",
+        "vi": "Cảnh đêm nhìn từ căn hộ mới đẹp không sao tả xiết."
+      },
+      {
+        "jp": "あの人の話は同じことの繰り返しで、退屈といったらない。",
+        "furigana": "あの{人|ひと}の{話|はなし}は{同|おな}じことの{繰|く}り{返|かえ}しで、{退屈|たいくつ}といったらない。",
+        "vi": "Câu chuyện của người đó cứ lặp đi lặp lại, chán không thể tả."
+      }
+    ]
+  },
+  {
+    "title": "〜ときたら",
+    "jlpt_level": "N1",
+    "structure": "N + ときたら",
+    "meaning_vi": "nói đến ... thì (than phiền)",
+    "explanation_vi": "Dẫn ra một người hay vật quen thuộc mà người nói đã chán ngán; phần sau là lời phàn nàn. Văn nói.",
+    "examples": [
+      {
+        "jp": "うちの夫ときたら、休みの日は一日中ソファでごろごろしている。",
+        "furigana": "うちの{夫|おっと}ときたら、{休|やす}みの{日|ひ}は{一日中|いちにちじゅう}ソファでごろごろしている。",
+        "vi": "Nói đến chồng tôi thì ngày nghỉ cứ nằm ườn trên sofa cả ngày."
+      },
+      {
+        "jp": "最近のテレビ番組ときたら、どの局も似たような内容ばかりだ。",
+        "furigana": "{最近|さいきん}のテレビ{番組|ばんぐみ}ときたら、どの{局|きょく}も{似|に}たような{内容|ないよう}ばかりだ。",
+        "vi": "Chương trình TV dạo này thì kênh nào cũng na ná nhau."
+      },
+      {
+        "jp": "このパソコンときたら、肝心なときに限って固まってしまう。",
+        "furigana": "このパソコンときたら、{肝心|かんじん}なときに{限|かぎ}って{固|かた}まってしまう。",
+        "vi": "Cái máy tính này cứ đúng lúc cần là lại treo."
+      }
+    ]
+  },
+  {
+    "title": "〜としたところで / 〜にしたところで",
+    "jlpt_level": "N1",
+    "structure": "V-thể thường / N + としたところで / N + にしたところで",
+    "meaning_vi": "cho dù có; ngay cả (ai đó) cũng",
+    "explanation_vi": "Giống 「〜としても」 / 「〜にしても」 nhưng nhấn mạnh kết quả sẽ không thay đổi. Thân mật: 「〜としたって」 / 「〜にしたって」.",
+    "examples": [
+      {
+        "jp": "今から急いだとしたところで、最終電車には間に合わないだろう。",
+        "furigana": "{今|いま}から{急|いそ}いだとしたところで、{最終|さいしゅう}{電車|でんしゃ}には{間|ま}に{合|あ}わないだろう。",
+        "vi": "Cho dù bây giờ có vội thì chắc cũng không kịp chuyến tàu cuối."
+      },
+      {
+        "jp": "部長にしたところで、この問題の解決策を持っているわけではない。",
+        "furigana": "{部長|ぶちょう}にしたところで、この{問題|もんだい}の{解決|かいけつ}{策|さく}を{持|も}っているわけではない。",
+        "vi": "Ngay cả trưởng phòng cũng không có cách giải quyết vấn đề này."
+      },
+      {
+        "jp": "仮に予算が倍になったとしたところで、人手が足りなければ計画は進まない。",
+        "furigana": "{仮|かり}に{予算|よさん}が{倍|ばい}になったとしたところで、{人手|ひとで}が{足|た}りなければ{計画|けいかく}は{進|すす}まない。",
+        "vi": "Giả sử ngân sách có tăng gấp đôi, thiếu người thì kế hoạch vẫn không tiến triển."
+      }
+    ]
+  },
+  {
+    "title": "〜とは",
+    "jlpt_level": "N1",
+    "structure": "V-thể thường / Adj-い / Adj-な / N + とは",
+    "meaning_vi": "không ngờ là ...!",
+    "explanation_vi": "Có thể kết thúc câu, bỏ lửng phản ứng, hoặc theo sau là 「思わなかった」, 「驚いた」 v.v. Khác với 「〜とは」 định nghĩa ('X nghĩa là ...').",
+    "examples": [
+      {
+        "jp": "あの真面目な彼が、会社の金に手をつけていたとは。",
+        "furigana": "あの{真面目|まじめ}な{彼|かれ}が、{会社|かいしゃ}の{金|かね}に{手|て}をつけていたとは。",
+        "vi": "Không ngờ một người nghiêm túc như anh ta lại biển thủ tiền công ty!"
+      },
+      {
+        "jp": "十年ぶりに訪れた故郷が、これほど様変わりしているとは思いもしなかった。",
+        "furigana": "{十|じゅう}{年|ねん}ぶりに{訪|おとず}れた{故郷|こきょう}が、これほど{様変|さまが}わりしているとは{思|おも}いもしなかった。",
+        "vi": "Tôi không ngờ quê hương sau mười năm trở lại đã thay đổi đến thế."
+      },
+      {
+        "jp": "初めて出場した大会でいきなり優勝するとは、本人も驚いているに違いない。",
+        "furigana": "{初|はじ}めて{出場|しゅつじょう}した{大会|たいかい}でいきなり{優勝|ゆうしょう}するとは、{本人|ほんにん}も{驚|おどろ}いているに{違|ちが}いない。",
+        "vi": "Lần đầu tham gia giải mà vô địch luôn, chắc chính cô ấy cũng ngạc nhiên."
+      }
+    ]
+  },
+  {
+    "title": "〜とばかりに",
+    "jlpt_level": "N1",
+    "structure": "Câu + とばかりに",
+    "meaning_vi": "như muốn nói rằng",
+    "explanation_vi": "Mô tả thái độ hay cử chỉ của người khác dường như nói lên điều gì đó không thành lời; không dùng cho bản thân. So sánh 「〜んばかり」 (trạng thái cực độ gần như đạt tới).",
+    "examples": [
+      {
+        "jp": "店員は「早く帰れ」とばかりに、私たちのテーブルを片付け始めた。",
+        "furigana": "{店員|てんいん}は「{早|はや}く{帰|かえ}れ」とばかりに、{私|わたし}たちのテーブルを{片付|かたづ}け{始|はじ}めた。",
+        "vi": "Người phục vụ bắt đầu dọn bàn như muốn nói 'mau về đi'."
+      },
+      {
+        "jp": "相手のミスを見て、彼はここぞとばかりに攻め込んだ。",
+        "furigana": "{相手|あいて}のミスを{見|み}て、{彼|かれ}はここぞとばかりに{攻|せ}め{込|こ}んだ。",
+        "vi": "Thấy đối thủ sơ hở, anh ta tấn công như thể 'cơ hội đây rồi'."
+      },
+      {
+        "jp": "息子は待ってましたとばかりに、誕生日プレゼントの包みを開けた。",
+        "furigana": "{息子|むすこ}は{待|ま}ってましたとばかりに、{誕生|たんじょう}{日|び}プレゼントの{包|つつ}みを{開|あ}けた。",
+        "vi": "Con trai tôi mở quà sinh nhật như thể đã chờ giây phút này từ lâu."
+      }
+    ]
+  },
+  {
+    "title": "〜ともなく / 〜ともなしに",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + ともなく / V-từ điển + ともなしに / Từ để hỏi + (trợ từ) + ともなく",
+    "meaning_vi": "vô tình; bâng quơ; (với từ để hỏi) không rõ",
+    "explanation_vi": "Thường lặp lại cùng động từ (「見るともなく見る」). Với từ để hỏi: 「どこからともなく」 'không biết từ đâu', 「誰からともなく」 'không rõ ai trước'.",
+    "examples": [
+      {
+        "jp": "電車の中で、隣の二人の会話を聞くともなく聞いていた。",
+        "furigana": "{電車|でんしゃ}の{中|なか}で、{隣|となり}の{二人|ふたり}の{会話|かいわ}を{聞|き}くともなく{聞|き}いていた。",
+        "vi": "Trên tàu, tôi vô tình nghe được câu chuyện của hai người bên cạnh."
+      },
+      {
+        "jp": "窓の外を見るともなしに眺めていると、雪がちらつき始めた。",
+        "furigana": "{窓|まど}の{外|そと}を{見|み}るともなしに{眺|なが}めていると、{雪|ゆき}がちらつき{始|はじ}めた。",
+        "vi": "Đang nhìn bâng quơ ra ngoài cửa sổ thì tuyết bắt đầu lất phất rơi."
+      },
+      {
+        "jp": "どこからともなく、焼き魚のいい匂いが漂ってきた。",
+        "furigana": "どこからともなく、{焼|や}き{魚|ざかな}のいい{匂|にお}いが{漂|ただよ}ってきた。",
+        "vi": "Không biết từ đâu thoảng tới mùi cá nướng thơm phức."
+      }
+    ]
+  },
+  {
+    "title": "〜ないまでも",
+    "jlpt_level": "N1",
+    "structure": "V-ない + までも",
+    "meaning_vi": "dù không đến mức ... thì ít nhất",
+    "explanation_vi": "Phần đầu nêu mức cao chưa đạt; phần sau là mức thấp hơn chấp nhận được, thường đi với 「せめて」, 「少なくとも」 hoặc lời khuyên.",
+    "examples": [
+      {
+        "jp": "毎日とは言わないまでも、週に一度くらいは実家に電話しなさい。",
+        "furigana": "{毎日|まいにち}とは{言|い}わないまでも、{週|しゅう}に{一|いち}{度|ど}くらいは{実家|じっか}に{電話|でんわ}しなさい。",
+        "vi": "Không nói là mỗi ngày, nhưng ít nhất mỗi tuần hãy gọi về nhà một lần."
+      },
+      {
+        "jp": "優勝はできないまでも、せめて決勝までは勝ち進みたい。",
+        "furigana": "{優勝|ゆうしょう}はできないまでも、せめて{決勝|けっしょう}までは{勝|か}ち{進|すす}みたい。",
+        "vi": "Dù không vô địch được, ít nhất tôi muốn vào đến chung kết."
+      },
+      {
+        "jp": "完璧には理解できないまでも、大まかな流れはつかんでおくべきだ。",
+        "furigana": "{完璧|かんぺき}には{理解|りかい}できないまでも、{大|おお}まかな{流|なが}れはつかんでおくべきだ。",
+        "vi": "Dù không hiểu hoàn toàn thì ít nhất cũng nên nắm được mạch chính."
+      }
+    ]
+  },
+  {
+    "title": "〜ないものでもない",
+    "jlpt_level": "N1",
+    "structure": "V-ない + ものでもない",
+    "meaning_vi": "không phải là không thể",
+    "explanation_vi": "Cách thừa nhận một khả năng một cách vòng vo, hơi miễn cưỡng. Giống 「〜ないことはない」 (N3) nhưng cứng hơn.",
+    "examples": [
+      {
+        "jp": "条件次第では、その仕事を引き受けないものでもない。",
+        "furigana": "{条件|じょうけん}{次第|しだい}では、その{仕事|しごと}を{引|ひ}き{受|う}けないものでもない。",
+        "vi": "Tuỳ điều kiện, tôi cũng không phải là không nhận công việc đó."
+      },
+      {
+        "jp": "今から全力で走れば、終電に間に合わないものでもない。",
+        "furigana": "{今|いま}から{全力|ぜんりょく}で{走|はし}れば、{終電|しゅうでん}に{間|ま}に{合|あ}わないものでもない。",
+        "vi": "Bây giờ chạy hết sức thì không phải là không kịp chuyến tàu cuối."
+      },
+      {
+        "jp": "彼の言い分も分からないものでもないが、やはり規則は規則だ。",
+        "furigana": "{彼|かれ}の{言|い}い{分|ぶん}も{分|わ}からないものでもないが、やはり{規則|きそく}は{規則|きそく}だ。",
+        "vi": "Lý lẽ của anh ta tôi cũng không phải không hiểu, nhưng quy định vẫn là quy định."
+      }
+    ]
+  },
+  {
+    "title": "〜ながらに / 〜ながらの",
+    "jlpt_level": "N1",
+    "structure": "N + ながらに / N + ながらの + N / V-ます (gốc) + ながらに",
+    "meaning_vi": "vẫn như; trong khi vẫn; từ khi (sinh ra)",
+    "explanation_vi": "Chỉ dùng trong cụm cố định: 「昔ながら」, 「涙ながら」, 「生まれながら」, 「いつもながら」, 「いながらにして」 ('không cần rời chỗ').",
+    "examples": [
+      {
+        "jp": "この町には、昔ながらの手作りの和菓子屋が今も残っている。",
+        "furigana": "この{町|まち}には、{昔|むかし}ながらの{手作|てづく}りの{和菓子|わがし}{屋|や}が{今|いま}も{残|のこ}っている。",
+        "vi": "Thị trấn này vẫn còn một tiệm bánh Nhật làm thủ công theo lối xưa."
+      },
+      {
+        "jp": "被害者の母親は、涙ながらに事件当日の様子を語った。",
+        "furigana": "{被害|ひがい}{者|しゃ}の{母親|ははおや}は、{涙|なみだ}ながらに{事件|じけん}{当日|とうじつ}の{様子|ようす}を{語|かた}った。",
+        "vi": "Mẹ của nạn nhân vừa khóc vừa kể lại sự việc hôm đó."
+      },
+      {
+        "jp": "彼女は生まれながらに優れた音感を持っていた。",
+        "furigana": "{彼女|かのじょ}は{生|う}まれながらに{優|すぐ}れた{音感|おんかん}を{持|も}っていた。",
+        "vi": "Cô ấy bẩm sinh đã có cảm âm xuất sắc."
+      }
+    ]
+  },
+  {
+    "title": "〜なくして(は)",
+    "jlpt_level": "N1",
+    "structure": "N + なくして(は)",
+    "meaning_vi": "nếu không có (điều thiết yếu) thì (không thể)",
+    "explanation_vi": "Theo sau là phủ định hoặc sự không thể; nhấn mạnh danh từ là không thể thiếu. Nhấn mạnh và văn vẻ hơn 「〜なしに(は)」.",
+    "examples": [
+      {
+        "jp": "地域住民の理解なくして、この計画の成功はあり得ない。",
+        "furigana": "{地域|ちいき}{住民|じゅうみん}の{理解|りかい}なくして、この{計画|けいかく}の{成功|せいこう}はあり{得|え}ない。",
+        "vi": "Không có sự thấu hiểu của cư dân địa phương thì kế hoạch này không thể thành công."
+      },
+      {
+        "jp": "失敗なくしては、本当の成長は得られない。",
+        "furigana": "{失敗|しっぱい}なくしては、{本当|ほんとう}の{成長|せいちょう}は{得|え}られない。",
+        "vi": "Không có thất bại thì không có trưởng thành thực sự."
+      },
+      {
+        "jp": "多くの支援者の協力なくしては、この映画は完成しなかっただろう。",
+        "furigana": "{多|おお}くの{支援|しえん}{者|しゃ}の{協力|きょうりょく}なくしては、この{映画|えいが}は{完成|かんせい}しなかっただろう。",
+        "vi": "Không có sự hợp tác của nhiều người ủng hộ thì bộ phim này có lẽ đã không hoàn thành."
+      }
+    ]
+  },
+  {
+    "title": "〜なしに(は)",
+    "jlpt_level": "N1",
+    "structure": "N + なしに(は)",
+    "meaning_vi": "không có; mà không",
+    "explanation_vi": "「なしに」 đơn giản là 'không có'; 「なしには」 theo sau là phủ định ('không thể ... nếu không có'). Văn nói hay dùng 「〜なしで」.",
+    "examples": [
+      {
+        "jp": "彼は何の連絡もなしに、三日間会社を休んだ。",
+        "furigana": "{彼|かれ}は{何|なん}の{連絡|れんらく}もなしに、{三日間|みっかかん}{会社|かいしゃ}を{休|やす}んだ。",
+        "vi": "Anh ta nghỉ làm ba ngày mà không báo một tiếng."
+      },
+      {
+        "jp": "事前の許可なしには、この区域に立ち入ることはできません。",
+        "furigana": "{事前|じぜん}の{許可|きょか}なしには、この{区域|くいき}に{立|た}ち{入|い}ることはできません。",
+        "vi": "Không có giấy phép trước thì không được vào khu vực này."
+      },
+      {
+        "jp": "この話は、涙なしには聞けない。",
+        "furigana": "この{話|はなし}は、{涙|なみだ}なしには{聞|き}けない。",
+        "vi": "Câu chuyện này không thể nghe mà không rơi nước mắt."
+      }
+    ]
+  },
+  {
+    "title": "〜ならいざしらず / 〜はいざしらず",
+    "jlpt_level": "N1",
+    "structure": "N + ならいざしらず / N + はいざしらず / V-thể thường + (の) + ならいざしらず",
+    "meaning_vi": "nếu là ... thì không nói, nhưng",
+    "explanation_vi": "Trường hợp đầu có thể bỏ qua hoặc không rõ; trường hợp thực tế bị đánh giá nghiêm khắc hơn. Gần với 「〜ならまだしも」 nhưng văn vẻ hơn.",
+    "examples": [
+      {
+        "jp": "子どもならいざしらず、大人がこんな簡単な漢字も読めないとは情けない。",
+        "furigana": "{子|こ}どもならいざしらず、{大人|おとな}がこんな{簡単|かんたん}な{漢字|かんじ}も{読|よ}めないとは{情|なさ}けない。",
+        "vi": "Trẻ con thì không nói, chứ người lớn mà không đọc được chữ kanji đơn giản thế này thì thật đáng xấu hổ."
+      },
+      {
+        "jp": "昔はいざしらず、今の時代に手書きの履歴書にこだわる必要はないだろう。",
+        "furigana": "{昔|むかし}はいざしらず、{今|いま}の{時代|じだい}に{手書|てが}きの{履歴|りれき}{書|しょ}にこだわる{必要|ひつよう}はないだろう。",
+        "vi": "Ngày xưa thì không biết, chứ thời nay không cần câu nệ sơ yếu lý lịch viết tay."
+      },
+      {
+        "jp": "素人ならいざしらず、プロの料理人が塩と砂糖を間違えるなんて。",
+        "furigana": "{素人|しろうと}ならいざしらず、プロの{料理|りょうり}{人|にん}が{塩|しお}と{砂糖|さとう}を{間違|まちが}えるなんて。",
+        "vi": "Người nghiệp dư thì không nói, đầu bếp chuyên nghiệp mà nhầm muối với đường sao?"
+      }
+    ]
+  },
+  {
+    "title": "〜ならまだしも",
+    "jlpt_level": "N1",
+    "structure": "N + ならまだしも / V-thể thường + (の) + ならまだしも",
+    "meaning_vi": "nếu là ... thì còn được, đằng này",
+    "explanation_vi": "Trường hợp đầu còn tạm chấp nhận được; tình huống thực tế tệ hơn. Gần văn nói hơn 「〜ならいざしらず」. Biến thể: 「〜はまだしも」.",
+    "examples": [
+      {
+        "jp": "一度ならまだしも、同じミスを三度も繰り返すのは問題だ。",
+        "furigana": "{一|いち}{度|ど}ならまだしも、{同|おな}じミスを{三|さん}{度|ど}も{繰|く}り{返|かえ}すのは{問題|もんだい}だ。",
+        "vi": "Một lần thì còn được, đằng này lặp lại cùng một lỗi đến ba lần là có vấn đề."
+      },
+      {
+        "jp": "遅刻するならまだしも、連絡もせずに休むのは社会人として失格だ。",
+        "furigana": "{遅刻|ちこく}するならまだしも、{連絡|れんらく}もせずに{休|やす}むのは{社会|しゃかい}{人|じん}として{失格|しっかく}だ。",
+        "vi": "Đi muộn thì còn được, chứ nghỉ không báo thì không xứng là người đi làm."
+      },
+      {
+        "jp": "冗談で言うならまだしも、本気でそう思っているのなら問題だ。",
+        "furigana": "{冗談|じょうだん}で{言|い}うならまだしも、{本気|ほんき}でそう{思|おも}っているのなら{問題|もんだい}だ。",
+        "vi": "Nói đùa thì còn được, nếu thật sự nghĩ vậy thì có vấn đề."
+      }
+    ]
+  },
+  {
+    "title": "〜なり",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + なり",
+    "meaning_vi": "vừa ... là lập tức",
+    "explanation_vi": "Hai hành động cùng một chủ ngữ (thường ngôi thứ ba), hành động sau thường bất ngờ. Không dùng cho hành động của chính người nói hay dự định tương lai. Khác 「〜なり〜なり」 và 「〜なりに」.",
+    "examples": [
+      {
+        "jp": "娘は学校から帰ってくるなり、自分の部屋に閉じこもってしまった。",
+        "furigana": "{娘|むすめ}は{学校|がっこう}から{帰|かえ}ってくるなり、{自分|じぶん}の{部屋|へや}に{閉|と}じこもってしまった。",
+        "vi": "Con gái tôi vừa đi học về là chui ngay vào phòng."
+      },
+      {
+        "jp": "彼は受話器を取るなり、大声で怒鳴り始めた。",
+        "furigana": "{彼|かれ}は{受話器|じゅわき}を{取|と}るなり、{大声|おおごえ}で{怒鳴|どな}り{始|はじ}めた。",
+        "vi": "Anh ta vừa nhấc máy là bắt đầu quát tháo ầm ĩ."
+      },
+      {
+        "jp": "父は一口食べるなり、「懐かしい味だ」とつぶやいた。",
+        "furigana": "{父|ちち}は{一口|ひとくち}{食|た}べるなり、「{懐|なつ}かしい{味|あじ}だ」とつぶやいた。",
+        "vi": "Bố tôi vừa ăn một miếng đã lẩm bẩm 'vị ngày xưa đây mà'."
+      }
+    ]
+  },
+  {
+    "title": "〜なり〜なり",
+    "jlpt_level": "N1",
+    "structure": "N + なり + N + なり / V-từ điển + なり + V-từ điển + なり",
+    "meaning_vi": "hoặc A hoặc B; A hay B gì đó",
+    "explanation_vi": "Nêu vài lựa chọn ví dụ, thường theo sau là gợi ý, yêu cầu hay mệnh lệnh, không dùng cho sự việc quá khứ. 「〜なり」 đứng một mình có thể nghĩa là 'hay gì đó' (「お茶なり」).",
+    "examples": [
+      {
+        "jp": "分からないことがあれば、先生に聞くなり辞書で調べるなりしなさい。",
+        "furigana": "{分|わ}からないことがあれば、{先生|せんせい}に{聞|き}くなり{辞書|じしょ}で{調|しら}べるなりしなさい。",
+        "vi": "Có gì không hiểu thì hoặc hỏi thầy hoặc tra từ điển đi."
+      },
+      {
+        "jp": "週末は、映画なり買い物なり、好きなことをして過ごすといい。",
+        "furigana": "{週末|しゅうまつ}は、{映画|えいが}なり{買|か}い{物|もの}なり、{好|す}きなことをして{過|す}ごすといい。",
+        "vi": "Cuối tuần thì xem phim hay mua sắm, làm gì mình thích mà tận hưởng."
+      },
+      {
+        "jp": "結果が出たら、電話なりメールなりで知らせてください。",
+        "furigana": "{結果|けっか}が{出|で}たら、{電話|でんわ}なりメールなりで{知|し}らせてください。",
+        "vi": "Có kết quả thì báo cho tôi qua điện thoại hay email gì đó nhé."
+      }
+    ]
+  },
+  {
+    "title": "〜なりに / 〜なりの",
+    "jlpt_level": "N1",
+    "structure": "N + なりに / N + なりの + N / Adj-い + なりに / V-thể thường + なりに",
+    "meaning_vi": "theo cách riêng của; trong khả năng của",
+    "explanation_vi": "Chấp nhận một giới hạn (tuổi, năng lực, kích thước) và nói rằng việc được làm hay có giá trị trong giới hạn đó. Có thể nghe kẻ cả nếu dùng về người trên.",
+    "examples": [
+      {
+        "jp": "子どもは子どもなりに、親のことを心配しているものだ。",
+        "furigana": "{子|こ}どもは{子|こ}どもなりに、{親|おや}のことを{心配|しんぱい}しているものだ。",
+        "vi": "Trẻ con theo cách của trẻ con cũng lo lắng cho cha mẹ."
+      },
+      {
+        "jp": "自分なりに努力したつもりだが、結果は思わしくなかった。",
+        "furigana": "{自分|じぶん}なりに{努力|どりょく}したつもりだが、{結果|けっか}は{思|おも}わしくなかった。",
+        "vi": "Tôi nghĩ mình đã cố gắng theo cách của mình, nhưng kết quả không như ý."
+      },
+      {
+        "jp": "狭い部屋には狭いなりの良さがある。",
+        "furigana": "{狭|せま}い{部屋|へや}には{狭|せま}いなりの{良|よ}さがある。",
+        "vi": "Phòng hẹp cũng có cái hay riêng của phòng hẹp."
+      }
+    ]
+  },
+  {
+    "title": "〜には当たらない",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + には当たらない / N + には当たらない",
+    "meaning_vi": "không đáng để; không cần phải",
+    "explanation_vi": "Dùng với động từ phản ứng: 「驚く」, 「責める」, 「非難する」, 「心配する」, 「悲しむ」, 「賞賛する」. Tình huống không đến mức phải phản ứng như vậy.",
+    "examples": [
+      {
+        "jp": "彼の実力を考えれば、今回の優勝は驚くには当たらない。",
+        "furigana": "{彼|かれ}の{実力|じつりょく}を{考|かんが}えれば、{今回|こんかい}の{優勝|ゆうしょう}は{驚|おどろ}くには{当|あ}たらない。",
+        "vi": "Xét thực lực của anh ấy thì chức vô địch lần này không có gì đáng ngạc nhiên."
+      },
+      {
+        "jp": "新人のうちは誰でも失敗するものだから、それほど責めるには当たらない。",
+        "furigana": "{新人|しんじん}のうちは{誰|だれ}でも{失敗|しっぱい}するものだから、それほど{責|せ}めるには{当|あ}たらない。",
+        "vi": "Lính mới ai cũng mắc lỗi nên không cần trách đến mức đó."
+      },
+      {
+        "jp": "多少の遅れは想定内であり、心配するには当たらない。",
+        "furigana": "{多少|たしょう}の{遅|おく}れは{想定|そうてい}{内|ない}であり、{心配|しんぱい}するには{当|あ}たらない。",
+        "vi": "Chậm trễ đôi chút nằm trong dự tính, không cần lo lắng."
+      }
+    ]
+  },
+  {
+    "title": "〜にあって",
+    "jlpt_level": "N1",
+    "structure": "N + にあって(は / も)",
+    "meaning_vi": "trong (hoàn cảnh, vị trí); vào (lúc)",
+    "explanation_vi": "Dạng trang trọng của 「〜で」 / 「〜において」, nhấn mạnh việc ở trong một hoàn cảnh đặc biệt. 「にあっても」 = 'ngay cả trong'; 「にあっては」 = 'khi ở (vị trí đó)'.",
+    "examples": [
+      {
+        "jp": "物価が上がり続ける状況にあって、家計の見直しは避けられない。",
+        "furigana": "{物価|ぶっか}が{上|あ}がり{続|つづ}ける{状況|じょうきょう}にあって、{家計|かけい}の{見直|みなお}しは{避|さ}けられない。",
+        "vi": "Trong tình hình giá cả liên tục tăng, việc xem lại chi tiêu gia đình là không tránh khỏi."
+      },
+      {
+        "jp": "彼女は逆境にあっても、決して笑顔を絶やさなかった。",
+        "furigana": "{彼女|かのじょ}は{逆境|ぎゃっきょう}にあっても、{決|けっ}して{笑顔|えがお}を{絶|た}やさなかった。",
+        "vi": "Ngay cả trong nghịch cảnh, cô ấy chưa bao giờ tắt nụ cười."
+      },
+      {
+        "jp": "責任ある立場にあっては、軽率な言動は慎むべきだ。",
+        "furigana": "{責任|せきにん}ある{立場|たちば}にあっては、{軽率|けいそつ}な{言動|げんどう}は{慎|つつし}むべきだ。",
+        "vi": "Khi ở vị trí có trách nhiệm thì nên tránh lời nói và hành động thiếu suy nghĩ."
+      }
+    ]
+  },
+  {
+    "title": "〜に難くない",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + に難くない / N + に難くない",
+    "meaning_vi": "không khó để (tưởng tượng, hiểu)",
+    "explanation_vi": "Chỉ đi với vài từ: 「想像」, 「理解」, 「察する」, 「予想」. Văn viết trang trọng.",
+    "examples": [
+      {
+        "jp": "突然家族を失った遺族の悲しみは、想像に難くない。",
+        "furigana": "{突然|とつぜん}{家族|かぞく}を{失|うしな}った{遺族|いぞく}の{悲|かな}しみは、{想像|そうぞう}に{難|かた}くない。",
+        "vi": "Không khó để tưởng tượng nỗi đau của gia đình bỗng dưng mất người thân."
+      },
+      {
+        "jp": "当時の彼がどれほど追い詰められていたかは、察するに難くない。",
+        "furigana": "{当時|とうじ}の{彼|かれ}がどれほど{追|お}い{詰|つ}められていたかは、{察|さっ}するに{難|かた}くない。",
+        "vi": "Không khó để đoán lúc đó anh ấy đã bị dồn ép đến mức nào."
+      },
+      {
+        "jp": "この条件で工事を強行すれば、事故が起きることは予想に難くない。",
+        "furigana": "この{条件|じょうけん}で{工事|こうじ}を{強行|きょうこう}すれば、{事故|じこ}が{起|お}きることは{予想|よそう}に{難|かた}くない。",
+        "vi": "Nếu cố thi công trong điều kiện này thì không khó đoán sẽ xảy ra tai nạn."
+      }
+    ]
+  },
+  {
+    "title": "〜にして",
+    "jlpt_level": "N1",
+    "structure": "N + にして",
+    "meaning_vi": "phải đến ... mới; ngay cả; vừa là A vừa là B",
+    "explanation_vi": "Các cách dùng chính: giai đoạn đạt tới, thường là 「〜にして初めて」 ('phải đến ... mới'); 'ngay cả (người xuất sắc)' (「名人にしてなお解けない」); và 「AにしてB」 'vừa A vừa B'.",
+    "examples": [
+      {
+        "jp": "彼女は四十歳にして、初めて小説を書き上げた。",
+        "furigana": "{彼女|かのじょ}は{四十歳|よんじゅっさい}にして、{初|はじ}めて{小説|しょうせつ}を{書|か}き{上|あ}げた。",
+        "vi": "Đến năm bốn mươi tuổi cô ấy mới viết xong cuốn tiểu thuyết đầu tiên."
+      },
+      {
+        "jp": "このような精密な作業は、熟練の職人にしてはじめて可能になる。",
+        "furigana": "このような{精密|せいみつ}な{作業|さぎょう}は、{熟練|じゅくれん}の{職人|しょくにん}にしてはじめて{可能|かのう}になる。",
+        "vi": "Công việc tỉ mỉ như thế này chỉ nghệ nhân lành nghề mới làm được."
+      },
+      {
+        "jp": "彼は医師にして作家でもあり、多方面で活躍している。",
+        "furigana": "{彼|かれ}は{医師|いし}にして{作家|さっか}でもあり、{多方面|たほうめん}で{活躍|かつやく}している。",
+        "vi": "Anh ấy vừa là bác sĩ vừa là nhà văn, hoạt động trên nhiều lĩnh vực."
+      }
+    ]
+  },
+  {
+    "title": "〜に即して",
+    "jlpt_level": "N1",
+    "structure": "N + に即して / N + に即した + N",
+    "meaning_vi": "theo đúng; dựa trên (thực tế)",
+    "explanation_vi": "Danh từ điển hình: 「事実」, 「実情」, 「現実」, 「実態」, 「状況」. Với luật lệ, quy định thì dùng 「〜に則して」 hoặc 「〜に則って」.",
+    "examples": [
+      {
+        "jp": "規則を機械的に当てはめるのではなく、実情に即して判断すべきだ。",
+        "furigana": "{規則|きそく}を{機械|きかい}{的|てき}に{当|あ}てはめるのではなく、{実情|じつじょう}に{即|そく}して{判断|はんだん}すべきだ。",
+        "vi": "Không nên áp dụng quy định một cách máy móc mà phải phán đoán theo tình hình thực tế."
+      },
+      {
+        "jp": "本書は、実際の職場の場面に即した会話例を数多く取り上げている。",
+        "furigana": "{本書|ほんしょ}は、{実際|じっさい}の{職場|しょくば}の{場面|ばめん}に{即|そく}した{会話|かいわ}{例|れい}を{数多|かずおお}く{取|と}り{上|あ}げている。",
+        "vi": "Cuốn sách này có nhiều ví dụ hội thoại dựa trên tình huống thực tế nơi làm việc."
+      },
+      {
+        "jp": "事実に即して報道することが、記者の最低限の責任である。",
+        "furigana": "{事実|じじつ}に{即|そく}して{報道|ほうどう}することが、{記者|きしゃ}の{最低限|さいていげん}の{責任|せきにん}である。",
+        "vi": "Đưa tin đúng với sự thật là trách nhiệm tối thiểu của phóng viên."
+      }
+    ]
+  },
+  {
+    "title": "〜に堪える / 〜に堪えない",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + に堪える / N + に堪える / V-từ điển + に堪えない / N + に堪えない",
+    "meaning_vi": "đáng để; không nỡ (nhìn, nghe); vô cùng (cảm xúc)",
+    "explanation_vi": "「に堪える」: 'đáng để (đọc, xem)'. Động từ + 「に堪えない」: 'quá tệ không nỡ (nhìn, nghe)'. Danh từ cảm xúc + 「に堪えない」 (「感謝」, 「遺憾」): 'vô cùng', trong lời nói trang trọng.",
+    "examples": [
+      {
+        "jp": "この作品は、大人の鑑賞にも十分堪える完成度の高いアニメだ。",
+        "furigana": "この{作品|さくひん}は、{大人|おとな}の{鑑賞|かんしょう}にも{十分|じゅうぶん}{堪|た}える{完成|かんせい}{度|ど}の{高|たか}いアニメだ。",
+        "vi": "Đây là bộ anime chỉn chu, người lớn xem cũng rất đáng."
+      },
+      {
+        "jp": "被災地の惨状は、見るに堪えないものだった。",
+        "furigana": "{被災|ひさい}{地|ち}の{惨状|さんじょう}は、{見|み}るに{堪|た}えないものだった。",
+        "vi": "Cảnh tượng tan hoang ở vùng thiên tai thật không nỡ nhìn."
+      },
+      {
+        "jp": "皆様から温かいご支援をいただき、感謝に堪えません。",
+        "furigana": "{皆様|みなさま}から{温|あたた}かいご{支援|しえん}をいただき、{感謝|かんしゃ}に{堪|た}えません。",
+        "vi": "Nhận được sự ủng hộ ấm áp của quý vị, tôi vô cùng biết ơn."
+      }
+    ]
+  },
+  {
+    "title": "〜に足る",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + に足る + N / N + に足る + N",
+    "meaning_vi": "đáng để; đủ để",
+    "explanation_vi": "Chủ yếu đứng trước danh từ (「信頼に足る人物」). Dạng phủ định 「取るに足らない」 ('không đáng kể') là cụm cố định thường gặp.",
+    "examples": [
+      {
+        "jp": "彼は、部下からも取引先からも信頼に足る人物だと評価されている。",
+        "furigana": "{彼|かれ}は、{部下|ぶか}からも{取引|とりひき}{先|さき}からも{信頼|しんらい}に{足|た}る{人物|じんぶつ}だと{評価|ひょうか}されている。",
+        "vi": "Anh ấy được cả cấp dưới lẫn đối tác đánh giá là người đáng tin cậy."
+      },
+      {
+        "jp": "残念ながら、その主張を裏付けるに足る証拠は見つかっていない。",
+        "furigana": "{残念|ざんねん}ながら、その{主張|しゅちょう}を{裏付|うらづ}けるに{足|た}る{証拠|しょうこ}は{見|み}つかっていない。",
+        "vi": "Đáng tiếc là chưa tìm thấy bằng chứng đủ để chứng minh khẳng định đó."
+      },
+      {
+        "jp": "取るに足らないうわさなど、気にする必要はない。",
+        "furigana": "{取|と}るに{足|た}らないうわさなど、{気|き}にする{必要|ひつよう}はない。",
+        "vi": "Không cần bận tâm đến những tin đồn vặt vãnh."
+      }
+    ]
+  },
+  {
+    "title": "〜にとどまらず",
+    "jlpt_level": "N1",
+    "structure": "N / V-thể thường + にとどまらず",
+    "meaning_vi": "không dừng lại ở; vượt ra ngoài",
+    "explanation_vi": "Nhấn mạnh điều gì đó lan rộng ra ngoài phạm vi dự kiến. Gần với 「〜に限らず」 (N2) nhưng mang ý mở rộng mạnh hơn.",
+    "examples": [
+      {
+        "jp": "感染症の影響は一国にとどまらず、世界経済全体に及んだ。",
+        "furigana": "{感染|かんせん}{症|しょう}の{影響|えいきょう}は{一国|いっこく}にとどまらず、{世界|せかい}{経済|けいざい}{全体|ぜんたい}に{及|およ}んだ。",
+        "vi": "Ảnh hưởng của dịch bệnh không dừng lại ở một nước mà lan ra toàn bộ kinh tế thế giới."
+      },
+      {
+        "jp": "この運動は一時的なブームにとどまらず、社会の意識を大きく変えた。",
+        "furigana": "この{運動|うんどう}は{一時|いちじ}{的|てき}なブームにとどまらず、{社会|しゃかい}の{意識|いしき}を{大|おお}きく{変|か}えた。",
+        "vi": "Phong trào này không chỉ là cơn sốt nhất thời mà đã thay đổi lớn nhận thức xã hội."
+      },
+      {
+        "jp": "彼の研究は、学問の世界にとどまらず、産業界からも注目を集めている。",
+        "furigana": "{彼|かれ}の{研究|けんきゅう}は、{学問|がくもん}の{世界|せかい}にとどまらず、{産業|さんぎょう}{界|かい}からも{注目|ちゅうもく}を{集|あつ}めている。",
+        "vi": "Nghiên cứu của anh ấy không chỉ trong giới học thuật mà còn thu hút sự chú ý của giới công nghiệp."
+      }
+    ]
+  },
+  {
+    "title": "〜にひきかえ",
+    "jlpt_level": "N1",
+    "structure": "N + にひきかえ / V-thể thường + の + にひきかえ",
+    "meaning_vi": "trái ngược với; khác hẳn với",
+    "explanation_vi": "Đối chiếu hai điều trái ngược kèm đánh giá của người nói (một tốt, một xấu). Chủ quan hơn 「〜に対して」.",
+    "examples": [
+      {
+        "jp": "しっかり者の姉にひきかえ、妹はのんびり屋でいつも忘れ物ばかりしている。",
+        "furigana": "しっかり{者|もの}の{姉|あね}にひきかえ、{妹|いもうと}はのんびり{屋|や}でいつも{忘|わす}れ{物|もの}ばかりしている。",
+        "vi": "Khác hẳn cô chị chu đáo, cô em thì lề mề, lúc nào cũng quên đồ."
+      },
+      {
+        "jp": "去年の猛暑にひきかえ、今年の夏はずいぶん過ごしやすい。",
+        "furigana": "{去年|きょねん}の{猛暑|もうしょ}にひきかえ、{今年|ことし}の{夏|なつ}はずいぶん{過|す}ごしやすい。",
+        "vi": "Trái ngược với cái nóng gay gắt năm ngoái, mùa hè năm nay dễ chịu hơn nhiều."
+      },
+      {
+        "jp": "兄が勉強熱心なのにひきかえ、弟は漫画ばかり読んでいる。",
+        "furigana": "{兄|あに}が{勉強|べんきょう}{熱心|ねっしん}なのにひきかえ、{弟|おとうと}は{漫画|まんが}ばかり{読|よ}んでいる。",
+        "vi": "Anh trai chăm học bao nhiêu thì em trai chỉ đọc truyện tranh bấy nhiêu."
+      }
+    ]
+  },
+  {
+    "title": "〜にもまして",
+    "jlpt_level": "N1",
+    "structure": "N + にもまして / Từ để hỏi + にもまして",
+    "meaning_vi": "còn hơn cả; hơn hết",
+    "explanation_vi": "Hay dùng 「以前にもまして」, 「例年にもまして」. Với từ để hỏi (「何にもまして」, 「誰にもまして」) nghĩa là 'hơn bất cứ điều gì / ai'.",
+    "examples": [
+      {
+        "jp": "今年の夏は、例年にもまして暑さが厳しい。",
+        "furigana": "{今年|ことし}の{夏|なつ}は、{例年|れいねん}にもまして{暑|あつ}さが{厳|きび}しい。",
+        "vi": "Mùa hè năm nay nóng gay gắt hơn cả mọi năm."
+      },
+      {
+        "jp": "合格の知らせは、何にもましてうれしかった。",
+        "furigana": "{合格|ごうかく}の{知|し}らせは、{何|なに}にもましてうれしかった。",
+        "vi": "Tin thi đỗ khiến tôi vui hơn bất cứ điều gì."
+      },
+      {
+        "jp": "前回にもまして、今回の選挙は投票率の低さが目立った。",
+        "furigana": "{前回|ぜんかい}にもまして、{今回|こんかい}の{選挙|せんきょ}は{投票|とうひょう}{率|りつ}の{低|ひく}さが{目立|めだ}った。",
+        "vi": "Cuộc bầu cử lần này còn nổi bật hơn lần trước về tỉ lệ đi bầu thấp."
+      }
+    ]
+  },
+  {
+    "title": "〜の至り",
+    "jlpt_level": "N1",
+    "structure": "N + の至り",
+    "meaning_vi": "vô cùng; hết mực (trong cụm cố định)",
+    "explanation_vi": "Chủ yếu trong cụm cố định: 「光栄の至り」, 「恐縮の至り」, 「感激の至り」, và 「若気の至り」 ('bồng bột tuổi trẻ'). Dùng trong diễn văn, thư từ trang trọng.",
+    "examples": [
+      {
+        "jp": "このような席でご挨拶させていただけるとは、光栄の至りでございます。",
+        "furigana": "このような{席|せき}でご{挨拶|あいさつ}させていただけるとは、{光栄|こうえい}の{至|いた}りでございます。",
+        "vi": "Được phát biểu trong buổi lễ như thế này là vinh dự vô cùng."
+      },
+      {
+        "jp": "学生時代に派手な髪型をしていたのは、若気の至りだった。",
+        "furigana": "{学生|がくせい}{時代|じだい}に{派手|はで}な{髪型|かみがた}をしていたのは、{若気|わかげ}の{至|いた}りだった。",
+        "vi": "Thời sinh viên để kiểu tóc loè loẹt là do bồng bột tuổi trẻ."
+      },
+      {
+        "jp": "皆様にご迷惑をおかけし、誠に恐縮の至りです。",
+        "furigana": "{皆様|みなさま}にご{迷惑|めいわく}をおかけし、{誠|まこと}に{恐縮|きょうしゅく}の{至|いた}りです。",
+        "vi": "Đã gây phiền hà cho quý vị, tôi thật vô cùng áy náy."
+      }
+    ]
+  },
+  {
+    "title": "〜のみならず",
+    "jlpt_level": "N1",
+    "structure": "N / V-thể thường / Adj-い + のみならず / Adj-な + である + のみならず / N + である + のみならず",
+    "meaning_vi": "không chỉ ... mà còn",
+    "explanation_vi": "Dạng văn viết trang trọng của 「〜だけでなく」 / 「〜ばかりでなく」. Cũng có thể đứng đầu câu: 「のみならず、…」.",
+    "examples": [
+      {
+        "jp": "この問題は日本のみならず、多くの先進国が抱える課題である。",
+        "furigana": "この{問題|もんだい}は{日本|にほん}のみならず、{多|おお}くの{先進|せんしん}{国|こく}が{抱|かか}える{課題|かだい}である。",
+        "vi": "Vấn đề này không chỉ của Nhật Bản mà là thách thức của nhiều nước phát triển."
+      },
+      {
+        "jp": "彼女は優れた研究者であるのみならず、学生の指導にも熱心だ。",
+        "furigana": "{彼女|かのじょ}は{優|すぐ}れた{研究|けんきゅう}{者|しゃ}であるのみならず、{学生|がくせい}の{指導|しどう}にも{熱心|ねっしん}だ。",
+        "vi": "Cô ấy không chỉ là nhà nghiên cứu xuất sắc mà còn nhiệt tình hướng dẫn sinh viên."
+      },
+      {
+        "jp": "震災は建物を破壊したのみならず、住民の暮らしそのものを奪った。",
+        "furigana": "{震災|しんさい}は{建物|たてもの}を{破壊|はかい}したのみならず、{住民|じゅうみん}の{暮|く}らしそのものを{奪|うば}った。",
+        "vi": "Trận động đất không chỉ phá huỷ nhà cửa mà còn cướp đi chính cuộc sống của cư dân."
+      }
+    ]
+  },
+  {
+    "title": "〜はおろか",
+    "jlpt_level": "N1",
+    "structure": "N + はおろか",
+    "meaning_vi": "nói gì đến; đừng nói là",
+    "explanation_vi": "「AはおろかBも / さえ / まで」: B là trường hợp cơ bản hơn nữa; thường về sự việc tiêu cực hoặc bất ngờ. Khác 「〜どころか」, không dùng với mệnh lệnh hay mong muốn.",
+    "examples": [
+      {
+        "jp": "足を骨折してしまい、走ることはおろか、歩くことさえままならない。",
+        "furigana": "{足|あし}を{骨折|こっせつ}してしまい、{走|はし}ることはおろか、{歩|ある}くことさえままならない。",
+        "vi": "Bị gãy chân, đừng nói chạy, ngay cả đi bộ cũng khó khăn."
+      },
+      {
+        "jp": "祖父は海外はおろか、東京にも行ったことがない。",
+        "furigana": "{祖父|そふ}は{海外|かいがい}はおろか、{東京|とうきょう}にも{行|い}ったことがない。",
+        "vi": "Ông tôi đừng nói nước ngoài, đến Tokyo cũng chưa từng đi."
+      },
+      {
+        "jp": "給料日前で、外食はおろか、コンビニの弁当を買う余裕もない。",
+        "furigana": "{給料|きゅうりょう}{日|び}{前|まえ}で、{外食|がいしょく}はおろか、コンビニの{弁当|べんとう}を{買|か}う{余裕|よゆう}もない。",
+        "vi": "Trước ngày lĩnh lương, nói gì đến ăn ngoài, ngay cả cơm hộp cửa hàng tiện lợi cũng không đủ tiền."
+      }
+    ]
+  },
+  {
+    "title": "〜ばこそ",
+    "jlpt_level": "N1",
+    "structure": "V-ば + こそ / Adj-い (gốc) + ければこそ / Adj-な + であればこそ / N + であればこそ",
+    "meaning_vi": "chính vì ... nên",
+    "explanation_vi": "Nhấn mạnh lý do tích cực, có thiện ý, thường để giải thích điều có thể bị hiểu lầm. Văn vẻ hơn 「〜からこそ」.",
+    "examples": [
+      {
+        "jp": "君の将来を思えばこそ、厳しいことを言うのだ。",
+        "furigana": "{君|きみ}の{将来|しょうらい}を{思|おも}えばこそ、{厳|きび}しいことを{言|い}うのだ。",
+        "vi": "Chính vì nghĩ cho tương lai của em nên anh mới nói nghiêm khắc."
+      },
+      {
+        "jp": "健康であればこそ、好きな仕事にも打ち込める。",
+        "furigana": "{健康|けんこう}であればこそ、{好|す}きな{仕事|しごと}にも{打|う}ち{込|こ}める。",
+        "vi": "Chính vì có sức khoẻ mới có thể dốc sức cho công việc mình yêu thích."
+      },
+      {
+        "jp": "信頼していればこそ、この大役を彼女に任せたのです。",
+        "furigana": "{信頼|しんらい}していればこそ、この{大役|たいやく}を{彼女|かのじょ}に{任|まか}せたのです。",
+        "vi": "Chính vì tin tưởng nên tôi mới giao trọng trách này cho cô ấy."
+      }
+    ]
+  },
+  {
+    "title": "〜ばそれまでだ",
+    "jlpt_level": "N1",
+    "structure": "V-ば + それまでだ",
+    "meaning_vi": "nếu ... thì coi như hết",
+    "explanation_vi": "Hai cách dùng: mọi công sức đổ sông đổ biển nếu X xảy ra; hoặc 「〜と言ってしまえばそれまでだ」 'nói X thì hết chuyện (nhưng ...)'. Hay đi với 「〜てしまえば」.",
+    "examples": [
+      {
+        "jp": "どんなに高価な機械でも、壊れてしまえばそれまでだ。",
+        "furigana": "どんなに{高価|こうか}な{機械|きかい}でも、{壊|こわ}れてしまえばそれまでだ。",
+        "vi": "Máy móc đắt tiền đến đâu, hỏng rồi thì cũng coi như hết."
+      },
+      {
+        "jp": "いくら準備をしても、本番で緊張して何も言えなければそれまでだ。",
+        "furigana": "いくら{準備|じゅんび}をしても、{本番|ほんばん}で{緊張|きんちょう}して{何|なに}も{言|い}えなければそれまでだ。",
+        "vi": "Chuẩn bị bao nhiêu đi nữa, lúc thật mà run không nói được gì thì cũng vô ích."
+      },
+      {
+        "jp": "運が悪かったと言ってしまえばそれまでだが、防げた事故だったのではないか。",
+        "furigana": "{運|うん}が{悪|わる}かったと{言|い}ってしまえばそれまでだが、{防|ふせ}げた{事故|じこ}だったのではないか。",
+        "vi": "Bảo là xui xẻo thì hết chuyện, nhưng chẳng phải đây là tai nạn có thể ngăn được sao?"
+      }
+    ]
+  },
+  {
+    "title": "〜べからず / 〜べからざる",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + べからず / V-từ điển + べからざる + N (する → すべからず)",
+    "meaning_vi": "cấm; không được (trên biển báo); (trước danh từ) không thể",
+    "explanation_vi": "Cổ; chủ yếu trên biển báo, trong quy định và cụm cố định. 「べからざる」 trước danh từ gặp trong 「欠くべからざる」 ('không thể thiếu') và 「許すべからざる」 ('không thể tha thứ').",
+    "examples": [
+      {
+        "jp": "境内の池のほとりには、「魚にえさを与えるべからず」と書かれた立て札がある。",
+        "furigana": "{境内|けいだい}の{池|いけ}のほとりには、「{魚|さかな}にえさを{与|あた}えるべからず」と{書|か}かれた{立|た}て{札|ふだ}がある。",
+        "vi": "Bên bờ ao trong khuôn viên chùa có tấm biển ghi 'Cấm cho cá ăn'."
+      },
+      {
+        "jp": "彼の発言は、公職にある者として許すべからざるものだ。",
+        "furigana": "{彼|かれ}の{発言|はつげん}は、{公職|こうしょく}にある{者|もの}として{許|ゆる}すべからざるものだ。",
+        "vi": "Phát ngôn của ông ta là điều không thể tha thứ đối với người giữ chức vụ công."
+      },
+      {
+        "jp": "水は人間の生活にとって欠くべからざるものである。",
+        "furigana": "{水|みず}は{人間|にんげん}の{生活|せいかつ}にとって{欠|か}くべからざるものである。",
+        "vi": "Nước là thứ không thể thiếu đối với cuộc sống con người."
+      }
+    ]
+  },
+  {
+    "title": "〜べくもない",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + べくもない (する → すべくもない)",
+    "meaning_vi": "không thể nào",
+    "explanation_vi": "Hay đi với 「望む」, 「知る」, 「比べる」 (cả dạng cổ 「比ぶべくもない」). Văn vẻ; sự không thể đến từ hoàn cảnh.",
+    "examples": [
+      {
+        "jp": "プロの演奏と私の演奏とでは、比べるべくもない。",
+        "furigana": "プロの{演奏|えんそう}と{私|わたし}の{演奏|えんそう}とでは、{比|くら}べるべくもない。",
+        "vi": "Màn trình diễn của dân chuyên nghiệp và của tôi thì không thể nào so sánh."
+      },
+      {
+        "jp": "都心の一等地に家を買うなど、今の収入では望むべくもない。",
+        "furigana": "{都心|としん}の{一等地|いっとうち}に{家|いえ}を{買|か}うなど、{今|いま}の{収入|しゅうにゅう}では{望|のぞ}むべくもない。",
+        "vi": "Với thu nhập hiện tại, mua nhà ở khu đắc địa trung tâm là điều không thể mơ tới."
+      },
+      {
+        "jp": "当事者が全員亡くなった今となっては、事故の真相は知るべくもない。",
+        "furigana": "{当事者|とうじしゃ}が{全員|ぜんいん}{亡|な}くなった{今|いま}となっては、{事故|じこ}の{真相|しんそう}は{知|し}るべくもない。",
+        "vi": "Giờ khi những người trong cuộc đều đã mất, không thể nào biết được sự thật về vụ tai nạn."
+      }
+    ]
+  },
+  {
+    "title": "〜まじき",
+    "jlpt_level": "N1",
+    "structure": "N + に + あるまじき + N / V-từ điển + まじき + N",
+    "meaning_vi": "không thể chấp nhận (với người ở vị trí đó)",
+    "explanation_vi": "Chủ yếu là 「〜にあるまじき」 / 「〜としてあるまじき」 + 「行為」, 「発言」, 「態度」: hành vi không xứng với vai trò. Phê phán mạnh và trang trọng.",
+    "examples": [
+      {
+        "jp": "生徒に暴言を吐くなど、教育者にあるまじき行為だ。",
+        "furigana": "{生徒|せいと}に{暴言|ぼうげん}を{吐|は}くなど、{教育|きょういく}{者|しゃ}にあるまじき{行為|こうい}だ。",
+        "vi": "Mắng chửi học sinh là hành vi không thể chấp nhận ở một nhà giáo."
+      },
+      {
+        "jp": "賄賂を受け取るとは、政治家としてあるまじきことである。",
+        "furigana": "{賄賂|わいろ}を{受|う}け{取|と}るとは、{政治|せいじ}{家|か}としてあるまじきことである。",
+        "vi": "Nhận hối lộ là điều không thể chấp nhận đối với một chính trị gia."
+      }
+    ]
+  },
+  {
+    "title": "〜までもない",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + までもない",
+    "meaning_vi": "không cần phải; chẳng cần đến mức",
+    "explanation_vi": "Sự việc quá hiển nhiên hoặc quá nhỏ nên không cần hành động đó. 「言うまでもなく」 ('khỏi phải nói') là cụm cố định thường gặp.",
+    "examples": [
+      {
+        "jp": "言うまでもないが、試験中の私語は禁止だ。",
+        "furigana": "{言|い}うまでもないが、{試験|しけん}{中|ちゅう}の{私語|しご}は{禁止|きんし}だ。",
+        "vi": "Khỏi phải nói, cấm nói chuyện riêng trong giờ thi."
+      },
+      {
+        "jp": "この程度の傷なら、わざわざ病院へ行くまでもない。",
+        "furigana": "この{程度|ていど}の{傷|きず}なら、わざわざ{病院|びょういん}へ{行|い}くまでもない。",
+        "vi": "Vết thương cỡ này thì chẳng cần phải mất công đến bệnh viện."
+      },
+      {
+        "jp": "彼女の実力は、改めて説明するまでもないだろう。",
+        "furigana": "{彼女|かのじょ}の{実力|じつりょく}は、{改|あらた}めて{説明|せつめい}するまでもないだろう。",
+        "vi": "Thực lực của cô ấy chắc chẳng cần giải thích lại."
+      }
+    ]
+  },
+  {
+    "title": "〜までだ / 〜までのことだ",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + までだ / V-た + までだ / V-từ điển + までのことだ",
+    "meaning_vi": "thì chỉ việc; chẳng qua chỉ là",
+    "explanation_vi": "Với V-từ điển: quyết tâm điềm tĩnh chọn phương án duy nhất còn lại. Với V-た: 'tôi chỉ làm X, không hơn', biện minh cho hành động của mình.",
+    "examples": [
+      {
+        "jp": "電車が動かないなら、歩いて帰るまでだ。",
+        "furigana": "{電車|でんしゃ}が{動|うご}かないなら、{歩|ある}いて{帰|かえ}るまでだ。",
+        "vi": "Nếu tàu không chạy thì chỉ việc đi bộ về."
+      },
+      {
+        "jp": "今回だめでも、また来年挑戦するまでのことだ。",
+        "furigana": "{今回|こんかい}だめでも、また{来年|らいねん}{挑戦|ちょうせん}するまでのことだ。",
+        "vi": "Lần này không được thì sang năm thử lại là xong."
+      },
+      {
+        "jp": "別に怒っているわけではない。事実を言ったまでだ。",
+        "furigana": "{別|べつ}に{怒|おこ}っているわけではない。{事実|じじつ}を{言|い}ったまでだ。",
+        "vi": "Tôi có giận đâu. Tôi chỉ nói sự thật thôi."
+      }
+    ]
+  },
+  {
+    "title": "〜まみれ",
+    "jlpt_level": "N1",
+    "structure": "N + まみれ",
+    "meaning_vi": "dính đầy; lấm lem",
+    "explanation_vi": "Thứ gì đó (bùn, máu, mồ hôi, dầu, bụi, nợ) bám khắp. So sánh 「だらけ」 (nhiều thứ rải rác, kể cả lỗi) và 「ずくめ」 (toàn bộ, có thể tích cực).",
+    "examples": [
+      {
+        "jp": "子どもたちは泥まみれになって、日が暮れるまで遊んでいた。",
+        "furigana": "{子|こ}どもたちは{泥|どろ}まみれになって、{日|ひ}が{暮|く}れるまで{遊|あそ}んでいた。",
+        "vi": "Bọn trẻ chơi đến tận chiều tối, người lấm lem bùn đất."
+      },
+      {
+        "jp": "救助隊員は汗まみれになりながら、がれきの中を捜索し続けた。",
+        "furigana": "{救助|きゅうじょ}{隊員|たいいん}は{汗|あせ}まみれになりながら、がれきの{中|なか}を{捜索|そうさく}し{続|つづ}けた。",
+        "vi": "Nhân viên cứu hộ người đẫm mồ hôi vẫn tiếp tục tìm kiếm trong đống đổ nát."
+      },
+      {
+        "jp": "彼は事業に失敗して以来、借金まみれの生活を送っている。",
+        "furigana": "{彼|かれ}は{事業|じぎょう}に{失敗|しっぱい}して{以来|いらい}、{借金|しゃっきん}まみれの{生活|せいかつ}を{送|おく}っている。",
+        "vi": "Kể từ khi kinh doanh thất bại, anh ấy sống trong cảnh nợ nần chồng chất."
+      }
+    ]
+  },
+  {
+    "title": "〜めく",
+    "jlpt_level": "N1",
+    "structure": "N + めく / N + めいた + N",
+    "meaning_vi": "có vẻ như; mang dáng dấp",
+    "explanation_vi": "Chỉ đi với một số danh từ: 「春めく」, 「秋めく」, 「謎めく」, 「皮肉めく」, 「冗談めく」, 「言い訳めく」. Văn vẻ hơn 「〜らしい」 / 「〜っぽい」.",
+    "examples": [
+      {
+        "jp": "三月に入り、日差しもだいぶ春めいてきた。",
+        "furigana": "{三月|さんがつ}に{入|はい}り、{日差|ひざ}しもだいぶ{春|はる}めいてきた。",
+        "vi": "Sang tháng Ba, nắng đã mang hơi hướng mùa xuân."
+      },
+      {
+        "jp": "彼女は謎めいた微笑みを浮かべて、何も答えなかった。",
+        "furigana": "{彼女|かのじょ}は{謎|なぞ}めいた{微笑|ほほえ}みを{浮|う}かべて、{何|なに}も{答|こた}えなかった。",
+        "vi": "Cô ấy nở nụ cười bí ẩn và không trả lời gì."
+      },
+      {
+        "jp": "先輩の皮肉めいた言い方が、どうも気になった。",
+        "furigana": "{先輩|せんぱい}の{皮肉|ひにく}めいた{言|い}い{方|かた}が、どうも{気|き}になった。",
+        "vi": "Cách nói có vẻ mỉa mai của đàn anh khiến tôi cứ bận tâm."
+      }
+    ]
+  },
+  {
+    "title": "〜もさることながら",
+    "jlpt_level": "N1",
+    "structure": "N + もさることながら",
+    "meaning_vi": "... đã đành, ... còn hơn thế",
+    "explanation_vi": "Thừa nhận A rồi nhấn mạnh B còn quan trọng, đáng chú ý hơn. Thường là đánh giá tích cực.",
+    "examples": [
+      {
+        "jp": "この店は、料理の味もさることながら、器の美しさにも心を奪われる。",
+        "furigana": "この{店|みせ}は、{料理|りょうり}の{味|あじ}もさることながら、{器|うつわ}の{美|うつく}しさにも{心|こころ}を{奪|うば}われる。",
+        "vi": "Ở quán này, hương vị món ăn đã đành, vẻ đẹp của bát đĩa cũng khiến người ta say mê."
+      },
+      {
+        "jp": "彼の成功は、才能もさることながら、人一倍の努力によるものだ。",
+        "furigana": "{彼|かれ}の{成功|せいこう}は、{才能|さいのう}もさることながら、{人一倍|ひといちばい}の{努力|どりょく}によるものだ。",
+        "vi": "Thành công của anh ấy, tài năng đã đành, còn nhờ nỗ lực hơn người."
+      },
+      {
+        "jp": "この本は内容もさることながら、装丁の美しさが話題を呼んだ。",
+        "furigana": "この{本|ほん}は{内容|ないよう}もさることながら、{装丁|そうてい}の{美|うつく}しさが{話題|わだい}を{呼|よ}んだ。",
+        "vi": "Nội dung cuốn sách đã hay, nhưng chính vẻ đẹp của bìa sách mới gây xôn xao."
+      }
+    ]
+  },
+  {
+    "title": "〜ものを",
+    "jlpt_level": "N1",
+    "structure": "V-thể thường / Adj-い / Adj-な + な + ものを",
+    "meaning_vi": "giá mà ... thì đã (tiếc nuối, trách móc)",
+    "explanation_vi": "Tiếc nuối, bất mãn hoặc trách móc vì mọi việc đã không diễn ra như lẽ ra có thể. Hay đi với 「〜ば」 / 「〜たら」; có thể kết thúc câu: 「言ってくれればよかったものを」.",
+    "examples": [
+      {
+        "jp": "一言相談してくれれば手伝ったものを、どうして一人で抱え込んだのか。",
+        "furigana": "{一言|ひとこと}{相談|そうだん}してくれれば{手伝|てつだ}ったものを、どうして{一人|ひとり}で{抱|かか}え{込|こ}んだのか。",
+        "vi": "Giá mà cậu hỏi một câu thì tôi đã giúp rồi, sao lại ôm hết một mình?"
+      },
+      {
+        "jp": "すぐに病院へ行けば軽く済んだものを、我慢したせいで入院する羽目になった。",
+        "furigana": "すぐに{病院|びょういん}へ{行|い}けば{軽|かる}く{済|す}んだものを、{我慢|がまん}したせいで{入院|にゅういん}する{羽目|はめ}になった。",
+        "vi": "Đi viện ngay thì đã nhẹ thôi, vì cố chịu nên rốt cuộc phải nhập viện."
+      },
+      {
+        "jp": "黙っていればいいものを、彼は余計なことを言って話をこじらせた。",
+        "furigana": "{黙|だま}っていればいいものを、{彼|かれ}は{余計|よけい}なことを{言|い}って{話|はなし}をこじらせた。",
+        "vi": "Cứ im lặng có phải xong không, anh ta lại nói thêm điều thừa làm mọi chuyện rắc rối."
+      }
+    ]
+  },
+  {
+    "title": "〜や否や",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + や否や / V-từ điển + や",
+    "meaning_vi": "vừa mới ... thì lập tức",
+    "explanation_vi": "Mang tính văn viết nhất trong nhóm 'vừa mới ... thì'; chỉ dùng cho sự việc quá khứ, không dùng cho ý định hay mệnh lệnh. Cũng rút gọn thành 「〜や」. So sánh 「〜なり」 (cùng chủ ngữ) và 「〜そばから」 (lặp lại).",
+    "examples": [
+      {
+        "jp": "首相が会見場に姿を現すや否や、一斉にカメラのフラッシュがたかれた。",
+        "furigana": "{首相|しゅしょう}が{会見|かいけん}{場|じょう}に{姿|すがた}を{現|あらわ}すや{否|いな}や、{一斉|いっせい}にカメラのフラッシュがたかれた。",
+        "vi": "Thủ tướng vừa xuất hiện ở phòng họp báo, đèn flash máy ảnh đồng loạt loé lên."
+      },
+      {
+        "jp": "新製品は発売されるや否や、たちまち品切れになった。",
+        "furigana": "{新|しん}{製品|せいひん}は{発売|はつばい}されるや{否|いな}や、たちまち{品切|しなぎ}れになった。",
+        "vi": "Sản phẩm mới vừa bán ra đã hết hàng ngay."
+      },
+      {
+        "jp": "終業のベルが鳴るや、生徒たちは教室を飛び出していった。",
+        "furigana": "{終業|しゅうぎょう}のベルが{鳴|な}るや、{生徒|せいと}たちは{教室|きょうしつ}を{飛|と}び{出|だ}していった。",
+        "vi": "Chuông tan học vừa reo, học sinh đã lao ra khỏi lớp."
+      }
+    ]
+  },
+  {
+    "title": "〜ゆえ(に)",
+    "jlpt_level": "N1",
+    "structure": "N + (の) + ゆえ(に) / V-thể thường + (が) + ゆえ(に) / Adj-い + (が) + ゆえ(に) / Adj-な + である + がゆえに",
+    "meaning_vi": "vì; do; cho nên",
+    "explanation_vi": "'Vì' trong văn viết trang trọng; 「〜がゆえに」 nhấn mạnh và 「〜ゆえの」 + N bổ nghĩa cho danh từ. Đứng đầu câu, 「ゆえに」 nghĩa là 'cho nên' (lô-gic, toán học).",
+    "examples": [
+      {
+        "jp": "若さゆえの無謀な挑戦だったが、今ではいい思い出だ。",
+        "furigana": "{若|わか}さゆえの{無謀|むぼう}な{挑戦|ちょうせん}だったが、{今|いま}ではいい{思|おも}い{出|で}だ。",
+        "vi": "Đó là thử thách liều lĩnh do tuổi trẻ, nhưng giờ là kỷ niệm đẹp."
+      },
+      {
+        "jp": "彼は正直すぎるがゆえに、損をすることも多い。",
+        "furigana": "{彼|かれ}は{正直|しょうじき}すぎるがゆえに、{損|そん}をすることも{多|おお}い。",
+        "vi": "Vì quá thật thà nên anh ấy cũng hay bị thiệt."
+      },
+      {
+        "jp": "資源が乏しいがゆえに、この国は技術開発に力を注いできた。",
+        "furigana": "{資源|しげん}が{乏|とぼ}しいがゆえに、この{国|くに}は{技術|ぎじゅつ}{開発|かいはつ}に{力|ちから}を{注|そそ}いできた。",
+        "vi": "Chính vì nghèo tài nguyên nên đất nước này đã dồn sức phát triển công nghệ."
+      }
+    ]
+  },
+  {
+    "title": "〜をおいて",
+    "jlpt_level": "N1",
+    "structure": "N + をおいて(ほかに)〜ない",
+    "meaning_vi": "ngoài ... ra không (ai, cái gì) khác",
+    "explanation_vi": "Ca ngợi điều gì đó là lựa chọn duy nhất có thể; theo sau là phủ định (「いない」, 「ない」). Không liên quan đến 「置いて」 'bỏ lại'.",
+    "examples": [
+      {
+        "jp": "この難しい手術を任せられるのは、彼をおいてほかにいない。",
+        "furigana": "この{難|むずか}しい{手術|しゅじゅつ}を{任|まか}せられるのは、{彼|かれ}をおいてほかにいない。",
+        "vi": "Ngoài anh ấy ra, không ai có thể giao ca phẫu thuật khó này."
+      },
+      {
+        "jp": "次の大会を開くなら、この町をおいてふさわしい場所はない。",
+        "furigana": "{次|つぎ}の{大会|たいかい}を{開|ひら}くなら、この{町|まち}をおいてふさわしい{場所|ばしょ}はない。",
+        "vi": "Nếu tổ chức giải đấu tới thì không nơi nào phù hợp hơn thị trấn này."
+      },
+      {
+        "jp": "今をおいて、改革を断行する機会はないだろう。",
+        "furigana": "{今|いま}をおいて、{改革|かいかく}を{断行|だんこう}する{機会|きかい}はないだろう。",
+        "vi": "Nếu không phải bây giờ thì sẽ không còn cơ hội nào để quyết liệt cải cách."
+      }
+    ]
+  },
+  {
+    "title": "〜を皮切りに",
+    "jlpt_level": "N1",
+    "structure": "N + を皮切りに / V-thể thường + の + を皮切りに",
+    "meaning_vi": "mở đầu bằng; bắt đầu từ",
+    "explanation_vi": "Đánh dấu sự kiện đầu tiên trong một loạt sự kiện tương tự mở rộng, lan ra. Còn có 「〜を皮切りとして」.",
+    "examples": [
+      {
+        "jp": "バンドは来月の東京公演を皮切りに、全国二十か所を回るツアーを行う。",
+        "furigana": "バンドは{来月|らいげつ}の{東京|とうきょう}{公演|こうえん}を{皮切|かわき}りに、{全国|ぜんこく}{二十|にじゅっ}か{所|しょ}を{回|まわ}るツアーを{行|おこな}う。",
+        "vi": "Mở đầu bằng buổi diễn ở Tokyo tháng sau, ban nhạc sẽ lưu diễn 20 địa điểm trên toàn quốc."
+      },
+      {
+        "jp": "彼女の発言を皮切りに、会議ではさまざまな不満が噴き出した。",
+        "furigana": "{彼女|かのじょ}の{発言|はつげん}を{皮切|かわき}りに、{会議|かいぎ}ではさまざまな{不満|ふまん}が{噴|ふ}き{出|だ}した。",
+        "vi": "Mở đầu bằng phát ngôn của cô ấy, đủ thứ bất mãn bùng ra trong cuộc họp."
+      },
+      {
+        "jp": "この店は、駅前への出店を皮切りに、市内で次々と支店を増やしていった。",
+        "furigana": "この{店|みせ}は、{駅前|えきまえ}への{出店|しゅってん}を{皮切|かわき}りに、{市内|しない}で{次々|つぎつぎ}と{支店|してん}を{増|ふ}やしていった。",
+        "vi": "Bắt đầu từ cửa hàng trước ga, quán này lần lượt mở thêm chi nhánh khắp thành phố."
+      }
+    ]
+  },
+  {
+    "title": "〜を機に",
+    "jlpt_level": "N1",
+    "structure": "N + を機に / V-thể thường + の + を機に",
+    "meaning_vi": "nhân dịp; lấy ... làm bước ngoặt",
+    "explanation_vi": "Trang trọng hơn 「〜をきっかけに」 (N2), thường dùng cho bước ngoặt quan trọng. Còn có 「〜を機として」.",
+    "examples": [
+      {
+        "jp": "還暦を機に、父は長年勤めた会社を退職した。",
+        "furigana": "{還暦|かんれき}を{機|き}に、{父|ちち}は{長年|ながねん}{勤|つと}めた{会社|かいしゃ}を{退職|たいしょく}した。",
+        "vi": "Nhân dịp tròn sáu mươi tuổi, bố tôi đã nghỉ hưu ở công ty làm việc bao năm."
+      },
+      {
+        "jp": "子どもが生まれたのを機に、郊外の一戸建てに引っ越した。",
+        "furigana": "{子|こ}どもが{生|う}まれたのを{機|き}に、{郊外|こうがい}の{一戸建|いっこだ}てに{引|ひ}っ{越|こ}した。",
+        "vi": "Nhân dịp có con, chúng tôi chuyển đến một căn nhà riêng ở ngoại ô."
+      },
+      {
+        "jp": "今回の事故を機に、社内の安全管理体制が全面的に見直された。",
+        "furigana": "{今回|こんかい}の{事故|じこ}を{機|き}に、{社内|しゃない}の{安全|あんぜん}{管理|かんり}{体制|たいせい}が{全面|ぜんめん}{的|てき}に{見直|みなお}された。",
+        "vi": "Nhân vụ tai nạn lần này, hệ thống quản lý an toàn của công ty đã được xem xét lại toàn diện."
+      }
+    ]
+  },
+  {
+    "title": "〜を限りに",
+    "jlpt_level": "N1",
+    "structure": "N + を限りに",
+    "meaning_vi": "kể từ ... thì thôi; lần cuối; (hét) hết cỡ",
+    "explanation_vi": "Đánh dấu thời điểm cuối cùng trước khi kết thúc (「本日を限りに」, 「今回を限りに」). 「声を限りに」 'gào hết sức' là cụm cố định.",
+    "examples": [
+      {
+        "jp": "本日を限りに、当店は四十年の歴史に幕を下ろします。",
+        "furigana": "{本日|ほんじつ}を{限|かぎ}りに、{当店|とうてん}は{四|よん}{十|じゅう}{年|ねん}の{歴史|れきし}に{幕|まく}を{下|お}ろします。",
+        "vi": "Kể từ hôm nay, cửa hàng chúng tôi khép lại lịch sử bốn mươi năm."
+      },
+      {
+        "jp": "彼はこの試合を限りに、現役を引退すると発表した。",
+        "furigana": "{彼|かれ}はこの{試合|しあい}を{限|かぎ}りに、{現役|げんえき}を{引退|いんたい}すると{発表|はっぴょう}した。",
+        "vi": "Anh ấy tuyên bố trận đấu này là trận cuối trước khi giải nghệ."
+      },
+      {
+        "jp": "遭難者は声を限りに助けを求めたが、誰にも届かなかった。",
+        "furigana": "{遭難|そうなん}{者|しゃ}は{声|こえ}を{限|かぎ}りに{助|たす}けを{求|もと}めたが、{誰|だれ}にも{届|とど}かなかった。",
+        "vi": "Người gặp nạn gào hết sức kêu cứu nhưng không ai nghe thấy."
+      }
+    ]
+  },
+  {
+    "title": "〜をもって",
+    "jlpt_level": "N1",
+    "structure": "N + をもって",
+    "meaning_vi": "bằng; với; kể từ (thời điểm)",
+    "explanation_vi": "Hai cách dùng: phương tiện (「書面をもって」, 「実力をもって」) và thời điểm kết thúc trang trọng (「本日をもって」). 「〜をもちまして」 hay dùng trong thông báo; 「〜をもってすれば」 = 'với ... thì (gì cũng được)'.",
+    "examples": [
+      {
+        "jp": "以上をもちまして、本日の説明会を終了いたします。",
+        "furigana": "{以上|いじょう}をもちまして、{本日|ほんじつ}の{説明|せつめい}{会|かい}を{終了|しゅうりょう}いたします。",
+        "vi": "Đến đây, buổi giới thiệu hôm nay xin được kết thúc."
+      },
+      {
+        "jp": "選考の結果は、後日書面をもってお知らせいたします。",
+        "furigana": "{選考|せんこう}の{結果|けっか}は、{後日|ごじつ}{書面|しょめん}をもってお{知|し}らせいたします。",
+        "vi": "Kết quả tuyển chọn sẽ được thông báo bằng văn bản sau."
+      },
+      {
+        "jp": "彼はその圧倒的な実力をもって、並み居る強豪を次々と打ち破った。",
+        "furigana": "{彼|かれ}はその{圧倒的|あっとうてき}な{実力|じつりょく}をもって、{並|な}み{居|い}る{強豪|きょうごう}を{次々|つぎつぎ}と{打|う}ち{破|やぶ}った。",
+        "vi": "Bằng thực lực áp đảo, anh ấy lần lượt đánh bại những đối thủ mạnh."
+      }
+    ]
+  },
+  {
+    "title": "〜をものともせず",
+    "jlpt_level": "N1",
+    "structure": "N + をものともせず(に)",
+    "meaning_vi": "bất chấp; không nao núng trước",
+    "explanation_vi": "Mô tả đầy ngưỡng mộ người khác vượt qua khó khăn; không dùng cho bản thân. So sánh 「〜をよそに」 (phớt lờ sự quan tâm của người khác, thường phê phán).",
+    "examples": [
+      {
+        "jp": "選手たちは激しい雨をものともせず、最後まで全力で戦い抜いた。",
+        "furigana": "{選手|せんしゅ}たちは{激|はげ}しい{雨|あめ}をものともせず、{最後|さいご}まで{全力|ぜんりょく}で{戦|たたか}い{抜|ぬ}いた。",
+        "vi": "Bất chấp mưa lớn, các cầu thủ đã chiến đấu hết mình đến cuối."
+      },
+      {
+        "jp": "彼女は周囲の反対をものともせず、単身で海外へ渡った。",
+        "furigana": "{彼女|かのじょ}は{周囲|しゅうい}の{反対|はんたい}をものともせず、{単身|たんしん}で{海外|かいがい}へ{渡|わた}った。",
+        "vi": "Bất chấp sự phản đối của mọi người, cô ấy một mình ra nước ngoài."
+      },
+      {
+        "jp": "救助隊は余震の危険をものともせずに、倒壊した建物に入っていった。",
+        "furigana": "{救助|きゅうじょ}{隊|たい}は{余震|よしん}の{危険|きけん}をものともせずに、{倒壊|とうかい}した{建物|たてもの}に{入|はい}っていった。",
+        "vi": "Bất chấp nguy cơ dư chấn, đội cứu hộ đã tiến vào toà nhà đổ sập."
+      }
+    ]
+  },
+  {
+    "title": "〜をよそに",
+    "jlpt_level": "N1",
+    "structure": "N + をよそに",
+    "meaning_vi": "mặc kệ; phớt lờ",
+    "explanation_vi": "Danh từ thường là cảm xúc hay phản ứng của người khác (「心配」, 「期待」, 「反対」, 「批判」) mà chủ thể không để ý; thường hơi phê phán.",
+    "examples": [
+      {
+        "jp": "親の心配をよそに、息子は連日夜遅くまで遊び歩いている。",
+        "furigana": "{親|おや}の{心配|しんぱい}をよそに、{息子|むすこ}は{連日|れんじつ}{夜|よる}{遅|おそ}くまで{遊|あそ}び{歩|ある}いている。",
+        "vi": "Mặc kệ cha mẹ lo lắng, cậu con trai ngày nào cũng đi chơi đến khuya."
+      },
+      {
+        "jp": "住民の反対をよそに、高層マンションの建設が始まった。",
+        "furigana": "{住民|じゅうみん}の{反対|はんたい}をよそに、{高層|こうそう}マンションの{建設|けんせつ}が{始|はじ}まった。",
+        "vi": "Bất chấp sự phản đối của cư dân, việc xây chung cư cao tầng đã bắt đầu."
+      },
+      {
+        "jp": "世間の騒ぎをよそに、当の本人はのんびりと釣りを楽しんでいた。",
+        "furigana": "{世間|せけん}の{騒|さわ}ぎをよそに、{当|とう}の{本人|ほんにん}はのんびりと{釣|つ}りを{楽|たの}しんでいた。",
+        "vi": "Mặc kệ dư luận xôn xao, chính người trong cuộc lại thong thả đi câu cá."
+      }
+    ]
+  },
+  {
+    "title": "〜んがため(に)",
+    "jlpt_level": "N1",
+    "structure": "V-ない (gốc) + んがため(に) (する → せんがため)",
+    "meaning_vi": "để mà; vì muốn (quyết tâm mạnh)",
+    "explanation_vi": "Cổ và nhấn mạnh, thể hiện quyết tâm mạnh; không dùng cho mục tiêu vặt vãnh. 「〜んがための」 + N bổ nghĩa cho danh từ.",
+    "examples": [
+      {
+        "jp": "彼は夢をかなえんがため、全財産をなげうって留学した。",
+        "furigana": "{彼|かれ}は{夢|ゆめ}をかなえんがため、{全|ぜん}{財産|ざいさん}をなげうって{留学|りゅうがく}した。",
+        "vi": "Để thực hiện ước mơ, anh ấy đã dốc hết tài sản đi du học."
+      },
+      {
+        "jp": "勝たんがための卑劣な手段は、スポーツマンシップに反する。",
+        "furigana": "{勝|か}たんがための{卑劣|ひれつ}な{手段|しゅだん}は、スポーツマンシップに{反|はん}する。",
+        "vi": "Những thủ đoạn hèn hạ chỉ để giành chiến thắng là trái với tinh thần thể thao."
+      },
+      {
+        "jp": "真実を明らかにせんがために、記者たちは危険を顧みず取材を続けた。",
+        "furigana": "{真実|しんじつ}を{明|あき}らかにせんがために、{記者|きしゃ}たちは{危険|きけん}を{顧|かえり}みず{取材|しゅざい}を{続|つづ}けた。",
+        "vi": "Để làm sáng tỏ sự thật, các phóng viên bất chấp nguy hiểm tiếp tục đưa tin."
+      }
+    ]
+  },
+  {
+    "title": "〜んばかり",
+    "jlpt_level": "N1",
+    "structure": "V-ない (gốc) + んばかり (する → せんばかり)",
+    "meaning_vi": "như sắp; gần như (đến mức)",
+    "explanation_vi": "Trạng thái cực độ tới mức dường như sắp xảy ra điều gì đó, dù thực ra không. Dạng: 「〜んばかりに」, 「〜んばかりだ」, 「〜んばかりの」 + N. 「言わんばかり」 trùng nghĩa với 「〜とばかりに」.",
+    "examples": [
+      {
+        "jp": "優勝が決まった瞬間、スタジアムは割れんばかりの拍手に包まれた。",
+        "furigana": "{優勝|ゆうしょう}が{決|き}まった{瞬間|しゅんかん}、スタジアムは{割|わ}れんばかりの{拍手|はくしゅ}に{包|つつ}まれた。",
+        "vi": "Khoảnh khắc chức vô địch được định đoạt, sân vận động vang dậy tiếng vỗ tay như muốn vỡ tung."
+      },
+      {
+        "jp": "彼女は今にも泣き出さんばかりの顔で、事情を説明した。",
+        "furigana": "{彼女|かのじょ}は{今|いま}にも{泣|な}き{出|だ}さんばかりの{顔|かお}で、{事情|じじょう}を{説明|せつめい}した。",
+        "vi": "Cô ấy giải thích sự tình với gương mặt như sắp oà khóc."
+      },
+      {
+        "jp": "課長は「君のせいだ」と言わんばかりに、私をにらみつけた。",
+        "furigana": "{課長|かちょう}は「{君|きみ}のせいだ」と{言|い}わんばかりに、{私|わたし}をにらみつけた。",
+        "vi": "Trưởng phòng lườm tôi như muốn nói 'tại cậu đấy'."
+      }
+    ]
+  },
+  {
+    "title": "〜うえは",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển / V-た + うえは",
+    "meaning_vi": "một khi đã; đã ... thì (phải)",
+    "explanation_vi": "Giống 「〜以上(は)」 và 「〜からには」 (N2) nhưng cứng hơn; vế sau thể hiện quyết tâm, nghĩa vụ hoặc lời khuyên. Cũng viết là 「上は」.",
+    "examples": [
+      {
+        "jp": "引き受けたうえは、最後まで責任を持ってやり遂げるつもりだ。",
+        "furigana": "{引|ひ}き{受|う}けたうえは、{最後|さいご}まで{責任|せきにん}を{持|も}ってやり{遂|と}げるつもりだ。",
+        "vi": "Một khi đã nhận thì tôi định làm có trách nhiệm đến cùng."
+      },
+      {
+        "jp": "契約を結んだうえは、条件は必ず守っていただきます。",
+        "furigana": "{契約|けいやく}を{結|むす}んだうえは、{条件|じょうけん}は{必|かなら}ず{守|まも}っていただきます。",
+        "vi": "Một khi đã ký hợp đồng thì quý vị nhất định phải tuân thủ các điều kiện."
+      },
+      {
+        "jp": "こうなったうえは、正直にすべてを話すしかない。",
+        "furigana": "こうなったうえは、{正直|しょうじき}にすべてを{話|はな}すしかない。",
+        "vi": "Đã đến nước này thì chỉ còn cách thành thật kể hết."
+      }
+    ]
+  },
+  {
+    "title": "ただ〜のみ",
+    "jlpt_level": "N1",
+    "structure": "ただ + N + のみ / ただ + V-từ điển + のみ",
+    "meaning_vi": "chỉ; chỉ có",
+    "explanation_vi": "Dạng trang trọng của 「ただ〜だけ」. Hay kết thúc câu bằng 「〜のみだ」 ('chỉ còn biết ...'). 「のみ」 đứng riêng cũng nghĩa là 'chỉ' trong văn viết.",
+    "examples": [
+      {
+        "jp": "今はただ、手術の成功を祈るのみだ。",
+        "furigana": "{今|いま}はただ、{手術|しゅじゅつ}の{成功|せいこう}を{祈|いの}るのみだ。",
+        "vi": "Giờ chỉ còn biết cầu mong ca phẫu thuật thành công."
+      },
+      {
+        "jp": "やるべきことはすべてやった。あとはただ結果を待つのみだ。",
+        "furigana": "やるべきことはすべてやった。あとはただ{結果|けっか}を{待|ま}つのみだ。",
+        "vi": "Việc cần làm đã làm hết. Giờ chỉ còn chờ kết quả."
+      },
+      {
+        "jp": "この洞窟に入ることを許されたのは、ただ調査隊の隊員のみであった。",
+        "furigana": "この{洞窟|どうくつ}に{入|はい}ることを{許|ゆる}されたのは、ただ{調査|ちょうさ}{隊|たい}の{隊員|たいいん}のみであった。",
+        "vi": "Chỉ có thành viên đoàn khảo sát mới được phép vào hang động này."
+      }
+    ]
+  },
+  {
+    "title": "〜だの〜だの",
+    "jlpt_level": "N1",
+    "structure": "N / V-thể thường / Adj-い / Adj-な + だの + ... + だの",
+    "meaning_vi": "nào là ... nào là (than phiền)",
+    "explanation_vi": "Liệt kê ví dụ với sự bực bội hoặc không tán thành, thường theo sau là 「と(言う)」. So sánh 「〜やら〜やら」 (N2) trung tính và 「〜とか〜とか」.",
+    "examples": [
+      {
+        "jp": "息子は、野菜は苦いだの肉は硬いだのと文句ばかり言って、なかなか食べない。",
+        "furigana": "{息子|むすこ}は、{野菜|やさい}は{苦|にが}いだの{肉|にく}は{硬|かた}いだのと{文句|もんく}ばかり{言|い}って、なかなか{食|た}べない。",
+        "vi": "Con trai tôi cứ phàn nàn nào là rau đắng nào là thịt dai, mãi chẳng chịu ăn."
+      },
+      {
+        "jp": "部屋の中は、古い雑誌だの壊れた家電だので足の踏み場もない。",
+        "furigana": "{部屋|へや}の{中|なか}は、{古|ふる}い{雑誌|ざっし}だの{壊|こわ}れた{家電|かでん}だので{足|あし}の{踏|ふ}み{場|ば}もない。",
+        "vi": "Trong phòng nào là tạp chí cũ nào là đồ điện hỏng, không còn chỗ đặt chân."
+      },
+      {
+        "jp": "彼女は、疲れただの眠いだのと言って、なかなか宿題を始めない。",
+        "furigana": "{彼女|かのじょ}は、{疲|つか}れただの{眠|ねむ}いだのと{言|い}って、なかなか{宿題|しゅくだい}を{始|はじ}めない。",
+        "vi": "Con bé cứ kêu nào là mệt nào là buồn ngủ, mãi không chịu làm bài tập."
+      }
+    ]
+  },
+  {
+    "title": "〜てはばからない",
+    "jlpt_level": "N1",
+    "structure": "V-て + はばからない",
+    "meaning_vi": "không ngần ngại; công khai (nói, tuyên bố)",
+    "explanation_vi": "Đi với động từ nói (「言う」, 「公言する」, 「断言する」); thường hàm ý sự táo bạo quá mức. Thường nói về người thứ ba.",
+    "examples": [
+      {
+        "jp": "彼は自分こそが業界一の技術者だと公言してはばからない。",
+        "furigana": "{彼|かれ}は{自分|じぶん}こそが{業界|ぎょうかい}{一|いち}の{技術|ぎじゅつ}{者|しゃ}だと{公言|こうげん}してはばからない。",
+        "vi": "Anh ta công khai tuyên bố mình chính là kỹ sư giỏi nhất ngành."
+      },
+      {
+        "jp": "その評論家は、現政権の政策を失敗だと断言してはばからない。",
+        "furigana": "その{評論|ひょうろん}{家|か}は、{現|げん}{政権|せいけん}の{政策|せいさく}を{失敗|しっぱい}だと{断言|だんげん}してはばからない。",
+        "vi": "Nhà phê bình đó không ngần ngại khẳng định chính sách của chính quyền hiện tại là thất bại."
+      },
+      {
+        "jp": "監督は、このチームは必ず優勝すると言ってはばからなかった。",
+        "furigana": "{監督|かんとく}は、このチームは{必|かなら}ず{優勝|ゆうしょう}すると{言|い}ってはばからなかった。",
+        "vi": "Huấn luyện viên không ngần ngại nói đội này nhất định sẽ vô địch."
+      }
+    ]
+  },
+  {
+    "title": "〜ともあろう",
+    "jlpt_level": "N1",
+    "structure": "N + ともあろう + N",
+    "meaning_vi": "đường đường là",
+    "explanation_vi": "Danh từ là vai trò hay tổ chức đáng kính; câu phê phán hành vi không xứng với nó. Thường là 「〜ともあろう者が」 / 「人が」.",
+    "examples": [
+      {
+        "jp": "警察官ともあろう者が、飲酒運転で捕まるとは。",
+        "furigana": "{警察官|けいさつかん}ともあろう{者|もの}が、{飲酒|いんしゅ}{運転|うんてん}で{捕|つか}まるとは。",
+        "vi": "Đường đường là cảnh sát mà lại bị bắt vì lái xe khi say rượu."
+      },
+      {
+        "jp": "一流ホテルともあろうものが、こんな初歩的なミスをするなんて信じられない。",
+        "furigana": "{一流|いちりゅう}ホテルともあろうものが、こんな{初歩|しょほ}{的|てき}なミスをするなんて{信|しん}じられない。",
+        "vi": "Không thể tin một khách sạn hạng nhất lại mắc lỗi sơ đẳng như vậy."
+      },
+      {
+        "jp": "大臣ともあろう人が、記者の質問から逃げるべきではない。",
+        "furigana": "{大臣|だいじん}ともあろう{人|ひと}が、{記者|きしゃ}の{質問|しつもん}から{逃|に}げるべきではない。",
+        "vi": "Đường đường là bộ trưởng thì không nên né tránh câu hỏi của phóng viên."
+      }
+    ]
+  },
+  {
+    "title": "〜にかこつけて",
+    "jlpt_level": "N1",
+    "structure": "N + にかこつけて",
+    "meaning_vi": "lấy cớ; mượn cớ",
+    "explanation_vi": "Lý do đưa ra chỉ là cái cớ cho việc người đó thực sự muốn làm. Gần với 「〜を口実に」.",
+    "examples": [
+      {
+        "jp": "彼は出張にかこつけて、地方の温泉を巡っているらしい。",
+        "furigana": "{彼|かれ}は{出張|しゅっちょう}にかこつけて、{地方|ちほう}の{温泉|おんせん}を{巡|めぐ}っているらしい。",
+        "vi": "Nghe nói anh ta mượn cớ đi công tác để đi khắp các suối nước nóng địa phương."
+      },
+      {
+        "jp": "体調不良にかこつけて、面倒な会議を欠席した。",
+        "furigana": "{体調|たいちょう}{不良|ふりょう}にかこつけて、{面倒|めんどう}な{会議|かいぎ}を{欠席|けっせき}した。",
+        "vi": "Tôi lấy cớ không khoẻ để vắng mặt cuộc họp phiền phức."
+      },
+      {
+        "jp": "子どもの誕生日にかこつけて、自分が食べたかったケーキを買ってきた。",
+        "furigana": "{子|こ}どもの{誕生|たんじょう}{日|び}にかこつけて、{自分|じぶん}が{食|た}べたかったケーキを{買|か}ってきた。",
+        "vi": "Mượn cớ sinh nhật con, tôi mua chiếc bánh mà chính mình thèm."
+      }
+    ]
+  },
+  {
+    "title": "〜に言わせれば",
+    "jlpt_level": "N1",
+    "structure": "N + に言わせれば / N + に言わせると",
+    "meaning_vi": "theo (ai đó) thì; nếu hỏi (ai đó) thì",
+    "explanation_vi": "Dẫn vào ý kiến riêng, kiên định có thể khác người khác. Khác 「〜によれば」 trung tính, nhấn mạnh quan điểm cá nhân.",
+    "examples": [
+      {
+        "jp": "祖母に言わせれば、最近の若者は我慢が足りないそうだ。",
+        "furigana": "{祖母|そぼ}に{言|い}わせれば、{最近|さいきん}の{若者|わかもの}は{我慢|がまん}が{足|た}りないそうだ。",
+        "vi": "Theo bà tôi thì giới trẻ bây giờ thiếu kiên nhẫn."
+      },
+      {
+        "jp": "専門家に言わせれば、この程度の揺れで建物が倒れることはまずないという。",
+        "furigana": "{専門|せんもん}{家|か}に{言|い}わせれば、この{程度|ていど}の{揺|ゆ}れで{建物|たてもの}が{倒|たお}れることはまずないという。",
+        "vi": "Theo chuyên gia thì với rung lắc cỡ này, toà nhà hầu như không thể đổ."
+      },
+      {
+        "jp": "私に言わせれば、あの映画は評判ほど面白くない。",
+        "furigana": "{私|わたし}に{言|い}わせれば、あの{映画|えいが}は{評判|ひょうばん}ほど{面白|おもしろ}くない。",
+        "vi": "Theo tôi thì bộ phim đó không hay như lời đồn."
+      }
+    ]
+  },
+  {
+    "title": "〜にかまけて",
+    "jlpt_level": "N1",
+    "structure": "N + にかまけて",
+    "meaning_vi": "mải mê ... mà bỏ bê",
+    "explanation_vi": "Vế sau nêu điều bị sao nhãng vì thế; thường là tự trách hoặc lời biện hộ.",
+    "examples": [
+      {
+        "jp": "仕事にかまけて、家族と過ごす時間をおろそかにしてしまった。",
+        "furigana": "{仕事|しごと}にかまけて、{家族|かぞく}と{過|す}ごす{時間|じかん}をおろそかにしてしまった。",
+        "vi": "Mải mê công việc, tôi đã sao nhãng thời gian dành cho gia đình."
+      },
+      {
+        "jp": "新しいゲームにかまけて、試験勉強がまったく進んでいない。",
+        "furigana": "{新|あたら}しいゲームにかまけて、{試験|しけん}{勉強|べんきょう}がまったく{進|すす}んでいない。",
+        "vi": "Mải chơi trò chơi mới nên việc ôn thi chẳng tiến triển gì."
+      },
+      {
+        "jp": "育児にかまけて、自分の健康診断を何年も受けていなかった。",
+        "furigana": "{育児|いくじ}にかまけて、{自分|じぶん}の{健康|けんこう}{診断|しんだん}を{何|なん}{年|ねん}も{受|う}けていなかった。",
+        "vi": "Mải chăm con, tôi đã nhiều năm không đi khám sức khoẻ."
+      }
+    ]
+  },
+  {
+    "title": "〜かいもなく",
+    "jlpt_level": "N1",
+    "structure": "V-た + かいもなく / N + の + かいもなく",
+    "meaning_vi": "dù đã (cố gắng) nhưng vô ích",
+    "explanation_vi": "Công sức bỏ ra không được đền đáp. Dạng ngược lại 「〜かいがあって」 nghĩa là 'công sức không uổng'. Cũng viết là 「甲斐もなく」.",
+    "examples": [
+      {
+        "jp": "家族の懸命な看病のかいもなく、祖父は静かに息を引き取った。",
+        "furigana": "{家族|かぞく}の{懸命|けんめい}な{看病|かんびょう}のかいもなく、{祖父|そふ}は{静|しず}かに{息|いき}を{引|ひ}き{取|と}った。",
+        "vi": "Dù gia đình tận tình chăm sóc, ông tôi vẫn ra đi thanh thản."
+      },
+      {
+        "jp": "必死に練習したかいもなく、一回戦で敗退してしまった。",
+        "furigana": "{必死|ひっし}に{練習|れんしゅう}したかいもなく、{一回戦|いっかいせん}で{敗退|はいたい}してしまった。",
+        "vi": "Dù đã luyện tập cật lực, chúng tôi vẫn bị loại ngay vòng một."
+      },
+      {
+        "jp": "早起きして並んだかいもなく、目当ての限定品は目の前で売り切れた。",
+        "furigana": "{早起|はやお}きして{並|なら}んだかいもなく、{目当|めあ}ての{限定|げんてい}{品|ひん}は{目|め}の{前|まえ}で{売|う}り{切|き}れた。",
+        "vi": "Dậy sớm xếp hàng mà vô ích, món hàng giới hạn tôi nhắm đã bán hết ngay trước mắt."
+      }
+    ]
+  },
+  {
+    "title": "〜きっての",
+    "jlpt_level": "N1",
+    "structure": "N + きっての + N",
+    "meaning_vi": "nhất trong; số một trong",
+    "explanation_vi": "Danh từ là nhóm hay nơi chốn (「社内」, 「町内」, 「学校」, 「業界」, 「国内」). Dùng để khen, thường về người hoặc cơ sở.",
+    "examples": [
+      {
+        "jp": "彼女は社内きっての切れ者として知られている。",
+        "furigana": "{彼女|かのじょ}は{社内|しゃない}きっての{切|き}れ{者|もの}として{知|し}られている。",
+        "vi": "Cô ấy nổi tiếng là người sắc sảo nhất công ty."
+      },
+      {
+        "jp": "この旅館は、温泉街きっての老舗だ。",
+        "furigana": "この{旅館|りょかん}は、{温泉|おんせん}{街|がい}きっての{老舗|しにせ}だ。",
+        "vi": "Quán trọ này là cơ sở lâu đời nhất khu suối nước nóng."
+      },
+      {
+        "jp": "学年きっての秀才と言われた兄も、社会に出てからは苦労している。",
+        "furigana": "{学年|がくねん}きっての{秀才|しゅうさい}と{言|い}われた{兄|あに}も、{社会|しゃかい}に{出|で}てからは{苦労|くろう}している。",
+        "vi": "Anh tôi từng được gọi là học sinh giỏi nhất khối, vậy mà ra đời cũng vất vả."
+      }
+    ]
+  },
+  {
+    "title": "〜ずとも",
+    "jlpt_level": "N1",
+    "structure": "V-ない (gốc) + ずとも (する → せずとも)",
+    "meaning_vi": "dù không ... cũng",
+    "explanation_vi": "Dạng văn vẻ của 「〜なくても」. 「〜ずともよい」 nghĩa là 'không cần phải'.",
+    "examples": [
+      {
+        "jp": "わざわざ言わずとも、彼なら状況を察してくれるだろう。",
+        "furigana": "わざわざ{言|い}わずとも、{彼|かれ}なら{状況|じょうきょう}を{察|さっ}してくれるだろう。",
+        "vi": "Dù không nói ra, chắc anh ấy cũng hiểu tình hình."
+      },
+      {
+        "jp": "これくらいの距離なら、車を使わずとも歩いて行ける。",
+        "furigana": "これくらいの{距離|きょり}なら、{車|くるま}を{使|つか}わずとも{歩|ある}いて{行|い}ける。",
+        "vi": "Khoảng cách này thì không cần đi ô tô, đi bộ cũng được."
+      },
+      {
+        "jp": "急がずとも、会議にはまだ十分間に合いますよ。",
+        "furigana": "{急|いそ}がずとも、{会議|かいぎ}にはまだ{十分|じゅうぶん}{間|ま}に{合|あ}いますよ。",
+        "vi": "Dù không vội, vẫn còn kịp giờ họp."
+      }
+    ]
+  },
+  {
+    "title": "〜とはいえ",
+    "jlpt_level": "N1",
+    "structure": "V-thể thường / Adj-い / Adj-な / N + とはいえ",
+    "meaning_vi": "tuy nói là ... nhưng; dù vậy",
+    "explanation_vi": "Thừa nhận sự thật rồi nói kết quả dự đoán không hoàn toàn xảy ra. Có thể đứng đầu câu ('dù vậy'). Trang trọng hơn 「〜といっても」.",
+    "examples": [
+      {
+        "jp": "春とはいえ、朝晩はまだ冷え込む。",
+        "furigana": "{春|はる}とはいえ、{朝晩|あさばん}はまだ{冷|ひ}え{込|こ}む。",
+        "vi": "Tuy là mùa xuân nhưng sáng tối vẫn còn lạnh."
+      },
+      {
+        "jp": "締め切りまで一か月あるとはいえ、そろそろ準備を始めたほうがいい。",
+        "furigana": "{締|し}め{切|き}りまで{一|いっ}か{月|げつ}あるとはいえ、そろそろ{準備|じゅんび}を{始|はじ}めたほうがいい。",
+        "vi": "Tuy còn một tháng nữa mới đến hạn nhưng nên bắt đầu chuẩn bị dần."
+      },
+      {
+        "jp": "景気は回復傾向にある。とはいえ、中小企業の経営は依然として厳しい。",
+        "furigana": "{景気|けいき}は{回復|かいふく}{傾向|けいこう}にある。とはいえ、{中小|ちゅうしょう}{企業|きぎょう}の{経営|けいえい}は{依然|いぜん}として{厳|きび}しい。",
+        "vi": "Kinh tế đang có xu hướng phục hồi. Dù vậy, doanh nghiệp vừa và nhỏ vẫn còn khó khăn."
+      }
+    ]
+  },
+  {
+    "title": "〜べくして",
+    "jlpt_level": "N1",
+    "structure": "V-từ điển + べくして + V-た (cùng động từ)",
+    "meaning_vi": "tất yếu phải; xảy ra là lẽ đương nhiên",
+    "explanation_vi": "Lặp lại cùng một động từ (「起こるべくして起こる」); kết quả là hệ quả tự nhiên của hoàn cảnh.",
+    "examples": [
+      {
+        "jp": "安全点検を怠っていたのだから、あの事故は起こるべくして起こったと言える。",
+        "furigana": "{安全|あんぜん}{点検|てんけん}を{怠|おこた}っていたのだから、あの{事故|じこ}は{起|お}こるべくして{起|お}こったと{言|い}える。",
+        "vi": "Đã lơ là kiểm tra an toàn thì có thể nói tai nạn đó xảy ra là tất yếu."
+      },
+      {
+        "jp": "誰よりも練習を重ねてきた彼女は、勝つべくして勝ったのだ。",
+        "furigana": "{誰|だれ}よりも{練習|れんしゅう}を{重|かさ}ねてきた{彼女|かのじょ}は、{勝|か}つべくして{勝|か}ったのだ。",
+        "vi": "Cô ấy đã luyện tập hơn ai hết nên chiến thắng là điều tất yếu."
+      },
+      {
+        "jp": "もともと無理のある計画だったので、失敗すべくして失敗した。",
+        "furigana": "もともと{無理|むり}のある{計画|けいかく}だったので、{失敗|しっぱい}すべくして{失敗|しっぱい}した。",
+        "vi": "Kế hoạch vốn đã thiếu thực tế nên thất bại là tất yếu."
+      }
+    ]
+  },
+  {
+    "title": "〜じみる / 〜じみた",
+    "jlpt_level": "N1",
+    "structure": "N + じみる / N + じみた + N",
+    "meaning_vi": "có vẻ như; mang hơi hướng (tiêu cực)",
+    "explanation_vi": "Sắc thái tiêu cực: 「子どもじみた」, 「年寄りじみた」, 「説教じみた」, 「芝居じみた」. So sánh 「〜めく」 trung tính và 「〜っぽい」 thân mật. Với 「汗」 hoặc 「油」 nghĩa là 'thấm, dính'.",
+    "examples": [
+      {
+        "jp": "いい大人が、そんな子どもじみた言い訳をするものではない。",
+        "furigana": "いい{大人|おとな}が、そんな{子|こ}どもじみた{言|い}い{訳|わけ}をするものではない。",
+        "vi": "Người lớn đầu rồi đâu nên biện minh trẻ con như thế."
+      },
+      {
+        "jp": "彼の話はどこか説教じみていて、素直に聞く気になれない。",
+        "furigana": "{彼|かれ}の{話|はなし}はどこか{説教|せっきょう}じみていて、{素直|すなお}に{聞|き}く{気|き}になれない。",
+        "vi": "Cách anh ta nói có gì đó như thuyết giáo nên tôi không muốn nghe."
+      },
+      {
+        "jp": "彼はまだ二十代なのに、年寄りじみたことばかり言う。",
+        "furigana": "{彼|かれ}はまだ{二|に}{十|じゅう}{代|だい}なのに、{年寄|としよ}りじみたことばかり{言|い}う。",
+        "vi": "Anh ta mới hai mươi mấy tuổi mà toàn nói giọng ông cụ."
+      }
+    ]
+  },
+  {
+    "title": "〜ぐるみ",
+    "jlpt_level": "N1",
+    "structure": "N + ぐるみ",
+    "meaning_vi": "cả (tập thể) cùng nhau",
+    "explanation_vi": "Chỉ đi với một số danh từ: 「家族」, 「町」, 「地域」, 「会社」, 「組織」, 「身ぐるみ」. 「会社ぐるみ」 / 「組織ぐるみ」 thường nói về sai phạm có tổ chức.",
+    "examples": [
+      {
+        "jp": "隣の家とは、家族ぐるみで付き合っている。",
+        "furigana": "{隣|となり}の{家|いえ}とは、{家族|かぞく}ぐるみで{付|つ}き{合|あ}っている。",
+        "vi": "Cả gia đình tôi thân thiết với nhà bên cạnh."
+      },
+      {
+        "jp": "この地域では、町ぐるみで子どもたちの登下校を見守っている。",
+        "furigana": "この{地域|ちいき}では、{町|まち}ぐるみで{子|こ}どもたちの{登|とう}{下校|げこう}を{見守|みまも}っている。",
+        "vi": "Ở khu vực này, cả thị trấn cùng trông chừng trẻ em trên đường đi học về."
+      },
+      {
+        "jp": "調査の結果、会社ぐるみの不正であったことが明らかになった。",
+        "furigana": "{調査|ちょうさ}の{結果|けっか}、{会社|かいしゃ}ぐるみの{不正|ふせい}であったことが{明|あき}らかになった。",
+        "vi": "Kết quả điều tra cho thấy đó là sai phạm của cả công ty."
+      }
+    ]
+  },
+  {
+    "title": "〜にもほどがある",
+    "jlpt_level": "N1",
+    "structure": "N / Adj-な / Adj-い / V-từ điển + にもほどがある",
+    "meaning_vi": "... cũng phải có giới hạn; quá thể",
+    "explanation_vi": "Phê phán hay phẫn nộ mạnh vì điều gì đó đã đi quá xa. Văn nói, nhiều cảm xúc.",
+    "examples": [
+      {
+        "jp": "約束の時間に二時間も遅れてくるなんて、非常識にもほどがある。",
+        "furigana": "{約束|やくそく}の{時間|じかん}に{二|に}{時間|じかん}も{遅|おく}れてくるなんて、{非常識|ひじょうしき}にもほどがある。",
+        "vi": "Đến muộn hai tiếng so với giờ hẹn, vô ý thức cũng phải có giới hạn chứ."
+      },
+      {
+        "jp": "初対面の人に年収を聞くなんて、失礼にもほどがある。",
+        "furigana": "{初対面|しょたいめん}の{人|ひと}に{年収|ねんしゅう}を{聞|き}くなんて、{失礼|しつれい}にもほどがある。",
+        "vi": "Mới gặp lần đầu đã hỏi thu nhập, thật là vô lễ quá thể."
+      },
+      {
+        "jp": "冗談にもほどがある。そんな話、誰が信じるものか。",
+        "furigana": "{冗談|じょうだん}にもほどがある。そんな{話|はなし}、{誰|だれ}が{信|しん}じるものか。",
+        "vi": "Đùa cũng phải có giới hạn. Chuyện như thế ai mà tin."
+      }
+    ]
+  },
+  {
+    "title": "〜をいいことに",
+    "jlpt_level": "N1",
+    "structure": "N + をいいことに / V-thể thường + の + をいいことに",
+    "meaning_vi": "lợi dụng; được thể",
+    "explanation_vi": "Mang ý phê phán: ai đó lợi dụng tình huống để làm điều không đúng. Để nói trung tính 'nhân dịp', dùng 「〜を機に」 hoặc 「〜をきっかけに」.",
+    "examples": [
+      {
+        "jp": "親が留守なのをいいことに、息子は友達を呼んで夜通し騒いでいた。",
+        "furigana": "{親|おや}が{留守|るす}なのをいいことに、{息子|むすこ}は{友達|ともだち}を{呼|よ}んで{夜通|よどお}し{騒|さわ}いでいた。",
+        "vi": "Lợi dụng lúc bố mẹ vắng nhà, cậu con trai gọi bạn bè đến quậy suốt đêm."
+      },
+      {
+        "jp": "上司が何も言わないのをいいことに、彼は毎日のように遅刻してくる。",
+        "furigana": "{上司|じょうし}が{何|なに}も{言|い}わないのをいいことに、{彼|かれ}は{毎日|まいにち}のように{遅刻|ちこく}してくる。",
+        "vi": "Được thể sếp không nói gì, anh ta gần như ngày nào cũng đi muộn."
+      },
+      {
+        "jp": "高齢者の知識不足をいいことに、業者は高額な契約を結ばせていた。",
+        "furigana": "{高齢|こうれい}{者|しゃ}の{知識|ちしき}{不足|ふそく}をいいことに、{業者|ぎょうしゃ}は{高額|こうがく}な{契約|けいやく}を{結|むす}ばせていた。",
+        "vi": "Lợi dụng việc người cao tuổi thiếu hiểu biết, nhà buôn đã bắt họ ký những hợp đồng đắt đỏ."
+      }
+    ]
+  },
+  {
+    "title": "〜に則って",
+    "jlpt_level": "N1",
+    "structure": "N + に則って / N + に則った + N",
+    "meaning_vi": "theo đúng (quy tắc, luật, truyền thống)",
+    "explanation_vi": "Danh từ là chuẩn mực hay khuôn mẫu: 「法律」, 「規則」, 「伝統」, 「しきたり」, 「手順」. So sánh 「〜に即して」, dùng với sự thật và tình hình thực tế.",
+    "examples": [
+      {
+        "jp": "大会は、国際ルールに則って公正に運営される。",
+        "furigana": "{大会|たいかい}は、{国際|こくさい}ルールに{則|のっと}って{公正|こうせい}に{運営|うんえい}される。",
+        "vi": "Giải đấu sẽ được điều hành công bằng theo đúng luật quốc tế."
+      },
+      {
+        "jp": "二人の結婚式は、古くからのしきたりに則って神社で執り行われた。",
+        "furigana": "{二人|ふたり}の{結婚式|けっこんしき}は、{古|ふる}くからのしきたりに{則|のっと}って{神社|じんじゃ}で{執|と}り{行|おこな}われた。",
+        "vi": "Đám cưới của hai người được cử hành tại đền thờ theo đúng phong tục lâu đời."
+      },
+      {
+        "jp": "本件については、社内規定に則った処分が下される予定だ。",
+        "furigana": "{本件|ほんけん}については、{社内|しゃない}{規定|きてい}に{則|のっと}った{処分|しょぶん}が{下|くだ}される{予定|よてい}だ。",
+        "vi": "Về vụ việc này, dự kiến sẽ có hình thức kỷ luật theo đúng quy định nội bộ."
+      }
+    ]
+  },
+  {
+    "title": "〜かれ〜かれ",
+    "jlpt_level": "N1",
+    "structure": "Adj-い (gốc) + かれ + Adj-い (gốc) + かれ",
+    "meaning_vi": "dù ... hay ...; ít nhiều (cặp cố định)",
+    "explanation_vi": "Dạng tính từ cổ chỉ còn trong các cặp đối lập cố định: 「遅かれ早かれ」, 「多かれ少なかれ」, 「良かれあしかれ」. Không dùng tự do.",
+    "examples": [
+      {
+        "jp": "遅かれ早かれ、この秘密はみんなに知られることになるだろう。",
+        "furigana": "{遅|おそ}かれ{早|はや}かれ、この{秘密|ひみつ}はみんなに{知|し}られることになるだろう。",
+        "vi": "Sớm hay muộn thì bí mật này cũng sẽ bị mọi người biết."
+      },
+      {
+        "jp": "多かれ少なかれ、誰にでも人に言えない悩みはあるものだ。",
+        "furigana": "{多|おお}かれ{少|すく}なかれ、{誰|だれ}にでも{人|ひと}に{言|い}えない{悩|なや}みはあるものだ。",
+        "vi": "Ít nhiều thì ai cũng có những nỗi lo không thể nói với người khác."
+      },
+      {
+        "jp": "良かれあしかれ、あの人の一言が会社の方向を決めてきた。",
+        "furigana": "{良|よ}かれあしかれ、あの{人|ひと}の{一言|ひとこと}が{会社|かいしゃ}の{方向|ほうこう}を{決|き}めてきた。",
+        "vi": "Dù tốt hay xấu, một lời của người đó đã định hướng cho công ty."
+      }
+    ]
+  },
+  {
+    "title": "〜ことこの上ない",
+    "jlpt_level": "N1",
+    "structure": "Adj-い + ことこの上ない / Adj-な + な + ことこの上ない",
+    "meaning_vi": "vô cùng; không gì hơn",
+    "explanation_vi": "Cách nói cứng, văn viết của 'vô cùng'. Còn có 「この上ない」 + N (「この上ない喜び」 'niềm vui lớn nhất'). Gần với 「〜極まりない」.",
+    "examples": [
+      {
+        "jp": "深夜の山道を一人で運転するのは、心細いことこの上ない。",
+        "furigana": "{深夜|しんや}の{山道|やまみち}を{一人|ひとり}で{運転|うんてん}するのは、{心細|こころぼそ}いことこの{上|うえ}ない。",
+        "vi": "Lái xe một mình trên đường núi lúc nửa đêm thật vô cùng chơi vơi."
+      },
+      {
+        "jp": "彼の説明は回りくどく、分かりにくいことこの上ない。",
+        "furigana": "{彼|かれ}の{説明|せつめい}は{回|まわ}りくどく、{分|わ}かりにくいことこの{上|うえ}ない。",
+        "vi": "Lời giải thích của anh ta vòng vo, vô cùng khó hiểu."
+      },
+      {
+        "jp": "会議中に何度も携帯電話が鳴り、迷惑なことこの上なかった。",
+        "furigana": "{会議|かいぎ}{中|ちゅう}に{何|なん}{度|ど}も{携帯|けいたい}{電話|でんわ}が{鳴|な}り、{迷惑|めいわく}なことこの{上|うえ}なかった。",
+        "vi": "Điện thoại cứ reo liên tục trong cuộc họp, phiền vô cùng."
+      }
+    ]
+  },
+  {
+    "title": "〜とみえる / 〜とみえて",
+    "jlpt_level": "N1",
+    "structure": "V-thể thường / Adj-い / Adj-な / N + とみえる / V-thể thường / Adj-い / Adj-な / N + とみえて",
+    "meaning_vi": "có vẻ như; hình như (dựa vào quan sát)",
+    "explanation_vi": "Suy luận từ điều quan sát được; với 「〜とみえて」 thì bằng chứng quan sát được theo sau. Văn vẻ hơn 「〜らしい」 / 「〜ようだ」. Cũng viết là 「と見える」.",
+    "examples": [
+      {
+        "jp": "息子はよほど疲れていたとみえて、夕食も食べずに眠ってしまった。",
+        "furigana": "{息子|むすこ}はよほど{疲|つか}れていたとみえて、{夕食|ゆうしょく}も{食|た}べずに{眠|ねむ}ってしまった。",
+        "vi": "Con trai tôi chắc mệt lắm, chưa ăn tối đã ngủ mất."
+      },
+      {
+        "jp": "隣の家は留守とみえて、何度チャイムを鳴らしても返事がない。",
+        "furigana": "{隣|となり}の{家|いえ}は{留守|るす}とみえて、{何|なん}{度|ど}チャイムを{鳴|な}らしても{返事|へんじ}がない。",
+        "vi": "Nhà bên cạnh có vẻ vắng nhà, bấm chuông bao nhiêu lần cũng không ai trả lời."
+      },
+      {
+        "jp": "彼はこの結果にかなり満足しているとみえる。",
+        "furigana": "{彼|かれ}はこの{結果|けっか}にかなり{満足|まんぞく}しているとみえる。",
+        "vi": "Anh ấy có vẻ khá hài lòng với kết quả này."
+      }
+    ]
+  },
+  {
+    "title": "〜を踏まえて",
+    "jlpt_level": "N1",
+    "structure": "N + を踏まえて / N + を踏まえた + N",
+    "meaning_vi": "dựa trên; có tính đến",
+    "explanation_vi": "Hay gặp trong văn bản công việc và chính thức. Khác 「〜に基づいて」 (N2) bám sát căn cứ, mang nghĩa phát triển từ hoặc phản ánh điều gì đó.",
+    "examples": [
+      {
+        "jp": "アンケートの結果を踏まえて、来年度のサービス内容を見直すことにした。",
+        "furigana": "アンケートの{結果|けっか}を{踏|ふ}まえて、{来年度|らいねんど}のサービス{内容|ないよう}を{見直|みなお}すことにした。",
+        "vi": "Dựa trên kết quả khảo sát, chúng tôi quyết định xem lại nội dung dịch vụ năm tới."
+      },
+      {
+        "jp": "過去の失敗を踏まえたうえで、新たな計画を立てるべきだ。",
+        "furigana": "{過去|かこ}の{失敗|しっぱい}を{踏|ふ}まえたうえで、{新|あら}たな{計画|けいかく}を{立|た}てるべきだ。",
+        "vi": "Nên lập kế hoạch mới có tính đến những thất bại trước đây."
+      },
+      {
+        "jp": "委員会は現地調査の結果を踏まえ、報告書をまとめた。",
+        "furigana": "{委員|いいん}{会|かい}は{現地|げんち}{調査|ちょうさ}の{結果|けっか}を{踏|ふ}まえ、{報告|ほうこく}{書|しょ}をまとめた。",
+        "vi": "Uỷ ban đã tổng hợp báo cáo dựa trên kết quả khảo sát thực địa."
+      }
+    ]
+  },
+  {
+    "title": "〜ないとも限らない",
+    "jlpt_level": "N1",
+    "structure": "V-ない + とも限らない",
+    "meaning_vi": "không chắc là không; biết đâu lại",
+    "explanation_vi": "Cảnh báo một khả năng nhỏ nhưng có thật, thường không mong muốn, hay theo sau là biện pháp phòng ngừa. Khác 「〜とは限らない」 ('chưa chắc').",
+    "examples": [
+      {
+        "jp": "途中で渋滞に巻き込まれないとも限らないから、早めに出発しよう。",
+        "furigana": "{途中|とちゅう}で{渋滞|じゅうたい}に{巻|ま}き{込|こ}まれないとも{限|かぎ}らないから、{早|はや}めに{出発|しゅっぱつ}しよう。",
+        "vi": "Biết đâu lại bị kẹt xe dọc đường, nên đi sớm thôi."
+      },
+      {
+        "jp": "誰が聞いていないとも限らないので、ここで仕事の話はやめておこう。",
+        "furigana": "{誰|だれ}が{聞|き}いていないとも{限|かぎ}らないので、ここで{仕事|しごと}の{話|はなし}はやめておこう。",
+        "vi": "Không biết ai đang nghe, nên đừng nói chuyện công việc ở đây."
+      },
+      {
+        "jp": "大きな地震がいつ起きないとも限らない。日頃から備えておくことが大切だ。",
+        "furigana": "{大|おお}きな{地震|じしん}がいつ{起|お}きないとも{限|かぎ}らない。{日頃|ひごろ}から{備|そな}えておくことが{大切|たいせつ}だ。",
+        "vi": "Động đất lớn có thể xảy ra bất cứ lúc nào. Chuẩn bị sẵn hằng ngày là điều quan trọng."
+      }
+    ]
+  }
+]
