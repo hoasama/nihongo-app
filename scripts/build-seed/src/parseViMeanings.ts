@@ -15,7 +15,8 @@ export function parseViMeanings(tsv: string): Map<string, string> {
     if (!line.trim() || line.startsWith("#")) continue;
     const c = line.split("|").map((s) => s.trim());
     const [kanji, kana, vi] = c.length >= 5 ? c.slice(1, 4) : c;
-    if (kanji && kana && vi) out.set(viKey(kanji, kana), vi.normalize("NFC"));
+    // Trùng khoá trong cùng file: dòng đầu (nghĩa thông dụng) thắng, như quy tắc giữa các file.
+    if (kanji && kana && vi && !out.has(viKey(kanji, kana))) out.set(viKey(kanji, kana), vi.normalize("NFC"));
   }
   return out;
 }

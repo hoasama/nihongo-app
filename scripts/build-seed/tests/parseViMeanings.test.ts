@@ -50,4 +50,9 @@ describe("parseViMeanings", () => {
     const nfd = "ăn".normalize("NFD");
     expect(parseViMeanings(`食べる|たべる|${nfd}`).get(viKey("食べる", "たべる"))).toBe("ăn");
   });
+
+  it("trùng khoá trong cùng file: giữ dòng đầu", () => {
+    const tsv = "マラソン|マラソン|ma-ra-tông\nマラソン|マラソン|thuốc trừ sâu malathion\n";
+    expect(parseViMeanings(tsv).get(viKey("マラソン", "マラソン"))).toBe("ma-ra-tông");
+  });
 });
