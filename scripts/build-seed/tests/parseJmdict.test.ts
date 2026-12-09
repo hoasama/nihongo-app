@@ -12,6 +12,7 @@ describe("parseJmdictEntry", () => {
 
   it("parse entry có kanji thành WordRecord", () => {
     const recs = parseJmdictEntry(xml);
+    expect(recs[0].ent_seq).toBe(1358280);
     expect(recs[0].headword).toBe("食べる");
     expect(recs[0].reading_kana).toBe("たべる");
     expect(recs[0].senses[0].gloss_en).toBe("to eat");

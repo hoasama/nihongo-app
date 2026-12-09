@@ -112,7 +112,7 @@ function main() {
 
   // --- Words + senses + FTS ---
   const insWord = db.prepare(
-    "INSERT INTO words (headword, reading_kana, reading_romaji, jlpt_level, is_common, freq_rank) VALUES (?,?,?,?,?,?)",
+    "INSERT INTO words (id, headword, reading_kana, reading_romaji, jlpt_level, is_common, freq_rank) VALUES (?,?,?,?,?,?,?)",
   );
   const insSense = db.prepare(
     "INSERT INTO senses (word_id, part_of_speech, gloss_en, gloss_vi, order_idx) VALUES (?,?,?,?,?)",
@@ -124,6 +124,9 @@ function main() {
   const jmdictXml = readIf(paths.jmdict);
   if (jmdictXml) {
     const words = parseJmdictEntry(jmdictXml);
+    // words.id = ent_seq: bookmark/thẻ SRS của người dùng lưu id này, nên id phải giữ nguyên giữa các lần build.
+    if (words.some((w) => !Number.isInteger(w.ent_seq)))
+      throw new Error("JMdict thiếu <ent_seq>: tải lại JMdict_e.gz bản gốc (xem raw/README.md).");
     const { byIdx: viByIdx, missed: viMissed } = assignViMeanings(words, viMeaning);
     if (viMissed.length)
       console.log(`Nghĩa Việt không khớp từ JMdict nào (${viMissed.length}):`, viMissed.join(", "));
@@ -131,16 +134,8 @@ function main() {
       for (const [wi, w] of words.entries()) {
         const romaji = toRomaji(w.reading_kana);
         const level = vocabLevel.get(w.headword) ?? null;
-        const id = Number(
-          insWord.run(
-            w.headword,
-            w.reading_kana,
-            romaji,
-            level,
-            w.is_common ? 1 : 0,
-            w.freq_rank,
-          ).lastInsertRowid,
-        );
+        const id = w.ent_seq;
+        insWord.run(id, w.headword, w.reading_kana, romaji, level, w.is_common ? 1 : 0, w.freq_rank);
         wordIdByHeadword.set(w.headword, id);
         stats.words++;
         const glossEn: string[] = [];
@@ -166,7 +161,7 @@ function main() {
 
   // --- Kanji ---
   const insKanji = db.prepare(
-    "INSERT OR IGNORE INTO kanji (literal, grade, jlpt_level, stroke_count, radical, on_readings, kun_readings, meaning_en, meaning_vi, han_viet, freq_rank) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+    "INSERT OR IGNORE INTO kanji (id, literal, grade, jlpt_level, stroke_count, radical, on_readings, kun_readings, meaning_en, meaning_vi, han_viet, freq_rank) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
   );
   const kanjiVi = parseKanjiVi(readIf(paths.kanjiVi) ?? "");
   const kanjiIdByLiteral = new Map<string, number>();
@@ -177,7 +172,10 @@ function main() {
       for (const k of kanji) {
         const level = kanjiLevel.get(k.literal) ?? null;
         const vi = kanjiVi.get(k.literal);
+        // kanji.id = mã Unicode của chữ: cố định mãi, như words.id = ent_seq.
+        const id = k.literal.codePointAt(0)!;
         const info = insKanji.run(
+          id,
           k.literal,
           k.grade,
           level,
@@ -191,7 +189,7 @@ function main() {
           k.freq_rank,
         );
         if (info.changes > 0) {
-          kanjiIdByLiteral.set(k.literal, Number(info.lastInsertRowid));
+          kanjiIdByLiteral.set(k.literal, id);
           stats.kanji++;
         }
       }
