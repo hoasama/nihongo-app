@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, shell } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs");
 const Database = require("better-sqlite3");
+const { migrateSeedIds } = require("./migrateSeedIds.cjs");
 
 const isDev = !!process.env.VITE_DEV;
 
@@ -38,10 +39,13 @@ function initDb() {
   // bản seed đóng gói mới hơn (vd sau khi chạy build:seed).
   const seedSrc = resourcePath("seed.sqlite");
   const seedDest = path.join(userDir, "seed.sqlite");
+  // Giữ seed cũ tới khi chuyển xong id bookmark/thẻ SRS sang seed mới (xem migrateSeedIds.cjs).
+  const oldSeed = path.join(userDir, "seed.old.sqlite");
   const needCopy =
     !fs.existsSync(seedDest) ||
     fs.statSync(seedSrc).mtimeMs > fs.statSync(seedDest).mtimeMs;
   if (needCopy) {
+    if (fs.existsSync(seedDest) && !fs.existsSync(oldSeed)) fs.renameSync(seedDest, oldSeed);
     for (const suffix of ["", "-wal", "-shm"]) {
       try {
         fs.rmSync(seedDest + suffix, { force: true });
@@ -57,6 +61,19 @@ function initDb() {
   db.exec(USER_DDL);
   // ATTACH seed → bảng words/kanji/... phân giải sang 'seed' khi dùng tên không prefix.
   db.exec(`ATTACH DATABASE '${seedDest.replace(/\\/g, "/")}' AS seed`);
+  if (fs.existsSync(oldSeed)) {
+    db.exec(`ATTACH DATABASE '${oldSeed.replace(/\\/g, "/")}' AS oldseed`);
+    const backup = path.join(userDir, `user.before-id-migration-${Date.now()}.sqlite`);
+    try {
+      const res = migrateSeedIds(db, backup);
+      if (res) console.log("Đã chuyển id seed:", res, "→ bản sao lưu", backup);
+      db.exec("DETACH DATABASE oldseed");
+      fs.rmSync(oldSeed, { force: true });
+    } catch (e) {
+      // Giữ seed.old.sqlite để lần mở sau thử lại; dữ liệu người dùng đã rollback, app vẫn chạy.
+      console.error("Chuyển id seed thất bại:", e);
+    }
+  }
 }
 
 // IPC: renderer gọi DB qua các kênh này (xem preload.cjs → window.db).

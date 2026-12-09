@@ -6,6 +6,7 @@ export interface SenseRecord {
 }
 
 export interface WordRecord {
+  ent_seq: number; // id cố định của mục JMdict → dùng làm words.id để id không đổi giữa các lần build
   headword: string;
   reading_kana: string;
   senses: SenseRecord[];
@@ -25,6 +26,7 @@ const parser = new XMLParser({
 type Pri = string | string[] | undefined;
 
 interface RawEntry {
+  ent_seq?: number | string;
   k_ele?: { keb?: string; ke_pri?: Pri }[];
   r_ele?: { reb?: string; re_pri?: Pri }[];
   sense?: { pos?: string[]; gloss?: unknown[]; misc?: string[] }[];
@@ -65,6 +67,7 @@ function toWord(e: RawEntry): WordRecord {
   ]);
   const freq_rank = freqOf(pris);
   return {
+    ent_seq: Number(e.ent_seq),
     headword,
     reading_kana,
     senses,

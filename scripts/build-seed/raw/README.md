@@ -18,7 +18,7 @@ Thư mục này chứa các file dữ liệu gốc để sinh `seed.sqlite`. **K
 
 | File đặt vào đây | Nguồn | Giấy phép |
 |-----------------|-------|-----------|
-| `JMdict_e.xml` | JMdict (bản English-only) — http://www.edrdg.org/jmdict/edict_doc.html (giải nén `JMdict_e.gz`) | CC BY-SA 4.0 — © EDRDG |
+| `JMdict_e.xml` | JMdict (bản English-only) — http://www.edrdg.org/jmdict/edict_doc.html (giải nén `JMdict_e.gz`). Phải là file gốc còn thẻ `<ent_seq>` (dùng làm `words.id`); bản đã lược thẻ sẽ làm build lỗi. | CC BY-SA 4.0 — © EDRDG |
 | `kanjidic2.xml` | KANJIDIC2 — http://www.edrdg.org/kanjidic/kanjidic2.xml.gz (giải nén) | CC BY-SA 4.0 — © EDRDG |
 | `openjlpt-n5.json`, `openjlpt-n4.json` | OpenJLPT **vocab** theo cấp — https://cdn.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/vocab/n5.json (và `n4.json`). Cấp JLPT + câu ví dụ (Tatoeba) + furigana cho từ vựng. | CC BY-SA 4.0 (ví dụ: Tatoeba CC BY) |
 | `openjlpt-n3.json`, `openjlpt-n2.json`, `openjlpt-n1.json` | OpenJLPT **vocab** N3–N1 — https://cdn.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/vocab/n3.json (và `n2.json`, `n1.json`) | CC BY-SA 4.0 (ví dụ: Tatoeba CC BY) |
