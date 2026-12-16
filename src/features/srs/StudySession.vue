@@ -72,17 +72,17 @@ const GRADES = [
       >
         <template v-if="current.content.direction === 'recognition'">
           <div class="flex items-center justify-center gap-3">
-            <span class="jp-big">{{ current.content.japanese }}</span>
+            <span class="jp-write jp-big">{{ current.content.japanese }}</span>
             <SpeakButton :text="current.content.japanese" @click.stop />
           </div>
         </template>
         <template v-else>
-          <span class="jp text-3xl font-semibold">{{ current.content.meaning }}</span>
+          <span class="text-3xl font-semibold">{{ current.content.meaning }}</span>
         </template>
 
         <div v-if="revealed" class="mt-6 border-t border-line pt-4">
           <div v-if="current.content.direction === 'production'" class="flex items-center justify-center gap-3">
-            <span class="jp-big">{{ current.content.japanese }}</span>
+            <span class="jp-write jp-big">{{ current.content.japanese }}</span>
             <SpeakButton :text="current.content.japanese" />
           </div>
           <p v-if="current.content.reading" class="jp mt-2 text-xl text-accent">
@@ -97,7 +97,7 @@ const GRADES = [
           <div v-if="current.content.exampleJp" class="mt-4 flex items-start justify-center gap-2 text-left">
             <SpeakButton :text="current.content.exampleJp" />
             <div>
-              <p>
+              <p class="jp text-lg leading-relaxed">
                 <FuriganaText
                   v-if="current.content.exampleFurigana"
                   :text="current.content.exampleFurigana"

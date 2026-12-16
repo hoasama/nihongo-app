@@ -36,9 +36,9 @@ export async function getKanjiDetail(
   db: Queryable,
   id: number,
 ): Promise<KanjiDetail | null> {
-  const rows = await db.select<Omit<KanjiDetail, "words">>(
+  const rows = await db.select<Omit<KanjiDetail, "words" | "strokes"> & { strokes: string | null }>(
     `SELECT id, literal, meaning_en, meaning_vi, han_viet, jlpt_level, grade,
-            stroke_count, radical, on_readings, kun_readings
+            stroke_count, radical, on_readings, kun_readings, strokes
      FROM kanji WHERE id = ?`,
     [id],
   );
@@ -47,8 +47,10 @@ export async function getKanjiDetail(
   const words = await db.select<WordSummary>(
     `SELECT w.id, w.headword, w.reading_kana, w.jlpt_level, w.is_common
      FROM words w JOIN kanji_words kw ON kw.word_id = w.id
-     WHERE kw.kanji_id = ? LIMIT 30`,
+     WHERE kw.kanji_id = ?
+     ORDER BY w.is_common DESC, w.freq_rank IS NULL, w.freq_rank ASC, length(w.headword) ASC
+     LIMIT 15`,
     [id],
   );
-  return { ...k, words };
+  return { ...k, strokes: k.strokes ? (JSON.parse(k.strokes) as string[]) : null, words };
 }

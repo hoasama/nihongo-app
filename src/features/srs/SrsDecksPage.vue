@@ -40,7 +40,7 @@ const { data: groups } = useQuery({
   <div class="mx-auto max-w-2xl">
     <h2 class="mb-4 text-2xl font-bold">Flashcard</h2>
     <div v-for="g in groups" :key="g.cat" class="mb-6">
-      <h3 v-if="categories.length > 1" class="mb-2 font-semibold text-muted">
+      <h3 v-if="categories.length > 1" class="mb-2 n-label">
         {{ CAT_LABEL[g.cat] }}
       </h3>
       <ul class="space-y-2">
@@ -50,7 +50,7 @@ const { data: groups } = useQuery({
           class="flex items-center justify-between n-card p-4"
         >
           <div>
-            <p class="font-medium">{{ d.name }}</p>
+            <p class="text-lg font-semibold">{{ d.name }}</p>
             <p class="text-sm text-muted">
               Đến hạn: <b class="text-accent">{{ d.counts.due }}</b> · Mới:
               <b class="text-ink">{{ d.counts.newRemaining }}</b>

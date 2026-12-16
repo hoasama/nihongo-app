@@ -54,7 +54,7 @@ function submit() {
 <template>
   <div class="rounded-xl border border-line p-4">
     <div class="mb-3 flex flex-wrap items-center gap-3">
-      <h3 class="text-xs font-semibold uppercase tracking-wide text-muted">Luyện tập</h3>
+      <h3 class="n-label">Luyện tập</h3>
       <a-select v-if="!hideLevel" v-model:value="level" :options="LEVELS" class="w-28" size="small" />
       <span class="ml-auto text-sm tabular-nums text-muted">
         Đúng {{ score.right }}/{{ score.total }}
@@ -66,7 +66,7 @@ function submit() {
     <div v-else class="flex flex-col gap-3">
       <div>
         <div class="flex items-center gap-2">
-          <span class="jp text-3xl font-bold">{{ q.base.w }}</span>
+          <span class="jp-write text-3xl">{{ q.base.w }}</span>
           <span v-if="q.base.w !== q.base.k" class="jp text-muted">{{ q.base.k }}</span>
           <SpeakButton :text="q.base.k" />
         </div>

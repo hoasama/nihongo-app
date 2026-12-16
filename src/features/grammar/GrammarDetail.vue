@@ -27,7 +27,7 @@ const { data, isLoading } = useQuery({
       >← Ngữ pháp</RouterLink
     >
     <div class="mt-2 flex items-center gap-3">
-      <h2 class="jp text-2xl font-bold">{{ data.title }}</h2>
+      <h2 class="jp text-3xl font-bold">{{ data.title }}</h2>
       <BookmarkButton item-type="grammar" :item-id="data.id" />
       <LevelTag :level="data.jlpt_level" class="ml-auto" />
     </div>
@@ -38,13 +38,13 @@ const { data, isLoading } = useQuery({
     >
       {{ data.structure }}
     </p>
-    <p v-if="data.meaning_vi" class="mt-3 font-medium">{{ data.meaning_vi }}</p>
+    <p v-if="data.meaning_vi" class="mt-3 text-lg font-medium">{{ data.meaning_vi }}</p>
     <p v-if="data.explanation_vi" class="mt-2 text-muted">
       {{ data.explanation_vi }}
     </p>
 
     <div v-if="data.examples.length > 0" class="mt-5">
-      <h3 class="mb-2 font-semibold">Ví dụ</h3>
+      <h3 class="mb-2 n-label">Ví dụ</h3>
       <ul class="space-y-2">
         <li
           v-for="(ex, i) in data.examples"
@@ -53,7 +53,7 @@ const { data, isLoading } = useQuery({
         >
           <SpeakButton :text="ex.jp" />
           <div>
-            <p>{{ ex.jp }}</p>
+            <p class="jp text-lg leading-relaxed">{{ ex.jp }}</p>
             <p class="text-sm text-muted">{{ ex.vi }}</p>
           </div>
         </li>

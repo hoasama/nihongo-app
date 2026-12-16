@@ -16,9 +16,9 @@ const conj = computed(() =>
 
 <template>
   <details v-if="conj" open class="mt-6">
-    <summary class="cursor-pointer text-xs font-semibold uppercase tracking-wide text-muted">
+    <summary class="cursor-pointer n-label">
       {{ conj.title }}
-      <span v-if="conj.group" class="ml-1 normal-case">· {{ conj.group }}</span>
+      <span v-if="conj.group" class="ml-1">· {{ conj.group }}</span>
     </summary>
     <table class="mt-2 w-full text-sm">
       <tbody>

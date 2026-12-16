@@ -49,7 +49,7 @@ const { data } = useQuery({
         :to="`/kanji/${k.id}`"
         class="n-card flex flex-col items-center p-2 hover:border-accent"
       >
-        <span class="jp text-3xl font-bold">{{ k.literal }}</span>
+        <span class="jp-write text-3xl">{{ k.literal }}</span>
         <span v-if="k.han_viet" class="mt-1 line-clamp-1 text-center text-xs font-semibold uppercase">
           {{ k.han_viet }}
         </span>

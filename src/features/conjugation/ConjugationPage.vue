@@ -107,7 +107,7 @@ const mixFormIds = computed(() =>
           </div>
           <p class="mt-3 text-lg">{{ info.use }}</p>
 
-          <h3 class="mb-2 mt-6 text-xs font-semibold uppercase tracking-wide text-muted">Cách chia</h3>
+          <h3 class="mb-2 mt-6 n-label">Cách chia</h3>
           <table class="w-full text-sm">
             <tbody>
               <tr v-for="(rule, group) in info.rules" :key="group" class="border-b border-line align-top">
@@ -131,7 +131,7 @@ const mixFormIds = computed(() =>
           </p>
 
           <template v-if="grammar?.length">
-            <h3 class="mb-2 mt-6 text-xs font-semibold uppercase tracking-wide text-muted">Mẫu ngữ pháp dùng thể này</h3>
+            <h3 class="mb-2 mt-6 n-label">Mẫu ngữ pháp dùng thể này</h3>
             <div class="flex flex-wrap gap-2">
               <RouterLink
                 v-for="g in grammar"

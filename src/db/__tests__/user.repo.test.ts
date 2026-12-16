@@ -49,6 +49,22 @@ describe("user.repo", () => {
     expect(list[0].item_type).toBe("word");
   });
 
+  it("listBookmarksDetailed: cách đọc, Hán-Việt ghép từ kanji, nghĩa", async () => {
+    t.raw.exec(
+      `INSERT INTO words (id, headword, reading_kana, reading_romaji, is_common) VALUES (2,'夏休','なつやすみ','natsuyasumi',1);
+       INSERT INTO kanji (id, literal, han_viet, meaning_vi) VALUES (10,'休','Hưu',NULL), (11,'夏','Hạ, Giá','mùa hè');
+       INSERT INTO kanji_words (kanji_id, word_id) VALUES (10,2), (11,2);
+       INSERT INTO senses (word_id, order_idx, gloss_vi) VALUES (2,0,'kỳ nghỉ hè');`,
+    );
+    await addBookmark(t.q, "word", 2);
+    await addBookmark(t.q, "kanji", 11);
+    const list = await listBookmarksDetailed(t.q);
+    const w = list.find((b) => b.item_type === "word")!;
+    expect(w).toMatchObject({ reading: "なつやすみ", romaji: "natsuyasumi", han_viet: "Hạ Hưu", meaning: "kỳ nghỉ hè" });
+    const k = list.find((b) => b.item_type === "kanji")!;
+    expect(k).toMatchObject({ label: "夏", han_viet: "Hạ", meaning: "mùa hè" });
+  });
+
   it("setting: get null → set → get", async () => {
     expect(await getSetting(t.q, "theme")).toBeNull();
     await setSetting(t.q, "theme", "dark");

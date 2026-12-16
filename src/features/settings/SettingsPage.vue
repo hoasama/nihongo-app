@@ -69,7 +69,7 @@ function testSpeak() {
       </header>
 
       <section>
-        <h3 class="mb-1 text-sm font-semibold uppercase tracking-wide text-muted">
+        <h3 class="mb-1 n-label">
           Hiển thị
         </h3>
 
@@ -112,7 +112,7 @@ function testSpeak() {
       </section>
 
       <section class="mt-8">
-        <h3 class="mb-1 text-sm font-semibold uppercase tracking-wide text-muted">
+        <h3 class="mb-1 n-label">
           Phát âm
         </h3>
         <p v-if="!supported" class="mb-2 text-sm text-amber-600">
@@ -162,7 +162,7 @@ function testSpeak() {
       </section>
 
       <section class="mt-8">
-        <h3 class="mb-1 text-sm font-semibold uppercase tracking-wide text-muted">
+        <h3 class="mb-1 n-label">
           Ôn tập
         </h3>
         <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
@@ -185,10 +185,10 @@ function testSpeak() {
 
     <!-- Khung xem trước -->
     <aside class="n-card h-fit w-full p-6 lg:sticky lg:top-6 lg:w-80 lg:shrink-0">
-      <h3 class="font-semibold">Xem trước</h3>
+      <h3 class="n-label">Xem trước</h3>
       <p class="mt-0.5 text-sm text-muted">Câu ví dụ hiển thị theo cài đặt của bạn.</p>
 
-      <p class="jp mt-4 text-3xl leading-[2.1]">
+      <p class="jp mt-4 text-2xl leading-[2.1]">
         <FuriganaText :text="PREVIEW.jp" />
       </p>
       <p class="mt-3 border-t border-line pt-3 text-sm text-muted">{{ PREVIEW.vi }}</p>
