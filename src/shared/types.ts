@@ -45,6 +45,7 @@ export interface KanjiDetail extends KanjiSummary {
   radical: string | null;
   on_readings: string | null;
   kun_readings: string | null;
+  strokes: string[] | null; // path SVG theo thứ tự nét (KanjiVG)
   words: WordSummary[];
 }
 

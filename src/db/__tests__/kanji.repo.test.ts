@@ -4,9 +4,9 @@ import { makeTestDb, type TestDb } from "./makeTestDb";
 import { searchKanji, listByLevel, getKanjiDetail } from "../kanji.repo";
 
 function seed(t: TestDb) {
-  t.raw.exec(`INSERT INTO kanji (id, literal, grade, jlpt_level, stroke_count, radical, on_readings, kun_readings, meaning_en, meaning_vi, han_viet) VALUES
-    (1,'日',1,'N5',4,'72','ニチ、ジツ','ひ','day; sun','ngày','Nhật, Nhựt'),
-    (2,'週',3,'N4',11,'162','シュウ','','week',NULL,'Chu')`);
+  t.raw.exec(`INSERT INTO kanji (id, literal, grade, jlpt_level, stroke_count, radical, on_readings, kun_readings, meaning_en, meaning_vi, han_viet, strokes) VALUES
+    (1,'日',1,'N5',4,'72','ニチ、ジツ','ひ','day; sun','ngày','Nhật, Nhựt','["M1,1","M2,2"]'),
+    (2,'週',3,'N4',11,'162','シュウ','','week',NULL,'Chu',NULL)`);
   t.raw.exec(`INSERT INTO words (id, headword, reading_kana, reading_romaji, jlpt_level, is_common) VALUES
     (1,'日曜日','にちようび','nichiyoubi','N5',1)`);
   t.raw.exec(`INSERT INTO kanji_words (kanji_id, word_id) VALUES (1,1)`);
@@ -46,6 +46,8 @@ describe("kanji.repo", () => {
     const d = await getKanjiDetail(t.q, 1);
     expect(d?.on_readings).toContain("ニチ");
     expect(d?.words[0]?.headword).toBe("日曜日");
+    expect(d?.strokes).toEqual(["M1,1", "M2,2"]);
+    expect((await getKanjiDetail(t.q, 2))?.strokes).toBeNull();
   });
 
   it("getKanjiDetail trả null khi không có", async () => {

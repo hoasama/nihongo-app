@@ -14,6 +14,10 @@
         Development Group (EDRDG), dùng theo giấy phép <em>CC BY-SA 4.0</em>.
       </li>
       <li>
+        <strong>KanjiVG</strong> (thứ tự nét kanji) — © Ulrich Apel,
+        kanjivg.tagaini.net, dùng theo giấy phép <em>CC BY-SA 3.0</em>.
+      </li>
+      <li>
         <strong>OpenJLPT</strong> (evanclan/OpenJLPT) — danh sách từ vựng theo
         cấp JLPT và câu ví dụ, giấy phép <em>CC BY-SA 4.0</em>.
       </li>

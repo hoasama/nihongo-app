@@ -38,7 +38,8 @@ CREATE TABLE kanji (
   meaning_en    TEXT,
   meaning_vi    TEXT,
   han_viet      TEXT,                   -- âm Hán-Việt, vd "Học" (KANJIDIC2)
-  freq_rank     INTEGER
+  freq_rank     INTEGER,
+  strokes       TEXT                    -- JSON mảng path SVG theo thứ tự nét (KanjiVG, khung 109×109)
 );
 CREATE INDEX idx_kanji_level ON kanji(jlpt_level);
 

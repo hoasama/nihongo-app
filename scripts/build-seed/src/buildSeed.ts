@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { toRomaji } from "wanakana";
 import { parseJmdictEntry } from "./parseJmdict";
 import { parseKanjidicChar } from "./parseKanjidic";
+import { parseKanjiVg } from "./parseKanjiVg";
 import {
   parseOpenJlpt,
   parseOpenJlptKanji,
@@ -39,6 +40,8 @@ const paths = {
   vi: ["vi-curated", "vi-auto", "vi-llm", "vi-llm-n2n1"].map((f) => join(base, `content/${f}.tsv`)),
   // Nghĩa tiếng Việt cho kanji (+ âm Hán-Việt sửa tay khi KANJIDIC2 sai).
   kanjiVi: join(base, "content/kanji-vi.tsv"),
+  // Thứ tự nét (KanjiVG, file gộp kanjivg-YYYYMMDD.xml). Thiếu file → kanji không có animation nét.
+  kanjivg: raw("kanjivg.xml"),
 };
 
 function readIf(path: string): string | null {
@@ -161,9 +164,10 @@ function main() {
 
   // --- Kanji ---
   const insKanji = db.prepare(
-    "INSERT OR IGNORE INTO kanji (id, literal, grade, jlpt_level, stroke_count, radical, on_readings, kun_readings, meaning_en, meaning_vi, han_viet, freq_rank) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+    "INSERT OR IGNORE INTO kanji (id, literal, grade, jlpt_level, stroke_count, radical, on_readings, kun_readings, meaning_en, meaning_vi, han_viet, freq_rank, strokes) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
   );
   const kanjiVi = parseKanjiVi(readIf(paths.kanjiVi) ?? "");
+  const strokes = parseKanjiVg(readIf(paths.kanjivg) ?? "");
   const kanjiIdByLiteral = new Map<string, number>();
   const kanjiXml = readIf(paths.kanjidic);
   if (kanjiXml) {
@@ -187,6 +191,7 @@ function main() {
           vi?.meaning ?? null,
           vi?.hanViet !== undefined ? vi.hanViet : k.han_viet || null,
           k.freq_rank,
+          strokes.has(k.literal) ? JSON.stringify(strokes.get(k.literal)) : null,
         );
         if (info.changes > 0) {
           kanjiIdByLiteral.set(k.literal, id);

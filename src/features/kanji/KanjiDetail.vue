@@ -7,6 +7,7 @@ import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import BookmarkButton from "../../shared/BookmarkButton.vue";
 import NoteEditor from "../../shared/NoteEditor.vue";
 import LevelTag from "../../shared/LevelTag.vue";
+import StrokeOrder from "./StrokeOrder.vue";
 
 const route = useRoute();
 const kanjiId = Number(route.params.id);
@@ -25,7 +26,7 @@ const { data, isLoading } = useQuery({
   <div v-else class="mx-auto max-w-2xl">
     <RouterLink to="/kanji" class="text-sm text-accent">← Kanji</RouterLink>
     <div class="mt-2 flex items-center gap-4">
-      <span class="jp text-7xl font-bold leading-none">{{ data.literal }}</span>
+      <StrokeOrder :strokes="data.strokes" :literal="data.literal" />
       <div class="flex flex-col gap-1">
         <div class="flex items-center gap-2">
           <SpeakButton :text="data.literal" />
