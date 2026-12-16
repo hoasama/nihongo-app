@@ -22,14 +22,24 @@ function migrateSeedIds(db, backupPath) {
   try {
     db.exec(`
       CREATE TEMP TABLE idmap (item_type TEXT, old_id INTEGER, new_id INTEGER, PRIMARY KEY (item_type, old_id));
-      -- Từ: khớp theo (headword, reading_kana); trùng cặp thì lấy mục có ent_seq nhỏ nhất.
+      -- Từ: khớp theo (headword, reading_kana). Nhiều mục trùng cặp (vd 2 mục アルバイト) thì mục thứ k
+      -- cũ ↔ mục thứ k mới (cả hai đều theo thứ tự file JMdict); thiếu mục thứ k thì về mục đầu.
+      CREATE TEMP TABLE nw AS SELECT id, headword, reading_kana,
+        row_number() OVER (PARTITION BY headword, reading_kana ORDER BY id) AS rk FROM seed.words;
+      CREATE INDEX temp.nw_key ON nw (headword, reading_kana, rk);
+      CREATE TEMP TABLE ow (id INTEGER PRIMARY KEY, headword TEXT, reading_kana TEXT, rk INTEGER);
+      INSERT INTO ow SELECT id, headword, reading_kana,
+        row_number() OVER (PARTITION BY headword, reading_kana ORDER BY id) FROM oldseed.words;
+      CREATE TEMP TABLE used (item_type TEXT, item_id INTEGER, PRIMARY KEY (item_type, item_id));
+      INSERT OR IGNORE INTO used ${used};
       INSERT INTO idmap
         SELECT 'word', o.id,
-               (SELECT MIN(n.id) FROM seed.words n WHERE n.headword = o.headword AND n.reading_kana = o.reading_kana)
-          FROM oldseed.words o WHERE o.id IN (SELECT item_id FROM (${used}) WHERE item_type = 'word');
+               COALESCE((SELECT n.id FROM nw n WHERE n.headword = o.headword AND n.reading_kana = o.reading_kana AND n.rk = o.rk),
+                        (SELECT n.id FROM nw n WHERE n.headword = o.headword AND n.reading_kana = o.reading_kana AND n.rk = 1))
+          FROM used u JOIN ow o ON o.id = u.item_id WHERE u.item_type = 'word';
       INSERT INTO idmap
-        SELECT 'kanji', o.id, n.id FROM oldseed.kanji o LEFT JOIN seed.kanji n ON n.literal = o.literal
-         WHERE o.id IN (SELECT item_id FROM (${used}) WHERE item_type = 'kanji');
+        SELECT 'kanji', o.id, n.id FROM used u JOIN oldseed.kanji o ON o.id = u.item_id
+          LEFT JOIN seed.kanji n ON n.literal = o.literal WHERE u.item_type = 'kanji';
     `);
     let moved = 0;
     let dropped = 0;
@@ -49,7 +59,7 @@ function migrateSeedIds(db, backupPath) {
       dropped += Number(db.prepare(`DELETE FROM ${t} WHERE id IN (${stale})`).run().changes);
       db.exec(`UPDATE ${t} SET item_id = -item_id WHERE item_type IN ('word','kanji') AND item_id < 0`);
     }
-    db.exec("DROP TABLE temp.idmap");
+    db.exec("DROP TABLE temp.idmap; DROP TABLE temp.nw; DROP TABLE temp.ow; DROP TABLE temp.used");
     db.exec("COMMIT");
     return { moved, dropped };
   } catch (e) {
