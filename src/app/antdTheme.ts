@@ -1,9 +1,9 @@
 import { theme as antTheme } from "antdv-next";
 import type { Theme } from "../shared/settingsStore";
 
-// Font: Segoe UI cho tiếng Việt/Latin, Yu Gothic cho tiếng Nhật.
+// Font: Be Vietnam Pro cho tiếng Việt/Latin, Noto Sans JP cho tiếng Nhật.
 const UI_FONT =
-  '"Segoe UI", "Inter", "Noto Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif';
+  '"Be Vietnam Pro", "Segoe UI", "Noto Sans JP Variable", "Yu Gothic", "Meiryo", sans-serif';
 
 // Tiffany làm nền accent ở cả 2 mode, chữ tối trên nền đó.
 const ACCENT = "#81d8d0";

@@ -28,7 +28,7 @@ watch(debounced, (val) => {
 
 <template>
   <div class="mt-6">
-    <h3 class="mb-1 font-semibold">Ghi chú</h3>
+    <h3 class="mb-2 n-label">Ghi chú</h3>
     <a-textarea
       v-model:value="text"
       :rows="3"

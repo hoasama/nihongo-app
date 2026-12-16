@@ -2,7 +2,7 @@
 
 <template>
   <div class="mx-auto max-w-2xl">
-    <h2 class="mb-4 text-xl font-semibold">Nguồn dữ liệu & ghi công</h2>
+    <h2 class="mb-4 text-2xl font-bold">Nguồn dữ liệu & ghi công</h2>
     <p class="mb-4 text-muted">
       Nihongo là app học tiếng Nhật cá nhân, chạy offline. Dữ liệu từ các dự án
       mở sau đây:
@@ -38,6 +38,10 @@
         Ngữ pháp N4/N3 dịch sang tiếng Việt và chỉnh sửa từ
         <strong>OpenJLPT</strong>; bản dịch phát hành theo giấy phép
         <em>CC BY-SA 4.0</em>.
+      </li>
+      <li>
+        Font <strong>Be Vietnam Pro</strong>, <strong>Noto Sans JP</strong> và
+        <strong>Klee One</strong> — giấy phép <em>SIL Open Font License 1.1</em>.
       </li>
     </ul>
   </div>

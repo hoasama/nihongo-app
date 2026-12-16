@@ -50,6 +50,17 @@ describe("kanji.repo", () => {
     expect((await getKanjiDetail(t.q, 2))?.strokes).toBeNull();
   });
 
+  it("getKanjiDetail: từ chứa kanji sắp theo độ phổ biến như Tra từ", async () => {
+    t.raw.exec(`INSERT INTO words (id, headword, reading_kana, is_common, freq_rank) VALUES
+      (2,'日付変更線','ひづけへんこうせん',0,NULL),
+      (3,'毎日','まいにち',1,5),
+      (4,'日本','にほん',1,1)`);
+    t.raw.exec(`INSERT INTO kanji_words (kanji_id, word_id) VALUES (1,2),(1,3),(1,4)`);
+    const d = await getKanjiDetail(t.q, 1);
+    // common có freq_rank trước, rồi common không rank, cuối là từ hiếm
+    expect(d?.words.map((w) => w.headword)).toEqual(["日本", "毎日", "日曜日", "日付変更線"]);
+  });
+
   it("getKanjiDetail trả null khi không có", async () => {
     expect(await getKanjiDetail(t.q, 999)).toBeNull();
   });

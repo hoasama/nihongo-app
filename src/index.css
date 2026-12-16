@@ -1,6 +1,13 @@
 @import "tailwindcss";
 /* Đưa reset antd vào layer base: nếu unlayered nó sẽ đè utility như mb-*, text-* */
 @import "antdv-next/dist/reset.css" layer(base);
+/* Font đóng gói trong app để chạy offline */
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+@import "@fontsource-variable/noto-sans-jp";
+@import "@fontsource/klee-one/600.css";
 
 /* dark mode theo class .dark trên <html> (điều khiển bằng Settings) */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -23,10 +30,11 @@
   --hl: #fff3bf;
   --ok: #2f9e44;
   --radius: 16px;
-  --jp: "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+  --jp: "Noto Sans JP Variable", "Yu Gothic", "Meiryo", sans-serif;
+  --jp-write: "Klee One", var(--jp); /* dáng chữ viết tay, cho từ/kanji cỡ lớn */
   --shadow-card: 0 12px 40px rgba(74, 78, 105, 0.08);
-  /* Font: Segoe UI cho tiếng Việt/Latin, Yu Gothic chỉ cho tiếng Nhật (.jp) */
-  --ui: "Segoe UI", "Inter", "Noto Sans", var(--jp), sans-serif;
+  /* Font: Be Vietnam Pro cho tiếng Việt/Latin, Noto Sans JP chỉ cho tiếng Nhật (.jp) */
+  --ui: "Be Vietnam Pro", "Segoe UI", var(--jp);
 }
 
 .dark {
@@ -69,7 +77,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--ui);
-  font-size: 16px;
+  font-size: 1rem; /* rem để đổi theo cài đặt Cỡ chữ như các class text-* */
 }
 
 :focus-visible {
@@ -79,6 +87,11 @@ body {
 
 .jp {
   font-family: var(--jp);
+}
+/* Klee One chỉ có nét 600 → cố định để trình duyệt không làm đậm giả */
+.jp-write {
+  font-family: var(--jp-write);
+  font-weight: 600;
 }
 
 /* Icon kanji trong menu sidebar — antd gắn thêm class .ant-menu-item-icon
@@ -163,6 +176,17 @@ body {
 /* Nút, ô nhập, bộ lọc, tag cấp JLPT: dùng component antd (a-button, a-input,
    a-segmented, shared/LevelTag.vue) theo theme. */
 
+/* Thang chữ chung — dùng đúng cỡ này khi thêm trang mới:
+   tiêu đề trang text-2xl · tiêu đề chi tiết text-3xl · từ text-5xl · kanji text-7xl
+   nghĩa, câu ví dụ, tên trong danh sách text-lg · cách đọc text-xl · phụ chú text-sm · nhãn mục .n-label */
+/* Viết thường đầu câu: in hoa cỡ nhỏ làm dấu tiếng Việt dồn sát, khó đọc. */
+.n-label {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
 /* Flashcard lớn */
 .flash-card {
   background: var(--panel);
@@ -176,8 +200,6 @@ body {
   justify-content: center;
 }
 .jp-big {
-  font-family: var(--jp);
   font-size: 3.75rem;
   line-height: 1.15;
-  font-weight: 700;
 }

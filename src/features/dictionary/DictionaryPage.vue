@@ -130,7 +130,7 @@ function kanjiChars(s: string): string[] {
             ]"
           >
             <span class="min-w-0">
-              <span class="jp block truncate text-xl font-semibold">{{
+              <span class="jp block truncate text-lg font-semibold">{{
                 w.headword
               }}</span>
               <span class="jp block truncate text-sm text-muted">{{
@@ -161,7 +161,7 @@ function kanjiChars(s: string): string[] {
             }}</a-tag>
           </div>
           <div class="mt-2 flex items-center gap-3">
-            <h2 class="jp text-6xl font-bold leading-none">
+            <h2 class="jp-write text-5xl leading-none">
               {{ detail.headword }}
             </h2>
             <SpeakButton :text="detail.headword" />
@@ -169,9 +169,6 @@ function kanjiChars(s: string): string[] {
           </div>
           <p class="jp mt-3 text-xl">
             <span class="text-accent">{{ detail.reading_kana }}</span>
-            <span v-if="detail.reading_romaji" class="ml-2 text-base text-muted">{{
-              detail.reading_romaji
-            }}</span>
           </p>
 
           <ol class="mt-4 list-decimal space-y-1 pl-5 text-lg">
@@ -187,7 +184,7 @@ function kanjiChars(s: string): string[] {
 
           <template v-if="kanjiChars(detail.headword).length">
             <h3
-              class="mb-2 mt-6 text-xs font-semibold uppercase tracking-wide text-muted"
+              class="mb-2 mt-6 n-label"
             >
               Chữ Hán
             </h3>
@@ -211,7 +208,7 @@ function kanjiChars(s: string): string[] {
 
           <div v-if="detail.sentences.length > 0" class="mt-6">
             <h3
-              class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted"
+              class="mb-2 n-label"
             >
               Câu ví dụ
             </h3>

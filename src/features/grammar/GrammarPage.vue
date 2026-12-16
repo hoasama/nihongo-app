@@ -59,7 +59,7 @@ const { data: detail } = useQuery({
           placeholder="Tìm mẫu ngữ pháp…"
           style="width: 260px"
         />
-        <a-select v-model:value="level" :options="LEVELS" class="w-24" />
+        <a-segmented v-model:value="level" :options="LEVELS" />
         <span class="text-sm text-muted">{{ items.length }} mẫu</span>
       </div>
     </header>
@@ -120,7 +120,7 @@ const { data: detail } = useQuery({
 
           <div v-if="detail.examples.length > 0" class="mt-6">
             <h3
-              class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted"
+              class="mb-2 n-label"
             >
               Ví dụ
             </h3>
