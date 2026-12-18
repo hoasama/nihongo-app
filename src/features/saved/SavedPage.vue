@@ -28,8 +28,6 @@ const tab = ref<ItemType>("word");
 const query = ref("");
 const hideMeaning = ref(false);
 const selectedId = ref<number | null>(null);
-const showStrokes = ref(false);
-watch(selectedId, () => (showStrokes.value = false));
 
 const { data } = useQuery({
   queryKey: ["bookmarks"],
@@ -194,11 +192,12 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
       <div v-if="selected" class="n-card self-start overflow-y-auto p-6">
         <div class="flex items-center gap-5">
           <StrokeOrder
-            v-if="showStrokes && detail?.type === 'kanji' && detail.d"
+            v-if="selected.item_type === 'kanji' && detail?.type === 'kanji' && detail.d"
             :key="selected.id"
             :strokes="detail.d.strokes"
             :literal="detail.d.literal"
             class="shrink-0"
+            style="width: 9rem"
           />
           <div
             v-else-if="selected.item_type !== 'grammar'"
@@ -258,19 +257,14 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
             </template>
           </dl>
 
-          <div v-if="detail.type === 'kanji'" class="mt-5 border-t border-line pt-5">
-            <template v-if="kanjiExample">
-              <p class="jp text-lg leading-relaxed">
-                <FuriganaText v-if="kanjiExample.furigana" :text="kanjiExample.furigana" />
-                <template v-else>{{ kanjiExample.jp_text }}</template>
-              </p>
-              <p v-if="kanjiExample.translation_en" :class="['text-sm text-muted', hideCls]">
-                {{ kanjiExample.translation_en }}
-              </p>
-            </template>
-            <a-button block :class="kanjiExample ? 'mt-4' : ''" @click="showStrokes = !showStrokes">
-              {{ showStrokes ? "Ẩn cách viết kanji" : "Xem cách viết kanji" }}
-            </a-button>
+          <div v-if="detail.type === 'kanji' && kanjiExample" class="mt-5 border-t border-line pt-5">
+            <p class="jp text-lg leading-relaxed">
+              <FuriganaText v-if="kanjiExample.furigana" :text="kanjiExample.furigana" />
+              <template v-else>{{ kanjiExample.jp_text }}</template>
+            </p>
+            <p v-if="kanjiExample.translation_en" :class="['text-sm text-muted', hideCls]">
+              {{ kanjiExample.translation_en }}
+            </p>
           </div>
           <div
             v-else-if="detail.type === 'word' && detail.d.sentences[0]"
