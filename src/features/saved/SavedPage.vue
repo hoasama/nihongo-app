@@ -14,6 +14,7 @@ import type { ItemType } from "../../shared/types";
 import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import BookmarkButton from "../../shared/BookmarkButton.vue";
 import FuriganaText from "../../shared/FuriganaText.vue";
+import StrokeOrder from "../kanji/StrokeOrder.vue";
 
 const TABS: { type: ItemType; title: string; unit: string }[] = [
   { type: "word", title: "Từ vựng", unit: "từ" },
@@ -27,6 +28,8 @@ const tab = ref<ItemType>("word");
 const query = ref("");
 const hideMeaning = ref(false);
 const selectedId = ref<number | null>(null);
+const showStrokes = ref(false);
+watch(selectedId, () => (showStrokes.value = false));
 
 const { data } = useQuery({
   queryKey: ["bookmarks"],
@@ -190,8 +193,15 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
       <!-- Cột phải: chi tiết -->
       <div v-if="selected" class="n-card self-start overflow-y-auto p-6">
         <div class="flex items-center gap-5">
+          <StrokeOrder
+            v-if="showStrokes && detail?.type === 'kanji' && detail.d"
+            :key="selected.id"
+            :strokes="detail.d.strokes"
+            :literal="detail.d.literal"
+            class="shrink-0"
+          />
           <div
-            v-if="selected.item_type !== 'grammar'"
+            v-else-if="selected.item_type !== 'grammar'"
             class="relative grid h-34 min-w-34 shrink-0 place-items-center border border-line px-2"
           >
             <span class="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-line" />
@@ -258,8 +268,8 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
                 {{ kanjiExample.translation_en }}
               </p>
             </template>
-            <a-button block :class="kanjiExample ? 'mt-4' : ''" @click="router.push(`/kanji/${selected.item_id}`)">
-              Xem cách viết kanji
+            <a-button block :class="kanjiExample ? 'mt-4' : ''" @click="showStrokes = !showStrokes">
+              {{ showStrokes ? "Ẩn cách viết kanji" : "Xem cách viết kanji" }}
             </a-button>
           </div>
           <div
