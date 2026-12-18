@@ -35,6 +35,17 @@ export async function removeBookmark(
   );
 }
 
+/** Khôi phục bookmark đã xoá, giữ nguyên id và created_at (để không đổi thứ tự trong danh sách). */
+export async function restoreBookmark(
+  db: Queryable,
+  b: { id: number; item_type: ItemType; item_id: number; created_at: string },
+): Promise<void> {
+  await db.execute(
+    "INSERT OR IGNORE INTO bookmarks (id, item_type, item_id, created_at) VALUES (?, ?, ?, ?)",
+    [b.id, b.item_type, b.item_id, b.created_at],
+  );
+}
+
 export async function listBookmarks(db: Queryable): Promise<Bookmark[]> {
   return db.select<Bookmark>(
     "SELECT id, item_type, item_id, created_at FROM bookmarks ORDER BY created_at DESC, id DESC",
@@ -52,6 +63,7 @@ export interface BookmarkDetailed {
   /** âm Hán-Việt (từ: ghép âm đầu của từng chữ Hán) */
   han_viet: string | null;
   meaning: string | null;
+  created_at: string;
 }
 
 // âm Hán-Việt đầu tiên trong chuỗi "Hạ, Giá"

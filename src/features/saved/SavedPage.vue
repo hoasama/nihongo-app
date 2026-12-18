@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { ref, computed, watch } from "vue";
-import { useQuery } from "@tanstack/vue-query";
+import { ref, computed, watch, onBeforeUnmount } from "vue";
+import { useQuery, useQueryClient } from "@tanstack/vue-query";
 import { useRouter } from "vue-router";
 import { SearchOutlined } from "@antdv-next/icons";
 import { getDb } from "../../db/client";
-import { listBookmarksDetailed } from "../../db/user.repo";
+import { listBookmarksDetailed, restoreBookmark, type BookmarkDetailed } from "../../db/user.repo";
 import { getWordDetail } from "../../db/words.repo";
-import { getKanjiDetail } from "../../db/kanji.repo";
+import { getKanjiDetail, getKanjiExample } from "../../db/kanji.repo";
 import { getGrammarDetail } from "../../db/grammar.repo";
 import { listDecks } from "../../db/srs.repo";
 import { primaryPos } from "../../shared/pos";
@@ -14,6 +14,7 @@ import type { ItemType } from "../../shared/types";
 import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import BookmarkButton from "../../shared/BookmarkButton.vue";
 import FuriganaText from "../../shared/FuriganaText.vue";
+import StrokeOrder from "../kanji/StrokeOrder.vue";
 
 const TABS: { type: ItemType; title: string; unit: string }[] = [
   { type: "word", title: "Từ vựng", unit: "từ" },
@@ -22,6 +23,7 @@ const TABS: { type: ItemType; title: string; unit: string }[] = [
 ];
 
 const router = useRouter();
+const qc = useQueryClient();
 const tab = ref<ItemType>("word");
 const query = ref("");
 const hideMeaning = ref(false);
@@ -69,6 +71,33 @@ const { data: detail } = useQuery({
     return { type: "grammar" as const, d: await getGrammarDetail(db, b.item_id) };
   },
 });
+
+const { data: kanjiExample } = useQuery({
+  queryKey: computed(() => ["kanji-example", selected.value?.item_id]),
+  enabled: computed(() => selected.value?.item_type === "kanji"),
+  queryFn: () => getKanjiExample(getDb(), selected.value!.item_id),
+});
+
+// Hoàn tác bỏ lưu: giữ dòng vừa xoá 8 giây.
+const UNDO_MS = 8000;
+const undo = ref<BookmarkDetailed | null>(null);
+let undoTimer: ReturnType<typeof setTimeout> | undefined;
+function onRemoved(b: BookmarkDetailed) {
+  undo.value = b;
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => (undo.value = null), UNDO_MS);
+}
+async function doUndo() {
+  const b = undo.value;
+  if (!b) return;
+  clearTimeout(undoTimer);
+  undo.value = null;
+  await restoreBookmark(getDb(), b);
+  qc.invalidateQueries({ queryKey: ["bookmarked", b.item_type, b.item_id] });
+  await qc.invalidateQueries({ queryKey: ["bookmarks"] });
+  selectedId.value = b.id;
+}
+onBeforeUnmount(() => clearTimeout(undoTimer));
 
 // Deck "đã lưu" có sẵn (ensurePresetDecks) — flashcard ôn đúng các mục đang lưu.
 const { data: savedDecks } = useQuery({
@@ -155,15 +184,23 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
             </span>
           </button>
           <SpeakButton v-if="b.item_type !== 'grammar' && b.label" :text="b.label" />
-          <BookmarkButton :item-type="b.item_type" :item-id="b.item_id" />
+          <BookmarkButton :item-type="b.item_type" :item-id="b.item_id" @removed="onRemoved(b)" />
         </li>
       </ul>
 
       <!-- Cột phải: chi tiết -->
-      <div v-if="selected" class="n-card self-start overflow-y-auto p-6">
-        <div class="flex items-center gap-5">
+      <div v-if="selected" class="n-card max-h-full self-start overflow-y-auto p-5">
+        <div :class="['flex gap-5', selected.item_type === 'kanji' ? 'items-start' : 'items-center']">
+          <StrokeOrder
+            v-if="selected.item_type === 'kanji' && detail?.type === 'kanji' && detail.d"
+            :key="selected.id"
+            :strokes="detail.d.strokes"
+            :literal="detail.d.literal"
+            class="shrink-0"
+            style="width: 9rem"
+          />
           <div
-            v-if="selected.item_type !== 'grammar'"
+            v-else-if="selected.item_type !== 'grammar'"
             class="relative grid h-34 min-w-34 shrink-0 place-items-center border border-line px-2"
           >
             <span class="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-line" />
@@ -176,14 +213,14 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
             <p v-if="selected.item_type === 'grammar'" class="jp text-3xl font-semibold text-accent">
               {{ selected.label }}
             </p>
-            <p v-else class="jp text-xl">{{ selected.reading }}</p>
+            <p v-else-if="selected.item_type !== 'kanji'" class="jp text-xl">{{ selected.reading }}</p>
             <p v-if="selected.han_viet" class="text-sm text-muted">{{ selected.han_viet }}</p>
             <p :class="['mt-2 text-xl font-bold', hideCls]">{{ selected.meaning }}</p>
           </div>
         </div>
 
         <template v-if="detail?.d">
-          <dl class="mt-5 grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2 text-sm">
+          <dl class="mt-4 grid grid-cols-[6rem_1fr] gap-x-4 gap-y-1.5 text-sm">
             <template v-if="detail.type === 'word'">
               <template v-if="primaryPos(detail.d.senses[0]?.part_of_speech)">
                 <dt class="text-muted">Từ loại</dt>
@@ -220,9 +257,18 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
             </template>
           </dl>
 
+          <div v-if="detail.type === 'kanji' && kanjiExample" class="mt-4 border-t border-line pt-4">
+            <p class="jp text-lg leading-relaxed">
+              <FuriganaText v-if="kanjiExample.furigana" :text="kanjiExample.furigana" />
+              <template v-else>{{ kanjiExample.jp_text }}</template>
+            </p>
+            <p v-if="kanjiExample.translation_en" :class="['text-sm text-muted', hideCls]">
+              {{ kanjiExample.translation_en }}
+            </p>
+          </div>
           <div
-            v-if="detail.type === 'word' && detail.d.sentences[0]"
-            class="mt-5 border-t border-line pt-5"
+            v-else-if="detail.type === 'word' && detail.d.sentences[0]"
+            class="mt-4 border-t border-line pt-4"
           >
             <p class="jp text-lg leading-relaxed">
               <FuriganaText v-if="detail.d.sentences[0].furigana" :text="detail.d.sentences[0].furigana" />
@@ -234,7 +280,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
           </div>
           <div
             v-else-if="detail.type === 'grammar' && detail.d.examples[0]"
-            class="mt-5 border-t border-line pt-5"
+            class="mt-4 border-t border-line pt-4"
           >
             <p class="jp text-lg leading-relaxed">
               <FuriganaText :text="detail.d.examples[0].furigana ?? detail.d.examples[0].jp" />
@@ -243,6 +289,15 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
           </div>
         </template>
       </div>
+    </div>
+
+    <div
+      v-if="undo"
+      role="status"
+      class="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-4 rounded-xl bg-panel px-5 py-3 shadow-lg ring-1 ring-line"
+    >
+      <span>Đã bỏ lưu <span class="jp font-semibold">{{ undo.label ?? undo.reading }}</span></span>
+      <a-button type="link" class="!p-0" @click="doUndo">Hoàn tác</a-button>
     </div>
   </div>
 </template>

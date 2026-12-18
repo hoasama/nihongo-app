@@ -1,5 +1,5 @@
 import type { Queryable } from "./queryable";
-import type { KanjiDetail, KanjiSummary, WordSummary } from "../shared/types";
+import type { KanjiDetail, Sentence, KanjiSummary, WordSummary } from "../shared/types";
 
 const SUMMARY_COLS =
   "id, literal, meaning_en, meaning_vi, han_viet, jlpt_level, stroke_count";
@@ -53,4 +53,23 @@ export async function getKanjiDetail(
     [id],
   );
   return { ...k, strokes: k.strokes ? (JSON.parse(k.strokes) as string[]) : null, words };
+}
+
+/** 1 câu ví dụ chứa từ có kanji này (ưu tiên từ thông dụng, câu ngắn). */
+export async function getKanjiExample(
+  db: Queryable,
+  kanjiId: number,
+): Promise<Sentence | null> {
+  const rows = await db.select<Sentence>(
+    `SELECT s.id, s.jp_text, s.furigana, s.translation_en
+     FROM kanji_words kw
+     JOIN words w ON w.id = kw.word_id
+     JOIN sentence_words sw ON sw.word_id = w.id
+     JOIN sentences s ON s.id = sw.sentence_id
+     WHERE kw.kanji_id = ?
+     ORDER BY w.is_common DESC, w.freq_rank IS NULL, w.freq_rank, length(w.headword), length(s.jp_text)
+     LIMIT 1`,
+    [kanjiId],
+  );
+  return rows[0] ?? null;
 }
