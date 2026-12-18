@@ -189,8 +189,8 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
       </ul>
 
       <!-- Cột phải: chi tiết -->
-      <div v-if="selected" class="n-card self-start overflow-y-auto p-6">
-        <div class="flex items-center gap-5">
+      <div v-if="selected" class="n-card max-h-full self-start overflow-y-auto p-5">
+        <div :class="['flex gap-5', selected.item_type === 'kanji' ? 'items-start' : 'items-center']">
           <StrokeOrder
             v-if="selected.item_type === 'kanji' && detail?.type === 'kanji' && detail.d"
             :key="selected.id"
@@ -220,7 +220,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
         </div>
 
         <template v-if="detail?.d">
-          <dl class="mt-5 grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2 text-sm">
+          <dl class="mt-4 grid grid-cols-[6rem_1fr] gap-x-4 gap-y-1.5 text-sm">
             <template v-if="detail.type === 'word'">
               <template v-if="primaryPos(detail.d.senses[0]?.part_of_speech)">
                 <dt class="text-muted">Từ loại</dt>
@@ -257,7 +257,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
             </template>
           </dl>
 
-          <div v-if="detail.type === 'kanji' && kanjiExample" class="mt-5 border-t border-line pt-5">
+          <div v-if="detail.type === 'kanji' && kanjiExample" class="mt-4 border-t border-line pt-4">
             <p class="jp text-lg leading-relaxed">
               <FuriganaText v-if="kanjiExample.furigana" :text="kanjiExample.furigana" />
               <template v-else>{{ kanjiExample.jp_text }}</template>
@@ -268,7 +268,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
           </div>
           <div
             v-else-if="detail.type === 'word' && detail.d.sentences[0]"
-            class="mt-5 border-t border-line pt-5"
+            class="mt-4 border-t border-line pt-4"
           >
             <p class="jp text-lg leading-relaxed">
               <FuriganaText v-if="detail.d.sentences[0].furigana" :text="detail.d.sentences[0].furigana" />
@@ -280,7 +280,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
           </div>
           <div
             v-else-if="detail.type === 'grammar' && detail.d.examples[0]"
-            class="mt-5 border-t border-line pt-5"
+            class="mt-4 border-t border-line pt-4"
           >
             <p class="jp text-lg leading-relaxed">
               <FuriganaText :text="detail.d.examples[0].furigana ?? detail.d.examples[0].jp" />
