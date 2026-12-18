@@ -213,7 +213,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
             <p v-if="selected.item_type === 'grammar'" class="jp text-3xl font-semibold text-accent">
               {{ selected.label }}
             </p>
-            <p v-else class="jp text-xl">{{ selected.reading }}</p>
+            <p v-else-if="selected.item_type !== 'kanji'" class="jp text-xl">{{ selected.reading }}</p>
             <p v-if="selected.han_viet" class="text-sm text-muted">{{ selected.han_viet }}</p>
             <p :class="['mt-2 text-xl font-bold', hideCls]">{{ selected.meaning }}</p>
           </div>
