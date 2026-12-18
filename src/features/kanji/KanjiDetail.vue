@@ -9,6 +9,7 @@ import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import BookmarkButton from "../../shared/BookmarkButton.vue";
 import NoteEditor from "../../shared/NoteEditor.vue";
 import LevelTag from "../../shared/LevelTag.vue";
+import { gradeLabel } from "./gradeLabel";
 import StrokeOrder from "./StrokeOrder.vue";
 
 const route = useRoute();
@@ -109,6 +110,14 @@ function readings(s: string | null) {
           <template v-if="data.radical">
             <dt class="text-muted">Bộ thủ</dt>
             <dd>Bộ số {{ data.radical }}</dd>
+          </template>
+          <template v-if="gradeLabel(data.grade)">
+            <dt class="text-muted">Cấp học</dt>
+            <dd>{{ gradeLabel(data.grade) }}</dd>
+          </template>
+          <template v-if="data.meaning_vi && data.meaning_en">
+            <dt class="text-muted">Tiếng Anh</dt>
+            <dd>{{ data.meaning_en }}</dd>
           </template>
         </dl>
       </div>

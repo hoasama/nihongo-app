@@ -5,6 +5,7 @@ import { addBookmark, isBookmarked, removeBookmark } from "../db/user.repo";
 import type { ItemType } from "./types";
 
 const props = defineProps<{ itemType: ItemType; itemId: number }>();
+const emit = defineEmits<{ removed: [] }>();
 const qc = useQueryClient();
 const key = ["bookmarked", props.itemType, props.itemId];
 
@@ -14,11 +15,12 @@ const { data: marked } = useQuery({
 });
 
 async function toggle() {
-  if (marked.value)
-    await removeBookmark(getDb(), props.itemType, props.itemId);
+  const wasMarked = marked.value;
+  if (wasMarked) await removeBookmark(getDb(), props.itemType, props.itemId);
   else await addBookmark(getDb(), props.itemType, props.itemId);
   qc.invalidateQueries({ queryKey: key });
   qc.invalidateQueries({ queryKey: ["bookmarks"] });
+  if (wasMarked) emit("removed");
 }
 </script>
 

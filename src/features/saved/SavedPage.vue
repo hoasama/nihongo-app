@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { ref, computed, watch } from "vue";
-import { useQuery } from "@tanstack/vue-query";
+import { ref, computed, watch, onBeforeUnmount } from "vue";
+import { useQuery, useQueryClient } from "@tanstack/vue-query";
 import { useRouter } from "vue-router";
 import { SearchOutlined } from "@antdv-next/icons";
 import { getDb } from "../../db/client";
-import { listBookmarksDetailed } from "../../db/user.repo";
+import { listBookmarksDetailed, restoreBookmark, type BookmarkDetailed } from "../../db/user.repo";
 import { getWordDetail } from "../../db/words.repo";
-import { getKanjiDetail } from "../../db/kanji.repo";
+import { getKanjiDetail, getKanjiExample } from "../../db/kanji.repo";
 import { getGrammarDetail } from "../../db/grammar.repo";
 import { listDecks } from "../../db/srs.repo";
 import { primaryPos } from "../../shared/pos";
@@ -22,6 +22,7 @@ const TABS: { type: ItemType; title: string; unit: string }[] = [
 ];
 
 const router = useRouter();
+const qc = useQueryClient();
 const tab = ref<ItemType>("word");
 const query = ref("");
 const hideMeaning = ref(false);
@@ -69,6 +70,33 @@ const { data: detail } = useQuery({
     return { type: "grammar" as const, d: await getGrammarDetail(db, b.item_id) };
   },
 });
+
+const { data: kanjiExample } = useQuery({
+  queryKey: computed(() => ["kanji-example", selected.value?.item_id]),
+  enabled: computed(() => selected.value?.item_type === "kanji"),
+  queryFn: () => getKanjiExample(getDb(), selected.value!.item_id),
+});
+
+// Hoàn tác bỏ lưu: giữ dòng vừa xoá 8 giây.
+const UNDO_MS = 8000;
+const undo = ref<BookmarkDetailed | null>(null);
+let undoTimer: ReturnType<typeof setTimeout> | undefined;
+function onRemoved(b: BookmarkDetailed) {
+  undo.value = b;
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => (undo.value = null), UNDO_MS);
+}
+async function doUndo() {
+  const b = undo.value;
+  if (!b) return;
+  clearTimeout(undoTimer);
+  undo.value = null;
+  await restoreBookmark(getDb(), b);
+  qc.invalidateQueries({ queryKey: ["bookmarked", b.item_type, b.item_id] });
+  await qc.invalidateQueries({ queryKey: ["bookmarks"] });
+  selectedId.value = b.id;
+}
+onBeforeUnmount(() => clearTimeout(undoTimer));
 
 // Deck "đã lưu" có sẵn (ensurePresetDecks) — flashcard ôn đúng các mục đang lưu.
 const { data: savedDecks } = useQuery({
@@ -155,7 +183,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
             </span>
           </button>
           <SpeakButton v-if="b.item_type !== 'grammar' && b.label" :text="b.label" />
-          <BookmarkButton :item-type="b.item_type" :item-id="b.item_id" />
+          <BookmarkButton :item-type="b.item_type" :item-id="b.item_id" @removed="onRemoved(b)" />
         </li>
       </ul>
 
@@ -220,8 +248,22 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
             </template>
           </dl>
 
+          <div v-if="detail.type === 'kanji'" class="mt-5 border-t border-line pt-5">
+            <template v-if="kanjiExample">
+              <p class="jp text-lg leading-relaxed">
+                <FuriganaText v-if="kanjiExample.furigana" :text="kanjiExample.furigana" />
+                <template v-else>{{ kanjiExample.jp_text }}</template>
+              </p>
+              <p v-if="kanjiExample.translation_en" :class="['text-sm text-muted', hideCls]">
+                {{ kanjiExample.translation_en }}
+              </p>
+            </template>
+            <a-button block :class="kanjiExample ? 'mt-4' : ''" @click="router.push(`/kanji/${selected.item_id}`)">
+              Xem cách viết kanji
+            </a-button>
+          </div>
           <div
-            v-if="detail.type === 'word' && detail.d.sentences[0]"
+            v-else-if="detail.type === 'word' && detail.d.sentences[0]"
             class="mt-5 border-t border-line pt-5"
           >
             <p class="jp text-lg leading-relaxed">
@@ -243,6 +285,15 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
           </div>
         </template>
       </div>
+    </div>
+
+    <div
+      v-if="undo"
+      role="status"
+      class="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-4 rounded-xl bg-panel px-5 py-3 shadow-lg ring-1 ring-line"
+    >
+      <span>Đã bỏ lưu <span class="jp font-semibold">{{ undo.label ?? undo.reading }}</span></span>
+      <a-button type="link" class="!p-0" @click="doUndo">Hoàn tác</a-button>
     </div>
   </div>
 </template>

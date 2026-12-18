@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect, beforeEach } from "vitest";
 import { makeTestDb, type TestDb } from "./makeTestDb";
-import { searchKanji, listByLevel, getKanjiDetail } from "../kanji.repo";
+import { searchKanji, listByLevel, getKanjiDetail, getKanjiExample } from "../kanji.repo";
 
 function seed(t: TestDb) {
   t.raw.exec(`INSERT INTO kanji (id, literal, grade, jlpt_level, stroke_count, radical, on_readings, kun_readings, meaning_en, meaning_vi, han_viet, strokes) VALUES
@@ -63,5 +63,16 @@ describe("kanji.repo", () => {
 
   it("getKanjiDetail trả null khi không có", async () => {
     expect(await getKanjiDetail(t.q, 999)).toBeNull();
+  });
+
+  it("getKanjiExample: chọn câu của từ thông dụng, câu ngắn nhất; null nếu không có", async () => {
+    expect(await getKanjiExample(t.q, 1)).toBeNull();
+    t.raw.exec(`INSERT INTO words (id, headword, reading_kana, jlpt_level, is_common) VALUES (2,'日',  'ひ','N5',0)`);
+    t.raw.exec(`INSERT INTO kanji_words (kanji_id, word_id) VALUES (1,2)`);
+    t.raw.exec(`INSERT INTO sentences (id, jp_text, furigana, translation_en) VALUES
+      (1,'日曜日は休みです。',NULL,'Sunday off.'),(2,'日曜日です。',NULL,'It is Sunday.'),(3,'日が出る。',NULL,'The sun rises.')`);
+    t.raw.exec(`INSERT INTO sentence_words (sentence_id, word_id) VALUES (1,1),(2,1),(3,2)`);
+    const s = await getKanjiExample(t.q, 1);
+    expect(s?.id).toBe(2); // từ thông dụng (id 1) trước, trong đó câu ngắn nhất
   });
 });
