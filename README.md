@@ -1,8 +1,20 @@
 # japanese-app
 
-Ứng dụng desktop học tiếng Nhật (N5–N3): tra từ, kanji, ngữ pháp, luyện đọc, và ôn tập theo SRS.
+Ứng dụng học tiếng Nhật: tra từ, kanji, ngữ pháp, luyện đọc, và ôn tập theo SRS.
 
-## Công nghệ sử dụng
+## Cấu trúc (npm workspaces)
+
+```
+apps/desktop/        app Electron
+apps/mobile/         PWA cho điện thoại (mới có màn Tra từ)
+packages/core/       code chung: truy vấn, SRS, chia thể, types (@nihongo/core)
+scripts/build-seed/  dựng file từ điển
+resources/           seed.sqlite, dùng cho cả hai app (không nằm trong git)
+```
+
+Logic dùng chung sửa ở `packages/core`, không import Electron, Ionic hay Ant Design vào đó. Chạy mọi lệnh `npm` ở thư mục gốc.
+
+## Công nghệ sử dụng (desktop)
 
 - **Vue 3** + **Vue Router** + **Pinia** (state)
 - **antdv-next** (Ant Design Vue) + bộ icon đi kèm
@@ -43,10 +55,15 @@ Không đi theo source (chép tay nếu cần):
 npm run dev     # Vite + Electron (dev)
 npm run app     # build rồi chạy bản Electron (hoặc bấm đúp start-nihongo.cmd)
 npm test        # chạy test
-npm run dist    # đóng gói file .exe portable vào release/
+npm run dist    # đóng gói file .exe portable vào apps/desktop/release/
+
+npm run seed:mobile   # nén resources/seed.sqlite cho bản mobile (lần đầu và khi seed đổi)
+npm run dev:mobile    # http://localhost:5199
+npm run test:mobile   # build rồi thử bản mobile trong Edge/Chrome ẩn
+npm run build:mobile  # ra apps/mobile/dist/, đưa lên host HTTPS
 ```
 
 ## Script khác
 
-- `npm run build` — build web (vue-tsc + vite)
+- `npm run build` — build web của desktop (vue-tsc + vite)
 - `npm run build:seed` — dựng lại file seed SQLite từ dữ liệu nguồn

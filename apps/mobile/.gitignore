@@ -1,0 +1,5 @@
+node_modules
+dist
+# sinh bởi `npm run seed`
+public/seed.bin
+src/seed.json
