@@ -1,0 +1,30 @@
+{
+  "name": "japanese-app-mobile",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "seed": "node --experimental-sqlite scripts/prepare-seed.mjs",
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "@ionic/vue": "^9.1.1",
+    "@ionic/vue-router": "^9.1.1",
+    "@sqlite.org/sqlite-wasm": "^3.55.0-build1",
+    "@tanstack/vue-query": "^5.108.9",
+    "ionicons": "^8.1.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6",
+    "@nihongo/core": "*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "vue-tsc": "^3.4.4"
+  }
+}
