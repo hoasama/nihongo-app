@@ -1,0 +1,104 @@
+// Component dùng chung phải theo đúng itemId khi đổi mục, dù nơi dùng không đặt :key.
+import { beforeEach, expect, it, vi } from "vitest";
+import { flushPromises, mount } from "@vue/test-utils";
+import { QueryClient, VueQueryPlugin } from "@tanstack/vue-query";
+import type { Component } from "vue";
+
+const { notes, marks, db } = vi.hoisted(() => ({
+  notes: new Map<number, string>(),
+  marks: new Set<number>(),
+  db: { broken: false },
+}));
+vi.mock("../../db/client", () => ({ getDb: () => ({}) }));
+vi.mock("@nihongo/core/db/user.repo", () => ({
+  getNote: async (_db: unknown, _type: string, id: number) => notes.get(id) ?? null,
+  saveNote: async (_db: unknown, _type: string, id: number, body: string) => {
+    if (db.broken) throw new Error("ổ đĩa đầy");
+    notes.set(id, body);
+  },
+  isBookmarked: async (_db: unknown, _type: string, id: number) => marks.has(id),
+  addBookmark: async (_db: unknown, _type: string, id: number) => void marks.add(id),
+  removeBookmark: async (_db: unknown, _type: string, id: number) => void marks.delete(id),
+}));
+
+import BookmarkButton from "../BookmarkButton.vue";
+import NoteEditor from "../NoteEditor.vue";
+
+const errors = vi.fn();
+async function setup(component: Component) {
+  const wrapper = mount(component, {
+    props: { itemType: "word", itemId: 1 },
+    global: {
+      plugins: [[VueQueryPlugin, { queryClient: new QueryClient() }]],
+      config: { errorHandler: errors },
+      components: {
+        ATextarea: {
+          props: ["value"],
+          emits: ["update:value"],
+          template: `<textarea :value="value" @input="$emit('update:value', $event.target.value)" />`,
+        },
+      },
+    },
+  });
+  await flushPromises();
+  const open = async (itemId: number) => {
+    await wrapper.setProps({ itemId });
+    await flushPromises();
+  };
+  return { wrapper, open };
+}
+
+beforeEach(() => {
+  errors.mockClear();
+  db.broken = false;
+  marks.clear();
+  notes.clear();
+  notes.set(1, "một");
+  notes.set(2, "hai");
+});
+
+it("BookmarkButton: sao và nút bấm theo đúng mục đang chọn", async () => {
+  marks.add(1);
+  const { wrapper, open } = await setup(BookmarkButton);
+  expect(wrapper.text()).toBe("★");
+  await open(2);
+  expect(wrapper.text()).toBe("☆");
+  await open(1); // đã có trong cache
+  expect(wrapper.text()).toBe("★");
+  await open(2);
+  await wrapper.trigger("click");
+  await flushPromises();
+  expect(wrapper.text()).toBe("★");
+  expect([...marks]).toEqual([1, 2]);
+});
+
+it("NoteEditor: hiện đúng ghi chú, lưu phần vừa gõ vào đúng mục", async () => {
+  const { wrapper, open } = await setup(NoteEditor);
+  const box = wrapper.find("textarea");
+  expect(box.element.value).toBe("một");
+
+  await box.setValue("một sửa");
+  await open(2); // chưa hết thời gian chờ tự lưu
+  expect(box.element.value).toBe("hai");
+  await open(1); // đã có trong cache
+  expect(box.element.value).toBe("một sửa");
+  await box.setValue("một sửa nữa");
+  wrapper.unmount();
+  await flushPromises();
+  expect([...notes]).toEqual([[1, "một sửa nữa"], [2, "hai"]]);
+});
+
+it("NoteEditor: lưu hỏng thì báo lỗi, giữ chữ và lưu lại được", async () => {
+  const { wrapper, open } = await setup(NoteEditor);
+  const box = wrapper.find("textarea");
+  db.broken = true;
+  await box.setValue("chưa lưu");
+  await open(2);
+  expect(errors).toHaveBeenCalledOnce();
+  expect(box.element.value).toBe("hai");
+  await open(1);
+  expect(box.element.value).toBe("chưa lưu");
+  db.broken = false;
+  await open(2);
+  expect([...notes]).toEqual([[1, "chưa lưu"], [2, "hai"]]);
+});

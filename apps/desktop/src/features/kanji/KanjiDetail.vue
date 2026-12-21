@@ -77,7 +77,7 @@ function readings(s: string | null) {
         <div class="flex items-center gap-3">
           <h2 class="m-0 text-2xl font-bold uppercase">{{ data.han_viet ?? data.literal }}</h2>
           <LevelTag :level="data.jlpt_level" />
-          <BookmarkButton :key="data.id" item-type="kanji" :item-id="data.id" />
+          <BookmarkButton item-type="kanji" :item-id="data.id" />
         </div>
         <p class="mt-1 text-base text-muted">{{ data.meaning_vi || data.meaning_en }}</p>
 
@@ -138,6 +138,6 @@ function readings(s: string | null) {
       </ul>
     </div>
 
-    <NoteEditor :key="data.id" item-type="kanji" :item-id="data.id" />
+    <NoteEditor item-type="kanji" :item-id="data.id" />
   </div>
 </template>

@@ -1,29 +1,40 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
-import { useQuery } from "@tanstack/vue-query";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { useQuery, useQueryClient } from "@tanstack/vue-query";
 import { getDb } from "../db/client";
 import { getNote, saveNote } from "@nihongo/core/db/user.repo";
 import { useDebounce } from "./useDebounce";
 import type { ItemType } from "@nihongo/core/shared/types";
 
 const props = defineProps<{ itemType: ItemType; itemId: number }>();
+const qc = useQueryClient();
 
 const { data } = useQuery({
-  queryKey: ["note", props.itemType, props.itemId],
+  queryKey: computed(() => ["note", props.itemType, props.itemId]),
   queryFn: () => getNote(getDb(), props.itemType, props.itemId),
 });
 
-const text = ref("");
-watch(data, (d) => {
-  text.value = d ?? "";
+// Chữ đang gõ, chưa lưu xong. Nhớ kèm mục của nó để không hiện hay lưu nhầm sang mục khác.
+const draft = ref<{ type: ItemType; id: number; body: string } | null>(null);
+const text = computed({
+  get: () => {
+    const d = draft.value;
+    return d && d.type === props.itemType && d.id === props.itemId ? d.body : (data.value ?? "");
+  },
+  set: (body) => (draft.value = { type: props.itemType, id: props.itemId, body }),
 });
 
-const debounced = useDebounce(text, 600);
-watch(debounced, (val) => {
-  if (val !== (data.value ?? "")) {
-    void saveNote(getDb(), props.itemType, props.itemId, val);
-  }
-});
+// Lưu hỏng thì draft còn nguyên: chữ không mất, lần gõ hoặc chuyển mục sau sẽ lưu lại.
+async function save() {
+  const d = draft.value;
+  if (!d) return;
+  await saveNote(getDb(), d.type, d.id, d.body);
+  qc.setQueryData(["note", d.type, d.id], d.body);
+  if (draft.value === d) draft.value = null;
+}
+watch(useDebounce(draft, 600), save);
+watch(() => [props.itemType, props.itemId], save); // chuyển mục khi chưa hết 600 ms
+onBeforeUnmount(save);
 </script>
 
 <template>
