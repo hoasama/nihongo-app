@@ -17,6 +17,7 @@ import NoteEditor from "../../shared/NoteEditor.vue";
 import FuriganaText from "../../shared/FuriganaText.vue";
 import LevelTag from "../../shared/LevelTag.vue";
 import ConjugationTable from "./ConjugationTable.vue";
+import SenseList from "./SenseList.vue";
 
 type Filter = "all" | "N5" | "N4" | "N3" | "N2" | "N1" | "fav";
 const FILTERS: { value: Filter; label: string }[] = [
@@ -171,14 +172,7 @@ function kanjiChars(s: string): string[] {
             <span class="text-accent">{{ detail.reading_kana }}</span>
           </p>
 
-          <ol class="mt-4 list-decimal space-y-1 pl-5 text-lg">
-            <li v-for="(s, i) in detail.senses" :key="i">
-              <span>{{ s.gloss_vi || s.gloss_en }}</span>
-              <span v-if="s.gloss_vi && s.gloss_en" class="ml-2 text-base text-muted"
-                >({{ s.gloss_en }})</span
-              >
-            </li>
-          </ol>
+          <SenseList :senses="detail.senses" />
 
           <ConjugationTable :word="detail" />
 

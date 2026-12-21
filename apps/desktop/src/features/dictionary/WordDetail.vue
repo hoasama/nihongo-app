@@ -8,8 +8,8 @@ import BookmarkButton from "../../shared/BookmarkButton.vue";
 import NoteEditor from "../../shared/NoteEditor.vue";
 import FuriganaText from "../../shared/FuriganaText.vue";
 import LevelTag from "../../shared/LevelTag.vue";
-import { formatPos } from "@nihongo/core/shared/pos";
 import ConjugationTable from "./ConjugationTable.vue";
+import SenseList from "./SenseList.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -50,19 +50,7 @@ const { data, isLoading } = useQuery({
     </p>
     <LevelTag :level="data.jlpt_level" class="ml-auto" />
 
-    <ol class="mt-4 list-decimal space-y-1 pl-5 text-lg">
-      <li v-for="(s, i) in data.senses" :key="i">
-        <span
-          v-if="formatPos(s.part_of_speech)"
-          class="mr-2 text-xs text-muted"
-          >{{ formatPos(s.part_of_speech) }}</span
-        >
-        <span>{{ s.gloss_vi || s.gloss_en }}</span>
-        <span v-if="s.gloss_vi && s.gloss_en" class="ml-2 text-base text-muted"
-          >({{ s.gloss_en }})</span
-        >
-      </li>
-    </ol>
+    <SenseList :senses="data.senses" show-pos />
 
     <ConjugationTable :word="data" />
 
