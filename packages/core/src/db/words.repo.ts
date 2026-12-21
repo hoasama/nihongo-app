@@ -20,6 +20,10 @@ function sanitizeFts(s: string): string {
     .trim();
 }
 
+/** Điều kiện: một trong các nghĩa ngăn bởi ";" hoặc "," đúng bằng từ khoá (tham số dạng "%;từ khoá;%"; "to eat" khớp "eat"). */
+const hasGloss = (col: string) =>
+  `replace(';' || replace(replace(${col}, '; ', ';'), ', ', ';'), ';to ', ';') || ';' LIKE ?`;
+
 export async function searchWords(
   db: Queryable,
   query: string,
@@ -48,9 +52,15 @@ export async function searchWords(
   }
   const ex = posExists(type, params);
   if (ex) sql += " AND " + ex;
-  // Ưu tiên: thông dụng → tần suất cao (nf nhỏ, null xuống cuối) → từ ngắn.
-  sql +=
-    " ORDER BY w.is_common DESC, w.freq_rank IS NULL, w.freq_rank ASC, length(w.headword) ASC LIMIT 50";
+  // Ưu tiên: khớp trọn từ hoặc trọn một nghĩa ("ăn" → 食べる trước 食堂 "nhà ăn"), nghĩa đầu trước nghĩa phụ
+  // → thông dụng → tần suất cao (nf nhỏ, null xuống cuối) → từ ngắn.
+  const kw = cleaned.toLowerCase().replace(/^to /, "");
+  sql += `
+    ORDER BY CASE WHEN ? IN (w.headword, w.reading_kana, w.reading_romaji) THEN 0 ELSE COALESCE(
+        (SELECT MIN(order_idx > 0) FROM senses WHERE word_id = w.id AND (${hasGloss("gloss_vi")} OR ${hasGloss("gloss_en")})),
+        2) END,
+      w.is_common DESC, w.freq_rank IS NULL, w.freq_rank ASC, length(w.headword) ASC LIMIT 50`;
+  params.push(kw, `%;${kw};%`, `%;${kw};%`);
   return db.select<WordSummary>(sql, params);
 }
 

@@ -65,6 +65,22 @@ describe("words.repo", () => {
     expect(await searchWords(t.q, kw)).toEqual([]);
   });
 
+  it("searchWords: khớp trọn nghĩa đứng trước từ thông dụng chỉ chứa từ khoá", async () => {
+    t.raw.exec("UPDATE words SET is_common = 0");
+    t.raw.exec(`INSERT INTO words (id, headword, reading_kana, reading_romaji, is_common, freq_rank) VALUES
+      (3,'食堂','しょくどう','shokudou',1,1), (4,'喰う','くう','kuu',1,2)`);
+    t.raw.exec(`INSERT INTO senses (word_id, gloss_en, gloss_vi, order_idx) VALUES
+      (3,'dining hall to eat in','nhà ăn, căng tin',0), (4,'to bite',NULL,0), (4,'to devour; to eat',NULL,1)`);
+    t.raw.exec(`INSERT INTO words_fts (headword, reading_kana, reading_romaji, gloss_en, gloss_vi, word_id) VALUES
+      ('食堂','しょくどう','shokudou','dining hall to eat in','nhà ăn, căng tin',3),
+      ('喰う','くう','kuu','to bite; to devour; to eat',NULL,4)`);
+    const heads = async (q: string) => (await searchWords(t.q, q)).map((w) => w.headword);
+    expect(await heads("ăn")).toEqual(["食べる", "食堂"]);
+    expect(await heads("eat")).toEqual(["食べる", "喰う", "食堂"]);
+    expect(await heads("to eat")).toEqual(["食べる", "喰う", "食堂"]);
+    expect(await heads("Taberu")).toEqual(["食べる"]);
+  });
+
   it("getWordDetail trả null khi không tồn tại", async () => {
     expect(await getWordDetail(t.q, 999)).toBeNull();
   });

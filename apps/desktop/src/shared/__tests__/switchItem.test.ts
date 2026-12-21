@@ -25,11 +25,11 @@ import BookmarkButton from "../BookmarkButton.vue";
 import NoteEditor from "../NoteEditor.vue";
 
 const errors = vi.fn();
-async function setup(component: Component) {
+async function setup(component: Component, queryClient = new QueryClient()) {
   const wrapper = mount(component, {
     props: { itemType: "word", itemId: 1 },
     global: {
-      plugins: [[VueQueryPlugin, { queryClient: new QueryClient() }]],
+      plugins: [[VueQueryPlugin, { queryClient }]],
       config: { errorHandler: errors },
       components: {
         ATextarea: {
@@ -70,6 +70,15 @@ it("BookmarkButton: sao và nút bấm theo đúng mục đang chọn", async ()
   await flushPromises();
   expect(wrapper.text()).toBe("★");
   expect([...marks]).toEqual([1, 2]);
+});
+
+it("BookmarkButton: bấm sao thì danh sách ở Tra từ (bộ lọc ★) được tải lại", async () => {
+  const qc = new QueryClient();
+  qc.setQueryData(["word-list", "", "fav", "all"], []);
+  const { wrapper } = await setup(BookmarkButton, qc);
+  await wrapper.trigger("click");
+  await flushPromises();
+  expect(qc.getQueryState(["word-list", "", "fav", "all"])?.isInvalidated).toBe(true);
 });
 
 it("NoteEditor: hiện đúng ghi chú, lưu phần vừa gõ vào đúng mục", async () => {
