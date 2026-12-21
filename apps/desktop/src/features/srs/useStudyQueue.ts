@@ -44,13 +44,19 @@ export function useStudyQueue(deckId: number) {
     revealed.value = true;
   }
 
+  let grading = false; // bấm phím liên tiếp khi chưa ghi xong thì chỉ tính một lần
   async function grade(rating: Rating) {
     const item = current.value;
-    if (!item) return;
-    await recordReview(getDb(), item.card, rating);
-    if (rating === "again") queue.value.push(item); // xem lại cuối phiên
-    index.value += 1;
-    revealed.value = false;
+    if (!item || grading) return;
+    grading = true;
+    try {
+      const card = await recordReview(getDb(), item.card, rating);
+      if (rating === "again") queue.value.push({ ...item, card }); // xem lại cuối phiên, theo lịch mới
+      index.value += 1;
+      revealed.value = false;
+    } finally {
+      grading = false;
+    }
   }
 
   void build();

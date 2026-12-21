@@ -130,6 +130,30 @@ describe("srs.repo due/content/review", () => {
     expect(content.exampleEn).toBe("I eat rice.");
   });
 
+  it("recordReview trả thẻ mang lịch mới: quên rồi nhớ lại thì tính từ đầu", async () => {
+    t.raw.exec("UPDATE cards SET interval_days = 30, repetitions = 5");
+    const [card] = await getDueCards(t.q, deckId, 1);
+    const again = await recordReview(t.q, card, "again");
+    const good = await recordReview(t.q, again, "good");
+    expect(good).toMatchObject({ interval_days: 1, repetitions: 1, lapses: 1 });
+    expect(t.raw.prepare("SELECT interval_days, repetitions, lapses, due FROM cards WHERE id = ?").get(card.id)).toEqual({
+      interval_days: 1, repetitions: 1, lapses: 1, due: good.due,
+    });
+  });
+
+  it("deck đã lưu: bỏ lưu thì thẻ không còn đến hạn, lưu lại thì học tiếp", async () => {
+    const saved = (await listDecks(t.q, "vocab")).find((d) => d.kind === "bookmarks_vocab")!.id;
+    const save = () => t.raw.exec("INSERT INTO bookmarks (item_type, item_id) VALUES ('word', 1)");
+    const due = async () => [(await getDueCards(t.q, saved, 10)).length, (await getDeckCounts(t.q, saved, 0)).due];
+    save();
+    await introduceNewCards(t.q, saved, 10);
+    expect(await due()).toEqual([2, 2]);
+    t.raw.exec("DELETE FROM bookmarks");
+    expect(await due()).toEqual([0, 0]);
+    save();
+    expect(await due()).toEqual([2, 2]);
+  });
+
   it("recordReview good: cập nhật card + ghi 1 dòng reviews", async () => {
     const due = await getDueCards(t.q, deckId, 10);
     await recordReview(t.q, due[0], "good");
