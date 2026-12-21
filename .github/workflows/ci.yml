@@ -18,5 +18,6 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run build
-      # e2e mobile cần seed.sqlite (không có trong git) nên chưa chạy ở đây
+      # seed.json sinh từ seed.sqlite (không có trong git): dùng bản giả để build được; vì vậy e2e mobile chưa chạy ở đây
+      - run: echo '{"version":"ci","bytes":1}' > apps/mobile/src/seed.json
       - run: npm run build:mobile
