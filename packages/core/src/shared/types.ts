@@ -26,6 +26,8 @@ export interface Sentence {
 
 export interface WordDetail extends WordSummary {
   reading_romaji: string | null;
+  /** 1 = danh từ + ない "không có" (申し訳ない), chia khác 少ない */
+  noun_nai: number;
   senses: Sense[];
   sentences: Sentence[];
 }

@@ -8,9 +8,9 @@ import LevelTag from "../../shared/LevelTag.vue";
 import { conjugate } from "@nihongo/core/conjugation/conjugate";
 import type { WordDetail } from "@nihongo/core/shared/types";
 
-const props = defineProps<{ word: Pick<WordDetail, "headword" | "reading_kana" | "senses"> }>();
+const props = defineProps<{ word: Pick<WordDetail, "headword" | "reading_kana" | "senses" | "noun_nai"> }>();
 const conj = computed(() =>
-  conjugate(props.word.headword, props.word.reading_kana, props.word.senses.map((s) => s.part_of_speech)),
+  conjugate(props.word.headword, props.word.reading_kana, props.word.senses.map((s) => s.part_of_speech), !!props.word.noun_nai),
 );
 </script>
 

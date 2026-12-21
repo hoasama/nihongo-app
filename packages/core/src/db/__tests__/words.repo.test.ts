@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect, beforeEach } from "vitest";
 import { makeTestDb, type TestDb } from "./makeTestDb";
-import { searchWords, getWordDetail } from "../words.repo";
+import { searchWords, getWordDetail, listConjugatableWords } from "../words.repo";
 
 function seed(t: TestDb) {
   t.raw.exec(`INSERT INTO words (id, headword, reading_kana, reading_romaji, jlpt_level, is_common) VALUES
@@ -79,6 +79,19 @@ describe("words.repo", () => {
     expect(await heads("eat")).toEqual(["食べる", "喰う", "食堂"]);
     expect(await heads("to eat")).toEqual(["食べる", "喰う", "食堂"]);
     expect(await heads("Taberu")).toEqual(["食べる"]);
+  });
+
+  it("noun_nai: chỉ danh từ + ない, không nhầm 少ない hay 切ない", async () => {
+    t.raw.exec(`INSERT INTO words (id, headword, reading_kana, jlpt_level, is_common) VALUES
+      (3,'違い','ちがい',NULL,1), (4,'違いない','ちがいない','N3',1), (5,'少','しょう',NULL,1), (6,'少ない','すくない','N3',1),
+      (7,'切','せつ',NULL,1), (8,'切ない','せつない','N3',1)`);
+    t.raw.exec(`INSERT INTO senses (word_id, part_of_speech, gloss_en, order_idx) VALUES
+      (3,'&n;','difference',0), (4,'&adj-i;','sure',0), (5,'&n;','few',0), (6,'&adj-i;','few',0),
+      (7,'&adj-na;,&n;','earnest',0), (8,'&adj-i;','painful',0)`);
+    const pool = await listConjugatableWords(t.q, "N3", "adj");
+    expect(pool.map((w) => [w.headword, w.noun_nai])).toEqual([["違いない", 1], ["少ない", 0], ["切ない", 0]]);
+    expect((await getWordDetail(t.q, 4))?.noun_nai).toBe(1);
+    expect((await getWordDetail(t.q, 1))?.noun_nai).toBe(0);
   });
 
   it("getWordDetail trả null khi không tồn tại", async () => {

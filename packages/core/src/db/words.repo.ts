@@ -20,9 +20,19 @@ function sanitizeFts(s: string): string {
     .trim();
 }
 
-/** Điều kiện: một trong các nghĩa ngăn bởi ";" hoặc "," đúng bằng từ khoá (tham số dạng "%;từ khoá;%"; "to eat" khớp "eat"). */
-const hasGloss = (col: string) =>
-  `replace(';' || replace(replace(${col}, '; ', ';'), ', ', ';'), ';to ', ';') || ';' LIKE ?`;
+/** Mọi nghĩa Việt + Anh của một sense dạng ";ăn;eat;" (bỏ "to " đầu nghĩa) để so trọn từng nghĩa. */
+const GLOSSES =
+  "replace(replace(replace(';' || COALESCE(gloss_vi, '') || ';' || COALESCE(gloss_en, '') || ';', '; ', ';'), ', ', ';'), ';to ', ';')";
+
+/**
+ * 1 nếu từ là danh từ + ない "không có" (申し訳ない, 違いない): bỏ ない thì còn một danh từ có trong từ điển.
+ * Danh từ kiêm tính từ な không tính (切 → 切ない là từ riêng).
+ */
+const NOUN_NAI = `(w.headword LIKE '%ない' AND EXISTS (
+  SELECT 1 FROM words n WHERE n.headword = substr(w.headword, 1, length(w.headword) - 2)
+    AND n.reading_kana = substr(w.reading_kana, 1, length(w.reading_kana) - 2)
+    AND EXISTS (SELECT 1 FROM senses WHERE word_id = n.id AND part_of_speech LIKE '%&n;%')
+    AND NOT EXISTS (SELECT 1 FROM senses WHERE word_id = n.id AND part_of_speech LIKE '%&adj-na;%'))) AS noun_nai`;
 
 export async function searchWords(
   db: Queryable,
@@ -56,11 +66,13 @@ export async function searchWords(
   // → thông dụng → tần suất cao (nf nhỏ, null xuống cuối) → từ ngắn.
   const kw = cleaned.toLowerCase().replace(/^to /, "");
   sql += `
-    ORDER BY CASE WHEN ? IN (w.headword, w.reading_kana, w.reading_romaji) THEN 0 ELSE COALESCE(
-        (SELECT MIN(order_idx > 0) FROM senses WHERE word_id = w.id AND (${hasGloss("gloss_vi")} OR ${hasGloss("gloss_en")})),
+    ORDER BY CASE WHEN ? IN (w.headword, w.reading_kana, w.reading_romaji) THEN 0
+      -- chỉ so nghĩa của từ chứa trọn từ khoá: gõ "s" khớp phần đầu của 100.000 từ
+      WHEN w.id NOT IN (SELECT word_id FROM words_fts WHERE words_fts MATCH ?) THEN 2 ELSE COALESCE(
+        (SELECT MIN(order_idx > 0) FROM senses WHERE word_id = w.id AND ${GLOSSES} LIKE ?),
         2) END,
       w.is_common DESC, w.freq_rank IS NULL, w.freq_rank ASC, length(w.headword) ASC LIMIT 50`;
-  params.push(kw, `%;${kw};%`, `%;${kw};%`);
+  params.push(kw, kw.split(" ").map((t) => `"${t}"`).join(" "), `%;${kw};%`);
   return db.select<WordSummary>(sql, params);
 }
 
@@ -98,6 +110,8 @@ export interface ConjugatableWord {
   headword: string;
   reading_kana: string;
   gloss: string | null;
+  /** 1 = danh từ + ない (xem NOUN_NAI) */
+  noun_nai: number;
   /** part_of_speech của các nghĩa, nối bằng "|" (theo thứ tự nghĩa) */
   pos: string;
 }
@@ -113,7 +127,7 @@ export async function listConjugatableWords(
 ): Promise<ConjugatableWord[]> {
   const pats = kind === "verb" ? POS_LIKE.v : [...POS_LIKE["adj-i"], ...POS_LIKE["adj-na"]];
   return db.select<ConjugatableWord>(
-    `SELECT w.id, w.headword, w.reading_kana,
+    `SELECT w.id, w.headword, w.reading_kana, ${NOUN_NAI},
        (SELECT COALESCE(gloss_vi, gloss_en) FROM senses WHERE word_id = w.id ORDER BY order_idx LIMIT 1) AS gloss,
        (SELECT group_concat(part_of_speech, '|') FROM (SELECT part_of_speech FROM senses WHERE word_id = w.id ORDER BY order_idx)) AS pos
      FROM words w
@@ -148,9 +162,9 @@ export async function getWordDetail(
   db: Queryable,
   id: number,
 ): Promise<WordDetail | null> {
-  const rows = await db.select<WordSummary & { reading_romaji: string | null }>(
-    `SELECT id, headword, reading_kana, reading_romaji, jlpt_level, is_common
-     FROM words WHERE id = ?`,
+  const rows = await db.select<Omit<WordDetail, "senses" | "sentences">>(
+    `SELECT w.id, w.headword, w.reading_kana, w.reading_romaji, w.jlpt_level, w.is_common, ${NOUN_NAI}
+     FROM words w WHERE w.id = ?`,
     [id],
   );
   const w = rows[0];

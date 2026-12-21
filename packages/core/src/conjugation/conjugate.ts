@@ -143,7 +143,7 @@ function verbForms(w: string, k: string, kind: Kind, f: Flags): ConjForm[] {
 /** いい, よい, 良い → よ (kể cả ở cuối từ ghép: かっこいい → かっこよ). */
 const yoiStem = (s: string) => (s.endsWith("いい") ? s.slice(0, -2) + "よ" : s.slice(0, -1));
 
-function adjForms(w: string, k: string, na: boolean, yoi = false): ConjForm[] {
+function adjForms(w: string, k: string, na: boolean, yoi = false, nounNai = false): ConjForm[] {
   const NA: Record<string, string> = {
     plain: "だ", polite: "です", neg: "じゃない", past: "だった", pastneg: "じゃなかった",
     politeneg: "じゃありません", politepast: "でした", politepastneg: "じゃありませんでした",
@@ -154,7 +154,7 @@ function adjForms(w: string, k: string, na: boolean, yoi = false): ConjForm[] {
   const bw = yoi ? yoiStem(w) : w.slice(0, -1);
   const bk = yoi ? yoiStem(k) : k.slice(0, -1);
   // ない "không có" thêm さ: なさそう, なさすぎる (khác 少ない → 少なそう)
-  const nai = /(^|[がも])ない$|無い$/.test(w);
+  const nai = nounNai || /(^|[がもはの])ない$|無い$/.test(w);
   const I_SUF: Record<string, string> = {
     neg: "くない", past: "かった", pastneg: "くなかった", te: "くて", adv: "く",
     politeneg: "くないです", politepast: "かったです", politepastneg: "くなかったです",
@@ -174,12 +174,12 @@ const codes = (pos: string | null) => (pos ?? "").split(",").map((c) => c.replac
 
 /**
  * Bảng chia cho từ có cách viết `w`, cách đọc `k`, danh sách part_of_speech các nghĩa.
- * Lấy mã chia được đầu tiên; null nếu không phải động từ / tính từ.
+ * `nounNai`: từ là danh từ + ない (noun_nai lấy từ DB). Lấy mã chia được đầu tiên; null nếu không phải động từ / tính từ.
  */
-export function conjugate(w: string, k: string, posList: (string | null)[]): ConjTable | null {
+export function conjugate(w: string, k: string, posList: (string | null)[], nounNai = false): ConjTable | null {
   const verb = (group: string, forms: ConjForm[], title = "Chia động từ"): ConjTable => ({ title, kind: "verb", group, forms });
   for (const c of posList.flatMap(codes)) {
-    if (c === "adj-i" || c === "adj-ix") return { title: "Chia tính từ い", kind: "adj", forms: adjForms(w, k, false, c === "adj-ix") };
+    if (c === "adj-i" || c === "adj-ix") return { title: "Chia tính từ い", kind: "adj", forms: adjForms(w, k, false, c === "adj-ix", nounNai) };
     if (c === "adj-na") return { title: "Chia tính từ な", kind: "adj", forms: adjForms(w, k, true) };
     if (c === "v1" || c === "v1-s") return verb("Nhóm II", verbForms(w, k, "ichidan", { kure: c === "v1-s" }));
     if (c === "vk") return verb("Nhóm III", verbForms(w, k, "kuru", {}));
