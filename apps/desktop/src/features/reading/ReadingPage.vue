@@ -230,7 +230,7 @@ function deleteCurrent() {
           <a-input v-model:value="q" allow-clear placeholder="Tìm bài đọc…" aria-label="Tìm bài đọc" />
           <a-segmented v-model:value="levelFilter" :options="FILTER_OPTIONS" block />
         </div>
-        <ul class="min-h-0 flex-1 space-y-0.5 overflow-y-auto">
+        <ul class="min-h-0 flex-1 space-y-0.5 overflow-y-auto pr-1.5">
           <li v-if="filtered.length === 0" class="p-6 text-center text-sm text-muted">
             Không có bài nào.
           </li>

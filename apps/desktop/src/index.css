@@ -80,6 +80,33 @@ body {
   font-size: 1rem; /* rem để đổi theo cài đặt Cỡ chữ như các class text-* */
 }
 
+/* Thanh cuộn mảnh: thanh kéo 4px, không nền, không mũi tên.
+   Rộng 8px với viền trong suốt 2px để vẫn dễ bấm trúng.
+   Đừng đặt scrollbar-width/scrollbar-color: Chromium sẽ bỏ qua các rule này. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--muted) 35%, transparent) content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
+/* Chừa hai đầu để góc bo của thẻ không cắt mất thanh kéo */
+.n-card::-webkit-scrollbar-track {
+  margin-block: 10px;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
@@ -177,8 +204,8 @@ body {
    a-segmented, shared/LevelTag.vue) theo theme. */
 
 /* Thang chữ chung — dùng đúng cỡ này khi thêm trang mới:
-   tiêu đề trang text-2xl · tiêu đề chi tiết text-3xl · từ text-5xl · kanji text-7xl
-   nghĩa, câu ví dụ, tên trong danh sách text-lg · cách đọc text-xl · phụ chú text-sm · nhãn mục .n-label */
+   tiêu đề trang text-2xl · tiêu đề chi tiết text-3xl · từ text-4xl font-bold · kanji text-7xl
+   nghĩa của từ text-base · nghĩa, câu ví dụ, tên trong danh sách text-lg · cách đọc text-xl · phụ chú text-sm · nhãn mục .n-label */
 /* Viết thường đầu câu: in hoa cỡ nhỏ làm dấu tiếng Việt dồn sát, khó đọc. */
 .n-label {
   color: var(--muted);

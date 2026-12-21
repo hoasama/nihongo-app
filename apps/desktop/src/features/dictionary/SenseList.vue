@@ -12,13 +12,17 @@ const shown = computed(() => (expanded.value ? props.senses : props.senses.slice
 
 <template>
   <div class="mt-4">
-    <ol class="mb-0 list-decimal space-y-1 pl-5 text-lg">
-      <li v-for="(s, i) in shown" :key="i">
-        <span v-if="showPos && formatPos(s.part_of_speech)" class="mr-2 text-xs text-muted">{{
-          formatPos(s.part_of_speech)
-        }}</span>
-        <span>{{ s.gloss_vi || s.gloss_en }}</span>
-        <span v-if="s.gloss_vi && s.gloss_en" class="ml-2 text-base text-muted">({{ s.gloss_en }})</span>
+    <ol class="mb-0 list-none space-y-1 pl-0 text-base">
+      <!-- Tự ghi số: số của list-decimal không căn thẳng lề trái được -->
+      <li v-for="(s, i) in shown" :key="i" class="flex">
+        <span class="w-6 shrink-0">{{ i + 1 }}.</span>
+        <div class="min-w-0">
+          <span v-if="showPos && formatPos(s.part_of_speech)" class="mr-2 text-xs text-muted">{{
+            formatPos(s.part_of_speech)
+          }}</span>
+          <span>{{ s.gloss_vi || s.gloss_en }}</span>
+          <span v-if="s.gloss_vi && s.gloss_en" class="ml-2 text-sm text-muted">({{ s.gloss_en }})</span>
+        </div>
       </li>
     </ol>
     <button

@@ -57,22 +57,22 @@ beforeEach(() => {
   notes.set(2, "hai");
 });
 
-it("BookmarkButton: sao và nút bấm theo đúng mục đang chọn", async () => {
+it("BookmarkButton: trạng thái lưu và nút bấm theo đúng mục đang chọn", async () => {
   marks.add(1);
   const { wrapper, open } = await setup(BookmarkButton);
-  expect(wrapper.text()).toBe("★");
+  expect(wrapper.attributes("aria-pressed")).toBe("true");
   await open(2);
-  expect(wrapper.text()).toBe("☆");
+  expect(wrapper.attributes("aria-pressed")).toBe("false");
   await open(1); // đã có trong cache
-  expect(wrapper.text()).toBe("★");
+  expect(wrapper.attributes("aria-pressed")).toBe("true");
   await open(2);
   await wrapper.trigger("click");
   await flushPromises();
-  expect(wrapper.text()).toBe("★");
+  expect(wrapper.attributes("aria-pressed")).toBe("true");
   expect([...marks]).toEqual([1, 2]);
 });
 
-it("BookmarkButton: bấm sao thì danh sách ở Tra từ (bộ lọc ★) được tải lại", async () => {
+it("BookmarkButton: bấm lưu thì danh sách ở Tra từ (bộ lọc ★) được tải lại", async () => {
   const qc = new QueryClient();
   qc.setQueryData(["word-list", "", "fav", "all"], []);
   const { wrapper } = await setup(BookmarkButton, qc);

@@ -146,11 +146,11 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
 
     <div class="grid min-h-0 flex-1 grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-8">
       <!-- Cột trái: danh sách -->
-      <ul class="space-y-1 overflow-y-auto">
+      <ul class="space-y-1 overflow-y-auto pr-1.5">
         <li v-if="items.length === 0" class="p-6 text-center text-sm text-muted">
           {{
             ofType(tab).length === 0
-              ? "Chưa có mục nào. Bấm ★ ở trang từ/kanji/ngữ pháp để lưu."
+              ? "Chưa có mục nào. Bấm nút Lưu ở trang từ/kanji/ngữ pháp để lưu."
               : "Không tìm thấy mục phù hợp."
           }}
         </li>
@@ -258,7 +258,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
           </dl>
 
           <div v-if="detail.type === 'kanji' && kanjiExample" class="mt-4 border-t border-line pt-4">
-            <p class="jp text-lg leading-relaxed">
+            <p class="jp mb-0.5 text-lg leading-relaxed">
               <FuriganaText v-if="kanjiExample.furigana" :text="kanjiExample.furigana" />
               <template v-else>{{ kanjiExample.jp_text }}</template>
             </p>
@@ -270,7 +270,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
             v-else-if="detail.type === 'word' && detail.d.sentences[0]"
             class="mt-4 border-t border-line pt-4"
           >
-            <p class="jp text-lg leading-relaxed">
+            <p class="jp mb-0.5 text-lg leading-relaxed">
               <FuriganaText v-if="detail.d.sentences[0].furigana" :text="detail.d.sentences[0].furigana" />
               <template v-else>{{ detail.d.sentences[0].jp_text }}</template>
             </p>
@@ -282,7 +282,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
             v-else-if="detail.type === 'grammar' && detail.d.examples[0]"
             class="mt-4 border-t border-line pt-4"
           >
-            <p class="jp text-lg leading-relaxed">
+            <p class="jp mb-0.5 text-lg leading-relaxed">
               <FuriganaText :text="detail.d.examples[0].furigana ?? detail.d.examples[0].jp" />
             </p>
             <p :class="['text-sm text-muted', hideCls]">{{ detail.d.examples[0].vi }}</p>

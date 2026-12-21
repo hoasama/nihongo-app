@@ -4,10 +4,9 @@ import { useQuery } from "@tanstack/vue-query";
 import { getDb } from "../../db/client";
 import { listGrammar, getGrammarDetail } from "@nihongo/core/db/grammar.repo";
 import type { GrammarSummary } from "@nihongo/core/shared/types";
-import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import BookmarkButton from "../../shared/BookmarkButton.vue";
+import ExampleItem from "../../shared/ExampleItem.vue";
 import NoteEditor from "../../shared/NoteEditor.vue";
-import FuriganaText from "../../shared/FuriganaText.vue";
 import LevelTag from "../../shared/LevelTag.vue";
 
 const LEVELS = ["N5", "N4", "N3", "N2", "N1"].map((v) => ({ value: v, label: v }));
@@ -124,21 +123,14 @@ const { data: detail } = useQuery({
             >
               Ví dụ
             </h3>
-            <ul class="space-y-2">
-              <li
+            <ul class="space-y-4">
+              <ExampleItem
                 v-for="(ex, i) in detail.examples"
                 :key="i"
-                class="flex items-start gap-2"
-              >
-                <SpeakButton :text="ex.jp" />
-                <div>
-                  <p class="jp text-lg leading-relaxed">
-                    <FuriganaText v-if="ex.furigana" :text="ex.furigana" />
-                    <template v-else>{{ ex.jp }}</template>
-                  </p>
-                  <p class="text-sm text-muted">{{ ex.vi }}</p>
-                </div>
-              </li>
+                :jp="ex.jp"
+                :furigana="ex.furigana"
+                :translation="ex.vi"
+              />
             </ul>
           </div>
 

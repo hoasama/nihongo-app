@@ -9,15 +9,15 @@ import {
   getWordDetail,
 } from "@nihongo/core/db/words.repo";
 import type { WordSummary } from "@nihongo/core/shared/types";
-import { WORD_TYPES, primaryPos, type WordType } from "@nihongo/core/shared/pos";
+import { WORD_TYPES, type WordType } from "@nihongo/core/shared/pos";
 import { useDebounce } from "../../shared/useDebounce";
-import SpeakButton from "../../shared/tts/SpeakButton.vue";
-import BookmarkButton from "../../shared/BookmarkButton.vue";
+import ExampleItem from "../../shared/ExampleItem.vue";
 import NoteEditor from "../../shared/NoteEditor.vue";
-import FuriganaText from "../../shared/FuriganaText.vue";
 import LevelTag from "../../shared/LevelTag.vue";
 import ConjugationTable from "./ConjugationTable.vue";
 import SenseList from "./SenseList.vue";
+import WordHeader from "./WordHeader.vue";
+import WordKanji from "./WordKanji.vue";
 
 type Filter = "all" | "N5" | "N4" | "N3" | "N2" | "N1" | "fav";
 const FILTERS: { value: Filter; label: string }[] = [
@@ -31,10 +31,27 @@ const FILTERS: { value: Filter; label: string }[] = [
 ];
 const typeOptions = WORD_TYPES.map((t) => ({ label: t.label, value: t.v }));
 
-const query = ref("");
-const filter = ref<Filter>("all");
-const wordType = ref<WordType>("all");
-const selectedId = ref<number | null>(null);
+// Nhớ trong mục lịch sử của trang này, để từ trang khác (vd chi tiết kanji) quay lại vẫn đúng từ đang xem.
+interface Saved {
+  query: string;
+  filter: Filter;
+  wordType: WordType;
+  selectedId: number | null;
+}
+const saved = window.history.state?.dictionary as Saved | undefined;
+const query = ref(saved?.query ?? "");
+const filter = ref<Filter>(saved?.filter ?? "all");
+const wordType = ref<WordType>(saved?.wordType ?? "all");
+const selectedId = ref<number | null>(saved?.selectedId ?? null);
+watch([query, filter, wordType, selectedId], () => {
+  const dictionary: Saved = {
+    query: query.value,
+    filter: filter.value,
+    wordType: wordType.value,
+    selectedId: selectedId.value,
+  };
+  window.history.replaceState({ ...window.history.state, dictionary }, "");
+});
 
 const q = useDebounce(
   computed(() => query.value.trim()),
@@ -76,6 +93,20 @@ watch(
   { immediate: true },
 );
 
+// Quay lại trang: cuộn danh sách tới từ đang chọn (một lần, khi danh sách vừa hiện).
+const listEl = ref<HTMLElement | null>(null);
+if (saved) {
+  const stop = watch(
+    [list, listEl],
+    ([items, el]) => {
+      if (!items || !el) return;
+      el.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "center" });
+      stop();
+    },
+    { flush: "post" },
+  );
+}
+
 const { data: detail } = useQuery({
   queryKey: ["word", selectedId],
   queryFn: () => getWordDetail(getDb(), selectedId.value as number),
@@ -83,11 +114,6 @@ const { data: detail } = useQuery({
 });
 
 const count = computed(() => list.value?.length ?? 0);
-
-const KANJI_RE = /[一-龯]/;
-function kanjiChars(s: string): string[] {
-  return [...new Set([...s].filter((c) => KANJI_RE.test(c)))];
-}
 </script>
 
 <template>
@@ -113,17 +139,18 @@ function kanjiChars(s: string): string[] {
 
     <div class="grid min-h-0 flex-1 grid-cols-[320px_1fr] gap-4">
       <!-- Cột trái: danh sách chọn từ -->
-      <ul class="n-card space-y-0.5 overflow-y-auto p-1.5">
+      <ul ref="listEl" class="n-card space-y-0.5 overflow-y-auto p-1.5">
         <li v-if="count === 0" class="p-6 text-center text-sm text-muted">
           {{
             filter === "fav"
-              ? "Chưa có từ yêu thích. Bấm ★ để lưu."
+              ? "Chưa có từ yêu thích. Bấm nút Lưu ở phần chi tiết từ."
               : "Không tìm thấy từ phù hợp."
           }}
         </li>
         <li v-for="w in list" :key="w.id">
           <button
             type="button"
+            :aria-current="selectedId === w.id"
             @click="selectedId = w.id"
             :class="[
               'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left transition-colors',
@@ -155,50 +182,13 @@ function kanjiChars(s: string): string[] {
       <!-- Cột phải: chi tiết từ đang chọn -->
       <div class="n-card overflow-y-auto p-7">
         <template v-if="detail">
-          <div class="flex flex-wrap items-center gap-2">
-            <LevelTag :level="detail.jlpt_level" />
-            <a-tag v-if="primaryPos(detail.senses[0]?.part_of_speech)" :bordered="false">{{
-              primaryPos(detail.senses[0]?.part_of_speech)
-            }}</a-tag>
-          </div>
-          <div class="mt-2 flex items-center gap-3">
-            <h2 class="jp-write text-5xl leading-none">
-              {{ detail.headword }}
-            </h2>
-            <SpeakButton :text="detail.headword" />
-            <BookmarkButton item-type="word" :item-id="detail.id" />
-          </div>
-          <p class="jp mt-3 text-xl">
-            <span class="text-accent">{{ detail.reading_kana }}</span>
-          </p>
+          <WordHeader :word="detail" />
 
           <SenseList :senses="detail.senses" />
 
           <ConjugationTable :word="detail" />
 
-          <template v-if="kanjiChars(detail.headword).length">
-            <h3
-              class="mb-2 mt-6 n-label"
-            >
-              Chữ Hán
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <a-button
-                v-for="c in kanjiChars(detail.headword)"
-                :key="c"
-                type="primary"
-                size="small"
-                class="jp"
-                title="Tìm từ chứa chữ này"
-                @click="
-                  query = c;
-                  filter = 'all';
-                "
-              >
-                {{ c }}
-              </a-button>
-            </div>
-          </template>
+          <WordKanji :word-id="detail.id" />
 
           <div v-if="detail.sentences.length > 0" class="mt-6">
             <h3
@@ -206,23 +196,14 @@ function kanjiChars(s: string): string[] {
             >
               Câu ví dụ
             </h3>
-            <ul class="space-y-2">
-              <li
+            <ul class="space-y-4">
+              <ExampleItem
                 v-for="s in detail.sentences"
                 :key="s.id"
-                class="flex items-start gap-2"
-              >
-                <SpeakButton :text="s.jp_text" />
-                <div>
-                  <p class="jp text-lg leading-relaxed">
-                    <FuriganaText v-if="s.furigana" :text="s.furigana" />
-                    <template v-else>{{ s.jp_text }}</template>
-                  </p>
-                  <p v-if="s.translation_en" class="text-sm text-muted">
-                    {{ s.translation_en }}
-                  </p>
-                </div>
-              </li>
+                :jp="s.jp_text"
+                :furigana="s.furigana"
+                :translation="s.translation_en"
+              />
             </ul>
           </div>
 

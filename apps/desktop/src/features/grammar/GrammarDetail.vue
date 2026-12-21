@@ -3,8 +3,8 @@ import { useQuery } from "@tanstack/vue-query";
 import { useRoute, RouterLink } from "vue-router";
 import { getDb } from "../../db/client";
 import { getGrammarDetail } from "@nihongo/core/db/grammar.repo";
-import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import BookmarkButton from "../../shared/BookmarkButton.vue";
+import ExampleItem from "../../shared/ExampleItem.vue";
 import NoteEditor from "../../shared/NoteEditor.vue";
 import LevelTag from "../../shared/LevelTag.vue";
 
@@ -45,18 +45,13 @@ const { data, isLoading } = useQuery({
 
     <div v-if="data.examples.length > 0" class="mt-5">
       <h3 class="mb-2 n-label">Ví dụ</h3>
-      <ul class="space-y-2">
-        <li
+      <ul class="space-y-4">
+        <ExampleItem
           v-for="(ex, i) in data.examples"
           :key="i"
-          class="flex items-start gap-2"
-        >
-          <SpeakButton :text="ex.jp" />
-          <div>
-            <p class="jp text-lg leading-relaxed">{{ ex.jp }}</p>
-            <p class="text-sm text-muted">{{ ex.vi }}</p>
-          </div>
-        </li>
+          :jp="ex.jp"
+          :translation="ex.vi"
+        />
       </ul>
     </div>
 

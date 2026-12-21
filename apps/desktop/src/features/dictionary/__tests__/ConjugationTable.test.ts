@@ -20,7 +20,7 @@ describe("ConjugationTable", () => {
     expect(w.findAll("tr")).toHaveLength(VERB_FORMS.length);
   });
 
-  it("động từ mặc định thu gọn, kể cả sau khi mở rồi sang từ khác; tính từ vẫn mở", async () => {
+  it("động từ và tính từ mặc định thu gọn, kể cả sau khi mở rồi sang từ khác", async () => {
     const w = mountWith("食べる", "たべる", "&v1;,&vt;");
     const isOpen = () => w.find("details").element.open;
     expect(isOpen()).toBe(false);
@@ -28,7 +28,7 @@ describe("ConjugationTable", () => {
     const senses = [{ part_of_speech: "&v5m;", gloss_en: "", gloss_vi: null }];
     await w.setProps({ word: { headword: "飲む", reading_kana: "のむ", noun_nai: 0, senses } });
     expect(isOpen()).toBe(false);
-    expect(mountWith("高い", "たかい", "&adj-i;").find("details").element.open).toBe(true);
+    expect(mountWith("高い", "たかい", "&adj-i;").find("details").element.open).toBe(false);
   });
 
   it("danh từ + ない (noun_nai từ DB) hiện なさそう", () => {

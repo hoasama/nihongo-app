@@ -28,14 +28,27 @@ async function toggle() {
 </script>
 
 <template>
-  <button
-    type="button"
-    @click="toggle"
+  <a-button
+    color="default"
+    variant="filled"
     :title="marked ? 'Bỏ lưu' : 'Lưu'"
     :aria-label="marked ? 'Bỏ lưu từ này' : 'Lưu từ này'"
     :aria-pressed="marked"
-    class="text-xl text-amber-500 cursor-pointer motion-safe:hover:scale-110"
+    @click="toggle"
   >
-    <span aria-hidden="true">{{ marked ? "★" : "☆" }}</span>
-  </button>
+    <template #icon>
+      <!-- Bộ icon antd không có hình dấu trang -->
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        class="size-5 text-accent!"
+        :fill="marked ? 'currentColor' : 'none'"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+      >
+        <path d="M6 3h12v18l-6-5-6 5z" />
+      </svg>
+    </template>
+  </a-button>
 </template>

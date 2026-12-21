@@ -5,6 +5,7 @@ import { useRoute, RouterLink } from "vue-router";
 import { LeftOutlined, RightOutlined } from "@antdv-next/icons";
 import { getDb } from "../../db/client";
 import { getKanjiDetail, listByLevel } from "@nihongo/core/db/kanji.repo";
+import { useBack } from "../../shared/useBack";
 import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import BookmarkButton from "../../shared/BookmarkButton.vue";
 import NoteEditor from "../../shared/NoteEditor.vue";
@@ -13,6 +14,7 @@ import { gradeLabel } from "./gradeLabel";
 import StrokeOrder from "./StrokeOrder.vue";
 
 const route = useRoute();
+const { label: backLabel, goBack } = useBack({ path: "/kanji", label: "Danh sách kanji" });
 // computed: bấm kanji trước/sau chỉ đổi :id, component được giữ lại.
 const kanjiId = computed(() => Number(route.params.id));
 const { data, isLoading } = useQuery({
@@ -53,16 +55,17 @@ function readings(s: string | null) {
   </p>
   <div v-else class="mx-auto max-w-5xl">
     <div class="flex items-center justify-between gap-3">
-      <RouterLink to="/kanji" class="inline-flex items-center gap-2 text-sm text-accent">
-        <LeftOutlined class="text-xs" /> Danh sách kanji
-      </RouterLink>
+      <a href="#" class="inline-flex items-center gap-2 text-sm text-accent" @click.prevent="goBack">
+        <LeftOutlined class="text-xs" /> {{ backLabel }}
+      </a>
+      <!-- replace: xem kanji trước/sau xong, nút quay lại vẫn về trang ban đầu -->
       <div class="flex gap-2">
-        <RouterLink v-if="prev" :to="`/kanji/${prev.id}`" custom v-slot="{ navigate }">
+        <RouterLink v-if="prev" :to="`/kanji/${prev.id}`" replace custom v-slot="{ navigate }">
           <a-button :aria-label="`Kanji trước: ${prev.literal}`" @click="navigate">
             <LeftOutlined class="text-xs" /><span class="jp ml-1">{{ prev.literal }}</span>
           </a-button>
         </RouterLink>
-        <RouterLink v-if="next" :to="`/kanji/${next.id}`" custom v-slot="{ navigate }">
+        <RouterLink v-if="next" :to="`/kanji/${next.id}`" replace custom v-slot="{ navigate }">
           <a-button :aria-label="`Kanji sau: ${next.literal}`" @click="navigate">
             <span class="jp mr-1">{{ next.literal }}</span><RightOutlined class="text-xs" />
           </a-button>

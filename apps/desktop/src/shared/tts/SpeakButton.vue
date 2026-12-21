@@ -15,17 +15,32 @@ function onClick() {
 </script>
 
 <template>
-  <button
-    type="button"
-    @click="onClick"
+  <a-button
+    type="text"
+    class="shrink-0"
     :title="
       supported
         ? 'Phát âm'
         : 'Máy chưa có giọng tiếng Nhật — cài gói giọng ja-JP trong Windows (Settings → Time & language → Speech)'
     "
     aria-label="Phát âm"
-    class="inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-base hover:bg-accent-soft"
+    @click="onClick"
   >
-    <span aria-hidden="true">🔊</span>
-  </button>
+    <template #icon>
+      <!-- SoundOutlined của antd trông như cái loa phóng thanh -->
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        class="size-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M11 5 6 9H3v6h3l5 4z" />
+        <path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12" />
+      </svg>
+    </template>
+  </a-button>
 </template>

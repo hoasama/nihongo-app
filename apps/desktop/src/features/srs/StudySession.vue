@@ -94,10 +94,10 @@ const GRADES = [
           <p v-if="current.content.strokeCount" class="mt-1 text-sm text-muted">
             {{ current.content.strokeCount }} nét
           </p>
-          <div v-if="current.content.exampleJp" class="mt-4 flex items-start justify-center gap-2 text-left">
-            <SpeakButton :text="current.content.exampleJp" />
+          <div v-if="current.content.exampleJp" class="mt-4 flex items-baseline justify-center gap-2 text-left">
+            <SpeakButton :text="current.content.exampleJp" class="translate-y-[3px]" />
             <div>
-              <p class="jp text-lg leading-relaxed">
+              <p class="jp mb-0.5 text-lg leading-relaxed">
                 <FuriganaText
                   v-if="current.content.exampleFurigana"
                   :text="current.content.exampleFurigana"
