@@ -14,10 +14,10 @@ export async function searchKanji(
   const cap = q[0].toLocaleUpperCase("vi") + q.slice(1);
   return db.select<KanjiSummary>(
     `SELECT ${SUMMARY_COLS} FROM kanji
-     WHERE literal = ?1 OR meaning_en LIKE ?2 OR meaning_vi LIKE ?2
-        OR han_viet LIKE ?2 OR han_viet LIKE ?3
+     WHERE literal = ? OR meaning_en LIKE ? OR meaning_vi LIKE ?
+        OR han_viet LIKE ? OR han_viet LIKE ?
      ORDER BY jlpt_level IS NULL, jlpt_level DESC, stroke_count LIMIT 50`,
-    [q, `%${q}%`, `%${cap}%`],
+    [q, `%${q}%`, `%${q}%`, `%${q}%`, `%${cap}%`],
   );
 }
 
@@ -53,6 +53,16 @@ export async function getKanjiDetail(
     [id],
   );
   return { ...k, strokes: k.strokes ? (JSON.parse(k.strokes) as string[]) : null, words };
+}
+
+/** Các chữ Hán có trong một từ, theo thứ tự xuất hiện. */
+export async function getWordKanji(db: Queryable, wordId: number): Promise<KanjiSummary[]> {
+  return db.select<KanjiSummary>(
+    `SELECT ${SUMMARY_COLS} FROM kanji
+     WHERE id IN (SELECT kanji_id FROM kanji_words WHERE word_id = ?)
+     ORDER BY instr((SELECT headword FROM words WHERE id = ?), literal)`,
+    [wordId, wordId],
+  );
 }
 
 /** 1 câu ví dụ chứa từ có kanji này (ưu tiên từ thông dụng, câu ngắn). */

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect, beforeEach } from "vitest";
 import { makeTestDb, type TestDb } from "./makeTestDb";
-import { searchKanji, listByLevel, getKanjiDetail, getKanjiExample } from "../kanji.repo";
+import { searchKanji, listByLevel, getKanjiDetail, getKanjiExample, getWordKanji } from "../kanji.repo";
 
 function seed(t: TestDb) {
   t.raw.exec(`INSERT INTO kanji (id, literal, grade, jlpt_level, stroke_count, radical, on_readings, kun_readings, meaning_en, meaning_vi, han_viet, strokes) VALUES
@@ -48,6 +48,13 @@ describe("kanji.repo", () => {
     expect(d?.words[0]?.headword).toBe("日曜日");
     expect(d?.strokes).toEqual(["M1,1", "M2,2"]);
     expect((await getKanjiDetail(t.q, 2))?.strokes).toBeNull();
+  });
+
+  it("getWordKanji: đúng chữ trong từ, theo thứ tự xuất hiện", async () => {
+    t.raw.exec(`INSERT INTO words (id, headword, reading_kana) VALUES (9,'週日','しゅうじつ')`);
+    t.raw.exec(`INSERT INTO kanji_words (kanji_id, word_id) VALUES (1,9),(2,9)`);
+    expect((await getWordKanji(t.q, 9)).map((k) => k.literal)).toEqual(["週", "日"]);
+    expect((await getWordKanji(t.q, 1)).map((k) => k.literal)).toEqual(["日"]);
   });
 
   it("getKanjiDetail: từ chứa kanji sắp theo độ phổ biến như Tra từ", async () => {
