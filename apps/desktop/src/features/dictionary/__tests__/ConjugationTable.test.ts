@@ -5,9 +5,9 @@ import ConjugationTable from "../ConjugationTable.vue";
 import { VERB_FORMS } from "@nihongo/core/conjugation/conjugate";
 
 const SpeakButton = { props: ["text"], template: "<button />" };
-const mountWith = (headword: string, reading_kana: string, pos: string) =>
+const mountWith = (headword: string, reading_kana: string, pos: string, noun_nai = 0) =>
   mount(ConjugationTable, {
-    props: { word: { headword, reading_kana, senses: [{ part_of_speech: pos, gloss_en: "", gloss_vi: null }] } },
+    props: { word: { headword, reading_kana, noun_nai, senses: [{ part_of_speech: pos, gloss_en: "", gloss_vi: null }] } },
     global: { stubs: { SpeakButton, LevelTag: true, RouterLink: { template: "<a><slot /></a>" } } },
   });
 
@@ -26,9 +26,13 @@ describe("ConjugationTable", () => {
     expect(isOpen()).toBe(false);
     w.find("details").element.open = true; // người dùng bấm mở
     const senses = [{ part_of_speech: "&v5m;", gloss_en: "", gloss_vi: null }];
-    await w.setProps({ word: { headword: "飲む", reading_kana: "のむ", senses } });
+    await w.setProps({ word: { headword: "飲む", reading_kana: "のむ", noun_nai: 0, senses } });
     expect(isOpen()).toBe(false);
     expect(mountWith("高い", "たかい", "&adj-i;").find("details").element.open).toBe(true);
+  });
+
+  it("danh từ + ない (noun_nai từ DB) hiện なさそう", () => {
+    expect(mountWith("違いない", "ちがいない", "&adj-i;", 1).text()).toContain("違いなさそう");
   });
 
   it("không render gì với danh từ", () => {

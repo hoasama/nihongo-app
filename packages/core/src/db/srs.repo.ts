@@ -137,6 +137,11 @@ export async function introduceNewCards(
   return created;
 }
 
+/** Thẻ đến hạn của một deck (tham số: deck_id, giờ hiện tại). Deck "đã lưu" bỏ qua mục đã bỏ lưu, lưu lại thì học tiếp. */
+const DUE_WHERE = `deck_id = ? AND due <= ? AND (
+  deck_id NOT IN (SELECT id FROM decks WHERE kind IN ('bookmarks_vocab', 'bookmarks_kanji'))
+  OR EXISTS (SELECT 1 FROM bookmarks b WHERE b.item_type = cards.item_type AND b.item_id = cards.item_id))`;
+
 /** Số thẻ đến hạn + số mục mới còn được giới thiệu hôm nay (theo newPerDay). */
 export async function getDeckCounts(
   db: Queryable,
@@ -145,7 +150,7 @@ export async function getDeckCounts(
 ): Promise<{ due: number; newRemaining: number }> {
   const nowIso = new Date().toISOString();
   const dueRow = await db.select<{ n: number }>(
-    "SELECT COUNT(*) AS n FROM cards WHERE deck_id = ? AND due <= ?",
+    `SELECT COUNT(*) AS n FROM cards WHERE ${DUE_WHERE}`,
     [deckId, nowIso],
   );
   const deck = await getDeck(db, deckId);
@@ -177,7 +182,7 @@ export async function getDueCards(
   return db.select<Card>(
     `SELECT id, deck_id, item_type, item_id, direction,
             ease_factor, interval_days, repetitions, lapses, due
-     FROM cards WHERE deck_id = ? AND due <= ? ORDER BY due LIMIT ?`,
+     FROM cards WHERE ${DUE_WHERE} ORDER BY due LIMIT ?`,
     [deckId, nowIso, limit],
   );
 }
@@ -260,11 +265,12 @@ export async function getCardContent(
   };
 }
 
+/** Ghi lượt ôn, trả thẻ với lịch mới (dùng thẻ này nếu còn ôn tiếp trong phiên). */
 export async function recordReview(
   db: Queryable,
   card: Card,
   rating: Rating,
-): Promise<void> {
+): Promise<Card> {
   const res = schedule(
     {
       easeFactor: card.ease_factor,
@@ -291,4 +297,12 @@ export async function recordReview(
     "INSERT INTO reviews (card_id, rating, interval_after) VALUES (?,?,?)",
     [card.id, rating, res.state.intervalDays],
   );
+  return {
+    ...card,
+    ease_factor: res.state.easeFactor,
+    interval_days: res.state.intervalDays,
+    repetitions: res.state.repetitions,
+    lapses: res.state.lapses,
+    due: res.due.toISOString(),
+  };
 }

@@ -22,6 +22,7 @@ async function toggle() {
   else await addBookmark(getDb(), props.itemType, props.itemId);
   qc.invalidateQueries({ queryKey });
   qc.invalidateQueries({ queryKey: ["bookmarks"] });
+  qc.invalidateQueries({ queryKey: ["word-list"] }); // bộ lọc ★ ở Tra từ
   if (wasMarked) emit("removed");
 }
 </script>

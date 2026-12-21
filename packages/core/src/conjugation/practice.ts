@@ -12,7 +12,7 @@ export interface Question {
 
 /** Bảng chia hợp lệ cho bài luyện: đúng loại; động từ bỏ danh từ + する để tập trung vào động từ thật. */
 function tableFor(w: ConjugatableWord, kind: ConjKind) {
-  const t = conjugate(w.headword, w.reading_kana, w.pos.split("|"));
+  const t = conjugate(w.headword, w.reading_kana, w.pos.split("|"), !!w.noun_nai);
   if (!t || t.kind !== kind || t.title.includes("+ する")) return null;
   return t;
 }
