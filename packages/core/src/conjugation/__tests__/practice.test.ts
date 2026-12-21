@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { isCorrect, pickQuestion, practicePool } from "../practice";
 
-const w = (id: number, headword: string, reading_kana: string, pos: string) => ({ id, headword, reading_kana, gloss: null, pos });
+const w = (id: number, headword: string, reading_kana: string, pos: string) => ({ id, headword, reading_kana, gloss: null, noun_nai: 0, pos });
 const te = { id: "te", name: "Thể て", level: "N5" as const, w: "書いて", k: "かいて" };
 
 describe("practice", () => {
@@ -30,6 +30,11 @@ describe("practice", () => {
     expect(q?.word.headword).toBe("書く");
     expect(q?.form.w).toBe("書ける");
     expect(q?.base.w).toBe("書く");
+  });
+
+  it("danh từ + ない (noun_nai từ DB) hỏi đúng dạng なさそう", () => {
+    const pool = [{ ...w(1, "違いない", "ちがいない", "&adj-i;"), noun_nai: 1 }];
+    expect(pickQuestion(pool, "adj", ["sou"], () => 0)?.form.w).toBe("違いなさそう");
   });
 
   it("không hỏi thể trùng đề bài (thể từ điển)", () => {
