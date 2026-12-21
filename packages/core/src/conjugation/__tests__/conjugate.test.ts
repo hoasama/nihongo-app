@@ -78,6 +78,19 @@ describe("conjugate", () => {
     expect(f("静か", "しずか", "&adj-na;", "attr")?.w).toBe("静かな");
   });
 
+  it("từ ghép với いい chia theo よい; かわいい thì không", () => {
+    expect(f("格好いい", "かっこいい", "&adj-ix;", "neg")).toMatchObject({ w: "格好よくない", k: "かっこよくない" });
+    expect(f("仲の良い", "なかのいい", "&adj-ix;", "past")).toMatchObject({ w: "仲の良かった", k: "なかのよかった" });
+    expect(f("心地よい", "ここちよい", "&adj-ix;", "te")?.w).toBe("心地よくて");
+    expect(f("かわいい", "かわいい", "&adj-i;", "neg")?.w).toBe("かわいくない");
+  });
+
+  it("ない (không có) → なさそう, なさすぎる; 少ない giữ nguyên quy tắc", () => {
+    expect(f("無い", "ない", "&adj-i;", "sou")).toMatchObject({ w: "無さそう", k: "なさそう" });
+    expect(f("仕方がない", "しかたがない", "&adj-i;", "sugi")?.w).toBe("仕方がなさすぎる");
+    expect(f("少ない", "すくない", "&adj-i;", "sou")?.w).toBe("少なそう");
+  });
+
   it("không phải động/tính từ → null; lấy mã chia được đầu tiên trong các nghĩa", () => {
     expect(conjugate("本", "ほん", ["&n;"])).toBeNull();
     expect(conjugate("来る", "くる", [null, "&vk;"])?.group).toBe("Nhóm III");

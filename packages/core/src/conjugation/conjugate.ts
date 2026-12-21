@@ -140,22 +140,26 @@ function verbForms(w: string, k: string, kind: Kind, f: Flags): ConjForm[] {
   );
 }
 
-function adjForms(w: string, k: string, na: boolean): ConjForm[] {
+/** いい, よい, 良い → よ (kể cả ở cuối từ ghép: かっこいい → かっこよ). */
+const yoiStem = (s: string) => (s.endsWith("いい") ? s.slice(0, -2) + "よ" : s.slice(0, -1));
+
+function adjForms(w: string, k: string, na: boolean, yoi = false): ConjForm[] {
   const NA: Record<string, string> = {
     plain: "だ", polite: "です", neg: "じゃない", past: "だった", pastneg: "じゃなかった",
     politeneg: "じゃありません", politepast: "でした", politepastneg: "じゃありませんでした",
     attr: "な", te: "で", adv: "に", naru: "になる", nakute: "じゃなくて", ba: "なら",
     nakereba: "じゃなければ", tara: "だったら", sou: "そう", sugi: "すぎる", sa: "さ",
   };
-  // いい/良い chia theo よい
-  const ii = k === "いい" || k === "よい";
-  const bw = ii && w === k ? "よ" : w.slice(0, -1);
-  const bk = ii ? "よ" : k.slice(0, -1);
+  // いい/良い và từ ghép của nó chia theo よい; không xét theo đuôi vì かわいい không thuộc nhóm này
+  const bw = yoi ? yoiStem(w) : w.slice(0, -1);
+  const bk = yoi ? yoiStem(k) : k.slice(0, -1);
+  // ない "không có" thêm さ: なさそう, なさすぎる (khác 少ない → 少なそう)
+  const nai = /(^|[がも])ない$|無い$/.test(w);
   const I_SUF: Record<string, string> = {
     neg: "くない", past: "かった", pastneg: "くなかった", te: "くて", adv: "く",
     politeneg: "くないです", politepast: "かったです", politepastneg: "くなかったです",
     naru: "くなる", nakute: "くなくて", nakereba: "くなければ",
-    ba: "ければ", tara: "かったら", sou: ii ? "さそう" : "そう", sugi: "すぎる", sa: "さ",
+    ba: "ければ", tara: "かったら", sou: yoi || nai ? "さそう" : "そう", sugi: nai ? "さすぎる" : "すぎる", sa: "さ",
   };
   return ADJ_FORMS.map(([id, name, level]) => {
     if (na) return { id, name, level, w: w + NA[id], k: k + NA[id] };
@@ -175,7 +179,7 @@ const codes = (pos: string | null) => (pos ?? "").split(",").map((c) => c.replac
 export function conjugate(w: string, k: string, posList: (string | null)[]): ConjTable | null {
   const verb = (group: string, forms: ConjForm[], title = "Chia động từ"): ConjTable => ({ title, kind: "verb", group, forms });
   for (const c of posList.flatMap(codes)) {
-    if (c === "adj-i" || c === "adj-ix") return { title: "Chia tính từ い", kind: "adj", forms: adjForms(w, k, false) };
+    if (c === "adj-i" || c === "adj-ix") return { title: "Chia tính từ い", kind: "adj", forms: adjForms(w, k, false, c === "adj-ix") };
     if (c === "adj-na") return { title: "Chia tính từ な", kind: "adj", forms: adjForms(w, k, true) };
     if (c === "v1" || c === "v1-s") return verb("Nhóm II", verbForms(w, k, "ichidan", { kure: c === "v1-s" }));
     if (c === "vk") return verb("Nhóm III", verbForms(w, k, "kuru", {}));
