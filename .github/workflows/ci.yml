@@ -1,0 +1,23 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      # test và build không cần better-sqlite3 đã biên dịch hay file chạy của Electron
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      # seed.json sinh từ seed.sqlite (không có trong git): dùng bản giả để build được; vì vậy e2e mobile chưa chạy ở đây
+      - run: echo '{"version":"ci","bytes":1}' > apps/mobile/src/seed.json
+      - run: npm run build:mobile
