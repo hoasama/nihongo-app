@@ -3,6 +3,7 @@ import { IonicVue } from "@ionic/vue";
 import { createRouter, createWebHashHistory } from "@ionic/vue-router";
 import { VueQueryPlugin } from "@tanstack/vue-query";
 import App from "./App.vue";
+import TabsPage from "./pages/TabsPage.vue";
 import DictionaryPage from "./pages/DictionaryPage.vue";
 import WordPage from "./pages/WordPage.vue";
 import AboutPage from "./pages/AboutPage.vue";
@@ -18,9 +19,18 @@ import "./index.css";
 const router = createRouter({
   history: createWebHashHistory(),
   routes: [
-    { path: "/", component: DictionaryPage },
-    { path: "/word/:id", component: WordPage },
-    { path: "/about", component: AboutPage },
+    {
+      path: "/",
+      component: TabsPage,
+      children: [
+        { path: "", redirect: "/dictionary" },
+        { path: "dictionary", component: DictionaryPage },
+        { path: "dictionary/word/:id", component: WordPage },
+        { path: "dictionary/about", component: AboutPage },
+        { path: "saved", component: DictionaryPage },
+        { path: "saved/word/:id", component: WordPage },
+      ],
+    },
   ],
 });
 

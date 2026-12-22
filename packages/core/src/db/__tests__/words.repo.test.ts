@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect, beforeEach } from "vitest";
 import { makeTestDb, type TestDb } from "./makeTestDb";
-import { searchWords, getWordDetail, listConjugatableWords } from "../words.repo";
+import { searchWords, getWordDetail, listBookmarkedWords, listConjugatableWords } from "../words.repo";
 
 function seed(t: TestDb) {
   t.raw.exec(`INSERT INTO words (id, headword, reading_kana, reading_romaji, jlpt_level, is_common) VALUES
@@ -92,6 +92,14 @@ describe("words.repo", () => {
     expect(pool.map((w) => [w.headword, w.noun_nai])).toEqual([["違いない", 1], ["少ない", 0], ["切ない", 0]]);
     expect((await getWordDetail(t.q, 4))?.noun_nai).toBe(1);
     expect((await getWordDetail(t.q, 1))?.noun_nai).toBe(0);
+  });
+
+  it("listBookmarkedWords: tìm bằng chữ, kana, romaji hoặc nghĩa", async () => {
+    t.raw.exec("INSERT INTO bookmarks (item_type, item_id) VALUES ('word', 1), ('word', 2)");
+    for (const kw of ["食べ", "たべ", " Taberu ", "ĂN"])
+      expect((await listBookmarkedWords(t.q, "all", kw)).map((w) => w.headword)).toEqual(["食べる"]);
+    expect(await listBookmarkedWords(t.q)).toHaveLength(2);
+    expect(await listBookmarkedWords(t.q, "all", "zzz")).toEqual([]);
   });
 
   it("getWordDetail trả null khi không tồn tại", async () => {

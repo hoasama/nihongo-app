@@ -34,6 +34,10 @@ const NOUN_NAI = `(w.headword LIKE '%ない' AND EXISTS (
     AND EXISTS (SELECT 1 FROM senses WHERE word_id = n.id AND part_of_speech LIKE '%&n;%')
     AND NOT EXISTS (SELECT 1 FROM senses WHERE word_id = n.id AND part_of_speech LIKE '%&adj-na;%'))) AS noun_nai`;
 
+/** Số kết quả tối đa của searchWords / số từ mặc định của listWords. */
+export const SEARCH_LIMIT = 50;
+export const LIST_LIMIT = 300;
+
 export async function searchWords(
   db: Queryable,
   query: string,
@@ -71,7 +75,7 @@ export async function searchWords(
       WHEN w.id NOT IN (SELECT word_id FROM words_fts WHERE words_fts MATCH ?) THEN 2 ELSE COALESCE(
         (SELECT MIN(order_idx > 0) FROM senses WHERE word_id = w.id AND ${GLOSSES} LIKE ?),
         2) END,
-      w.is_common DESC, w.freq_rank IS NULL, w.freq_rank ASC, length(w.headword) ASC LIMIT 50`;
+      w.is_common DESC, w.freq_rank IS NULL, w.freq_rank ASC, length(w.headword) ASC LIMIT ${SEARCH_LIMIT}`;
   params.push(kw, kw.split(" ").map((t) => `"${t}"`).join(" "), `%;${kw};%`);
   return db.select<WordSummary>(sql, params);
 }
@@ -81,7 +85,7 @@ export async function listWords(
   db: Queryable,
   level?: string,
   type?: WordType,
-  limit = 300,
+  limit = LIST_LIMIT,
 ): Promise<WordSummary[]> {
   const params: unknown[] = [];
   const conds: string[] = [];
@@ -138,13 +142,14 @@ export async function listConjugatableWords(
   );
 }
 
-/** Các từ đã đánh dấu yêu thích (bookmark), mới nhất trước. */
+/** Các từ đã đánh dấu yêu thích (bookmark), mới nhất trước; `query` khớp chữ, kana, romaji hoặc nghĩa. */
 export async function listBookmarkedWords(
   db: Queryable,
   type?: WordType,
+  query = "",
 ): Promise<WordSummary[]> {
   const params: unknown[] = [];
-  let sql = `SELECT w.id, w.headword, w.reading_kana, w.jlpt_level, w.is_common,
+  let sql = `SELECT w.id, w.headword, w.reading_kana, w.reading_romaji, w.jlpt_level, w.is_common,
        COALESCE(
          (SELECT gloss_vi FROM senses WHERE word_id = w.id ORDER BY order_idx LIMIT 1),
          (SELECT gloss_en FROM senses WHERE word_id = w.id ORDER BY order_idx LIMIT 1)
@@ -155,7 +160,12 @@ export async function listBookmarkedWords(
   const ex = posExists(type, params);
   if (ex) sql += " AND " + ex;
   sql += " ORDER BY b.created_at DESC, b.id DESC";
-  return db.select<WordSummary>(sql, params);
+  const rows = await db.select<WordSummary & { reading_romaji: string | null }>(sql, params);
+  const kw = query.trim().normalize("NFC").toLowerCase();
+  if (!kw) return rows;
+  return rows.filter((w) =>
+    [w.headword, w.reading_kana, w.reading_romaji, w.gloss].some((s) => s?.toLowerCase().includes(kw)),
+  );
 }
 
 export async function getWordDetail(

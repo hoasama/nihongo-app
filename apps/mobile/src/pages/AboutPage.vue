@@ -6,7 +6,7 @@ import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, Io
   <ion-page>
     <ion-header>
       <ion-toolbar>
-        <ion-buttons slot="start"><ion-back-button default-href="/" text="Tra từ" /></ion-buttons>
+        <ion-buttons slot="start"><ion-back-button default-href="/dictionary" text="Tra từ" /></ion-buttons>
         <ion-title>Nguồn dữ liệu</ion-title>
       </ion-toolbar>
     </ion-header>

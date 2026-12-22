@@ -1,17 +1,56 @@
-:root {
+/* Bảng màu theo apps/desktop/src/index.css.
+   :root.ios/.md: palette tối của Ionic đặt màu nền ở mức ưu tiên này. */
+:root,
+:root.ios,
+:root.md {
+  --panel: #ffffff;
+  --line: #efe0d4;
+  --pastel: #c6edea;
+  --pastel-text: #0c6170;
   --ion-color-primary: #0c6170;
   --ion-color-primary-rgb: 12, 97, 112;
   --ion-color-primary-contrast: #ffffff;
+  --ion-color-medium: #63667d;
+  --ion-background-color: #fff1e6;
+  --ion-background-color-rgb: 255, 241, 230;
+  --ion-text-color: #2e3147;
+  --ion-text-color-rgb: 46, 49, 71;
+  --ion-border-color: var(--line);
+  --ion-toolbar-background: var(--ion-background-color);
+  --ion-item-background: var(--panel);
+  --ion-overlay-background-color: var(--panel);
+  --ion-tab-bar-background: var(--panel);
+  --ion-tab-bar-color: var(--ion-color-medium);
+  --ion-tab-bar-color-selected: var(--ion-color-primary);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root,
+  :root.ios,
+  :root.md {
+    --panel: #2c2f44;
+    --line: #3b3f58;
+    --pastel: #2f4f57;
+    --pastel-text: #a9ece6;
     --ion-color-primary: #81d8d0;
     --ion-color-primary-rgb: 129, 216, 208;
     --ion-color-primary-contrast: #1b1d2b;
+    --ion-color-medium: #a9abc0;
+    --ion-background-color: #232536;
+    --ion-background-color-rgb: 35, 37, 54;
+    --ion-text-color: #f3eef0;
+    --ion-text-color-rgb: 243, 238, 240;
   }
 }
 .jp {
   font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+}
+.card {
+  background: var(--panel);
+  border-radius: 16px;
+}
+.level {
+  --background: var(--pastel);
+  --color: var(--pastel-text);
 }
 .empty {
   padding: 24px;

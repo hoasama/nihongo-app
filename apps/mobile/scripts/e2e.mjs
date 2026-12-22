@@ -147,7 +147,7 @@ const button = (label) =>
 const SAVE = button("Lưu từ này");
 const UNSAVE = button("Bỏ lưu từ này");
 const ALERT = `document.querySelector("[role=alert]")`;
-const openWord = (tab) => tab.js(`location.hash = "#/word/1358280"`); // 食べる
+const openWord = (tab) => tab.js(`location.hash = "#/dictionary/word/1358280"`); // 食べる
 
 try {
   const ws = await connect();
@@ -184,6 +184,10 @@ try {
   await tab.js(`window.__failDb = false; ${SAVE}.click()`);
   await tab.until(UNSAVE);
   check("lưu từ", !(await tab.js(`return !!${ALERT}`)));
+
+  await tab.js(`location.hash = "#/saved"`);
+  await tab.until(`[...document.querySelectorAll("ion-item")].some((i) => i.href?.endsWith("/saved/word/1358280")) && document.querySelector("ion-tab-button.tab-selected")?.tab === "saved"`);
+  check("tab Đã lưu có từ vừa lưu", true);
 
   const second = await openTab();
   await second.go(APP);
@@ -250,7 +254,7 @@ try {
   await tab.until(UNSAVE);
   check("offline: từ đã lưu còn nguyên", true);
 
-  await tab.js(`window.__failDb = true; location.hash = "#/word/1000000"`);
+  await tab.js(`window.__failDb = true; location.hash = "#/dictionary/word/1000000"`);
   await tab.until(`document.body.innerText.includes("Không đọc được dữ liệu")`);
   check("đọc lỗi không báo nhầm là thiếu từ", !(await tab.js(`return document.body.innerText.includes("Không tìm thấy từ.")`)));
 } catch (e) {
