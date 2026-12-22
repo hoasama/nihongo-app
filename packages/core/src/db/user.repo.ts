@@ -1,5 +1,5 @@
 import type { Queryable } from "./queryable";
-import type { Bookmark, ItemType } from "../shared/types";
+import type { ItemType } from "../shared/types";
 
 export async function isBookmarked(
   db: Queryable,
@@ -43,12 +43,6 @@ export async function restoreBookmark(
   await db.execute(
     "INSERT OR IGNORE INTO bookmarks (id, item_type, item_id, created_at) VALUES (?, ?, ?, ?)",
     [b.id, b.item_type, b.item_id, b.created_at],
-  );
-}
-
-export async function listBookmarks(db: Queryable): Promise<Bookmark[]> {
-  return db.select<Bookmark>(
-    "SELECT id, item_type, item_id, created_at FROM bookmarks ORDER BY created_at DESC, id DESC",
   );
 }
 

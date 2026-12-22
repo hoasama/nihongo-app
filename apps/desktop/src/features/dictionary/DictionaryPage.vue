@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref, computed, watch } from "vue";
-import { useQuery } from "@tanstack/vue-query";
+import { keepPreviousData, useQuery } from "@tanstack/vue-query";
 import { getDb } from "../../db/client";
 import {
+  LIST_LIMIT,
+  SEARCH_LIMIT,
   searchWords,
   listWords,
   listBookmarkedWords,
@@ -11,13 +13,10 @@ import {
 import type { WordSummary } from "@nihongo/core/shared/types";
 import { WORD_TYPES, type WordType } from "@nihongo/core/shared/pos";
 import { useDebounce } from "../../shared/useDebounce";
-import ExampleItem from "../../shared/ExampleItem.vue";
-import NoteEditor from "../../shared/NoteEditor.vue";
+import { useHistoryState } from "../../shared/useHistoryState";
+import { useScrollToCurrent } from "../../shared/useScrollToCurrent";
 import LevelTag from "../../shared/LevelTag.vue";
-import ConjugationTable from "./ConjugationTable.vue";
-import SenseList from "./SenseList.vue";
-import WordHeader from "./WordHeader.vue";
-import WordKanji from "./WordKanji.vue";
+import WordContent from "./WordContent.vue";
 
 type Filter = "all" | "N5" | "N4" | "N3" | "N2" | "N1" | "fav";
 const FILTERS: { value: Filter; label: string }[] = [
@@ -31,56 +30,33 @@ const FILTERS: { value: Filter; label: string }[] = [
 ];
 const typeOptions = WORD_TYPES.map((t) => ({ label: t.label, value: t.v }));
 
-// Nhớ trong mục lịch sử của trang này, để từ trang khác (vd chi tiết kanji) quay lại vẫn đúng từ đang xem.
-interface Saved {
-  query: string;
-  filter: Filter;
-  wordType: WordType;
-  selectedId: number | null;
-}
-const saved = window.history.state?.dictionary as Saved | undefined;
-const query = ref(saved?.query ?? "");
-const filter = ref<Filter>(saved?.filter ?? "all");
-const wordType = ref<WordType>(saved?.wordType ?? "all");
-const selectedId = ref<number | null>(saved?.selectedId ?? null);
-watch([query, filter, wordType, selectedId], () => {
-  const dictionary: Saved = {
-    query: query.value,
-    filter: filter.value,
-    wordType: wordType.value,
-    selectedId: selectedId.value,
-  };
-  window.history.replaceState({ ...window.history.state, dictionary }, "");
-});
+const query = ref("");
+const filter = ref<Filter>("all");
+const wordType = ref<WordType>("all");
+const selectedId = ref<number | null>(null);
+// Từ trang khác (vd chi tiết kanji) quay lại vẫn đúng từ đang xem.
+useHistoryState("dictionary", { query, filter, wordType, selectedId });
 
 const q = useDebounce(
   computed(() => query.value.trim()),
   250,
 );
 
-const { data: list } = useQuery({
+const level = computed(() =>
+  filter.value === "all" || filter.value === "fav" ? undefined : filter.value,
+);
+const { data: list, isError, isPlaceholderData } = useQuery({
   queryKey: ["word-list", q, filter, wordType],
   queryFn: async () => {
     const db = getDb();
-    const level =
-      filter.value === "all" || filter.value === "fav"
-        ? undefined
-        : filter.value;
     const t = wordType.value;
-    if (filter.value === "fav") {
-      const favs = await listBookmarkedWords(db, t);
-      const kw = q.value.toLowerCase();
-      if (!kw) return favs;
-      return favs.filter(
-        (w) =>
-          w.headword.includes(q.value) ||
-          w.reading_kana.includes(q.value) ||
-          (w.gloss ?? "").toLowerCase().includes(kw),
-      );
-    }
-    if (q.value.length > 0) return searchWords(db, q.value, level, t);
-    return listWords(db, level, t);
+    if (filter.value === "fav") return listBookmarkedWords(db, t, q.value);
+    if (q.value.length > 0) return searchWords(db, q.value, level.value, t);
+    // Chọn cấp thì hiện đủ từ của cấp đó (nhiều nhất là N1, khoảng 3.000 từ).
+    return listWords(db, level.value, t, level.value ? 5000 : LIST_LIMIT);
   },
+  // Đang tìm thì giữ kết quả cũ, khỏi nháy "Không tìm thấy".
+  placeholderData: keepPreviousData,
 });
 
 watch(
@@ -93,19 +69,8 @@ watch(
   { immediate: true },
 );
 
-// Quay lại trang: cuộn danh sách tới từ đang chọn (một lần, khi danh sách vừa hiện).
 const listEl = ref<HTMLElement | null>(null);
-if (saved) {
-  const stop = watch(
-    [list, listEl],
-    ([items, el]) => {
-      if (!items || !el) return;
-      el.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "center" });
-      stop();
-    },
-    { flush: "post" },
-  );
-}
+useScrollToCurrent(listEl, list);
 
 const { data: detail } = useQuery({
   queryKey: ["word", selectedId],
@@ -113,7 +78,33 @@ const { data: detail } = useQuery({
   enabled: computed(() => selectedId.value != null),
 });
 
-const count = computed(() => list.value?.length ?? 0);
+// Dựng cả 3.000 dòng N1 một lúc làm app đứng nhiều giây → dựng dần khi cuộn (luôn gồm từ đang chọn).
+// shortcut: quay lại một từ ở cuối N1 phải dựng lại cả danh sách (~2 giây), cần nhanh hơn thì dùng danh sách ảo.
+const shown = ref(LIST_LIMIT);
+const rows = computed(() => {
+  const items = list.value ?? [];
+  const i = items.findIndex((w) => w.id === selectedId.value);
+  return items.slice(0, Math.max(shown.value, i + 1));
+});
+function onListScroll(e: Event) {
+  const el = e.target as HTMLElement;
+  if (rows.value.length < (list.value?.length ?? 0) && el.scrollHeight - el.scrollTop - el.clientHeight < 1000)
+    shown.value = rows.value.length + 100;
+}
+
+// Đổi điều kiện tìm: xem kết quả từ đầu danh sách.
+watch([q, filter, wordType], () => {
+  shown.value = LIST_LIMIT;
+  listEl.value?.scrollTo({ top: 0 });
+});
+
+const countLabel = computed(() => {
+  if (!list.value) return "";
+  const n = list.value.length;
+  const capped =
+    filter.value !== "fav" && (q.value ? n === SEARCH_LIMIT : !level.value && n === LIST_LIMIT);
+  return capped ? `${n} từ đầu` : `${n} từ`;
+});
 </script>
 
 <template>
@@ -133,21 +124,25 @@ const count = computed(() => list.value?.length ?? 0);
           :options="typeOptions"
           style="width: 170px"
         />
-        <span class="text-sm text-muted">{{ count }} từ</span>
+        <span class="text-sm text-muted">{{ countLabel }}</span>
       </div>
     </header>
 
     <div class="grid min-h-0 flex-1 grid-cols-[320px_1fr] gap-4">
       <!-- Cột trái: danh sách chọn từ -->
-      <ul ref="listEl" class="n-card space-y-0.5 overflow-y-auto p-1.5">
-        <li v-if="count === 0" class="p-6 text-center text-sm text-muted">
+      <ul ref="listEl" class="n-card space-y-0.5 overflow-y-auto p-1.5" @scroll.passive="onListScroll">
+        <li v-if="isError" class="p-6 text-center text-sm text-muted">Không đọc được dữ liệu.</li>
+        <li
+          v-else-if="list?.length === 0 && !isPlaceholderData"
+          class="p-6 text-center text-sm text-muted"
+        >
           {{
-            filter === "fav"
+            filter === "fav" && !q
               ? "Chưa có từ yêu thích. Bấm nút Lưu ở phần chi tiết từ."
               : "Không tìm thấy từ phù hợp."
           }}
         </li>
-        <li v-for="w in list" :key="w.id">
+        <li v-for="w in rows" :key="w.id">
           <button
             type="button"
             :aria-current="selectedId === w.id"
@@ -179,36 +174,9 @@ const count = computed(() => list.value?.length ?? 0);
         </li>
       </ul>
 
-      <!-- Cột phải: chi tiết từ đang chọn -->
-      <div class="n-card overflow-y-auto p-7">
-        <template v-if="detail">
-          <WordHeader :word="detail" />
-
-          <SenseList :senses="detail.senses" />
-
-          <ConjugationTable :word="detail" />
-
-          <WordKanji :word-id="detail.id" />
-
-          <div v-if="detail.sentences.length > 0" class="mt-6">
-            <h3
-              class="mb-2 n-label"
-            >
-              Câu ví dụ
-            </h3>
-            <ul class="space-y-4">
-              <ExampleItem
-                v-for="s in detail.sentences"
-                :key="s.id"
-                :jp="s.jp_text"
-                :furigana="s.furigana"
-                :translation="s.translation_en"
-              />
-            </ul>
-          </div>
-
-          <NoteEditor item-type="word" :item-id="detail.id" />
-        </template>
+      <!-- Cột phải; key: đổi từ thì cuộn về đầu -->
+      <div :key="selectedId ?? 0" class="n-card overflow-y-auto p-7 [scrollbar-gutter:stable]">
+        <WordContent v-if="detail" :word="detail" />
         <p v-else class="text-muted">Chọn một từ ở danh sách bên trái.</p>
       </div>
     </div>

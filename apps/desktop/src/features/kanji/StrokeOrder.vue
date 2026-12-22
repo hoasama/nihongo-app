@@ -63,7 +63,7 @@ function go(d: number) {
           <template #icon><RightOutlined /></template>
         </a-button>
       </div>
-      <a-button block @click="play">Xem viết lại</a-button>
+      <a-button color="default" variant="filled" block @click="play">Xem viết lại</a-button>
     </template>
   </div>
 </template>

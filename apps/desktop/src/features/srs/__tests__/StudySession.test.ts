@@ -12,7 +12,7 @@ const { card, content, recordReview } = vi.hoisted(() => {
   const content: CardContent = {
     cardId: 1, itemType: "word", direction: "recognition",
     japanese: "食べる", reading: "たべる", meaning: "ăn",
-    exampleJp: null, exampleFurigana: null, exampleEn: null, strokeCount: null,
+    exampleJp: "パンを食べる。", exampleFurigana: null, exampleEn: "I eat bread.", strokeCount: null,
   };
   const recordReview = vi.fn().mockResolvedValue(undefined);
   return { card, content, recordReview };
@@ -33,7 +33,7 @@ vi.mock("vue-router", () => ({
 
 import StudySession from "../StudySession.vue";
 
-const stubs = { SpeakButton: true, FuriganaText: true };
+const stubs = { SpeakButton: true };
 // antd không đăng ký trong test: thay a-button bằng <button> thường.
 const components = {
   AButton: { emits: ["click"], template: `<button @click="$emit('click')"><slot/></button>` },
@@ -48,9 +48,12 @@ describe("StudySession", () => {
     await wrapper.vm.$nextTick();
     expect(wrapper.text()).toContain("食べる");
     expect(wrapper.text()).not.toContain("ăn");
+    expect(wrapper.html()).toContain(`text="たべる"`); // loa đọc theo kana, không theo chữ Hán
 
     await wrapper.get("button").trigger("click"); // Hiện đáp án
     expect(wrapper.text()).toContain("ăn");
+    expect(wrapper.text()).toContain("パンを食べる。");
+    expect(wrapper.text()).toContain("I eat bread.");
 
     const good = wrapper.findAll("button").find((b) => b.text().includes("Tốt"));
     await good!.trigger("click");

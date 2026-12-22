@@ -10,11 +10,10 @@ defineProps<{ word: NonNullable<Awaited<ReturnType<typeof getWordDetail>>> }>();
 </script>
 
 <template>
-  <div class="flex items-start gap-4">
-    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-3">
-      <h2 class="jp mb-0 text-4xl font-bold">{{ word.headword }}</h2>
-      <div>
-        <p class="jp mb-1.5 text-xl leading-tight text-accent">{{ word.reading_kana }}</p>
+  <div>
+    <div class="flex items-center gap-4">
+      <div class="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+        <h2 class="jp n-title">{{ word.headword }}</h2>
         <div class="flex flex-wrap items-center gap-2">
           <a-tag v-if="primaryPos(word.senses[0]?.part_of_speech)" class="me-0!" :bordered="false">{{
             primaryPos(word.senses[0]?.part_of_speech)
@@ -22,10 +21,12 @@ defineProps<{ word: NonNullable<Awaited<ReturnType<typeof getWordDetail>>> }>();
           <LevelTag :level="word.jlpt_level" class="me-0!" />
         </div>
       </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <!-- Đọc theo kana: 辛い có hai cách đọc からい / つらい -->
+        <SpeakButton :text="word.reading_kana" />
+        <BookmarkButton item-type="word" :item-id="word.id" />
+      </div>
     </div>
-    <div class="flex shrink-0 items-center gap-2">
-      <SpeakButton :text="word.headword" />
-      <BookmarkButton item-type="word" :item-id="word.id" />
-    </div>
+    <p class="jp n-subtitle text-accent">{{ word.reading_kana }}</p>
   </div>
 </template>

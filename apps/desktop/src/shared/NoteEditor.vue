@@ -50,7 +50,7 @@ onBeforeUnmount(save);
 <template>
   <div class="mt-6">
     <div class="mb-2 flex items-center gap-2">
-      <h3 class="mb-0 n-label">Ghi chú</h3>
+      <h3 class="n-label">Ghi chú</h3>
       <span role="status" class="flex">
         <CheckOutlined v-if="justSaved" class="text-sm! text-accent!" title="Đã lưu" aria-label="Đã lưu" />
       </span>

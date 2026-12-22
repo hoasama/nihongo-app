@@ -37,7 +37,7 @@ export async function getKanjiDetail(
   id: number,
 ): Promise<KanjiDetail | null> {
   const rows = await db.select<Omit<KanjiDetail, "words" | "strokes"> & { strokes: string | null }>(
-    `SELECT id, literal, meaning_en, meaning_vi, han_viet, jlpt_level, grade,
+    `SELECT id, literal, meaning_en, meaning_vi, han_viet, jlpt_level,
             stroke_count, radical, on_readings, kun_readings, strokes
      FROM kanji WHERE id = ?`,
     [id],

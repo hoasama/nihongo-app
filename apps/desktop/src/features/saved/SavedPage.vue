@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onBeforeUnmount } from "vue";
 import { useQuery, useQueryClient } from "@tanstack/vue-query";
-import { useRouter } from "vue-router";
+import { RouterLink, useRouter } from "vue-router";
 import { SearchOutlined } from "@antdv-next/icons";
 import { getDb } from "../../db/client";
 import { listBookmarksDetailed, restoreBookmark, type BookmarkDetailed } from "@nihongo/core/db/user.repo";
@@ -11,15 +11,19 @@ import { getGrammarDetail } from "@nihongo/core/db/grammar.repo";
 import { listDecks } from "@nihongo/core/db/srs.repo";
 import { primaryPos } from "@nihongo/core/shared/pos";
 import type { ItemType } from "@nihongo/core/shared/types";
+import { useHistoryState } from "../../shared/useHistoryState";
+import { useScrollToCurrent } from "../../shared/useScrollToCurrent";
 import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import BookmarkButton from "../../shared/BookmarkButton.vue";
-import FuriganaText from "../../shared/FuriganaText.vue";
+import GrammarStructure from "../grammar/GrammarStructure.vue";
+import { highlightsOf } from "../grammar/pattern";
+import ExampleItem from "../../shared/ExampleItem.vue";
 import StrokeOrder from "../kanji/StrokeOrder.vue";
 
-const TABS: { type: ItemType; title: string; unit: string }[] = [
-  { type: "word", title: "Từ vựng", unit: "từ" },
-  { type: "kanji", title: "Kanji", unit: "kanji" },
-  { type: "grammar", title: "Ngữ pháp", unit: "mẫu" },
+const TABS: { type: ItemType; title: string }[] = [
+  { type: "word", title: "Từ vựng" },
+  { type: "kanji", title: "Kanji" },
+  { type: "grammar", title: "Ngữ pháp" },
 ];
 
 const router = useRouter();
@@ -28,6 +32,7 @@ const tab = ref<ItemType>("word");
 const query = ref("");
 const hideMeaning = ref(false);
 const selectedId = ref<number | null>(null);
+useHistoryState("saved", { tab, query, selectedId }); // xem chi tiết rồi quay lại vẫn đúng mục
 
 const { data } = useQuery({
   queryKey: ["bookmarks"],
@@ -38,7 +43,6 @@ const ofType = (t: ItemType) => data.value?.filter((b) => b.item_type === t) ?? 
 const tabOptions = computed(() =>
   TABS.map((t) => ({ value: t.type, label: `${t.title}  ${ofType(t.type).length}` })),
 );
-const unit = computed(() => TABS.find((t) => t.type === tab.value)!.unit);
 
 const items = computed(() => {
   const kw = query.value.trim().toLowerCase();
@@ -55,10 +59,14 @@ const selected = computed(() => items.value.find((b) => b.id === selectedId.valu
 watch(
   items,
   (list) => {
+    if (!data.value) return; // chưa tải xong: giữ mục vừa khôi phục
     if (!list.some((b) => b.id === selectedId.value)) selectedId.value = list[0]?.id ?? null;
   },
   { immediate: true },
 );
+
+const listEl = ref<HTMLElement | null>(null);
+useScrollToCurrent(listEl, data);
 
 const { data: detail } = useQuery({
   queryKey: computed(() => ["saved-detail", selected.value?.item_type, selected.value?.item_id]),
@@ -76,6 +84,17 @@ const { data: kanjiExample } = useQuery({
   queryKey: computed(() => ["kanji-example", selected.value?.item_id]),
   enabled: computed(() => selected.value?.item_type === "kanji"),
   queryFn: () => getKanjiExample(getDb(), selected.value!.item_id),
+});
+
+// Một câu ví dụ của mục đang xem.
+const example = computed(() => {
+  const v = detail.value;
+  if (v?.type === "grammar") {
+    const e = v.d?.examples[0];
+    return e && { jp: e.jp, furigana: e.furigana, translation: e.vi, highlight: highlightsOf(v.d!.title) };
+  }
+  const s = v?.type === "kanji" ? kanjiExample.value : v?.d?.sentences[0];
+  return s && { jp: s.jp_text, furigana: s.furigana, translation: s.translation_en };
 });
 
 // Hoàn tác bỏ lưu: giữ dòng vừa xoá 8 giây.
@@ -113,8 +132,9 @@ const deckId = computed(() => {
 });
 
 const bigSize = (s: string) =>
-  s.length <= 1 ? "text-8xl" : s.length <= 2 ? "text-6xl" : s.length <= 4 ? "text-4xl" : "text-2xl";
-const listSize = (s: string) => (s.length <= 2 ? "text-4xl" : "text-2xl");
+  s.length <= 1 ? "text-8xl" : s.length <= 2 ? "text-6xl" : s.length <= 4 ? "text-4xl" : s.length <= 6 ? "text-2xl" : "text-xl";
+const listSize = (s: string) =>
+  s.length <= 2 ? "text-4xl" : s.length <= 4 ? "text-2xl" : "text-base";
 const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none transition" : ""));
 </script>
 
@@ -127,7 +147,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
         type="primary"
         @click="router.push(`/review/session/${deckId}`)"
       >
-        Ôn {{ ofType(tab).length }} {{ unit }} bằng flashcard
+        Ôn bằng flashcard
       </a-button>
     </header>
 
@@ -146,8 +166,8 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
 
     <div class="grid min-h-0 flex-1 grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-8">
       <!-- Cột trái: danh sách -->
-      <ul class="space-y-1 overflow-y-auto pr-1.5">
-        <li v-if="items.length === 0" class="p-6 text-center text-sm text-muted">
+      <ul ref="listEl" class="space-y-1 overflow-y-auto pr-1.5">
+        <li v-if="data && items.length === 0" class="p-6 text-center text-sm text-muted">
           {{
             ofType(tab).length === 0
               ? "Chưa có mục nào. Bấm nút Lưu ở trang từ/kanji/ngữ pháp để lưu."
@@ -165,11 +185,12 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
           <button
             type="button"
             class="flex min-w-0 flex-1 items-center gap-5 text-left"
+            :aria-current="selectedId === b.id"
             @click="selectedId = b.id"
           >
             <span
               v-if="b.item_type !== 'grammar'"
-              :class="['jp-write w-12 shrink-0 text-center leading-none text-accent', listSize(b.label ?? '')]"
+              :class="['jp-write shrink-0 text-center leading-none text-accent', b.item_type === 'kanji' ? 'w-12' : 'w-24', listSize(b.label ?? '')]"
               >{{ b.label }}</span
             >
             <span class="min-w-0">
@@ -183,14 +204,14 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
               <span :class="['block truncate font-semibold', hideCls]">{{ b.meaning }}</span>
             </span>
           </button>
-          <SpeakButton v-if="b.item_type !== 'grammar' && b.label" :text="b.label" />
+          <SpeakButton v-if="b.item_type !== 'grammar' && b.label" :text="(b.item_type === 'word' && b.reading) || b.label" />
           <BookmarkButton :item-type="b.item_type" :item-id="b.item_id" @removed="onRemoved(b)" />
         </li>
       </ul>
 
-      <!-- Cột phải: chi tiết -->
-      <div v-if="selected" class="n-card max-h-full self-start overflow-y-auto p-5">
-        <div :class="['flex gap-5', selected.item_type === 'kanji' ? 'items-start' : 'items-center']">
+      <!-- Cột phải; key: đổi mục thì cuộn về đầu -->
+      <div v-if="selected" :key="selected.id" class="n-card max-h-full self-start overflow-y-auto p-5">
+        <div :class="['flex flex-wrap gap-5', selected.item_type === 'kanji' ? 'items-start' : 'items-center']">
           <StrokeOrder
             v-if="selected.item_type === 'kanji' && detail?.type === 'kanji' && detail.d"
             :key="selected.id"
@@ -201,7 +222,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
           />
           <div
             v-else-if="selected.item_type !== 'grammar'"
-            class="relative grid h-34 min-w-34 shrink-0 place-items-center border border-line px-2"
+            class="relative grid h-34 min-w-34 max-w-full shrink-0 place-items-center border border-line px-2"
           >
             <span class="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-line" />
             <span class="pointer-events-none absolute inset-y-0 left-1/2 border-l border-dashed border-line" />
@@ -209,8 +230,9 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
               selected.label
             }}</span>
           </div>
-          <div class="min-w-0">
-            <p v-if="selected.item_type === 'grammar'" class="jp text-3xl font-semibold text-accent">
+          <!-- basis-20: từ dài thì phần nghĩa xuống dòng thay vì bị ép hẹp -->
+          <div class="min-w-0 flex-1 basis-20">
+            <p v-if="selected.item_type === 'grammar'" class="jp n-title text-accent">
               {{ selected.label }}
             </p>
             <p v-else-if="selected.item_type !== 'kanji'" class="jp text-xl">{{ selected.reading }}</p>
@@ -220,7 +242,7 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
         </div>
 
         <template v-if="detail?.d">
-          <dl class="mt-4 grid grid-cols-[6rem_1fr] gap-x-4 gap-y-1.5 text-sm">
+          <dl class="mt-4 grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm wrap-break-word">
             <template v-if="detail.type === 'word'">
               <template v-if="primaryPos(detail.d.senses[0]?.part_of_speech)">
                 <dt class="text-muted">Từ loại</dt>
@@ -248,46 +270,23 @@ const hideCls = computed(() => (hideMeaning.value ? "blur-sm hover:blur-none tra
             <template v-else>
               <template v-if="detail.d.structure">
                 <dt class="text-muted">Cấu trúc</dt>
-                <dd class="jp">{{ detail.d.structure }}</dd>
+                <dd><GrammarStructure :structure="detail.d.structure" /></dd>
               </template>
               <template v-if="detail.d.explanation_vi">
                 <dt class="text-muted">Giải thích</dt>
-                <dd>{{ detail.d.explanation_vi }}</dd>
+                <dd :class="hideCls">{{ detail.d.explanation_vi }}</dd>
               </template>
             </template>
           </dl>
 
-          <div v-if="detail.type === 'kanji' && kanjiExample" class="mt-4 border-t border-line pt-4">
-            <p class="jp mb-0.5 text-lg leading-relaxed">
-              <FuriganaText v-if="kanjiExample.furigana" :text="kanjiExample.furigana" />
-              <template v-else>{{ kanjiExample.jp_text }}</template>
-            </p>
-            <p v-if="kanjiExample.translation_en" :class="['text-sm text-muted', hideCls]">
-              {{ kanjiExample.translation_en }}
-            </p>
-          </div>
-          <div
-            v-else-if="detail.type === 'word' && detail.d.sentences[0]"
-            class="mt-4 border-t border-line pt-4"
-          >
-            <p class="jp mb-0.5 text-lg leading-relaxed">
-              <FuriganaText v-if="detail.d.sentences[0].furigana" :text="detail.d.sentences[0].furigana" />
-              <template v-else>{{ detail.d.sentences[0].jp_text }}</template>
-            </p>
-            <p v-if="detail.d.sentences[0].translation_en" :class="['text-sm text-muted', hideCls]">
-              {{ detail.d.sentences[0].translation_en }}
-            </p>
-          </div>
-          <div
-            v-else-if="detail.type === 'grammar' && detail.d.examples[0]"
-            class="mt-4 border-t border-line pt-4"
-          >
-            <p class="jp mb-0.5 text-lg leading-relaxed">
-              <FuriganaText :text="detail.d.examples[0].furigana ?? detail.d.examples[0].jp" />
-            </p>
-            <p :class="['text-sm text-muted', hideCls]">{{ detail.d.examples[0].vi }}</p>
-          </div>
+          <ul v-if="example" class="mt-4 border-t border-line pt-4">
+            <ExampleItem v-bind="example" :translation-class="hideCls" />
+          </ul>
         </template>
+
+        <RouterLink :to="`/${selected.item_type}/${selected.item_id}`" class="mt-4 inline-block text-sm text-accent">
+          Xem chi tiết và ghi chú →
+        </RouterLink>
       </div>
     </div>
 

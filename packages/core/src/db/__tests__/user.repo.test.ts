@@ -6,7 +6,6 @@ import {
   removeBookmark,
   restoreBookmark,
   isBookmarked,
-  listBookmarks,
   listBookmarksDetailed,
   getNote,
   saveNote,
@@ -25,7 +24,7 @@ describe("user.repo", () => {
     await addBookmark(t.q, "word", 1);
     await addBookmark(t.q, "word", 1); // idempotent
     expect(await isBookmarked(t.q, "word", 1)).toBe(true);
-    expect(await listBookmarks(t.q)).toHaveLength(1);
+    expect(await listBookmarksDetailed(t.q)).toHaveLength(1);
     await removeBookmark(t.q, "word", 1);
     expect(await isBookmarked(t.q, "word", 1)).toBe(false);
   });
@@ -33,12 +32,12 @@ describe("user.repo", () => {
   it("restoreBookmark: giữ id và thứ tự", async () => {
     t.raw.exec(`INSERT INTO bookmarks (id, item_type, item_id, created_at) VALUES
       (1,'word',1,'2026-01-01 00:00:00'),(2,'word',2,'2026-01-02 00:00:00'),(3,'word',3,'2026-01-03 00:00:00')`);
-    const before = await listBookmarks(t.q);
+    const before = await listBookmarksDetailed(t.q);
     const mid = before.find((b) => b.id === 2)!;
     await removeBookmark(t.q, "word", 2);
     await restoreBookmark(t.q, mid);
     await restoreBookmark(t.q, mid); // idempotent
-    expect(await listBookmarks(t.q)).toEqual(before);
+    expect(await listBookmarksDetailed(t.q)).toEqual(before);
   });
 
   it("note: lưu / đọc / xoá khi rỗng", async () => {

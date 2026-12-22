@@ -11,8 +11,8 @@ const shown = computed(() => (expanded.value ? props.senses : props.senses.slice
 </script>
 
 <template>
-  <div class="mt-4">
-    <ol class="mb-0 list-none space-y-1 pl-0 text-base">
+  <div class="mt-2">
+    <ol class="list-none space-y-1 pl-0 text-base">
       <!-- Tự ghi số: số của list-decimal không căn thẳng lề trái được -->
       <li v-for="(s, i) in shown" :key="i" class="flex">
         <span class="w-6 shrink-0">{{ i + 1 }}.</span>

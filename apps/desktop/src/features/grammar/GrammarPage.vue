@@ -4,10 +4,7 @@ import { useQuery } from "@tanstack/vue-query";
 import { getDb } from "../../db/client";
 import { listGrammar, getGrammarDetail } from "@nihongo/core/db/grammar.repo";
 import type { GrammarSummary } from "@nihongo/core/shared/types";
-import BookmarkButton from "../../shared/BookmarkButton.vue";
-import ExampleItem from "../../shared/ExampleItem.vue";
-import NoteEditor from "../../shared/NoteEditor.vue";
-import LevelTag from "../../shared/LevelTag.vue";
+import GrammarContent from "./GrammarContent.vue";
 
 const LEVELS = ["N5", "N4", "N3", "N2", "N1"].map((v) => ({ value: v, label: v }));
 const level = ref("N5");
@@ -66,13 +63,14 @@ const { data: detail } = useQuery({
     <div class="grid min-h-0 flex-1 grid-cols-[320px_1fr] gap-4">
       <!-- Cột trái: danh sách mẫu ngữ pháp -->
       <ul class="n-card space-y-0.5 overflow-y-auto p-1.5">
-        <li v-if="items.length === 0" class="p-6 text-center text-sm text-muted">
+        <li v-if="all && items.length === 0" class="p-6 text-center text-sm text-muted">
           Chưa có mẫu ngữ pháp {{ level
           }}{{ query.trim() ? " khớp từ khoá" : "" }}.
         </li>
         <li v-for="(g, i) in items" :key="g.id">
           <button
             type="button"
+            :aria-current="selectedId === g.id"
             @click="selectedId = g.id"
             :class="[
               'flex w-full items-start gap-3 rounded-lg px-3 py-2 text-left transition-colors',
@@ -92,50 +90,9 @@ const { data: detail } = useQuery({
         </li>
       </ul>
 
-      <!-- Cột phải: chi tiết mẫu ngữ pháp -->
-      <div class="n-card overflow-y-auto p-7">
-        <template v-if="detail">
-          <div class="flex items-center gap-3">
-            <h2 class="jp text-3xl font-bold">{{ detail.title }}</h2>
-            <BookmarkButton item-type="grammar" :item-id="detail.id" />
-            <LevelTag :level="detail.jlpt_level" class="ml-auto" />
-          </div>
-
-          <p
-            v-if="detail.structure"
-            class="mt-3 rounded-lg bg-accent-soft px-3 py-2 font-mono text-sm"
-          >
-            {{ detail.structure }}
-          </p>
-          <p v-if="detail.meaning_vi" class="mt-3 text-lg font-medium text-accent">
-            {{ detail.meaning_vi }}
-          </p>
-          <p
-            v-if="detail.explanation_vi"
-            class="mt-3 rounded-lg border-l-4 border-amber-400 bg-amber-50 px-4 py-3 leading-relaxed text-ink dark:bg-amber-500/10"
-          >
-            {{ detail.explanation_vi }}
-          </p>
-
-          <div v-if="detail.examples.length > 0" class="mt-6">
-            <h3
-              class="mb-2 n-label"
-            >
-              Ví dụ
-            </h3>
-            <ul class="space-y-4">
-              <ExampleItem
-                v-for="(ex, i) in detail.examples"
-                :key="i"
-                :jp="ex.jp"
-                :furigana="ex.furigana"
-                :translation="ex.vi"
-              />
-            </ul>
-          </div>
-
-          <NoteEditor item-type="grammar" :item-id="detail.id" />
-        </template>
+      <!-- Cột phải; key: đổi mẫu thì cuộn về đầu -->
+      <div :key="selectedId ?? 0" class="n-card overflow-y-auto p-7 [scrollbar-gutter:stable]">
+        <GrammarContent v-if="detail" :grammar="detail" />
         <p v-else class="text-muted">Chọn một mẫu ngữ pháp ở danh sách bên trái.</p>
       </div>
     </div>

@@ -24,7 +24,7 @@ export const router = createRouter({
     { path: "/grammar", component: GrammarPage },
     { path: "/grammar/:id", component: GrammarDetail },
     { path: "/review/session/:deckId", component: StudySession },
-    { path: "/review/:category?", component: SrsDecksPage },
+    { path: "/review", component: SrsDecksPage },
     { path: "/read", component: ReadingPage },
     { path: "/conjugation", component: ConjugationPage },
     { path: "/saved", component: SavedPage },
@@ -32,3 +32,6 @@ export const router = createRouter({
     { path: "/about", component: AboutPage },
   ],
 });
+
+// Rời trang nào cũng dừng tiếng đang đọc.
+router.afterEach(() => window.speechSynthesis?.cancel());

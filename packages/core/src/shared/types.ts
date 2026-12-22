@@ -43,7 +43,6 @@ export interface KanjiSummary {
 }
 
 export interface KanjiDetail extends KanjiSummary {
-  grade: number | null;
   radical: string | null;
   on_readings: string | null;
   kun_readings: string | null;
@@ -70,13 +69,6 @@ export interface GrammarDetail extends GrammarSummary {
   meaning_vi: string | null;
   explanation_vi: string | null;
   examples: GrammarExample[];
-}
-
-export interface Bookmark {
-  id: number;
-  item_type: ItemType;
-  item_id: number;
-  created_at: string;
 }
 
 export type DeckCategory = "vocab" | "kanji";

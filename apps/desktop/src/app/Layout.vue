@@ -87,9 +87,10 @@ function onClick({ key }: { key: string }) {
       >
     </a-layout-sider>
 
-    <a-layout-content class="relative h-full overflow-auto px-7 py-6">
+    <!-- key theo path: trang mới luôn mở từ đầu; chỉ đổi ?query (Chia thể) thì giữ nguyên trang -->
+    <a-layout-content :key="route.path" class="relative h-full overflow-auto px-7 py-6">
       <div v-if="isFetching" class="top-loading" />
-      <RouterView :key="route.fullPath" />
+      <RouterView />
     </a-layout-content>
   </a-layout>
 </template>

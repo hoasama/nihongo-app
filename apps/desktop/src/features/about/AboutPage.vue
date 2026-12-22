@@ -2,7 +2,7 @@
 
 <template>
   <div class="mx-auto max-w-2xl">
-    <h2 class="mb-4 text-2xl font-bold">Nguồn dữ liệu & ghi công</h2>
+    <h2 class="n-page-head text-2xl font-bold">Nguồn dữ liệu & ghi công</h2>
     <p class="mb-4 text-muted">
       Nihongo là app học tiếng Nhật cá nhân, chạy offline. Dữ liệu từ các dự án
       mở sau đây:

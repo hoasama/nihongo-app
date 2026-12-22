@@ -92,9 +92,9 @@ function submit() {
 
       <div
         v-if="result !== null"
-        :class="['flex items-center gap-2 rounded-lg px-3 py-2', result ? 'bg-accent-soft' : 'bg-red-50 dark:bg-red-500/10']"
+        :class="['flex items-center gap-2 rounded-lg px-3 py-2', result ? 'bg-accent-soft' : 'bg-danger/10']"
       >
-        <span :class="result ? 'text-accent' : 'text-red-600'">{{ result ? "✓ Đúng" : "✗ Chưa đúng" }}</span>
+        <span :class="result ? 'text-accent' : 'text-danger'">{{ result ? "✓ Đúng" : "✗ Chưa đúng" }}</span>
         <span class="jp text-lg">{{ q.form.w }}</span>
         <span v-if="q.form.w !== q.form.k" class="jp text-muted">{{ q.form.k }}</span>
         <SpeakButton :text="q.form.k" />

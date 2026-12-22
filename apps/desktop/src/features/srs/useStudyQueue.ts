@@ -15,6 +15,15 @@ export interface QueueItem {
   content: CardContent;
 }
 
+/** Trộn ngẫu nhiên tại chỗ (Fisher–Yates). */
+function shuffle<T>(list: T[]): T[] {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
 export function useStudyQueue(deckId: number) {
   const queue = ref<QueueItem[]>([]);
   const index = ref(0);
@@ -31,7 +40,8 @@ export function useStudyQueue(deckId: number) {
     const counts = await getDeckCounts(db, deckId, settings.srsNewPerDay);
     const due = await getDueCards(db, deckId, 200);
     const fresh = await introduceNewCards(db, deckId, counts.newRemaining);
-    const cards = [...due, ...fresh];
+    // Trộn cả thẻ ôn lẫn thẻ mới, cả hai chiều Nhật → Việt và Việt → Nhật.
+    const cards = shuffle([...due, ...fresh]);
     queue.value = await Promise.all(
       cards.map(async (card) => ({ card, content: await getCardContent(db, card) })),
     );
