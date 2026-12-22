@@ -57,22 +57,22 @@ beforeEach(() => {
   notes.set(2, "hai");
 });
 
-it("BookmarkButton: sao và nút bấm theo đúng mục đang chọn", async () => {
+it("BookmarkButton: trạng thái lưu và nút bấm theo đúng mục đang chọn", async () => {
   marks.add(1);
   const { wrapper, open } = await setup(BookmarkButton);
-  expect(wrapper.text()).toBe("★");
+  expect(wrapper.attributes("aria-pressed")).toBe("true");
   await open(2);
-  expect(wrapper.text()).toBe("☆");
+  expect(wrapper.attributes("aria-pressed")).toBe("false");
   await open(1); // đã có trong cache
-  expect(wrapper.text()).toBe("★");
+  expect(wrapper.attributes("aria-pressed")).toBe("true");
   await open(2);
   await wrapper.trigger("click");
   await flushPromises();
-  expect(wrapper.text()).toBe("★");
+  expect(wrapper.attributes("aria-pressed")).toBe("true");
   expect([...marks]).toEqual([1, 2]);
 });
 
-it("BookmarkButton: bấm sao thì danh sách ở Tra từ (bộ lọc ★) được tải lại", async () => {
+it("BookmarkButton: bấm lưu thì danh sách ở Tra từ (bộ lọc ★) được tải lại", async () => {
   const qc = new QueryClient();
   qc.setQueryData(["word-list", "", "fav", "all"], []);
   const { wrapper } = await setup(BookmarkButton, qc);
@@ -95,6 +95,20 @@ it("NoteEditor: hiện đúng ghi chú, lưu phần vừa gõ vào đúng mục"
   wrapper.unmount();
   await flushPromises();
   expect([...notes]).toEqual([[1, "một sửa nữa"], [2, "hai"]]);
+});
+
+it("NoteEditor: lưu xong thì báo Đã lưu, gõ tiếp hoặc sang mục khác thì ẩn", async () => {
+  const { wrapper, open } = await setup(NoteEditor);
+  const saved = () => wrapper.find('[role="status"] [aria-label="Đã lưu"]').exists();
+  const box = wrapper.find("textarea");
+  expect(saved()).toBe(false);
+  await box.setValue("a");
+  expect(saved()).toBe(false);
+  await vi.waitFor(() => expect(saved()).toBe(true), 2000);
+  await box.setValue("ab");
+  expect(saved()).toBe(false);
+  await open(2); // mục 1 được lưu, nhưng mục 2 không báo
+  expect(saved()).toBe(false);
 });
 
 it("NoteEditor: lưu hỏng thì báo lỗi, giữ chữ và lưu lại được", async () => {

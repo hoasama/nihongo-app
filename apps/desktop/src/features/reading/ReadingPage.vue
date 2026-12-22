@@ -1,7 +1,18 @@
+<script lang="ts">
+// Dùng chung cho mọi lần mở trang: bài đang tạo xong sau khi rời trang vẫn vào đúng danh sách,
+// quay lại vẫn thấy đang tạo hoặc thấy lỗi.
+const generated = ref(loadGenerated());
+const selectedId = ref(READINGS[0].id);
+const genLoading = ref(false);
+const genError = ref('');
+const genOpen = ref(false);
+</script>
+
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useSpeak } from '@nihongo/core/shared/useSpeak';
 import { useSettings } from '../../shared/settingsStore';
+import { useScrollToCurrent } from '../../shared/useScrollToCurrent';
 import FuriganaText from '../../shared/FuriganaText.vue';
 import LevelTag from '../../shared/LevelTag.vue';
 import { READINGS, type ReadingLevel } from './readings';
@@ -42,7 +53,6 @@ const matchLevel = (lv: ReadingLevel, f: LevelFilter) =>
 const q = ref('');
 
 // Bài do LLM sinh (lưu localStorage) đứng trước bài soạn sẵn.
-const generated = ref(loadGenerated());
 const allReadings = computed(() => [...generated.value, ...READINGS]);
 
 const filtered = computed(() => {
@@ -51,16 +61,17 @@ const filtered = computed(() => {
     (r) =>
       matchLevel(r.level, levelFilter.value) &&
       (!kw ||
-        r.titleJp.includes(q.value) ||
+        furiganaToPlain(r.titleJp).toLowerCase().includes(kw) ||
         r.titleVi.toLowerCase().includes(kw)),
   );
 });
 
-const selectedId = ref(READINGS[0].id);
 const current = computed(
   () => allReadings.value.find((r) => r.id === selectedId.value) ?? READINGS[0],
 );
 const showVi = ref(true);
+const listEl = ref<HTMLElement | null>(null);
+useScrollToCurrent(listEl);
 
 function stop() {
   window.speechSynthesis?.cancel();
@@ -175,9 +186,6 @@ const keyPage = computed(() =>
 );
 const genLevel = ref<ReadingLevel>('N5');
 const topic = ref('');
-const genLoading = ref(false);
-const genError = ref('');
-const genOpen = ref(false);
 const freeOpen = ref(false);
 
 async function generate() {
@@ -215,7 +223,7 @@ function deleteCurrent() {
 
 <template>
   <div class="flex flex-col lg:h-full">
-    <header class="mb-4 flex shrink-0 flex-wrap items-center gap-2">
+    <header class="n-page-head flex shrink-0 flex-wrap items-center gap-2">
       <h2 class="mr-auto text-2xl font-bold">Luyện đọc</h2>
       <a-button @click="freeOpen = true">Nhập văn bản</a-button>
       <a-button type="primary" :loading="genLoading" @click="genOpen = true">
@@ -230,7 +238,7 @@ function deleteCurrent() {
           <a-input v-model:value="q" allow-clear placeholder="Tìm bài đọc…" aria-label="Tìm bài đọc" />
           <a-segmented v-model:value="levelFilter" :options="FILTER_OPTIONS" block />
         </div>
-        <ul class="min-h-0 flex-1 space-y-0.5 overflow-y-auto">
+        <ul ref="listEl" class="min-h-0 flex-1 space-y-0.5 overflow-y-auto pr-1.5">
           <li v-if="filtered.length === 0" class="p-6 text-center text-sm text-muted">
             Không có bài nào.
           </li>
@@ -241,6 +249,7 @@ function deleteCurrent() {
                 'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left transition-colors',
                 r.id === selectedId ? 'bg-accent-soft' : 'hover:bg-accent-soft/60',
               ]"
+              :aria-current="r.id === selectedId"
               @click="((selectedId = r.id), stop())"
             >
               <span class="min-w-0">
@@ -248,31 +257,34 @@ function deleteCurrent() {
                 <span class="jp block truncate text-lg font-semibold">{{ furiganaToPlain(r.titleJp) }}</span>
                 <span class="block truncate text-sm text-muted">{{ r.titleVi }}</span>
               </span>
-              <LevelTag :level="r.level" class="ml-auto shrink-0" />
+              <LevelTag :level="r.level" class="ml-auto! shrink-0" />
             </button>
           </li>
         </ul>
       </div>
 
-      <!-- Cột phải: bài đọc -->
-      <div class="n-card p-7 lg:overflow-y-auto">
-        <LevelTag :level="current.level" />
-        <h3 class="jp mt-2 text-3xl font-bold"><FuriganaText :text="current.titleJp" /></h3>
-        <p class="mb-4 text-muted">{{ current.titleVi }}</p>
+      <!-- Cột phải; key: đổi bài thì cuộn về đầu và đóng hộp hỏi xoá, khỏi xoá nhầm bài mới -->
+      <div :key="current.id" class="n-card p-7 lg:overflow-y-auto">
+        <div class="flex items-center gap-3">
+          <h2 class="jp n-title"><FuriganaText :text="current.titleJp" /></h2>
+          <LevelTag :level="current.level" class="shrink-0" />
+        </div>
+        <p class="mb-4 n-subtitle">{{ current.titleVi }}</p>
 
         <div class="mb-3 flex flex-wrap items-center gap-2">
           <a-button type="primary" @click="sayAll(false)">▶ Đọc cả bài</a-button>
           <a-button @click="sayAll(true)">🐢 Đọc chậm</a-button>
           <a-button @click="stop">■ Dừng</a-button>
           <a-checkbox v-model:checked="showVi" class="ml-1">Hiện bản dịch</a-checkbox>
-          <a-button
+          <a-popconfirm
             v-if="current.id.startsWith('gen-')"
-            danger
-            class="ml-auto"
-            @click="deleteCurrent"
+            title="Xoá hẳn bài này?"
+            ok-text="Xoá"
+            cancel-text="Huỷ"
+            @confirm="deleteCurrent"
           >
-            🗑 Xoá bài này
-          </a-button>
+            <a-button danger class="ml-auto">🗑 Xoá bài này</a-button>
+          </a-popconfirm>
         </div>
         <p class="mb-4 text-sm text-muted">
           Bấm vào từng câu để nghe riêng câu đó.
@@ -327,7 +339,7 @@ function deleteCurrent() {
           {{ genLoading ? 'Đang tạo…' : '✨ Tạo bài' }}
         </a-button>
       </div>
-      <p v-if="genError" class="mt-2 text-sm text-red-600">
+      <p v-if="genError" class="mt-2 text-sm text-danger">
         {{ genError }}
       </p>
 
@@ -380,7 +392,7 @@ function deleteCurrent() {
           @open-change="loadModels"
           @select="modelSearch = ''"
         />
-        <p v-if="modelsError" class="mt-1 text-xs text-red-500">{{ modelsError }}</p>
+        <p v-if="modelsError" class="mt-1 text-xs text-danger">{{ modelsError }}</p>
         <p class="mt-1 text-xs text-muted">
           {{ KEY_HINT[llm.provider].help }} Key lưu cục bộ trong máy (localStorage),
           chỉ gửi tới nhà cung cấp đã chọn.

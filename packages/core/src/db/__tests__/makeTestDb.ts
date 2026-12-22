@@ -28,8 +28,11 @@ export function makeTestDb(): TestDb {
   db.exec(userSchema);
 
   const q: Queryable = {
-    select: async <T>(sql: string, params: unknown[] = []) =>
-      db.prepare(sql).all(...(params as never[])) as T[],
+    select: async <T>(sql: string, params: unknown[] = []) => {
+      // better-sqlite3 (app thật) không nhận ?1, ?2 với mảng tham số, còn node:sqlite thì nhận.
+      if (/\?\d/.test(sql)) throw new Error("Dùng ? thay cho ?1, ?2");
+      return db.prepare(sql).all(...(params as never[])) as T[];
+    },
     execute: async (sql: string, params: unknown[] = []): Promise<ExecuteResult> => {
       const r = db.prepare(sql).run(...(params as never[]));
       return {

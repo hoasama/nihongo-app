@@ -1,6 +1,8 @@
 export interface FuriganaSeg {
   base: string;
   rt?: string;
+  /** đoạn cần tô màu (chỉ có khi gọi highlightSegs) */
+  hl?: boolean;
 }
 
 /** Tách ký hiệu furigana của OpenJLPT: "もう{会|あ}った" → もう · 会(あ) · った. */
@@ -14,4 +16,33 @@ export function parseFurigana(t: string): FuriganaSeg[] {
   }
   if (last < t.length) segs.push({ base: t.slice(last) });
   return segs;
+}
+
+/**
+ * Đánh dấu các đoạn `parts` trong câu, chữ Hán có furigana thì tô cả cụm.
+ * Trợ từ một chữ (は, が…) chỉ nhận khi chữ sau không phải hiragana, để khỏi tô nhầm giữa từ (は trong はな).
+ * shortcut: chỉ so chữ nên đôi khi tô thừa (って trong 行って); cần đúng tuyệt đối thì đánh dấu sẵn vị trí trong
+ * dữ liệu ví dụ. Đừng dùng Intl.Segmenter: nó cắt sai phần hiragana (食|べた|ばかり), mất nhiều chỗ tô đúng.
+ */
+export function highlightSegs(segs: FuriganaSeg[], parts: string[]): FuriganaSeg[] {
+  const plain = segs.map((s) => s.base).join("");
+  const on = new Set<number>();
+  for (const p of parts)
+    for (let i = plain.indexOf(p); p && i >= 0; i = plain.indexOf(p, i + 1))
+      if (p.length > 1 || !/[ぁ-ゖ]/.test(plain[i + 1] ?? "")) for (let j = 0; j < p.length; j++) on.add(i + j);
+  const out: FuriganaSeg[] = [];
+  let at = 0;
+  for (const s of segs) {
+    const marks = [...s.base].map((_, i) => on.has(at + i));
+    at += s.base.length;
+    if (s.rt) {
+      out.push(marks.includes(true) ? { ...s, hl: true } : s);
+      continue;
+    }
+    [...s.base].forEach((c, i) => {
+      if (i > 0 && marks[i] === marks[i - 1]) out[out.length - 1].base += c;
+      else out.push(marks[i] ? { base: c, hl: true } : { base: c });
+    });
+  }
+  return out;
 }

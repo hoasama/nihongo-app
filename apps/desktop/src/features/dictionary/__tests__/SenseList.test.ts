@@ -6,7 +6,7 @@ const senses = (...en: string[]) => en.map((gloss_en) => ({ part_of_speech: null
 
 it("chỉ hiện nghĩa đầu, bấm để xem hết, sang từ khác thì thu gọn lại", async () => {
   const w = mount(SenseList, { props: { senses: senses("a", "b", "c") } });
-  const items = () => w.findAll("li").map((li) => li.text());
+  const items = () => w.findAll("li > div").map((li) => li.text());
   expect(items()).toEqual(["a"]);
   expect(w.find("button").text()).toBe("Xem thêm 2 nghĩa");
 

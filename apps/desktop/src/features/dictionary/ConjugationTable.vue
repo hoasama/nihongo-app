@@ -15,8 +15,8 @@ const conj = computed(() =>
 </script>
 
 <template>
-  <!-- key: sang từ khác thì về lại trạng thái mặc định (động từ thu gọn vì bảng dài) -->
-  <details v-if="conj" :key="`${word.headword}|${word.reading_kana}`" :open="conj.kind !== 'verb'" class="mt-6">
+  <!-- key: sang từ khác thì thu gọn lại -->
+  <details v-if="conj" :key="`${word.headword}|${word.reading_kana}`" class="mt-6">
     <summary class="cursor-pointer n-label">
       {{ conj.title }}
       <span v-if="conj.group" class="ml-1">· {{ conj.group }}</span>

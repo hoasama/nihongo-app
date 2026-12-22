@@ -14,8 +14,19 @@ vi.mock("@nihongo/core/db/srs.repo", () => ({
 import { useStudyQueue } from "../useStudyQueue";
 
 beforeEach(() => {
+  vi.spyOn(Math, "random").mockReturnValue(0.999); // giữ nguyên thứ tự thẻ
   setActivePinia(createPinia());
   recordReview.mockReset().mockImplementation(async (_db, card, r) => ({ ...card, lapses: card.lapses + (r === "again" ? 1 : 0) }));
+});
+
+it("trộn ngẫu nhiên thứ tự thẻ, không mất thẻ nào", async () => {
+  vi.spyOn(Math, "random").mockReturnValue(0);
+  const s = useStudyQueue(1);
+  await flushPromises();
+  expect(s.current.value?.card.id).toBe(2);
+  await s.grade("good");
+  expect(s.current.value?.card.id).toBe(1);
+  expect(s.remaining.value).toBe(1);
 });
 
 it("bấm chấm điểm liên tiếp chỉ tính một lần, không nhảy qua thẻ sau", async () => {

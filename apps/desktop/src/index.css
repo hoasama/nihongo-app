@@ -9,6 +9,14 @@
 @import "@fontsource-variable/noto-sans-jp";
 @import "@fontsource/klee-one/600.css";
 
+/* Reset của antd thêm margin dưới cho các thẻ này, cộng dồn với khoảng cách đặt bằng mt-*, gap-* → bỏ,
+   chỗ nào cần thì đặt mb-*. */
+@layer base {
+  :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd) {
+    margin: 0;
+  }
+}
+
 /* dark mode theo class .dark trên <html> (điều khiển bằng Settings) */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -29,6 +37,7 @@
   --line: #efe0d4;
   --hl: #fff3bf;
   --ok: #2f9e44;
+  --danger: #c10007; /* chữ báo lỗi, cảnh báo */
   --radius: 16px;
   --jp: "Noto Sans JP Variable", "Yu Gothic", "Meiryo", sans-serif;
   --jp-write: "Klee One", var(--jp); /* dáng chữ viết tay, cho từ/kanji cỡ lớn */
@@ -50,6 +59,7 @@
   --accent-text: #81d8d0; /* trên nền tối Tiffany đọc rõ */
   --accent-soft: #2d4552;
   --hl: #4a4220;
+  --danger: #ff8a8a;
   --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -64,6 +74,7 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-danger: var(--danger);
 }
 
 html,
@@ -78,6 +89,33 @@ body {
   color: var(--ink);
   font-family: var(--ui);
   font-size: 1rem; /* rem để đổi theo cài đặt Cỡ chữ như các class text-* */
+}
+
+/* Thanh cuộn mảnh: thanh kéo 4px, không nền, không mũi tên.
+   Rộng 8px với viền trong suốt 2px để vẫn dễ bấm trúng.
+   Đừng đặt scrollbar-width/scrollbar-color: Chromium sẽ bỏ qua các rule này. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--muted) 35%, transparent) content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
+/* Chừa hai đầu để góc bo của thẻ không cắt mất thanh kéo */
+.n-card::-webkit-scrollbar-track {
+  margin-block: 10px;
 }
 
 :focus-visible {
@@ -173,18 +211,56 @@ body {
   border-radius: var(--radius);
 }
 
+/* Đầu trang (tiêu đề + ô tìm, bộ lọc) của các trang cuộn cả trang: ghim lại khi cuộn.
+   Margin âm bù padding px-7 py-6 của khung nội dung (Layout.vue) để nền che kín phần cuộn bên dưới. */
+.n-page-head {
+  position: sticky;
+  top: -1.5rem; /* trình duyệt tính top từ mép trong của padding khung */
+  z-index: 5;
+  margin: -1.5rem -1.75rem 0;
+  padding: 1.5rem 1.75rem 1rem;
+  background: var(--bg);
+}
+
+/* Đi bằng Tab/Shift+Tab: chừa chỗ cho header ghim (cao nhất là trang Kanji), khỏi che mục đang chọn. */
+.ant-layout-content:has(.n-page-head) {
+  scroll-padding-top: 7.75rem;
+}
+
 /* Nút, ô nhập, bộ lọc, tag cấp JLPT: dùng component antd (a-button, a-input,
    a-segmented, shared/LevelTag.vue) theo theme. */
 
 /* Thang chữ chung — dùng đúng cỡ này khi thêm trang mới:
-   tiêu đề trang text-2xl · tiêu đề chi tiết text-3xl · từ text-5xl · kanji text-7xl
-   nghĩa, câu ví dụ, tên trong danh sách text-lg · cách đọc text-xl · phụ chú text-sm · nhãn mục .n-label */
+   tiêu đề trang text-2xl · tên mục đang xem .n-title, dòng phụ .n-subtitle · kanji text-7xl
+   nghĩa của từ text-base · nghĩa, câu ví dụ, tên trong danh sách text-lg · phụ chú text-sm · nhãn mục .n-label */
 /* Viết thường đầu câu: in hoa cỡ nhỏ làm dấu tiếng Việt dồn sát, khó đọc. */
 .n-label {
   color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 600;
+}
+
+/* Tên mục đang xem (từ, kanji, mẫu ngữ pháp, thể, bài đọc): một cỡ cho mọi màn. */
+.n-title {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+/* Nét chữ Nhật nằm thấp hơn giữa dòng → nhích lên cho ngang badge, nút bên cạnh */
+.n-title.jp {
+  translate: 0 -0.06em;
+}
+/* Có furigana: dòng cao đủ chỗ cho cách đọc, chữ chính vẫn ở giữa dòng */
+.n-title:has(rt) {
+  line-height: 2;
+}
+
+/* Dòng phụ ngay dưới .n-title: cách đọc của từ (thêm text-accent), nghĩa của kanji, mẫu ngữ pháp, bài đọc. */
+.n-subtitle {
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.25;
 }
 
 /* Flashcard lớn */

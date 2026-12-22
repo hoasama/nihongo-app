@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, watch } from "vue";
+import { computed, onMounted, onUnmounted, watch } from "vue";
 import { useRoute, RouterLink } from "vue-router";
 import { useStudyQueue } from "./useStudyQueue";
 import SpeakButton from "../../shared/tts/SpeakButton.vue";
-import FuriganaText from "../../shared/FuriganaText.vue";
+import ExampleItem from "../../shared/ExampleItem.vue";
 import { useSpeak } from "@nihongo/core/shared/useSpeak";
 import { useSettings } from "../../shared/settingsStore";
 
@@ -15,10 +15,16 @@ const { current, done, loading, remaining, revealed, reveal, grade } =
 const { speak } = useSpeak();
 const settings = useSettings();
 
+// Từ vựng đọc theo kana (辛い: からい / つらい); kanji có nhiều âm nên đọc chính chữ đó.
+const spoken = computed(() => {
+  const c = current.value?.content;
+  return (c?.itemType === "word" && c.reading) || c?.japanese || "";
+});
+
 // Khi lật thẻ, đọc từ tiếng Nhật luôn
 watch(revealed, (on) => {
-  if (on && current.value?.content.japanese)
-    speak(current.value.content.japanese, {
+  if (on && spoken.value)
+    speak(spoken.value, {
       rate: settings.ttsRate,
       voiceURI: settings.ttsVoiceURI || undefined,
     });
@@ -73,7 +79,7 @@ const GRADES = [
         <template v-if="current.content.direction === 'recognition'">
           <div class="flex items-center justify-center gap-3">
             <span class="jp-write jp-big">{{ current.content.japanese }}</span>
-            <SpeakButton :text="current.content.japanese" @click.stop />
+            <SpeakButton :text="spoken" @click.stop />
           </div>
         </template>
         <template v-else>
@@ -83,7 +89,7 @@ const GRADES = [
         <div v-if="revealed" class="mt-6 border-t border-line pt-4">
           <div v-if="current.content.direction === 'production'" class="flex items-center justify-center gap-3">
             <span class="jp-write jp-big">{{ current.content.japanese }}</span>
-            <SpeakButton :text="current.content.japanese" />
+            <SpeakButton :text="spoken" />
           </div>
           <p v-if="current.content.reading" class="jp mt-2 text-xl text-accent">
             {{ current.content.reading }}
@@ -94,21 +100,13 @@ const GRADES = [
           <p v-if="current.content.strokeCount" class="mt-1 text-sm text-muted">
             {{ current.content.strokeCount }} nét
           </p>
-          <div v-if="current.content.exampleJp" class="mt-4 flex items-start justify-center gap-2 text-left">
-            <SpeakButton :text="current.content.exampleJp" />
-            <div>
-              <p class="jp text-lg leading-relaxed">
-                <FuriganaText
-                  v-if="current.content.exampleFurigana"
-                  :text="current.content.exampleFurigana"
-                />
-                <template v-else>{{ current.content.exampleJp }}</template>
-              </p>
-              <p v-if="current.content.exampleEn" class="text-sm text-muted">
-                {{ current.content.exampleEn }}
-              </p>
-            </div>
-          </div>
+          <ul v-if="current.content.exampleJp" class="mt-4 text-left">
+            <ExampleItem
+              :jp="current.content.exampleJp"
+              :furigana="current.content.exampleFurigana"
+              :translation="current.content.exampleEn"
+            />
+          </ul>
         </div>
       </div>
 

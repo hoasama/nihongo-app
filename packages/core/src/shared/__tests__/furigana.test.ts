@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { parseFurigana } from "../furigana";
+import { highlightSegs, parseFurigana } from "../furigana";
 
 it("parseFurigana tách chữ Hán kèm cách đọc, giữ nguyên phần còn lại", () => {
   expect(parseFurigana("もう{会|あ}った{人|ひと}")).toEqual([
@@ -11,4 +11,16 @@ it("parseFurigana tách chữ Hán kèm cách đọc, giữ nguyên phần còn 
   ]);
   expect(parseFurigana("かな{x}|")).toEqual([{ base: "かな{x}|" }]);
   expect(parseFurigana("")).toEqual([]);
+});
+
+it("highlightSegs tô phần của mẫu ngữ pháp, không tô trợ từ nằm giữa từ khác", () => {
+  const hl = (t: string, parts: string[]) =>
+    highlightSegs(parseFurigana(t), parts).filter((s) => s.hl).map((s) => s.base);
+  expect(hl("はなは {花|はな}です。", ["は", "です"])).toEqual(["は", "です"]);
+  expect(hl("この{場合|ばあい}は", ["場合"])).toEqual(["場合"]);
+  expect(hl("{寝|ね}る{前|まえ}に", ["前に"])).toEqual(["前", "に"]);
+  // Không đổi chữ và cách đọc
+  const segs = highlightSegs(parseFurigana("{田中|たなか}さんは {先生|せんせい}です。"), ["は", "です"]);
+  expect(segs.map((s) => s.base).join("")).toBe("田中さんは 先生です。");
+  expect(segs.map((s) => s.rt).filter(Boolean)).toEqual(["たなか", "せんせい"]);
 });

@@ -77,6 +77,10 @@ export function antdThemeConfig(mode: Theme) {
       Tooltip: {
         colorTextLightSolid: "#ffffff",
       },
+      // Dấu tích nằm trên nền Tiffany: trắng thì quá nhạt
+      Checkbox: {
+        colorWhite: "#2e3147",
+      },
       Card: {
         borderRadiusLG: 16,
       },

@@ -1,6 +1,6 @@
 import { createApp } from "vue";
 import { createPinia } from "pinia";
-import { VueQueryPlugin } from "@tanstack/vue-query";
+import { QueryCache, VueQueryPlugin } from "@tanstack/vue-query";
 import Antdv, { message } from "antdv-next";
 import App from "./App.vue";
 import { router } from "./app/router";
@@ -11,7 +11,20 @@ import "./index.css";
 
 const app = createApp(App);
 app.use(createPinia());
-app.use(VueQueryPlugin);
+// DB nằm trên máy: không cần mạng, lỗi truy vấn thử lại cũng vô ích.
+app.use(VueQueryPlugin, {
+  queryClientConfig: {
+    queryCache: new QueryCache({
+      onError: (e) => {
+        console.error(e);
+        message.error({ key: "app-error", content: "Không đọc được dữ liệu. Hãy đóng app rồi mở lại." });
+      },
+    }),
+    defaultOptions: {
+      queries: { networkMode: "always", retry: false, refetchOnWindowFocus: false },
+    },
+  },
+});
 app.use(Antdv);
 app.use(router);
 

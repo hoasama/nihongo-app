@@ -63,7 +63,7 @@ function testSpeak() {
   <div class="flex flex-col gap-6 lg:flex-row">
     <!-- Cột cài đặt -->
     <div class="min-w-0 flex-1">
-      <header class="mb-6">
+      <header class="n-page-head">
         <h2 class="text-2xl font-bold">Cài đặt</h2>
         <p class="mt-1 text-muted">Thay đổi được áp dụng ngay và tự lưu.</p>
       </header>
@@ -87,11 +87,11 @@ function testSpeak() {
 
         <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line py-4">
           <div class="min-w-0 flex-1 basis-56">
-            <div class="font-medium">Cỡ chữ tiếng Nhật</div>
-            <p class="mt-0.5 text-sm text-muted">Áp dụng cho câu ví dụ và bài đọc.</p>
+            <div class="font-medium">Cỡ chữ</div>
+            <p class="mt-0.5 text-sm text-muted">Áp dụng cho tiêu đề, từ, câu ví dụ và bài đọc.</p>
           </div>
           <a-segmented
-            aria-label="Cỡ chữ tiếng Nhật"
+            aria-label="Cỡ chữ"
             :value="settings.fontScale"
             :options="FONT_OPTIONS"
             @change="settings.update({ fontScale: $event as number })"
@@ -115,7 +115,7 @@ function testSpeak() {
         <h3 class="mb-1 n-label">
           Phát âm
         </h3>
-        <p v-if="!supported" class="mb-2 text-sm text-amber-600">
+        <p v-if="!supported" class="mb-2 text-sm text-danger">
           Máy chưa có giọng tiếng Nhật. Cài trong Windows: Settings → Time &
           language → Speech → thêm giọng tiếng Nhật.
         </p>
@@ -177,7 +177,8 @@ function testSpeak() {
             :min="0"
             :max="100"
             :value="settings.srsNewPerDay"
-            @change="settings.update({ srsNewPerDay: Math.max(0, Number($event) || 0) })"
+            :placeholder="String(settings.srsNewPerDay)"
+            @change="$event != null && settings.update({ srsNewPerDay: Number($event) })"
           />
         </div>
       </section>

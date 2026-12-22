@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/vue-query";
 import { getDb } from "../../db/client";
 import { listGrammarByTitles } from "@nihongo/core/db/grammar.repo";
 import { ADJ_FORMS, VERB_FORMS, conjugate, type ConjKind, type ConjLevel } from "@nihongo/core/conjugation/conjugate";
+import { useScrollToCurrent } from "../../shared/useScrollToCurrent";
 import LevelTag from "../../shared/LevelTag.vue";
 import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import ConjPractice from "./ConjPractice.vue";
@@ -51,6 +52,9 @@ const { data: grammar } = useQuery({
   queryFn: () => listGrammarByTitles(getDb(), info.value?.grammar ?? []),
 });
 
+const listEl = ref<HTMLElement | null>(null);
+useScrollToCurrent(listEl);
+
 // Luyện tổng hợp: mọi thể từ N5 đến cấp chọn.
 const mixLevel = ref<ConjLevel>("N5");
 const mixFormIds = computed(() =>
@@ -67,13 +71,14 @@ const mixFormIds = computed(() =>
 
     <div class="grid min-h-0 flex-1 grid-cols-[280px_1fr] gap-4">
       <!-- Cột trái: các thể theo cấp -->
-      <nav class="n-card flex flex-col gap-1 overflow-y-auto p-1.5">
+      <nav ref="listEl" class="n-card flex flex-col gap-1 overflow-y-auto p-1.5">
         <button
           type="button"
           :class="[
             'flex w-full shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-left font-semibold transition-colors',
             formId === 'mix' ? 'bg-accent-soft' : 'hover:bg-accent-soft/60',
           ]"
+          :aria-current="formId === 'mix'"
           @click="go(kind, 'mix')"
         >
           ✍️ Luyện tổng hợp
@@ -91,6 +96,7 @@ const mixFormIds = computed(() =>
               'block w-full shrink-0 rounded-lg px-3 py-2 text-left transition-colors',
               formId === f.id ? 'bg-accent-soft' : 'hover:bg-accent-soft/60',
             ]"
+            :aria-current="formId === f.id"
             @click="go(kind, f.id)"
           >
             {{ f.name }}
@@ -98,12 +104,12 @@ const mixFormIds = computed(() =>
         </template>
       </nav>
 
-      <!-- Cột phải -->
-      <div class="n-card overflow-y-auto p-7">
+      <!-- Cột phải; key: đổi thể thì cuộn về đầu và luyện tập lại từ đầu -->
+      <div :key="`${kind}-${formId}`" class="n-card overflow-y-auto p-7">
         <template v-if="current && info">
           <div class="flex items-center gap-3">
-            <h2 class="jp text-3xl font-bold">{{ current.name }}</h2>
-            <LevelTag :level="current.level" class="ml-auto" />
+            <h2 class="jp n-title">{{ current.name }}</h2>
+            <LevelTag :level="current.level" class="shrink-0" />
           </div>
           <p class="mt-3 text-lg">{{ info.use }}</p>
 
@@ -151,13 +157,12 @@ const mixFormIds = computed(() =>
         </template>
 
         <template v-else>
-          <h2 class="text-3xl font-bold">Luyện tổng hợp</h2>
-          <p class="mt-2 text-muted">
+          <h2 class="n-title">Luyện tổng hợp</h2>
+          <p class="mb-3 mt-2 text-muted">
             Ngẫu nhiên một {{ kind === "verb" ? "động từ" : "tính từ" }} và một thể đã học. Chọn phạm vi thể:
           </p>
           <a-segmented
             v-model:value="mixLevel"
-            class="mt-3"
             :options="[
               { value: 'N5', label: 'Thể N5' },
               { value: 'N4', label: 'Đến N4' },
