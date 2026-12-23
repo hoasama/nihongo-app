@@ -1,3 +1,4 @@
+import { GLOSS_IS_EN } from "./words.repo";
 import type { Queryable } from "./queryable";
 import type { KanjiDetail, Sentence, KanjiSummary, WordSummary } from "../shared/types";
 
@@ -47,7 +48,8 @@ export async function getKanjiDetail(
   const k = rows[0];
   if (!k) return null;
   const words = await db.select<WordSummary>(
-    `SELECT w.id, w.headword, w.reading_kana, w.jlpt_level, w.is_common
+    `SELECT w.id, w.headword, w.reading_kana, w.jlpt_level, w.is_common,
+       (SELECT COALESCE(gloss_vi, gloss_en) FROM senses WHERE word_id = w.id ORDER BY order_idx LIMIT 1) AS gloss, ${GLOSS_IS_EN} AS gloss_is_en
      FROM words w JOIN kanji_words kw ON kw.word_id = w.id
      WHERE kw.kanji_id = ?
      ORDER BY w.is_common DESC, w.freq_rank IS NULL, w.freq_rank ASC, length(w.headword) ASC

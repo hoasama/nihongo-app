@@ -9,6 +9,8 @@ export interface WordSummary {
   is_common: number;
   /** Nghĩa ngắn (VI, fallback EN) để hiện ở danh sách chọn. */
   gloss?: string | null;
+  /** 1 nếu gloss là tiếng Anh (nghĩa đầu chưa có tiếng Việt). */
+  gloss_is_en?: number;
 }
 
 export interface Sense {

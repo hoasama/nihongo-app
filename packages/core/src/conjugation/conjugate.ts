@@ -1,6 +1,8 @@
 // Bảng chia động từ / tính từ. Nhóm lấy từ mã loại từ JMdict (senses.part_of_speech),
 // nên không cần đoán theo đuôi (帰る là v5r, 食べる là v1...). Port từ conjugate.js của app cũ.
 
+import type { WordDetail } from "../shared/types";
+
 export type ConjLevel = "N5" | "N4" | "N3";
 export type ConjKind = "verb" | "adj";
 
@@ -192,4 +194,10 @@ export function conjugate(w: string, k: string, posList: (string | null)[], noun
     }
   }
   return null;
+}
+
+/** Mọi dạng viết của một từ: dạng từ điển và các dạng đã chia (食べる, 食べました…), để tô từ đó trong câu. */
+export function writtenForms(w: WordDetail): string[] {
+  const forms = conjugate(w.headword, w.reading_kana, w.senses.map((s) => s.part_of_speech), !!w.noun_nai)?.forms;
+  return [w.headword, ...(forms?.map((f) => f.w) ?? [])];
 }

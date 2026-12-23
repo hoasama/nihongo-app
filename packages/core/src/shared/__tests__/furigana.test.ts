@@ -17,6 +17,7 @@ it("highlightSegs tô phần của mẫu ngữ pháp, không tô trợ từ nằ
   const hl = (t: string, parts: string[]) =>
     highlightSegs(parseFurigana(t), parts).filter((s) => s.hl).map((s) => s.base);
   expect(hl("はなは {花|はな}です。", ["は", "です"])).toEqual(["は", "です"]);
+  expect(hl("{顔|かお}を{洗|あら}う", ["顔"])).toEqual(["顔"]); // quy tắc trợ từ chỉ dành cho hiragana
   expect(hl("この{場合|ばあい}は", ["場合"])).toEqual(["場合"]);
   expect(hl("{寝|ね}る{前|まえ}に", ["前に"])).toEqual(["前", "に"]);
   // Không đổi chữ và cách đọc

@@ -102,6 +102,12 @@ describe("words.repo", () => {
     expect(await listBookmarkedWords(t.q, "all", "zzz")).toEqual([]);
   });
 
+  it("gloss_is_en đánh dấu từ chưa có nghĩa tiếng Việt", async () => {
+    expect((await searchWords(t.q, "taberu"))[0].gloss_is_en).toBe(0);
+    t.raw.exec("UPDATE senses SET gloss_vi = NULL WHERE word_id = 1");
+    expect((await searchWords(t.q, "taberu"))[0]).toMatchObject({ gloss: "to eat", gloss_is_en: 1 });
+  });
+
   it("getWordDetail trả null khi không tồn tại", async () => {
     expect(await getWordDetail(t.q, 999)).toBeNull();
   });

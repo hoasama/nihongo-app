@@ -1,9 +1,17 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
-import { conjugate } from "../conjugate";
+import { conjugate, writtenForms } from "../conjugate";
+import type { WordDetail } from "../../shared/types";
 
 const f = (w: string, k: string, pos: string, id: string) =>
   conjugate(w, k, [pos])?.forms.find((x) => x.id === id);
+
+it("writtenForms: từ chia được có cả dạng đã chia, danh từ chỉ có chính nó", () => {
+  const word = (headword: string, reading_kana: string, part_of_speech: string) =>
+    writtenForms({ headword, reading_kana, noun_nai: 0, senses: [{ part_of_speech }] } as WordDetail);
+  expect(word("食べる", "たべる", "&v1;")).toEqual(expect.arrayContaining(["食べる", "食べました", "食べて"]));
+  expect(word("猫", "ねこ", "&n;")).toEqual(["猫"]);
+});
 
 describe("conjugate", () => {
   it("nhóm I theo đuôi, kể cả る nhóm I (帰る)", () => {
