@@ -29,6 +29,13 @@ describe("kanji.repo", () => {
     expect(r.some((k) => k.literal === "日")).toBe(true);
   });
 
+  it("searchKanji: chữ trùng trọn một âm Hán-Việt đứng trước chữ chỉ chứa cụm đó", async () => {
+    t.raw.exec(`INSERT INTO kanji (id, literal, jlpt_level, stroke_count, meaning_vi, han_viet) VALUES
+      (901, '仕', 'N5', 1, 'làm việc', 'Sĩ'), (902, '微', 'N1', 13, 'nhỏ', 'Vy, Vi'), (903, '握', NULL, 12, 'nắm', 'Ác')`);
+    expect((await searchKanji(t.q, "vi")).map((k) => k.literal)).toEqual(["微", "仕"]);
+    expect((await searchKanji(t.q, "ác"))[0].literal).toBe("握");
+  });
+
   it("searchKanji theo âm Hán-Việt và nghĩa tiếng Việt (không phân biệt hoa thường)", async () => {
     expect((await searchKanji(t.q, "nhật")).map((k) => k.literal)).toEqual(["日"]);
     expect((await searchKanji(t.q, "ngày")).map((k) => k.literal)).toEqual(["日"]);

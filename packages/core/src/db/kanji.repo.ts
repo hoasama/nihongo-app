@@ -16,8 +16,10 @@ export async function searchKanji(
     `SELECT ${SUMMARY_COLS} FROM kanji
      WHERE literal = ? OR meaning_en LIKE ? OR meaning_vi LIKE ?
         OR han_viet LIKE ? OR han_viet LIKE ?
-     ORDER BY jlpt_level IS NULL, jlpt_level DESC, stroke_count LIMIT 50`,
-    [q, `%${q}%`, `%${q}%`, `%${q}%`, `%${cap}%`],
+     -- Trùng trọn một âm Hán-Việt ("vi" → 微 Vi, Vy) đứng trước chữ chỉ chứa cụm đó ("việc").
+     ORDER BY COALESCE(', ' || han_viet || ',' LIKE ? OR ', ' || han_viet || ',' LIKE ?, 0) DESC,
+              jlpt_level IS NULL, jlpt_level DESC, stroke_count LIMIT 50`,
+    [q, `%${q}%`, `%${q}%`, `%${q}%`, `%${cap}%`, `%, ${q},%`, `%, ${cap},%`],
   );
 }
 
