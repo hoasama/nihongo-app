@@ -1,5 +1,5 @@
 // Biến dữ liệu ngữ pháp dạng chữ (structure, title, explanation) thành phần nhỏ để hiển thị.
-import { conjugate } from "@nihongo/core/conjugation/conjugate";
+import { conjugate } from "../conjugation/conjugate";
 
 export interface StructureToken {
   /** slot: chỗ điền (N1, V-て…) · jp: phần tiếng Nhật cố định · note: dấu "/", "…", ghi chú */

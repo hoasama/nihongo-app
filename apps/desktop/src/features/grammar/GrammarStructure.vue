@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Cấu trúc một mẫu ngữ pháp: chỗ điền nằm trong ô viền đứt, phần cố định tô màu nhấn.
 import { computed } from "vue";
-import { parseStructure } from "./pattern";
+import { parseStructure } from "@nihongo/core/grammar/pattern";
 
 const props = defineProps<{ structure: string }>();
 const tokens = computed(() => parseStructure(props.structure));

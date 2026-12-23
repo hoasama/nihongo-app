@@ -7,7 +7,7 @@ import ExampleItem from "../../shared/ExampleItem.vue";
 import NoteEditor from "../../shared/NoteEditor.vue";
 import LevelTag from "../../shared/LevelTag.vue";
 import GrammarStructure from "./GrammarStructure.vue";
-import { formsOf, highlightsOf, splitExplanation } from "./pattern";
+import { formsOf, highlightsOf, splitExplanation } from "@nihongo/core/grammar/pattern";
 
 const props = defineProps<{ grammar: GrammarDetail }>();
 const points = computed(() => splitExplanation(props.grammar.explanation_vi ?? ""));
