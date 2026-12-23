@@ -87,7 +87,8 @@ it("NoteEditor: hiện đúng ghi chú, lưu phần vừa gõ vào đúng mục"
   expect(box.element.value).toBe("một");
 
   await box.setValue("một sửa");
-  await open(2); // chưa hết thời gian chờ tự lưu
+  expect(notes.get(1)).toBe("một sửa"); // ghi ngay, đóng app liền cũng không mất
+  await open(2);
   expect(box.element.value).toBe("hai");
   await open(1); // đã có trong cache
   expect(box.element.value).toBe("một sửa");
@@ -97,17 +98,20 @@ it("NoteEditor: hiện đúng ghi chú, lưu phần vừa gõ vào đúng mục"
   expect([...notes]).toEqual([[1, "một sửa nữa"], [2, "hai"]]);
 });
 
-it("NoteEditor: lưu xong thì báo Đã lưu, gõ tiếp hoặc sang mục khác thì ẩn", async () => {
+it("NoteEditor: lưu xong thì báo Đã lưu, lưu hỏng hoặc sang mục khác thì ẩn", async () => {
   const { wrapper, open } = await setup(NoteEditor);
   const saved = () => wrapper.find('[role="status"] [aria-label="Đã lưu"]').exists();
   const box = wrapper.find("textarea");
   expect(saved()).toBe(false);
   await box.setValue("a");
-  expect(saved()).toBe(false);
-  await vi.waitFor(() => expect(saved()).toBe(true), 2000);
+  await flushPromises();
+  expect(saved()).toBe(true);
+  db.broken = true;
   await box.setValue("ab");
+  await flushPromises();
   expect(saved()).toBe(false);
-  await open(2); // mục 1 được lưu, nhưng mục 2 không báo
+  db.broken = false;
+  await open(2); // mục 1 được lưu lại, nhưng mục 2 không báo
   expect(saved()).toBe(false);
 });
 
@@ -116,8 +120,9 @@ it("NoteEditor: lưu hỏng thì báo lỗi, giữ chữ và lưu lại được
   const box = wrapper.find("textarea");
   db.broken = true;
   await box.setValue("chưa lưu");
-  await open(2);
+  await flushPromises();
   expect(errors).toHaveBeenCalledOnce();
+  await open(2);
   expect(box.element.value).toBe("hai");
   await open(1);
   expect(box.element.value).toBe("chưa lưu");
