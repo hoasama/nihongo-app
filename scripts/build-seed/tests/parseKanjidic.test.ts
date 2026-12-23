@@ -20,6 +20,11 @@ describe("parseKanjidicChar", () => {
     expect(k.han_viet).toBe("Nhật, Nhựt");
   });
 
+  it("âm Hán-Việt lưu dấu liền dù nguồn để dấu tách rời", () => {
+    const [k] = parseKanjidicChar(xml.replaceAll("Nhật", "Nha\u0323\u0302t"));
+    expect(k.han_viet).toBe("Nhật, Nhựt".normalize("NFC"));
+  });
+
   it("chỉ giữ nghĩa tiếng Anh (bỏ nghĩa ngôn ngữ khác)", () => {
     const [k] = parseKanjidicChar(xml);
     expect(k.meaning_en).toContain("day");
