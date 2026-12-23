@@ -55,6 +55,11 @@ function toTabRoot(e: Event) {
 
 <style scoped>
 .studying ion-tab-bar { display: none; }
+/* Đang gõ chữ trên máy cảm ứng: bàn phím đẩy thanh tab lên, che mất chỗ. Ionic chỉ tự ẩn trong app native.
+   shortcut: dựa vào focus, Android đóng bàn phím bằng nút Back thì thanh tab còn ẩn tới khi chạm ra ngoài; cần đúng hơn thì dùng visualViewport. */
+@media (pointer: coarse) {
+  ion-tabs:has(input:focus, textarea:focus) ion-tab-bar { display: none; }
+}
 .pill { width: 56px; height: 28px; border-radius: 14px; display: grid; place-items: center; }
 ion-tab-button { font-size: 11px; --padding-start: 0; --padding-end: 0; }
 ion-label { margin: 2px 0 0; font-size: 11px; font-weight: 500; }
