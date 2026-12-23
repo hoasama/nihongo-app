@@ -1,3 +1,4 @@
+import { GLOSS_IS_EN } from "./words.repo";
 import type { Queryable } from "./queryable";
 import type { ItemType } from "../shared/types";
 
@@ -57,6 +58,8 @@ export interface BookmarkDetailed {
   /** âm Hán-Việt (từ: ghép âm đầu của từng chữ Hán) */
   han_viet: string | null;
   meaning: string | null;
+  /** 1 nếu meaning là tiếng Anh (chưa có tiếng Việt) */
+  meaning_is_en: number | null;
   created_at: string;
 }
 
@@ -74,14 +77,15 @@ export async function listBookmarksDetailed(
        COALESCE(
          (SELECT gloss_vi FROM senses WHERE word_id = w.id ORDER BY order_idx LIMIT 1),
          (SELECT gloss_en FROM senses WHERE word_id = w.id ORDER BY order_idx LIMIT 1)) AS meaning,
+       ${GLOSS_IS_EN} AS meaning_is_en,
        b.created_at
      FROM bookmarks b LEFT JOIN words w ON w.id = b.item_id WHERE b.item_type = 'word'
      UNION ALL
      SELECT b.id, b.item_type, b.item_id, k.literal, COALESCE(k.kun_readings, k.on_readings), NULL,
-       ${FIRST_HV("k.han_viet")}, COALESCE(k.meaning_vi, k.meaning_en), b.created_at
+       ${FIRST_HV("k.han_viet")}, COALESCE(k.meaning_vi, k.meaning_en), k.meaning_vi IS NULL, b.created_at
      FROM bookmarks b LEFT JOIN kanji k ON k.id = b.item_id WHERE b.item_type = 'kanji'
      UNION ALL
-     SELECT b.id, b.item_type, b.item_id, g.title, g.structure, NULL, NULL, g.meaning_vi, b.created_at
+     SELECT b.id, b.item_type, b.item_id, g.title, g.structure, NULL, NULL, g.meaning_vi, 0, b.created_at
      FROM bookmarks b LEFT JOIN grammar g ON g.id = b.item_id WHERE b.item_type = 'grammar'
      ORDER BY created_at DESC, id DESC`,
   );

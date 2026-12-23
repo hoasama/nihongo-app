@@ -1,22 +1,83 @@
 <script setup lang="ts">
-import { IonIcon, IonLabel, IonPage, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs } from "@ionic/vue";
-import { searchOutline, starOutline } from "ionicons/icons";
+import { IonLabel, IonPage, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs, useIonRouter } from "@ionic/vue";
+import { useRoute } from "vue-router";
+import Icon, { type IconName } from "../shared/Icon.vue";
+
+const TABS: { tab: IconName | "learn"; label: string }[] = [
+  { tab: "dictionary", label: "Tra từ" },
+  { tab: "kanji", label: "Kanji" },
+  { tab: "learn", label: "Học" },
+  { tab: "review", label: "Ôn" },
+  { tab: "saved", label: "Đã lưu" },
+];
+const route = useRoute();
+const router = useIonRouter();
+
+// Bấm vào tab đang mở thì về trang gốc của tab. Không để Ionic tự làm: nó lùi về một vị trí ghi nhớ trong lịch sử,
+// vị trí đó có thể đã thuộc tab khác (sau khi quay lại rồi đi hướng khác) nên mở nhầm màn.
+function toTabRoot(e: Event) {
+  const tab = (e.target as Element).closest<HTMLIonTabButtonElement>("ion-tab-button")?.tab;
+  if (!route.path.startsWith(`/${tab}/`)) return;
+  e.preventDefault();
+  e.stopPropagation();
+  router.navigate(`/${tab}`, "back", "push");
+}
 </script>
 
 <template>
   <ion-page>
-    <ion-tabs>
+    <ion-tabs :class="{ studying: route.path.includes('/session/') }">
       <ion-router-outlet />
-      <ion-tab-bar slot="bottom">
-        <ion-tab-button tab="dictionary" href="/dictionary">
-          <ion-icon :icon="searchOutline" aria-hidden="true" />
-          <ion-label>Tra từ</ion-label>
-        </ion-tab-button>
-        <ion-tab-button tab="saved" href="/saved">
-          <ion-icon :icon="starOutline" aria-hidden="true" />
-          <ion-label>Đã lưu</ion-label>
+      <ion-tab-bar slot="bottom" @click.capture="toTabRoot">
+        <ion-tab-button v-for="t in TABS" :key="t.tab" :tab="t.tab" :href="`/${t.tab}`" :class="{ raised: t.tab === 'learn' }">
+          <template v-if="t.tab === 'learn'">
+            <span class="float">
+              <!-- Hoa anh đào của public/icon.svg, bỏ nền -->
+              <svg aria-hidden="true" width="40" height="40" viewBox="70 70 372 372">
+                <g v-for="i in 5" :key="i" :transform="`rotate(${i * 72} 256 256)`">
+                  <path class="petal" d="M256 256C189.600 233.900 163.800 145.400 206.200 84.600L256 108.500L305.800 84.600C348.200 145.400 322.400 233.900 256 256Z" />
+                  <path class="vein" d="M256 256V154.600" />
+                </g>
+                <circle class="core" cx="256" cy="256" r="28" />
+              </svg>
+            </span>
+            <ion-label class="sr">{{ t.label }}</ion-label>
+          </template>
+          <template v-else>
+            <span class="pill" :class="t.tab"><Icon :name="t.tab" :size="24" /></span>
+            <ion-label>{{ t.label }}</ion-label>
+          </template>
         </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>
   </ion-page>
 </template>
+
+<style scoped>
+.studying ion-tab-bar { display: none; }
+.pill { width: 56px; height: 28px; border-radius: 14px; display: grid; place-items: center; }
+ion-tab-button { font-size: 11px; --padding-start: 0; --padding-end: 0; }
+ion-label { margin: 2px 0 0; font-size: 11px; font-weight: 500; }
+.tab-selected .pill { background: var(--acc-bg); color: var(--acc-fg); }
+.tab-selected ion-label { font-weight: 600; }
+.tab-selected svg { stroke-width: 2.2; }
+.tab-selected .saved svg { fill: currentColor; }
+
+/* Nút Học nổi lên trên thanh tab: Ionic mặc định cắt phần tràn ra ngoài */
+ion-tab-bar { contain: none; }
+ion-tab-button::part(native) { overflow: visible; }
+.float {
+  position: absolute; top: -24px; left: 50%; width: 62px; height: 62px; margin-left: -31px;
+  display: grid; place-items: center; border: 4px solid var(--panel); border-radius: 22px;
+  background: var(--btn); box-shadow: 0 6px 20px color-mix(in srgb, var(--btn) 55%, transparent);
+}
+/* Hiệu ứng chạm và focus của Ionic vẽ theo ô tab, lệch với nút nổi: tắt đi, làm ngay trên nút */
+.raised { --ripple-color: transparent; --background-focused: transparent; }
+.float { transition: transform 0.12s; }
+.raised:active .float { transform: scale(0.93); }
+.tab-selected .float { outline: 2px solid var(--accent); }
+.raised.ion-focused .float { outline: 3px solid var(--text); }
+.petal { fill: #ffffff; }
+.vein { stroke: var(--btn); stroke-width: 8; stroke-linecap: round; }
+.core { fill: #353a4f; }
+</style>

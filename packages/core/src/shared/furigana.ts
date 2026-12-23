@@ -29,7 +29,7 @@ export function highlightSegs(segs: FuriganaSeg[], parts: string[]): FuriganaSeg
   const on = new Set<number>();
   for (const p of parts)
     for (let i = plain.indexOf(p); p && i >= 0; i = plain.indexOf(p, i + 1))
-      if (p.length > 1 || !/[ぁ-ゖ]/.test(plain[i + 1] ?? "")) for (let j = 0; j < p.length; j++) on.add(i + j);
+      if (p.length > 1 || !/[ぁ-ゖ]/.test(p) || !/[ぁ-ゖ]/.test(plain[i + 1] ?? "")) for (let j = 0; j < p.length; j++) on.add(i + j);
   const out: FuriganaSeg[] = [];
   let at = 0;
   for (const s of segs) {

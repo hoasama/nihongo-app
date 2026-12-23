@@ -16,7 +16,7 @@ import { useScrollToCurrent } from "../../shared/useScrollToCurrent";
 import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import BookmarkButton from "../../shared/BookmarkButton.vue";
 import GrammarStructure from "../grammar/GrammarStructure.vue";
-import { highlightsOf } from "../grammar/pattern";
+import { highlightsOf } from "@nihongo/core/grammar/pattern";
 import ExampleItem from "../../shared/ExampleItem.vue";
 import StrokeOrder from "../kanji/StrokeOrder.vue";
 

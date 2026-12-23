@@ -9,7 +9,7 @@ import { useSettings } from "../../shared/settingsStore";
 
 const route = useRoute();
 const deckId = Number(route.params.deckId);
-const { current, done, loading, remaining, revealed, reveal, grade } =
+const { current, done, loading, failed, remaining, left, revealed, reveal, grade, start } =
   useStudyQueue(deckId);
 
 const { speak } = useSpeak();
@@ -63,8 +63,14 @@ const GRADES = [
   <div class="mx-auto max-w-[560px]">
     <p v-if="loading" class="text-muted">Đang tải…</p>
 
+    <p v-else-if="failed" class="text-muted">Không đọc được dữ liệu. Hãy đóng app rồi mở lại.</p>
+
     <div v-else-if="done" class="text-center">
-      <p class="mb-4 text-lg">Xong! Hôm nay không còn thẻ 🎉</p>
+      <template v-if="left">
+        <p class="mb-4 text-lg">Xong lượt này! Còn {{ left }} thẻ cần ôn.</p>
+        <p class="mb-4"><a-button type="primary" size="large" @click="start">Ôn tiếp</a-button></p>
+      </template>
+      <p v-else class="mb-4 text-lg">Xong! Hôm nay không còn thẻ 🎉</p>
       <RouterLink to="/review" class="text-accent">← Về bộ thẻ</RouterLink>
     </div>
 

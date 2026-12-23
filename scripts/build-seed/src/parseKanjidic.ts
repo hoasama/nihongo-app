@@ -57,7 +57,7 @@ function toKanji(c: RawChar): KanjiRecord {
     .map((r) => String(r["#text"]));
   const hanViet = readings
     .filter((r) => r["@_r_type"] === "vietnam")
-    .map((r) => String(r["#text"]));
+    .map((r) => String(r["#text"]).normalize("NFC")); // nguồn để dấu tách rời, ô tìm kiếm dùng dấu liền
   // Nghĩa không có thuộc tính m_lang = tiếng Anh (parser trả string khi không có attr).
   const meaningsEn = (rm?.meaning ?? [])
     .filter((m) => typeof m === "string")

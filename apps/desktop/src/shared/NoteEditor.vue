@@ -4,7 +4,6 @@ import { CheckOutlined } from "@antdv-next/icons";
 import { useQuery, useQueryClient } from "@tanstack/vue-query";
 import { getDb } from "../db/client";
 import { getNote, saveNote } from "@nihongo/core/db/user.repo";
-import { useDebounce } from "./useDebounce";
 import type { ItemType } from "@nihongo/core/shared/types";
 
 const props = defineProps<{ itemType: ItemType; itemId: number }>();
@@ -25,24 +24,29 @@ const text = computed({
   set: (body) => (draft.value = { type: props.itemType, id: props.itemId, body }),
 });
 
-// Mục vừa lưu xong; icon "Đã lưu" ẩn đi khi gõ tiếp hoặc chuyển mục.
+// Mục vừa lưu xong; icon "Đã lưu" ẩn đi khi lưu hỏng hoặc chuyển mục.
 const savedKey = ref("");
 const itemKey = computed(() => `${props.itemType}:${props.itemId}`);
-const justSaved = computed(() => !draft.value && savedKey.value === itemKey.value);
+const justSaved = computed(() => savedKey.value === itemKey.value);
 
 // Lưu hỏng thì draft còn nguyên: chữ không mất, lần gõ hoặc chuyển mục sau sẽ lưu lại.
 async function save() {
   const d = draft.value;
   if (!d) return;
-  await saveNote(getDb(), d.type, d.id, d.body);
+  try {
+    await saveNote(getDb(), d.type, d.id, d.body);
+  } catch (e) {
+    savedKey.value = "";
+    throw e;
+  }
   qc.setQueryData(["note", d.type, d.id], d.body);
   savedKey.value = `${d.type}:${d.id}`;
   if (draft.value === d) draft.value = null;
 }
-watch(useDebounce(draft, 600), save);
+watch(draft, save); // ghi ngay: DB nằm trên máy, chờ thêm chỉ làm mất chữ khi app bị đóng
 watch(itemKey, () => {
   savedKey.value = "";
-  return save(); // chuyển mục khi chưa hết 600 ms
+  return save(); // lần trước lưu hỏng thì thử lại
 });
 onBeforeUnmount(save);
 </script>

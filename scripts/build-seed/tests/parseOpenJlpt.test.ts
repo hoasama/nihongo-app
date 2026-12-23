@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
-import { parseOpenJlpt, parseOpenJlptKanji } from "../src/parseOpenJlpt";
+import { parseOpenJlpt, parseOpenJlptKanji, resolveFurigana } from "../src/parseOpenJlpt";
 
 describe("parseOpenJlpt", () => {
   it("parse entry: word/reading/level + examples (ja/en/furigana/tatoeba_id)", () => {
@@ -65,6 +65,12 @@ describe("parseOpenJlpt", () => {
     expect(recs[0].examples[0].furigana).toBeNull();
     expect(recs[0].examples[0].tatoeba_id).toBeNull();
   });
+});
+
+it("resolveFurigana: đổi số mục từ JMdict thành cách đọc, không có mục từ thì bỏ furigana", () => {
+  const readings = new Map([[1392580, "まえ"]]);
+  expect(resolveFurigana("{寝|ね}る{前|#1392580}に", readings)).toBe("{寝|ね}る{前|まえ}に");
+  expect(resolveFurigana("{妻|#1}は", readings)).toBe("妻は");
 });
 
 describe("parseOpenJlptKanji", () => {

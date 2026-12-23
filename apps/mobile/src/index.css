@@ -1,59 +1,111 @@
-/* Bảng màu theo apps/desktop/src/index.css.
+/* Bảng màu theo thiết kế mobile (theme sáng / tối, đổi theo máy).
    :root.ios/.md: palette tối của Ionic đặt màu nền ở mức ưu tiên này. */
 :root,
 :root.ios,
 :root.md {
+  color-scheme: light dark; /* thanh cuộn trên máy tính theo theme */
+  --bg: #f8f5f2;
   --panel: #ffffff;
-  --line: #efe0d4;
-  --pastel: #c6edea;
-  --pastel-text: #0c6170;
-  --ion-color-primary: #0c6170;
-  --ion-color-primary-rgb: 12, 97, 112;
-  --ion-color-primary-contrast: #ffffff;
-  --ion-color-medium: #63667d;
-  --ion-background-color: #fff1e6;
-  --ion-background-color-rgb: 255, 241, 230;
-  --ion-text-color: #2e3147;
-  --ion-text-color-rgb: 46, 49, 71;
+  --line: #e8dce5;
+  --line2: #d8cbd6;
+  --text: #353a4f;
+  --text2: #454a63;
+  --muted: #545674;
+  --accent: #94506a;
+  --btn: #a85e78;
+  --on-btn: #ffffff;
+  --acc-bg: #f3e3ea;
+  --acc-fg: #94506a;
+  --pos-bg: #e8dce5;
+  --pos-fg: #545674;
+  --lv-bg: #e6ecdf;
+  --lv-fg: #4d5a40;
+  --well: #fbf9f7;
+  --slot: #a7a3b5;
+  --danger: #c0415f;
+  --ion-background-color-rgb: 248, 245, 242;
+  --ion-text-color-rgb: 53, 58, 79;
+  --ion-color-primary-rgb: 148, 80, 106;
+
+  --ion-font-family: "Be Vietnam Pro", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --ion-background-color: var(--bg);
+  --ion-text-color: var(--text);
+  --ion-color-primary: var(--accent);
+  --ion-color-primary-contrast: var(--on-btn);
+  --ion-color-medium: var(--muted);
   --ion-border-color: var(--line);
-  --ion-toolbar-background: var(--ion-background-color);
+  --ion-toolbar-background: var(--bg);
   --ion-item-background: var(--panel);
   --ion-overlay-background-color: var(--panel);
   --ion-tab-bar-background: var(--panel);
-  --ion-tab-bar-color: var(--ion-color-medium);
-  --ion-tab-bar-color-selected: var(--ion-color-primary);
+  --ion-tab-bar-border-color: var(--line);
+  --ion-tab-bar-color: var(--muted);
+  --ion-tab-bar-color-selected: var(--accent);
 }
 @media (prefers-color-scheme: dark) {
   :root,
   :root.ios,
   :root.md {
-    --panel: #2c2f44;
-    --line: #3b3f58;
-    --pastel: #2f4f57;
-    --pastel-text: #a9ece6;
-    --ion-color-primary: #81d8d0;
-    --ion-color-primary-rgb: 129, 216, 208;
-    --ion-color-primary-contrast: #1b1d2b;
-    --ion-color-medium: #a9abc0;
-    --ion-background-color: #232536;
-    --ion-background-color-rgb: 35, 37, 54;
-    --ion-text-color: #f3eef0;
-    --ion-text-color-rgb: 243, 238, 240;
+    --bg: #272a3a;
+    --panel: #353a4f;
+    --line: #454a63;
+    --line2: #5e6283;
+    --text: #f8f5f2;
+    --text2: #e3dee8;
+    --muted: #b9b6c8;
+    --accent: #ca8da6;
+    --btn: #ca8da6;
+    --on-btn: #272a3a;
+    --acc-bg: #4b3b4f;
+    --acc-fg: #f0c9d8;
+    --pos-bg: #545674;
+    --pos-fg: #e8dce5;
+    --lv-bg: #3a4535;
+    --lv-fg: #b9c9aa;
+    --well: #1f2230;
+    --slot: #7a7d9c;
+    --danger: #d9667f;
+    --ion-background-color-rgb: 39, 42, 58;
+    --ion-text-color-rgb: 248, 245, 242;
+    --ion-color-primary-rgb: 202, 141, 166;
   }
 }
-.jp {
-  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+
+body { line-height: 1.5; }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: transparent; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg { flex: none; }
+
+/* Đầu trang của các màn gốc: chữ lớn, nút ở bên phải */
+.head { padding: 8px 16px 0; }
+.head-row { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 12px; }
+.head-row h1 { margin: 0; font-size: 34px; line-height: 1.2; font-weight: 700; }
+ion-toolbar { --padding-top: 0; --padding-bottom: 0; --padding-start: 0; --padding-end: 0; --min-height: 44px; }
+ion-back-button { text-transform: none; letter-spacing: 0; font-size: 17px; }
+ion-content { --padding-start: 16px; --padding-end: 16px; --padding-bottom: 40px; } /* chừa chỗ cho nút Học nổi */
+
+.h2 { margin: 24px 0 10px; font-size: 17px; font-weight: 600; }
+.card { background: var(--panel); border-radius: 16px; }
+.list { overflow: hidden; }
+.list > * + * { border-top: 1px solid var(--line); }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.press { background: var(--panel); }
+.press:active { background: var(--line); }
+.ico { width: 44px; height: 44px; flex: none; border-radius: 10px; display: grid; place-items: center; color: var(--text); }
+.ico:active { background: var(--line); }
+.more { min-height: 44px; color: var(--accent); font-weight: 500; }
+.main-btn {
+  display: grid; place-items: center; width: 100%; min-height: 52px; border-radius: 14px;
+  background: var(--btn); color: var(--on-btn); font-size: 17px; font-weight: 600;
 }
-.card {
-  background: var(--panel);
-  border-radius: 16px;
-}
-.level {
-  --background: var(--pastel);
-  --color: var(--pastel-text);
-}
-.empty {
-  padding: 24px;
-  text-align: center;
-  color: var(--ion-color-medium);
-}
+.main-btn:disabled { background: var(--line); color: var(--muted); }
+.tag { flex: none; padding: 0 8px; border-radius: 6px; font-size: 13px; font-weight: 600; line-height: 22px; white-space: nowrap; }
+.tag.level { background: var(--lv-bg); color: var(--lv-fg); }
+.tag.pos { background: var(--pos-bg); color: var(--pos-fg); }
+.hl { color: var(--accent); font-weight: 700; }
+.muted { color: var(--muted); }
+.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.empty { padding: 24px; text-align: center; color: var(--muted); }
+/* Chỉ dành cho trình đọc màn hình */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

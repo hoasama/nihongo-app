@@ -5,6 +5,7 @@ import { useRoute, RouterLink } from "vue-router";
 import { LeftOutlined, RightOutlined } from "@antdv-next/icons";
 import { getDb } from "../../db/client";
 import { getKanjiDetail, listByLevel } from "@nihongo/core/db/kanji.repo";
+import { parseReadings } from "@nihongo/core/shared/readings";
 import { useBack } from "../../shared/useBack";
 import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import BookmarkButton from "../../shared/BookmarkButton.vue";
@@ -30,17 +31,6 @@ const { data: siblings } = useQuery({
 const idx = computed(() => siblings.value?.findIndex((k) => k.id === kanjiId) ?? -1);
 const prev = computed(() => (idx.value > 0 ? siblings.value![idx.value - 1] : null));
 const next = computed(() => (idx.value >= 0 ? siblings.value![idx.value + 1] ?? null : null));
-
-// "ひと.つ" → gốc "ひと" + okurigana "つ"; "-" (tiền/hậu tố) bỏ khi đọc.
-function readings(s: string | null) {
-  return (s ?? "")
-    .split(/[、,]\s*/)
-    .filter(Boolean)
-    .map((r) => {
-      const [stem, oku] = r.split(".");
-      return { stem, oku, spoken: r.replace(/[.\-]/g, "") };
-    });
-}
 </script>
 
 <template>
@@ -84,8 +74,8 @@ function readings(s: string | null) {
 
         <dl class="mt-4 grid grid-cols-[5.5rem_1fr] items-center gap-x-4 gap-y-1">
           <template v-for="row in [
-            { label: 'Âm On', list: readings(data.on_readings) },
-            { label: 'Âm Kun', list: readings(data.kun_readings) },
+            { label: 'Âm On', list: parseReadings(data.on_readings) },
+            { label: 'Âm Kun', list: parseReadings(data.kun_readings) },
           ]" :key="row.label">
             <template v-if="row.list.length">
               <dt class="text-sm text-muted">{{ row.label }}</dt>

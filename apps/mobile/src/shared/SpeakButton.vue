@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import { IonButton, IonIcon } from "@ionic/vue";
-import { volumeHighOutline } from "ionicons/icons";
 import { useSpeak } from "@nihongo/core/shared/useSpeak";
+import Icon from "./Icon.vue";
 
-defineProps<{ text: string }>();
+defineProps<{ text: string; label?: string }>();
 const { speak } = useSpeak();
 </script>
 
 <template>
-  <ion-button fill="clear" aria-label="Phát âm" @click="speak(text)">
-    <ion-icon slot="icon-only" :icon="volumeHighOutline" aria-hidden="true" />
-  </ion-button>
+  <button type="button" class="ico" :aria-label="label ?? `Nghe ${text}`" @click="speak(text)">
+    <Icon name="speak" />
+  </button>
 </template>

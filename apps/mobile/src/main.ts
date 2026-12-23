@@ -1,5 +1,5 @@
 import { createApp } from "vue";
-import { IonicVue } from "@ionic/vue";
+import { IonicVue, toastController } from "@ionic/vue";
 import { createRouter, createWebHashHistory } from "@ionic/vue-router";
 import { VueQueryPlugin } from "@tanstack/vue-query";
 import App from "./App.vue";
@@ -7,13 +7,32 @@ import TabsPage from "./pages/TabsPage.vue";
 import DictionaryPage from "./pages/DictionaryPage.vue";
 import WordPage from "./pages/WordPage.vue";
 import AboutPage from "./pages/AboutPage.vue";
+import KanjiListPage from "./pages/KanjiListPage.vue";
+import KanjiPage from "./pages/KanjiPage.vue";
+import LearnPage from "./pages/LearnPage.vue";
+import GrammarListPage from "./pages/GrammarListPage.vue";
+import GrammarPage from "./pages/GrammarPage.vue";
+import ReviewPage from "./pages/ReviewPage.vue";
+import StudyPage from "./pages/StudyPage.vue";
+import SavedPage from "./pages/SavedPage.vue";
 import "@ionic/vue/css/core.css";
 import "@ionic/vue/css/normalize.css";
 import "@ionic/vue/css/structure.css";
 import "@ionic/vue/css/typography.css";
 import "@ionic/vue/css/padding.css";
 import "@ionic/vue/css/palettes/dark.system.css";
+import "@fontsource/be-vietnam-pro/400.css";
+import "@fontsource/be-vietnam-pro/500.css";
+import "@fontsource/be-vietnam-pro/600.css";
+import "@fontsource/be-vietnam-pro/700.css";
 import "./index.css";
+
+/** Trang chi tiết nằm trong từng tab, nên mở từ đâu thì tab đó vẫn sáng và quay lại đúng chỗ. */
+const details = (tab: string) => [
+  { path: `${tab}/word/:id`, component: WordPage },
+  { path: `${tab}/kanji/:id`, component: KanjiPage },
+  { path: `${tab}/grammar/:id`, component: GrammarPage },
+];
 
 // hash history: host tĩnh (GitHub Pages) không cần cấu hình chuyển hướng
 const router = createRouter({
@@ -25,16 +44,30 @@ const router = createRouter({
       children: [
         { path: "", redirect: "/dictionary" },
         { path: "dictionary", component: DictionaryPage },
-        { path: "dictionary/word/:id", component: WordPage },
         { path: "dictionary/about", component: AboutPage },
-        { path: "saved", component: DictionaryPage },
-        { path: "saved/word/:id", component: WordPage },
+        { path: "kanji", component: KanjiListPage },
+        { path: "learn", component: LearnPage },
+        { path: "learn/grammar", component: GrammarListPage },
+        { path: "review", component: ReviewPage },
+        { path: "saved", component: SavedPage },
+        ...["dictionary", "kanji", "learn", "saved"].flatMap(details),
+        ...["review", "saved"].map((tab) => ({ path: `${tab}/session/:deckId`, component: StudyPage })),
       ],
     },
   ],
 });
 
-createApp(App)
+// Lỗi không ai bắt (vd ghi điểm ôn thẻ hỏng) vẫn phải báo, không im lặng.
+async function reportError(e: unknown) {
+  console.error(e);
+  const toast = await toastController.create({ message: "Có lỗi xảy ra, thay đổi vừa rồi có thể chưa được lưu.", duration: 5000, position: "top" });
+  await toast.present();
+}
+addEventListener("unhandledrejection", (e) => void reportError(e.reason));
+
+const app = createApp(App);
+app.config.errorHandler = (e) => void reportError(e);
+app
   .use(IonicVue)
   .use(router)
   // DB nằm trên máy: không cần mạng, lỗi truy vấn thử lại cũng vô ích.

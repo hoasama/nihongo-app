@@ -4,7 +4,7 @@ import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, Io
 
 <template>
   <ion-page>
-    <ion-header>
+    <ion-header class="ion-no-border">
       <ion-toolbar>
         <ion-buttons slot="start"><ion-back-button default-href="/dictionary" text="Tra từ" /></ion-buttons>
         <ion-title>Nguồn dữ liệu</ion-title>

@@ -34,6 +34,10 @@ const NOUN_NAI = `(w.headword LIKE '%ない' AND EXISTS (
     AND EXISTS (SELECT 1 FROM senses WHERE word_id = n.id AND part_of_speech LIKE '%&n;%')
     AND NOT EXISTS (SELECT 1 FROM senses WHERE word_id = n.id AND part_of_speech LIKE '%&adj-na;%'))) AS noun_nai`;
 
+/** 1 nếu nghĩa đầu của từ `w` chưa có tiếng Việt, tức nghĩa hiển thị là tiếng Anh. */
+export const GLOSS_IS_EN =
+  "(SELECT gloss_vi IS NULL FROM senses WHERE word_id = w.id ORDER BY order_idx LIMIT 1)";
+
 /** Số kết quả tối đa của searchWords / số từ mặc định của listWords. */
 export const SEARCH_LIMIT = 50;
 export const LIST_LIMIT = 300;
@@ -56,7 +60,7 @@ export async function searchWords(
       COALESCE(
         (SELECT gloss_vi FROM senses WHERE word_id = w.id ORDER BY order_idx LIMIT 1),
         (SELECT gloss_en FROM senses WHERE word_id = w.id ORDER BY order_idx LIMIT 1)
-      ) AS gloss
+      ) AS gloss, ${GLOSS_IS_EN} AS gloss_is_en
     FROM words_fts
     JOIN words w ON w.id = words_fts.word_id
     WHERE words_fts MATCH ?`;
@@ -100,7 +104,7 @@ export async function listWords(
       COALESCE(
         (SELECT gloss_vi FROM senses WHERE word_id = w.id ORDER BY order_idx LIMIT 1),
         (SELECT gloss_en FROM senses WHERE word_id = w.id ORDER BY order_idx LIMIT 1)
-      ) AS gloss
+      ) AS gloss, ${GLOSS_IS_EN} AS gloss_is_en
     FROM words w`;
   if (conds.length) sql += " WHERE " + conds.join(" AND ");
   sql +=

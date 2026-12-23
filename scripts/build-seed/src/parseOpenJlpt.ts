@@ -51,6 +51,17 @@ export function parseOpenJlpt(json: string): OpenJlptEntry[] {
   return out;
 }
 
+/**
+ * OpenJLPT đôi khi ghi số mục từ JMdict thay cho cách đọc: "{前|#1392580}" → "{前|まえ}".
+ * Không có mục từ đó thì bỏ furigana của chữ ấy.
+ */
+export function resolveFurigana(furigana: string, readingById: Map<number, string>): string {
+  return furigana.replace(/\{([^|{}]+)\|#(\d+)\}/g, (_, base: string, id: string) => {
+    const reading = readingById.get(Number(id));
+    return reading ? `{${base}|${reading}}` : base;
+  });
+}
+
 export interface OpenJlptKanji {
   character: string;
   level: JlptLevel;
