@@ -1,14 +1,21 @@
 <script setup lang="ts">
-import { parseFurigana } from "@nihongo/core/shared/furigana";
+import { computed } from "vue";
+import { highlightSegs, parseFurigana } from "@nihongo/core/shared/furigana";
 
-defineProps<{ text: string }>();
+const props = defineProps<{ text: string; highlight?: string[] }>();
+const segs = computed(() => highlightSegs(parseFurigana(props.text), props.highlight ?? []));
 </script>
 
 <template>
-  <span
-    ><template v-for="(s, i) in parseFurigana(text)" :key="i"
-      ><ruby v-if="s.rt">{{ s.base }}<rt>{{ s.rt }}</rt></ruby
-      ><template v-else>{{ s.base }}</template></template
+  <span lang="ja"
+    ><template v-for="(s, i) in segs" :key="i"
+      ><ruby v-if="s.rt" :class="{ hl: s.hl }">{{ s.base }}<rt>{{ s.rt }}</rt></ruby
+      ><span v-else :class="{ hl: s.hl }">{{ s.base }}</span></template
     ></span
   >
 </template>
+
+<style scoped>
+span { font-size: 18px; line-height: 2; }
+rt { font-size: 10px; font-weight: 400; color: var(--muted); }
+</style>

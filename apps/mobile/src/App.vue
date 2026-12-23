@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { IonApp, IonButton, IonProgressBar, IonRouterOutlet } from "@ionic/vue";
-import { initDb, seedProgress } from "./db/client";
+import { ensurePresetDecks } from "@nihongo/core/db/srs.repo";
+import { getDb, initDb, seedProgress } from "./db/client";
 
 const ready = ref(false);
 const error = ref("");
 const reload = () => location.reload();
 
-initDb().then(
+initDb().then(() => ensurePresetDecks(getDb())).then(
   () => {
     ready.value = true;
     // Xin trình duyệt đừng tự dọn dữ liệu học.

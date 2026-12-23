@@ -6,7 +6,7 @@
 
 ```
 apps/desktop/        app Electron
-apps/mobile/         PWA cho điện thoại (mới có màn Tra từ)
+apps/mobile/         PWA cho điện thoại (Tra từ, Kanji, Học, Ôn, Đã lưu)
 packages/core/       code chung: truy vấn, SRS, chia thể, types (@nihongo/core)
 scripts/build-seed/  dựng file từ điển
 resources/           seed.sqlite, dùng cho cả hai app (không nằm trong git)

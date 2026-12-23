@@ -1,21 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { RouterLink } from "vue-router";
 import { keepPreviousData, useQuery } from "@tanstack/vue-query";
-import {
-  IonBadge, IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonItem, IonLabel, IonList, IonPage,
-  IonSearchbar, IonSelect, IonSelectOption, IonTitle, IonToolbar,
-} from "@ionic/vue";
-import { informationCircleOutline } from "ionicons/icons";
-import { useRoute } from "vue-router";
+import { IonContent, IonHeader, IonPage, IonSelect, IonSelectOption, IonToolbar } from "@ionic/vue";
+import { chevronDown } from "ionicons/icons";
 import { getDb } from "../db/client";
-import { listBookmarkedWords, listWords, searchWords } from "@nihongo/core/db/words.repo";
+import { listWords, searchWords } from "@nihongo/core/db/words.repo";
 import { WORD_TYPES, type WordType } from "@nihongo/core/shared/pos";
-
-const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
-
-// Trang này dùng cho cả tab Tra từ và tab Đã lưu.
-const saved = useRoute().path.startsWith("/saved");
-const base = saved ? "/saved" : "/dictionary";
+import Icon from "../shared/Icon.vue";
+import SearchBox from "../shared/SearchBox.vue";
+import WordRow from "../shared/WordRow.vue";
+import { LEVELS } from "../shared/constants";
 
 const query = ref("");
 const level = ref("all");
@@ -23,13 +18,10 @@ const wordType = ref<WordType>("all");
 const q = computed(() => query.value.trim());
 
 const { data: list, isError, isPlaceholderData } = useQuery({
-  queryKey: ["word-list", saved, q, level, wordType],
-  queryFn: async () => {
-    const db = getDb();
-    const t = wordType.value;
-    if (saved) return listBookmarkedWords(db, t, q.value);
+  queryKey: ["word-list", q, level, wordType],
+  queryFn: () => {
     const lv = level.value === "all" ? undefined : level.value;
-    return q.value ? searchWords(db, q.value, lv, t) : listWords(db, lv, t);
+    return q.value ? searchWords(getDb(), q.value, lv, wordType.value) : listWords(getDb(), lv, wordType.value);
   },
   placeholderData: keepPreviousData,
 });
@@ -39,80 +31,64 @@ const { data: list, isError, isPlaceholderData } = useQuery({
   <ion-page>
     <ion-header class="ion-no-border">
       <ion-toolbar>
-        <ion-title>{{ saved ? "Đã lưu" : "Tra từ" }}</ion-title>
-        <ion-buttons v-if="!saved" slot="end">
-          <ion-button router-link="/dictionary/about" aria-label="Nguồn dữ liệu">
-            <ion-icon slot="icon-only" :icon="informationCircleOutline" aria-hidden="true" />
-          </ion-button>
-        </ion-buttons>
-      </ion-toolbar>
-      <ion-toolbar>
-        <ion-searchbar
-          v-model="query"
-          :debounce="250"
-          placeholder="食べる, たべる, taberu, ăn…"
-          autocapitalize="off"
-          :autocorrect="false"
-        />
-      </ion-toolbar>
-      <ion-toolbar>
-        <div class="filters">
-          <ion-select
-            v-if="!saved"
-            v-model="level"
-            aria-label="Cấp JLPT"
-            interface="action-sheet"
-            cancel-text="Huỷ"
-            :class="{ on: level !== 'all' }"
-          >
-            <ion-select-option value="all">Mọi cấp</ion-select-option>
-            <ion-select-option v-for="l in LEVELS" :key="l" :value="l">{{ l }}</ion-select-option>
-          </ion-select>
-          <ion-select
-            v-model="wordType"
-            aria-label="Loại từ"
-            interface="action-sheet"
-            cancel-text="Huỷ"
-            :class="{ on: wordType !== 'all' }"
-          >
-            <ion-select-option v-for="t in WORD_TYPES" :key="t.v" :value="t.v">{{ t.label }}</ion-select-option>
-          </ion-select>
+        <div class="head">
+          <div class="head-row">
+            <h1>Tra từ</h1>
+            <RouterLink to="/dictionary/about" class="ico" aria-label="Nguồn dữ liệu"><Icon name="info" :size="24" /></RouterLink>
+          </div>
+          <SearchBox v-model="query" label="Tìm từ" placeholder="食べる, たべる, taberu, ăn…" />
+          <div class="filters">
+            <ion-select
+              v-model="level"
+              aria-label="Cấp JLPT"
+              interface="action-sheet"
+              cancel-text="Huỷ"
+              :toggle-icon="chevronDown"
+              :class="{ on: level !== 'all' }"
+            >
+              <ion-select-option value="all">Mọi cấp</ion-select-option>
+              <ion-select-option v-for="l in LEVELS" :key="l.value" :value="l.value">{{ l.label }}</ion-select-option>
+            </ion-select>
+            <ion-select
+              v-model="wordType"
+              aria-label="Loại từ"
+              interface="action-sheet"
+              cancel-text="Huỷ"
+              :toggle-icon="chevronDown"
+              :class="{ on: wordType !== 'all' }"
+            >
+              <ion-select-option v-for="t in WORD_TYPES" :key="t.v" :value="t.v">{{ t.label }}</ion-select-option>
+            </ion-select>
+          </div>
         </div>
       </ion-toolbar>
     </ion-header>
 
     <ion-content>
-      <ion-list class="card words">
-        <ion-item v-for="w in list" :key="w.id" :router-link="`${base}/word/${w.id}`">
-          <ion-label>
-            <h2 class="jp" lang="ja">{{ w.headword }}</h2>
-            <p class="jp" lang="ja">{{ w.reading_kana }}</p>
-            <p>{{ w.gloss }}</p>
-          </ion-label>
-          <ion-badge v-if="w.jlpt_level" slot="end" class="level">{{ w.jlpt_level }}</ion-badge>
-        </ion-item>
-      </ion-list>
+      <div v-if="list?.length" class="card list">
+        <RouterLink v-for="w in list" :key="w.id" :to="`/dictionary/word/${w.id}`" class="press item">
+          <WordRow :headword="w.headword" :reading="w.reading_kana" :meaning="w.gloss" :english="!!w.gloss_is_en" :level="w.jlpt_level" />
+        </RouterLink>
+      </div>
       <p v-if="isError" class="empty">Không đọc được dữ liệu. Hãy đóng app rồi mở lại.</p>
-      <p v-else-if="list?.length === 0 && !isPlaceholderData" class="empty">
-        {{ saved && !q && wordType === "all" ? "Chưa có từ đã lưu." : "Không tìm thấy từ phù hợp." }}
-      </p>
+      <p v-else-if="list?.length === 0 && !isPlaceholderData" class="empty">Không tìm thấy từ phù hợp.</p>
     </ion-content>
   </ion-page>
 </template>
 
 <style scoped>
-ion-searchbar { --background: var(--panel); }
-.filters { display: flex; gap: 8px; padding: 0 12px 8px; } /* toolbar đã đệm sẵn 4px */
+.item { display: block; }
+.filters { display: flex; gap: 8px; margin: 12px 0 16px; }
 .filters ion-select {
   width: auto;
-  min-height: 44px;
+  min-height: 36px;
   --padding-start: 14px;
-  --padding-end: 14px;
-  border-radius: 22px;
+  --padding-end: 12px;
+  border-radius: 18px;
   background: var(--panel);
+  font-size: 15px;
 }
-.filters .on { background: var(--pastel); color: var(--pastel-text); }
-.words { margin: 8px 16px 24px; padding: 0; overflow: hidden; }
-.words p { color: var(--ion-color-medium); }
-.words ion-item:last-child { --border-width: 0; --inner-border-width: 0; }
+.filters ion-select::part(icon) { width: 14px; height: 14px; }
+.filters .on { background: var(--acc-bg); color: var(--acc-fg); font-weight: 500; }
+.filters .on::part(icon) { color: inherit; }
 </style>

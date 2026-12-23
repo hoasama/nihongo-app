@@ -11,6 +11,7 @@
     "test:e2e": "node scripts/e2e.mjs"
   },
   "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.1",
     "@ionic/vue": "^9.1.1",
     "@ionic/vue-router": "^9.1.1",
     "@sqlite.org/sqlite-wasm": "^3.55.0-build1",

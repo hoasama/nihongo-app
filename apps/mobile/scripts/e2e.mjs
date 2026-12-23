@@ -28,7 +28,7 @@ function check(name, ok, info = "") {
 // ---- Web server, dưới đường dẫn con như GitHub Pages ----
 const MIME = {
   ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm",
-  ".png": "image/png", ".webmanifest": "application/manifest+json",
+  ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json",
 };
 // Chèn vào đầu worker: mở file dữ liệu trong 200 ms đầu đều lỗi, như khi trang cũ chưa nhả khoá.
 // File dò thử của thư viện (tên bắt đầu bằng ".") vẫn mở được, nếu không sẽ không tới bước mở kho.
@@ -132,7 +132,7 @@ async function openTab() {
       await until(`!window.__old && ${LIST}`);
     },
     search: (word) =>
-      js(`const input = await document.querySelector("ion-searchbar").getInputElement(), n = window.__q.length, t = performance.now();
+      js(`const input = document.querySelector('input[aria-label="Tìm từ"]'), n = window.__q.length, t = performance.now();
         input.value = ${JSON.stringify(word)};
         input.dispatchEvent(new Event("input", { bubbles: true }));
         while (window.__q.length === n && performance.now() - t < 20000) await new Promise((r) => setTimeout(r, 10));
@@ -140,10 +140,8 @@ async function openTab() {
   };
 }
 
-const LIST = `document.querySelectorAll("ion-list ion-item h2").length > 5`;
-// Ionic chuyển aria-label vào nút bên trong shadow DOM; phần trong cập nhật trễ hơn phần ngoài nên xét cả hai.
-const button = (label) =>
-  `[...document.querySelectorAll("ion-button")].find((b) => !b.disabled && b.shadowRoot?.querySelector("button:not([disabled])")?.getAttribute("aria-label") === "${label}")`;
+const LIST = `document.querySelectorAll('a[href*="/dictionary/word/"]').length > 5`;
+const button = (label) => `document.querySelector('button[aria-label="${label}"]:not([disabled])')`;
 const SAVE = button("Lưu từ này");
 const UNSAVE = button("Bỏ lưu từ này");
 const ALERT = `document.querySelector("[role=alert]")`;
@@ -171,6 +169,30 @@ try {
   await tab.go(APP);
   check("tải từ điển lần đầu", true, `${await tab.until(LIST, 60000)} ms`);
 
+  // Đi tới, quay lại rồi đi hướng khác, sau đó bấm tab đang mở: phải về trang gốc của tab, không về màn khác trong lịch sử.
+  const PAGE = `[...document.querySelectorAll("ion-tabs .ion-page")].filter((p) => getComputedStyle(p).display !== "none").at(-1)`;
+  const go = async (code) => {
+    await tab.js(code);
+    await sleep(500); // chờ hết hiệu ứng chuyển màn
+  };
+  const goTab = (name) => go(`[...document.querySelectorAll("ion-tab-button")].find((b) => b.tab === "${name}").click()`);
+  const goWord = () => go(`${PAGE}.querySelector('a[href*="/word/"]').click()`);
+  await goTab("review");
+  await goTab("dictionary");
+  await go("history.back()");
+  await goTab("saved");
+  await goTab("dictionary");
+  await goWord();
+  await goTab("dictionary");
+  await goWord();
+  await go(`${PAGE}.querySelector("ion-back-button").click()`);
+  await goTab("review");
+  await goTab("dictionary");
+  await goWord();
+  await goTab("dictionary");
+  const root = await tab.js("return location.hash");
+  check("bấm tab đang mở thì về trang gốc", root === "#/dictionary", root);
+
   for (const word of ["a", "ăn", "食べる", "taberu", "ăn, uống?"]) {
     const r = await tab.search(word);
     check(`tìm ${word}`, !r.error && r.n > 0 && r.ms < 500, JSON.stringify(r));
@@ -179,15 +201,79 @@ try {
   await openWord(tab);
   await tab.until(SAVE);
   await tab.js(`window.__failDb = true; ${SAVE}.click()`);
-  await tab.until(`${ALERT}?.textContent.includes("Chưa lưu được")`);
+  await tab.until(`document.querySelector("ion-toast")?.message?.includes("Chưa lưu được")`);
   check("lưu lỗi thì có báo", true);
+  await tab.until(SAVE);
   await tab.js(`window.__failDb = false; ${SAVE}.click()`);
   await tab.until(UNSAVE);
-  check("lưu từ", !(await tab.js(`return !!${ALERT}`)));
+  check("lưu từ", true);
 
   await tab.js(`location.hash = "#/saved"`);
-  await tab.until(`[...document.querySelectorAll("ion-item")].some((i) => i.href?.endsWith("/saved/word/1358280")) && document.querySelector("ion-tab-button.tab-selected")?.tab === "saved"`);
+  await tab.until(`document.querySelector("ion-item-sliding .word")?.textContent === "食べる" && document.querySelector("ion-tab-button.tab-selected")?.tab === "saved"`);
   check("tab Đã lưu có từ vừa lưu", true);
+
+  // Mỗi màn: [đường dẫn, điều kiện đã hiện nội dung]
+  const text = (t) => `document.body.innerText.normalize("NFC").includes(${JSON.stringify(t)})`;
+  const SCREENS = [
+    ["kanji", `document.querySelectorAll('a[href*="/kanji/kanji/"]').length === 84`],
+    ["learn/grammar", `document.querySelectorAll('a[href*="/learn/grammar/"]').length > 50`],
+    ["learn/grammar/1", `${text("Các thể")} && ${text("じゃありませんでした")}`],
+    ["learn", `${text("Học tiếp")} && ${text("〜は〜です")}`],
+    ["review", `document.querySelectorAll(".go").length > 5`],
+  ];
+  for (const [path, ready] of SCREENS) {
+    await tab.js(`location.hash = "#/${path}"`);
+    check(`màn ${path}`, true, `${await tab.until(ready)} ms`);
+  }
+  await tab.js(`location.hash = "#/kanji"`);
+  for (const [hanViet, literal] of [["phát", "発"], ["lục", "緑"], ["hắc", "黒"], ["vi", "微"], ["ác", "握"]]) {
+    await tab.js(`const i = document.querySelector('input[aria-label="Tìm kanji"]'); i.value = "${hanViet}"; i.dispatchEvent(new Event("input", { bubbles: true }))`);
+    await tab.until(`[...document.querySelectorAll(".cell .literal")].some((e) => e.textContent === "${literal}")`);
+  }
+  check("tìm kanji theo âm Hán-Việt", true);
+  const kanjiId = await tab.js(`return (await window.__sql("SELECT id FROM kanji WHERE literal = '右'"))[0].id`);
+  await tab.js(`location.hash = "#/kanji/kanji/${kanjiId}"`);
+  await tab.until(`${text("Nét 5/5")} && ${text("口 Khẩu (bộ số 30)")}`);
+  await tab.js(`${button("Lùi một nét")}.click()`);
+  await tab.until(text("Nét 4/5"));
+  check("chi tiết kanji: bộ thủ, thứ tự nét", true);
+  for (const [literal, radical] of [["所", "戸 Hộ (bộ số 63)"], ["静", "青 Thanh (bộ số 174)"], ["黄", "黄 Hoàng (bộ số 201)"], ["黙", "黒 Hắc (bộ số 203)"]]) {
+    const id = await tab.js(`return (await window.__sql("SELECT id FROM kanji WHERE literal = '${literal}'"))[0].id`);
+    await tab.js(`location.hash = "#/kanji/kanji/${id}"`);
+    await tab.until(text(radical));
+  }
+  check("bộ thủ dạng chữ cũ vẫn có tên", true);
+
+  // Ôn các từ đã lưu: một từ có hai thẻ, "Lại" thì thẻ quay lại cuối phiên.
+  await tab.js(`location.hash = "#/saved"`);
+  const START = `[...document.querySelectorAll(".main-btn")].find((b) => b.textContent.includes("Ôn 2 thẻ"))`;
+  await tab.until(START);
+  await tab.js(`${START}.click()`);
+  const review = async (grade, after) => {
+    await tab.until(`document.querySelector(".hint")`);
+    await sleep(450); // chân màn bỏ qua cú chạm ngay sau khi đổi nút
+    await tab.js(`document.querySelector(".hint").closest(".ion-page").querySelector(".main-btn").click()`);
+    await tab.until(`document.querySelector(".grades .${grade}")`);
+    await tab.js(`document.querySelector(".grades .good").click()`); // lần chạm thứ hai của cú chạm đúp: không được tính
+    await sleep(450);
+    await tab.js(`document.querySelector(".grades .${grade}").click()`);
+    await tab.until(`${text(after)} && !document.querySelector(".grades")`);
+  };
+  await review("again", "Còn 2 thẻ");
+  await review("good", "Còn 1 thẻ");
+  await tab.js(`await window.__sql("UPDATE cards SET due = '2000-01-01' WHERE interval_days > 0")`); // thẻ kia lại đến hạn trong lúc ôn
+  await review("good", "Còn 1 thẻ cần ôn.");
+  await sleep(450);
+  await tab.js(`document.querySelector(".finish").closest(".ion-page").querySelector(".main-btn").click()`); // Ôn tiếp
+  await review("good", "Xong rồi!");
+  const reviews = await tab.js(`return (await window.__sql("SELECT group_concat(rating) r FROM reviews"))[0].r`);
+  check("ôn flashcard ghi đúng 4 lượt, còn thẻ thì ôn tiếp", reviews === "again,good,good,good", reviews);
+  await sleep(450);
+  await tab.js(`document.querySelector(".finish").closest(".ion-page").querySelector(".main-btn").click()`);
+  await tab.until(`${text("Hôm nay đã ôn xong")} && !document.querySelector(".finish")`);
+  check("ôn xong quay về mục đã lưu", true);
+  await tab.js(`[...document.querySelectorAll("ion-tab-button")].find((b) => b.tab === "dictionary").click()`);
+  await tab.until(`location.hash.startsWith("#/dictionary") && document.querySelector("ion-tab-button.tab-selected")?.tab === "dictionary"`);
 
   const second = await openTab();
   await second.go(APP);
@@ -254,9 +340,25 @@ try {
   await tab.until(UNSAVE);
   check("offline: từ đã lưu còn nguyên", true);
 
+  // Gõ xong đóng trang ngay vẫn giữ ghi chú; xoá hết chữ thì ô nhập vẫn còn.
+  const NOTE = `document.querySelector('textarea[aria-label="Ghi chú"]')`;
+  const type = (v) => tab.js(`const t = ${NOTE}; t.value = "${v}"; t.dispatchEvent(new Event("input", { bubbles: true }))`);
+  await tab.js(`document.querySelector(".add").click()`);
+  await tab.until(NOTE);
+  await type("nhớ kỹ");
+  await tab.js("window.__old = 1; location.reload()").catch(() => {});
+  await tab.until(`!window.__old && ${NOTE}?.value === "nhớ kỹ"`);
+  check("ghi chú còn sau khi tải lại ngay", true);
+  await type("");
+  await tab.until(`(await window.__sql("SELECT count(*) n FROM notes"))[0].n === 0`);
+  check("xoá trắng ghi chú không mất ô nhập", await tab.js(`return !!${NOTE}`));
+
   await tab.js(`window.__failDb = true; location.hash = "#/dictionary/word/1000000"`);
   await tab.until(`document.body.innerText.includes("Không đọc được dữ liệu")`);
   check("đọc lỗi không báo nhầm là thiếu từ", !(await tab.js(`return document.body.innerText.includes("Không tìm thấy từ.")`)));
+  await tab.js(`location.hash = "#/review/session/1"`);
+  await tab.until(`location.hash.includes("session") && !${text("Đang tải…")} && document.querySelector(".bar") && ${text("Không đọc được dữ liệu")}`);
+  check("bộ thẻ đọc lỗi thì báo lỗi", true);
 } catch (e) {
   check("chạy hết kịch bản", false, e.stack);
 } finally {
