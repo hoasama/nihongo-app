@@ -9,6 +9,7 @@ import { parseKanjiVg } from "./parseKanjiVg";
 import {
   parseOpenJlpt,
   parseOpenJlptKanji,
+  resolveFurigana,
   type OpenJlptEntry,
 } from "./parseOpenJlpt";
 import { type JlptLevel } from "./jlptLevels";
@@ -124,6 +125,7 @@ function main() {
     "INSERT INTO words_fts (headword, reading_kana, reading_romaji, gloss_en, gloss_vi, word_id) VALUES (?,?,?,?,?,?)",
   );
   const wordIdByHeadword = new Map<string, number>();
+  const readingById = new Map<number, string>();
   const jmdictXml = readIf(paths.jmdict);
   if (jmdictXml) {
     const words = parseJmdictEntry(jmdictXml);
@@ -140,6 +142,7 @@ function main() {
         const id = w.ent_seq;
         insWord.run(id, w.headword, w.reading_kana, romaji, level, w.is_common ? 1 : 0, w.freq_rank);
         wordIdByHeadword.set(w.headword, id);
+        readingById.set(id, w.reading_kana);
         stats.words++;
         const glossEn: string[] = [];
         // Một nghĩa Việt gộp cho cả từ → gắn vào nghĩa đầu tiên; các nghĩa sau vẫn chỉ có tiếng Anh.
@@ -239,7 +242,7 @@ function main() {
           source != null ? sentenceIdBySource.get(source) : undefined;
         if (sentId === undefined) {
           sentId = Number(
-            insSentence.run(ex.ja, ex.furigana, ex.en, source).lastInsertRowid,
+            insSentence.run(ex.ja, ex.furigana && resolveFurigana(ex.furigana, readingById), ex.en, source).lastInsertRowid,
           );
           if (source != null) sentenceIdBySource.set(source, sentId);
           stats.sentences++;
