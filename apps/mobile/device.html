@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- Chỉ dùng khi dev (http://localhost:5199/device.html): app trong khung máy. vite build không đóng gói trang này. -->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nihongo — khung máy</title>
+    <style>
+      body { margin: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; overflow: hidden; background: #d9dbe3; font: 14px system-ui, sans-serif; }
+      nav { display: flex; gap: 8px; padding: 12px; }
+      nav > * { font: inherit; padding: 6px 12px; border: 1px solid #a9abc0; border-radius: 8px; background: #fff; color: #2e3147; }
+      #phone { position: relative; flex: none; box-sizing: content-box; border: 12px solid #15161c; overflow: hidden; transform-origin: top center; box-shadow: 0 0 0 2px #6d7080, 0 20px 50px #0005; }
+      iframe { display: block; width: 100%; height: 100%; border: 0; }
+      #status, #cam, #home { position: absolute; pointer-events: none; }
+      #status { inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; font-weight: 600; color: #2e3147; }
+      #status svg { height: 12px; fill: currentColor; }
+      #cam { left: 50%; transform: translateX(-50%); background: #000; border-radius: 99px; }
+      #home { left: 50%; bottom: 8px; transform: translateX(-50%); height: 5px; border-radius: 3px; background: #2e3147; }
+      .dark #status { color: #fff; }
+      .dark #home { background: #fff; }
+      .land #cam { left: 11px; top: 50%; transform: translateY(-50%); }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <select id="device" aria-label="Thiết bị"></select>
+      <button id="rotate" type="button">Xoay</button>
+      <button id="dark" type="button">Sáng / tối</button>
+      <button id="reload" type="button">Tải lại</button>
+    </nav>
+    <div id="phone">
+      <iframe id="app" title="Ứng dụng"></iframe>
+      <div id="status" aria-hidden="true">
+        <span id="time"></span>
+        <svg viewBox="0 0 66 12"><path d="M0 8h3v4H0zM5 5h3v7H5zM10 2.5h3v9.5h-3zM15 0h3v12h-3zM30 1c3 0 5.5 1.200 7.5 3L36 5.700a9 9 0 0 0-12 0L22.5 4c2-1.800 4.5-3 7.5-3zm0 4.5c1.700 0 3.200.7 4.300 1.700L30 12l-4.300-4.800c1.100-1 2.600-1.700 4.300-1.700zM44 0h18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H44a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" /></svg>
+      </div>
+      <div id="cam" aria-hidden="true"></div>
+      <div id="home" aria-hidden="true"></div>
+    </div>
+    <script type="module">
+      // safe/land: vùng an toàn [trên, phải, dưới, trái] khi dọc/ngang; cam: camera [rộng, cao, cách mép]
+      const DEVICES = {
+        "iPhone 16": { w: 393, h: 852, r: 55, mode: "ios", safe: [59, 0, 34, 0], land: [0, 59, 21, 59], cam: [125, 37, 11], home: 139 },
+        "iPhone SE": { w: 375, h: 667, r: 4, mode: "ios", safe: [20, 0, 0, 0], land: [0, 0, 0, 0] },
+        "Android (Pixel 8)": { w: 412, h: 915, r: 40, mode: "md", safe: [40, 0, 24, 0], land: [24, 40, 24, 40], cam: [24, 24, 10], home: 108 },
+      };
+      const $ = (id) => document.getElementById(id);
+      const [phone, app, device] = [$("phone"), $("app"), $("device")];
+      device.append(...Object.keys(DEVICES).map((n) => new Option(n)));
+      let land = false;
+      let dark = matchMedia("(prefers-color-scheme: dark)").matches;
+
+      const px = (el, o) => { for (const k in o) el.style[k] = `${o[k]}px`; };
+
+      function draw() {
+        const d = DEVICES[device.value];
+        const [w, h] = land ? [d.h, d.w] : [d.w, d.h];
+        const safe = land ? d.land : d.safe;
+        phone.className = `${land ? "land" : ""} ${dark ? "dark" : ""}`;
+        px(phone, { width: w, height: h, borderRadius: d.r + 12 });
+        phone.style.transform = `scale(${Math.min(1, (innerHeight - 80) / (h + 28), (innerWidth - 16) / (w + 28))})`;
+        px($("status"), { height: safe[0], paddingInline: d.cam ? 32 : 10, fontSize: d.cam ? 16 : 12 });
+        $("status").style.display = safe[0] ? "" : "none";
+        $("cam").style.display = d.cam ? "" : "none";
+        if (d.cam) {
+          const [cw, ch, gap] = d.cam;
+          px($("cam"), land ? { width: ch, height: cw } : { width: cw, height: ch });
+          $("cam").style.top = land ? "" : `${gap}px`;
+        }
+        $("home").style.display = d.home ? "" : "none";
+        px($("home"), { width: d.home ?? 0 });
+        // Chromium lấy color-scheme của iframe làm prefers-color-scheme cho trang bên trong.
+        app.style.colorScheme = dark ? "dark" : "light";
+        const root = app.contentDocument?.documentElement;
+        ["top", "right", "bottom", "left"].forEach((s, i) => root?.style.setProperty(`--ion-safe-area-${s}`, `${safe[i]}px`));
+      }
+
+      function load() {
+        const hash = app.contentWindow.location.hash; // giữ trang đang xem khi đổi máy
+        app.src = `./?ionic:mode=${DEVICES[device.value].mode}&t=${Date.now()}${hash}`;
+      }
+
+      app.onload = () => {
+        const style = app.contentDocument.createElement("style");
+        style.textContent = "ion-content::part(scroll) { scrollbar-width: none; }";
+        app.contentDocument.head.append(style);
+        draw();
+      };
+      device.onchange = () => { draw(); load(); };
+      $("rotate").onclick = () => { land = !land; draw(); };
+      $("dark").onclick = () => { dark = !dark; draw(); };
+      $("reload").onclick = load;
+      addEventListener("resize", draw);
+      const tick = () => ($("time").textContent = new Date().toLocaleTimeString("vi", { hour: "2-digit", minute: "2-digit" }));
+      tick();
+      setInterval(tick, 10_000);
+      draw();
+      load();
+    </script>
+  </body>
+</html>

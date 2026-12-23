@@ -58,7 +58,7 @@ npm test        # chạy test
 npm run dist    # đóng gói file .exe portable vào apps/desktop/release/
 
 npm run seed:mobile   # nén resources/seed.sqlite cho bản mobile (lần đầu và khi seed đổi)
-npm run dev:mobile    # http://localhost:5199
+npm run dev:mobile    # http://localhost:5199 (thêm /device.html để xem trong khung máy)
 npm run test:mobile   # build rồi thử bản mobile trong Edge/Chrome ẩn
 npm run build:mobile  # ra apps/mobile/dist/, đưa lên host HTTPS
 ```
