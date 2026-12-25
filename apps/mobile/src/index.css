@@ -90,8 +90,11 @@ ion-content { --padding-start: 16px; --padding-end: 16px; --padding-bottom: 40px
 .list { overflow: hidden; }
 .list > * + * { border-top: 1px solid var(--line); }
 .stack { display: flex; flex-direction: column; gap: 8px; }
-.press { background: var(--panel); }
-.press:active { background: var(--line); }
+/* Chạm nhanh vẫn kịp thấy: sáng lên ngay, nhả tay thì mờ dần. */
+.press { background: var(--panel); transition: background-color 0.4s; }
+@media (hover: hover) { .press:hover { background: var(--line); } }
+.press:active { background: var(--line2); transition: none; }
+.list > .press:focus-visible { outline-offset: -2px; } /* .list cắt phần tràn ra ngoài */
 .ico { width: 44px; height: 44px; flex: none; border-radius: 10px; display: grid; place-items: center; color: var(--text); }
 .ico:active { background: var(--line); }
 .more { min-height: 44px; color: var(--accent); font-weight: 500; }
