@@ -3,7 +3,7 @@ import type { Queryable } from "../db/queryable";
 import {
   getDueCards,
   getCardContent,
-  introduceNewCards,
+  getNewCards,
   getDeckCounts,
   recordReview,
 } from "../db/srs.repo";
@@ -23,7 +23,8 @@ function shuffle<T>(list: T[]): T[] {
   return list;
 }
 
-export function useStudyQueue(db: Queryable, deckId: number, newPerDay: number) {
+/** newPerDay = 0: chỉ ôn thẻ đến hạn. newOnly: chỉ học thẻ mới. */
+export function useStudyQueue(db: Queryable, deckId: number, newPerDay: number, newOnly = false) {
   const queue = ref<QueueItem[]>([]);
   const index = ref(0);
   const revealed = ref(false);
@@ -37,8 +38,8 @@ export function useStudyQueue(db: Queryable, deckId: number, newPerDay: number) 
 
   async function build() {
     const counts = await getDeckCounts(db, deckId, newPerDay);
-    const due = await getDueCards(db, deckId, 200);
-    const fresh = await introduceNewCards(db, deckId, counts.newRemaining);
+    const due = newOnly ? [] : await getDueCards(db, deckId, 200);
+    const fresh = await getNewCards(db, deckId, counts.newRemaining);
     // Trộn cả thẻ ôn lẫn thẻ mới, cả hai chiều Nhật → Việt và Việt → Nhật.
     const cards = shuffle([...due, ...fresh]);
     queue.value = await Promise.all(
@@ -63,7 +64,7 @@ export function useStudyQueue(db: Queryable, deckId: number, newPerDay: number) 
       const card = await recordReview(db, item.card, rating);
       if (rating === "again") queue.value.push({ ...item, card }); // xem lại cuối phiên, theo lịch mới
       // Đếm lại lúc hết lượt: mỗi lượt có giới hạn số thẻ, và có thẻ vừa đến hạn trong lúc ôn.
-      if (index.value + 1 >= queue.value.length) {
+      if (!newOnly && index.value + 1 >= queue.value.length) {
         await getDeckCounts(db, deckId, newPerDay).then((n) => (left.value = n.due), fail);
       }
       index.value += 1;

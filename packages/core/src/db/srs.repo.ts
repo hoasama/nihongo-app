@@ -36,6 +36,12 @@ export async function ensurePresetDecks(db: Queryable): Promise<void> {
       [d.name, d.category, d.kind, d.level],
     );
   }
+  // Bản cũ ghi sẵn thẻ ngay khi mở lượt học: mục chưa chấm lần nào thì trả về "mới".
+  await db.execute(
+    `DELETE FROM cards WHERE item_type <> 'grammar' AND repetitions = 0 AND lapses = 0
+     AND (deck_id, item_type, item_id) NOT IN (
+       SELECT c.deck_id, c.item_type, c.item_id FROM reviews r JOIN cards c ON c.id = r.card_id)`,
+  );
 }
 
 export async function listDecks(
@@ -101,8 +107,8 @@ async function cardedItemIds(db: Queryable, deckId: number): Promise<Set<number>
   return new Set(rows.map((r) => r.item_id));
 }
 
-/** Giới thiệu tối đa `n` mục mới (chưa có thẻ) → tạo 2 thẻ/mục. Trả thẻ vừa tạo. */
-export async function introduceNewCards(
+/** Hai thẻ cho mỗi mục trong tối đa `n` mục mới. Chưa ghi vào DB (id = 0): chấm lần đầu mới tính là đã học. */
+export async function getNewCards(
   db: Queryable,
   deckId: number,
   n: number,
@@ -110,36 +116,39 @@ export async function introduceNewCards(
   if (n <= 0) return [];
   const deck = await getDeck(db, deckId);
   if (!deck) return [];
-  const itemType = ITEM_TYPE[deck.category];
   const pool = await poolItemIds(db, deck);
   const carded = await cardedItemIds(db, deckId);
-  const fresh = pool.filter((id) => !carded.has(id)).slice(0, n);
-  const nowIso = new Date().toISOString();
-  const created: Card[] = [];
-  for (const itemId of fresh) {
-    for (const direction of DIRECTIONS) {
-      const res = await db.execute(
-        `INSERT OR IGNORE INTO cards (deck_id, item_type, item_id, direction, due)
-         VALUES (?,?,?,?,?)`,
-        [deckId, itemType, itemId, direction, nowIso],
-      );
-      if (res.changes > 0) {
-        created.push({
-          id: res.lastInsertRowid,
-          deck_id: deckId,
-          item_type: itemType,
-          item_id: itemId,
-          direction,
-          ease_factor: 2.5,
-          interval_days: 0,
-          repetitions: 0,
-          lapses: 0,
-          due: nowIso,
-        });
-      }
-    }
+  const due = new Date().toISOString();
+  return pool.filter((id) => !carded.has(id)).slice(0, n).flatMap((item_id) =>
+    DIRECTIONS.map((direction) => ({
+      id: 0,
+      deck_id: deckId,
+      item_type: ITEM_TYPE[deck.category],
+      item_id,
+      direction,
+      ease_factor: 2.5,
+      interval_days: 0,
+      repetitions: 0,
+      lapses: 0,
+      due,
+    })),
+  );
+}
+
+/** Ghi mục mới vào DB, trả id của thẻ. Ghi cả hai chiều: thoát giữa chừng thì chiều kia nằm trong phần cần ôn. */
+export async function saveNewCard(db: Queryable, card: Card): Promise<number> {
+  for (const direction of DIRECTIONS) {
+    await db.execute(
+      `INSERT OR IGNORE INTO cards (deck_id, item_type, item_id, direction, due)
+       VALUES (?,?,?,?,?)`,
+      [card.deck_id, card.item_type, card.item_id, direction, card.due],
+    );
   }
-  return created;
+  const [row] = await db.select<{ id: number }>(
+    "SELECT id FROM cards WHERE deck_id = ? AND item_type = ? AND item_id = ? AND direction = ?",
+    [card.deck_id, card.item_type, card.item_id, card.direction],
+  );
+  return row.id;
 }
 
 /** Thẻ còn trong vùng chứa của deck. Deck "đã lưu" bỏ qua mục đã bỏ lưu, lưu lại thì học tiếp; deck JLPT bỏ qua từ mà từ điển mới đã rút khỏi cấp đó. */
@@ -306,6 +315,7 @@ export async function recordReview(
     rating,
     new Date(),
   );
+  const id = card.id || (await saveNewCard(db, card));
   await db.execute(
     `UPDATE cards SET ease_factor = ?, interval_days = ?, repetitions = ?, lapses = ?, due = ?
      WHERE id = ?`,
@@ -315,15 +325,16 @@ export async function recordReview(
       res.state.repetitions,
       res.state.lapses,
       res.due.toISOString(),
-      card.id,
+      id,
     ],
   );
   await db.execute(
     "INSERT INTO reviews (card_id, rating, interval_after) VALUES (?,?,?)",
-    [card.id, rating, res.state.intervalDays],
+    [id, rating, res.state.intervalDays],
   );
   return {
     ...card,
+    id,
     ease_factor: res.state.easeFactor,
     interval_days: res.state.intervalDays,
     repetitions: res.state.repetitions,
