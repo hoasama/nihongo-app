@@ -47,7 +47,6 @@
   },
   "devDependencies": {
     "@antdv-next/icons": "^1.1.2",
-    "@anthropic-ai/sdk": "^1.14.0",
     "@electron/rebuild": "^4.2.1",
     "@fontsource-variable/noto-sans-jp": "^5.3.2",
     "@fontsource/be-vietnam-pro": "^5.3.1",

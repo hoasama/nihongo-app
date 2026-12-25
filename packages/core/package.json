@@ -8,6 +8,7 @@
     "./*": "./src/*.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "wanakana": "^5.3.1"
   },
   "peerDependencies": {

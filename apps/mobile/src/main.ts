@@ -14,6 +14,9 @@ import GrammarListPage from "./pages/GrammarListPage.vue";
 import GrammarPage from "./pages/GrammarPage.vue";
 import ConjListPage from "./pages/ConjListPage.vue";
 import ConjPage from "./pages/ConjPage.vue";
+import ReadingListPage from "./pages/ReadingListPage.vue";
+import ReadingNewPage from "./pages/ReadingNewPage.vue";
+import ReadingPage from "./pages/ReadingPage.vue";
 import ReviewPage from "./pages/ReviewPage.vue";
 import StudyPage from "./pages/StudyPage.vue";
 import SavedPage from "./pages/SavedPage.vue";
@@ -52,6 +55,9 @@ const router = createRouter({
         { path: "learn/grammar", component: GrammarListPage },
         { path: "learn/conjugation", component: ConjListPage },
         { path: "learn/conjugation/:kind/:form", component: ConjPage },
+        { path: "learn/reading", component: ReadingListPage },
+        { path: "learn/reading/new", component: ReadingNewPage },
+        { path: "learn/reading/:id", component: ReadingPage },
         { path: "review", component: ReviewPage },
         { path: "saved", component: SavedPage },
         ...["dictionary", "kanji", "learn", "saved"].flatMap(details),

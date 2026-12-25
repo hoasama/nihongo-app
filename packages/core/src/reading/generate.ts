@@ -1,12 +1,11 @@
 // Sinh bài đọc bằng LLM người dùng tự chọn (Gemini / OpenAI-compatible / Claude)
-// theo chủ đề + level. Gọi trực tiếp API từ renderer (Electron không set CSP).
+// theo chủ đề + level. Gọi trực tiếp API từ trình duyệt / renderer.
 // Bài sinh ra khớp interface Reading sẵn có.
 import Anthropic from "@anthropic-ai/sdk";
 import type { Reading, ReadingLevel } from "./readings";
-import { getDb } from "../../db/client";
-import type { Queryable } from "@nihongo/core/db/queryable";
-import { listWords } from "@nihongo/core/db/words.repo";
-import { listGrammar } from "@nihongo/core/db/grammar.repo";
+import type { Queryable } from "../db/queryable";
+import { listWords } from "../db/words.repo";
+import { listGrammar } from "../db/grammar.repo";
 
 export type Provider = "gemini" | "openai" | "anthropic";
 
@@ -29,6 +28,26 @@ export const DEFAULT_MODEL: Record<Provider, string> = {
   anthropic: "claude-opus-5-5",
 };
 export const DEFAULT_BASE_URL = "https://api.openai.com/v1";
+// Trang tạo API key: theo provider, riêng OpenAI-compatible thì theo Base URL đang chọn.
+const KEY_PAGES: Record<string, string> = {
+  gemini: "https://aistudio.google.com/apikey",
+  anthropic: "https://platform.claude.com/settings/keys",
+  [DEFAULT_BASE_URL]: "https://platform.openai.com/api-keys",
+  "https://openrouter.ai/api/v1": "https://openrouter.ai/keys",
+  "https://api.deepseek.com/v1": "https://platform.deepseek.com/api_keys",
+  "https://api.groq.com/openai/v1": "https://console.groq.com/keys",
+};
+export const keyPageOf = (c: LlmConfig): string | undefined =>
+  KEY_PAGES[c.provider === "openai" ? c.baseUrl.replace(/\/+$/, "") : c.provider];
+
+/** Lỗi khi tạo bài, thành câu cho người dùng đọc. */
+export const errorText = (e: unknown) =>
+  e instanceof DOMException && e.name === "TimeoutError"
+    ? "LLM không phản hồi sau 90 giây. Hãy thử lại hoặc đổi model."
+    : e instanceof Error
+      ? e.message
+      : String(e);
+
 const RETIRED_GEMINI = "gemini-2.0-flash"; // có thể còn lưu trong localStorage, API trả 404
 const TIMEOUT_MS = 90_000; // fetch không tự timeout, tránh kẹt "Đang tạo" mãi
 
@@ -205,7 +224,7 @@ async function callOpenAI(c: LlmConfig, prompt: string): Promise<string> {
 const CLAUDE_FALLBACK_MODELS = ["claude-opus-5-5", "claude-opus-5", "claude-fable-5-2", "claude-fable-5-1", "claude-sonnet-5-5"];
 
 async function callClaude(c: LlmConfig, prompt: string): Promise<string> {
-  // Key do chính người dùng nhập và chỉ lưu trên máy họ, nên gọi thẳng từ renderer là chấp nhận được.
+  // Key do chính người dùng nhập và chỉ lưu trên máy họ, nên gọi thẳng từ client là chấp nhận được.
   const client = new Anthropic({ apiKey: c.key, dangerouslyAllowBrowser: true, timeout: TIMEOUT_MS, maxRetries: 1 });
   const fallback = CLAUDE_FALLBACK_MODELS.includes(c.model);
   let msg: Anthropic.Beta.BetaMessage;
@@ -271,6 +290,7 @@ export async function listModels(c: LlmConfig): Promise<string[]> {
 }
 
 export async function generateReading(
+  db: Queryable,
   level: ReadingLevel,
   topic: string,
 ): Promise<Reading> {
@@ -280,7 +300,7 @@ export async function generateReading(
   if (!c.model) throw new Error("Hãy nhập tên model.");
   if (!topic.trim()) throw new Error("Hãy nhập chủ đề.");
 
-  const lists = await loadControlledLists(getDb(), level);
+  const lists = await loadControlledLists(db, level);
   const text = await CALL[c.provider](c, buildPrompt(level, topic.trim(), lists));
   return parseReading(text, level);
 }

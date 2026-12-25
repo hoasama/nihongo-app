@@ -29,6 +29,9 @@ export function toFurigana(written: string, kana: string): string {
   return parts.map((p) => (isKana(p) ? p : `{${p}|${m[i++]}}`)).join("");
 }
 
+/** Bỏ cách đọc, giữ chữ Hán trơn (cho TTS đọc tự nhiên): "{会|あ}った" → 会った. */
+export const furiganaToPlain = (t: string) => parseFurigana(t).map((s) => s.base).join("");
+
 /**
  * Đánh dấu các đoạn `parts` trong câu, chữ Hán có furigana thì tô cả cụm.
  * Trợ từ một chữ (は, が…) chỉ nhận khi chữ sau không phải hiragana, để khỏi tô nhầm giữa từ (は trong はな).

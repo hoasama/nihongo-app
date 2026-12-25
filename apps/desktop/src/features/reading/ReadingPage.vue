@@ -10,15 +10,18 @@ const genOpen = ref(false);
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { furiganaToPlain } from '@nihongo/core/shared/furigana';
 import { useSpeak } from '@nihongo/core/shared/useSpeak';
 import { useSettings } from '../../shared/settingsStore';
 import { useScrollToCurrent } from '../../shared/useScrollToCurrent';
 import FuriganaText from '../../shared/FuriganaText.vue';
 import LevelTag from '../../shared/LevelTag.vue';
-import { READINGS, type ReadingLevel } from './readings';
+import { READINGS, type ReadingLevel } from '@nihongo/core/reading/readings';
 import {
+  errorText,
   generateReading,
   getLlmConfig,
+  keyPageOf,
   setLlmConfig,
   PROVIDERS,
   DEFAULT_BASE_URL,
@@ -26,11 +29,8 @@ import {
   listModels,
   loadGenerated,
   saveGenerated,
-} from './generate';
-
-// Markup furigana "{漢字|かな}" → chữ Hán trơn (bỏ cách đọc nhỏ) cho TTS đọc tự nhiên.
-const furiganaToPlain = (t: string) =>
-  t.replace(/\{([^|{}]+)\|[^|{}]+\}/g, '$1');
+} from '@nihongo/core/reading/generate';
+import { getDb } from '../../db/client';
 
 const settings = useSettings();
 const { speak } = useSpeak();
@@ -172,18 +172,7 @@ const KEY_HINT: Record<string, { placeholder: string; help: string }> = {
   },
   anthropic: { placeholder: 'sk-ant-…', help: '' },
 };
-// Trang tạo API key: theo provider, riêng OpenAI-compatible thì theo Base URL đang chọn.
-const KEY_PAGES: Record<string, string> = {
-  gemini: 'https://aistudio.google.com/apikey',
-  anthropic: 'https://platform.claude.com/settings/keys',
-  [DEFAULT_BASE_URL]: 'https://platform.openai.com/api-keys',
-  'https://openrouter.ai/api/v1': 'https://openrouter.ai/keys',
-  'https://api.deepseek.com/v1': 'https://platform.deepseek.com/api_keys',
-  'https://api.groq.com/openai/v1': 'https://console.groq.com/keys',
-};
-const keyPage = computed(() =>
-  KEY_PAGES[llm.value.provider === 'openai' ? llm.value.baseUrl.replace(/\/+$/, '') : llm.value.provider],
-);
+const keyPage = computed(() => keyPageOf(llm.value));
 const genLevel = ref<ReadingLevel>('N5');
 const topic = ref('');
 const freeOpen = ref(false);
@@ -194,7 +183,7 @@ async function generate() {
   setLlmConfig(llm.value);
   genLoading.value = true;
   try {
-    const r = await generateReading(genLevel.value, topic.value);
+    const r = await generateReading(getDb(), genLevel.value, topic.value);
     generated.value = [r, ...generated.value];
     saveGenerated(generated.value);
     selectedId.value = r.id;
@@ -202,12 +191,7 @@ async function generate() {
     genOpen.value = false;
   } catch (e) {
     genOpen.value = true; // người dùng có thể đã đóng modal khi đang chờ, vẫn phải thấy lỗi
-    genError.value =
-      e instanceof DOMException && e.name === "TimeoutError"
-        ? "LLM không phản hồi sau 90 giây. Hãy thử lại hoặc đổi model."
-        : e instanceof Error
-          ? e.message
-          : String(e);
+    genError.value = errorText(e);
   } finally {
     genLoading.value = false;
   }

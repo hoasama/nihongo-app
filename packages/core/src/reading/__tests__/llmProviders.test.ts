@@ -1,7 +1,8 @@
 // @vitest-environment node
 // node env vì makeTestDb dùng node:sqlite (jsdom không bundle được); tự cấp localStorage + window.
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { makeTestDb } from "@nihongo/core/db/__tests__/makeTestDb";
+import { makeTestDb } from "../../db/__tests__/makeTestDb";
+import type { Queryable } from "../../db/queryable";
 import { generateReading, getLlmConfig, listModels, setLlmConfig } from "../generate";
 
 const store = new Map<string, string>();
@@ -56,16 +57,17 @@ describe("cấu hình LLM theo nhà cung cấp", () => {
 });
 
 describe("gọi API theo nhà cung cấp", () => {
+  let db: Queryable;
   beforeEach(() => {
     localStorage.clear();
-    window.db = makeTestDb().q;
+    db = makeTestDb().q;
   });
   afterEach(() => vi.unstubAllGlobals());
 
   it("OpenAI-compatible: gọi {baseUrl}/chat/completions, không gửi key khi để trống", async () => {
     setLlmConfig({ provider: "openai", key: "", model: "qwen2.5", baseUrl: "http://localhost:11434/v1/" });
     const fn = mockFetch({ choices: [{ finish_reason: "stop", message: { content: READING_JSON } }] });
-    const r = await generateReading("N5", "đi chợ");
+    const r = await generateReading(db, "N5", "đi chợ");
     const call = await lastCall(fn);
     expect(call.url).toBe("http://localhost:11434/v1/chat/completions");
     expect(call.headers.get("authorization")).toBeNull();
@@ -75,7 +77,7 @@ describe("gọi API theo nhà cung cấp", () => {
 
   it("OpenAI-compatible: bắt nhập model", async () => {
     setLlmConfig({ provider: "openai", key: "sk", model: "", baseUrl: "" });
-    await expect(generateReading("N5", "đi chợ")).rejects.toThrow("Hãy nhập tên model");
+    await expect(generateReading(db, "N5", "đi chợ")).rejects.toThrow("Hãy nhập tên model");
   });
 
   it("Claude: gọi Messages API qua SDK, bật fallback cho claude-opus-5-5", async () => {
@@ -86,7 +88,7 @@ describe("gọi API theo nhà cung cấp", () => {
       stop_reason: "end_turn", stop_sequence: null,
       usage: { input_tokens: 1, output_tokens: 1 },
     });
-    const r = await generateReading("N5", "đi chợ");
+    const r = await generateReading(db, "N5", "đi chợ");
     const call = await lastCall(fn);
     expect(call.url).toContain("https://api.anthropic.com/v1/messages");
     expect(call.headers.get("authorization")).toBe("Bearer sk-ant-test");
@@ -101,7 +103,7 @@ describe("gọi API theo nhà cung cấp", () => {
       content: [], stop_reason: "refusal", stop_sequence: null,
       usage: { input_tokens: 1, output_tokens: 0 },
     });
-    await expect(generateReading("N5", "x")).rejects.toThrow("từ chối");
+    await expect(generateReading(db, "N5", "x")).rejects.toThrow("từ chối");
     expect((await lastCall(fn)).body.fallbacks).toBeUndefined(); // model không hỗ trợ fallback
   });
 });

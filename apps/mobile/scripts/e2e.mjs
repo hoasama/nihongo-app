@@ -220,6 +220,8 @@ try {
     ["learn/grammar/1", `${text("Các thể")} && ${text("じゃありませんでした")}`],
     ["learn", `${text("Học tiếp")} && ${text("〜は〜です")}`],
     ["learn/conjugation", `document.querySelectorAll('a[href*="/learn/conjugation/verb/"]').length > 25`],
+    ["learn/reading", `document.querySelectorAll('a.item[href*="/learn/reading/"]').length === 7`],
+    ["learn/reading/n5-watashi-no-ichinichi", text("Mỗi sáng tôi dậy lúc 6 giờ.")],
     ["review", `document.querySelectorAll(".go").length > 5`],
   ];
   for (const [path, ready] of SCREENS) {
@@ -237,6 +239,42 @@ try {
   await tab.js(submit);
   await tab.until(`!${text("Chưa đúng")} && ${ANSWER}.value === "" && document.activeElement === ${ANSWER}`);
   check("luyện chia thể: chấm rồi sang câu tiếp", true);
+
+  // Tạo bài đọc bằng AI (API giả): lỗi thì báo, được thì mở bài mới, còn sau khi tải lại, xoá được.
+  await tab.js(`location.hash = "#/learn/reading"`);
+  await tab.until(`document.querySelector(".new")`);
+  await sleep(500);
+  await tab.js(`document.querySelector(".new").click()`);
+  const TOPIC = `document.querySelector('input[aria-label="Chủ đề"]')`;
+  await tab.until(TOPIC);
+  await sleep(500);
+  const reading = { titleJp: "{市場|いちば}", titleVi: "Chợ thử", sentences: [{ jp: "{市場|いちば}へ{行|い}きます。", vi: "Tôi đi chợ thử." }] };
+  await tab.js(`window.__fetch = window.fetch; window.__status = 400;
+    window.fetch = async (url, init) => { window.__sent = { url: String(url), key: init.headers["x-goog-api-key"] };
+      return new Response(${JSON.stringify(JSON.stringify({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: JSON.stringify(reading) }] } }] }))}, { status: window.__status }); };
+    const set = (el, v) => { el.value = v; for (const t of ["input", "change"]) el.dispatchEvent(new Event(t, { bubbles: true })); };
+    set(${TOPIC}, "đi chợ"); set(document.querySelector('input[type="password"]'), "khoa-thu"); ${TOPIC}.form.requestSubmit()`);
+  await tab.until(`${text("Lỗi API 400")} && !${text("Đang tạo…")}`);
+  check("tạo bài lỗi thì báo, giữ chủ đề", (await tab.js(`return ${TOPIC}.value`)) === "đi chợ");
+  await tab.js(`window.__status = 200; ${TOPIC}.form.requestSubmit()`);
+  await tab.until(`location.hash.includes("/learn/reading/gen-") && ${text("Tôi đi chợ thử.")}`);
+  const sent = await tab.js(`window.fetch = window.__fetch; return window.__sent`);
+  check("tạo bài xong thì mở bài", sent.key === "khoa-thu" && !sent.url.includes("khoa-thu"), sent.url);
+  await sleep(700);
+  await go(`${PAGE}.querySelector("ion-back-button").click()`);
+  const backTo = await tab.js("return location.hash");
+  check("quay lại từ bài mới về danh sách", backTo === "#/learn/reading", backTo);
+  await tab.js("window.__old = 1; location.reload()").catch(() => {});
+  await tab.until(`!window.__old && ${text("Chợ thử")}`);
+  await tab.js(`document.querySelector('a[href*="/learn/reading/gen-"]').click()`);
+  await tab.until(`document.querySelector(".delete")`);
+  await sleep(500);
+  await tab.js(`document.querySelector(".delete").click()`);
+  await tab.until(`document.querySelector("ion-alert .alert-button-role-destructive")`);
+  await sleep(500);
+  await tab.js(`document.querySelector("ion-alert .alert-button-role-destructive").click()`);
+  await tab.until(`location.hash === "#/learn/reading" && !document.querySelector('a[href*="/learn/reading/gen-"]') && localStorage.getItem("reading.generated") === "[]"`);
+  check("bài AI còn sau khi tải lại, xoá được", true);
 
   await tab.js(`location.hash = "#/kanji"`);
   for (const [hanViet, literal] of [["phát", "発"], ["lục", "緑"], ["hắc", "黒"], ["vi", "微"], ["ác", "握"]]) {
