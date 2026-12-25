@@ -1,5 +1,6 @@
 [
   {
+    "id": 1,
     "title": "〜は〜です",
     "jlpt_level": "N5",
     "structure": "N1 は N2 です",
@@ -11,6 +12,7 @@
     ]
   },
   {
+    "id": 2,
     "title": "〜じゃありません",
     "jlpt_level": "N5",
     "structure": "N は N2 じゃありません／ではありません",
@@ -22,6 +24,7 @@
     ]
   },
   {
+    "id": 3,
     "title": "〜か",
     "jlpt_level": "N5",
     "structure": "câu + か",
@@ -33,6 +36,7 @@
     ]
   },
   {
+    "id": 4,
     "title": "〜の (sở hữu / bổ nghĩa)",
     "jlpt_level": "N5",
     "structure": "N1 の N2",
@@ -44,6 +48,7 @@
     ]
   },
   {
+    "id": 5,
     "title": "〜も",
     "jlpt_level": "N5",
     "structure": "N も",
@@ -54,6 +59,7 @@
     ]
   },
   {
+    "id": 6,
     "title": "〜を (tân ngữ)",
     "jlpt_level": "N5",
     "structure": "N を V",
@@ -65,6 +71,7 @@
     ]
   },
   {
+    "id": 7,
     "title": "〜ます / 〜ません",
     "jlpt_level": "N5",
     "structure": "V-ます（ません）",
@@ -76,6 +83,7 @@
     ]
   },
   {
+    "id": 8,
     "title": "〜ました / 〜ませんでした",
     "jlpt_level": "N5",
     "structure": "V-ました（ませんでした）",
@@ -87,6 +95,7 @@
     ]
   },
   {
+    "id": 9,
     "title": "〜へ / 〜に 行きます",
     "jlpt_level": "N5",
     "structure": "N へ/に 行きます・来ます・帰ります",
@@ -98,6 +107,7 @@
     ]
   },
   {
+    "id": 10,
     "title": "〜で (nơi chốn / phương tiện)",
     "jlpt_level": "N5",
     "structure": "N で V",
@@ -109,6 +119,7 @@
     ]
   },
   {
+    "id": 11,
     "title": "〜から〜まで",
     "jlpt_level": "N5",
     "structure": "N1 から N2 まで",
@@ -119,6 +130,7 @@
     ]
   },
   {
+    "id": 12,
     "title": "〜たいです",
     "jlpt_level": "N5",
     "structure": "V(ます-bỏ ます) ＋ たいです",
@@ -130,6 +142,7 @@
     ]
   },
   {
+    "id": 13,
     "title": "〜てください",
     "jlpt_level": "N5",
     "structure": "V-て ＋ ください",
@@ -141,6 +154,7 @@
     ]
   },
   {
+    "id": 14,
     "title": "〜ましょう",
     "jlpt_level": "N5",
     "structure": "V(ます-bỏ ます) ＋ ましょう",
@@ -152,6 +166,7 @@
     ]
   },
   {
+    "id": 15,
     "title": "〜が (nhưng)",
     "jlpt_level": "N5",
     "structure": "câu1 が、câu2",

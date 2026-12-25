@@ -1,5 +1,6 @@
 [
   {
+    "id": 215,
     "title": "〜が (chủ ngữ)",
     "jlpt_level": "N5",
     "structure": "N + が",
@@ -24,6 +25,7 @@
     ]
   },
   {
+    "id": 216,
     "title": "〜に (thời điểm)",
     "jlpt_level": "N5",
     "structure": "N + に",
@@ -48,6 +50,7 @@
     ]
   },
   {
+    "id": 217,
     "title": "〜に (nơi tồn tại)",
     "jlpt_level": "N5",
     "structure": "N + に + ある / いる",
@@ -72,6 +75,7 @@
     ]
   },
   {
+    "id": 218,
     "title": "〜に (đối tượng của hành động)",
     "jlpt_level": "N5",
     "structure": "N + に",
@@ -96,6 +100,7 @@
     ]
   },
   {
+    "id": 219,
     "title": "〜に (tần suất)",
     "jlpt_level": "N5",
     "structure": "N (khoảng thời gian) + に + số lần",
@@ -120,6 +125,7 @@
     ]
   },
   {
+    "id": 220,
     "title": "〜と (và)",
     "jlpt_level": "N5",
     "structure": "N + と + N",
@@ -144,6 +150,7 @@
     ]
   },
   {
+    "id": 221,
     "title": "〜と (cùng với)",
     "jlpt_level": "N5",
     "structure": "N + と",
@@ -168,6 +175,7 @@
     ]
   },
   {
+    "id": 222,
     "title": "〜や",
     "jlpt_level": "N5",
     "structure": "N + や + N",
@@ -187,6 +195,7 @@
     ]
   },
   {
+    "id": 223,
     "title": "〜か (hoặc)",
     "jlpt_level": "N5",
     "structure": "N + か + N",
@@ -211,6 +220,7 @@
     ]
   },
   {
+    "id": 224,
     "title": "〜ね",
     "jlpt_level": "N5",
     "structure": "Câu + ね",
@@ -234,6 +244,7 @@
     ]
   },
   {
+    "id": 225,
     "title": "〜よ",
     "jlpt_level": "N5",
     "structure": "Câu + よ",
@@ -257,6 +268,7 @@
     ]
   },
   {
+    "id": 226,
     "title": "〜より",
     "jlpt_level": "N5",
     "structure": "N + より",
@@ -281,6 +293,7 @@
     ]
   },
   {
+    "id": 227,
     "title": "〜の方が〜より",
     "jlpt_level": "N5",
     "structure": "N1 + の方が + N2 + より",
@@ -305,6 +318,7 @@
     ]
   },
   {
+    "id": 228,
     "title": "〜と〜とどちらが",
     "jlpt_level": "N5",
     "structure": "N1 + と + N2 + とどちらが",
@@ -329,6 +343,7 @@
     ]
   },
   {
+    "id": 229,
     "title": "〜の中で〜が一番",
     "jlpt_level": "N5",
     "structure": "N (nhóm) + の中で + N + が一番",
@@ -353,6 +368,7 @@
     ]
   },
   {
+    "id": 230,
     "title": "〜だ",
     "jlpt_level": "N5",
     "structure": "N + だ / Adj-な + だ",
@@ -377,6 +393,7 @@
     ]
   },
   {
+    "id": 231,
     "title": "〜でした",
     "jlpt_level": "N5",
     "structure": "N + でした / Adj-な + でした",
@@ -400,6 +417,7 @@
     ]
   },
   {
+    "id": 232,
     "title": "〜ない",
     "jlpt_level": "N5",
     "structure": "V-ない",
@@ -424,6 +442,7 @@
     ]
   },
   {
+    "id": 233,
     "title": "〜た",
     "jlpt_level": "N5",
     "structure": "V-た",
@@ -448,6 +467,7 @@
     ]
   },
   {
+    "id": 234,
     "title": "〜ましょうか",
     "jlpt_level": "N5",
     "structure": "V-ます + ましょうか",
@@ -472,6 +492,7 @@
     ]
   },
   {
+    "id": 235,
     "title": "〜ませんか",
     "jlpt_level": "N5",
     "structure": "V-ます + ませんか",
@@ -496,6 +517,7 @@
     ]
   },
   {
+    "id": 236,
     "title": "〜がほしい",
     "jlpt_level": "N5",
     "structure": "N + がほしい",
@@ -520,6 +542,7 @@
     ]
   },
   {
+    "id": 237,
     "title": "〜をください",
     "jlpt_level": "N5",
     "structure": "N + をください",
@@ -543,6 +566,7 @@
     ]
   },
   {
+    "id": 238,
     "title": "〜ないでください",
     "jlpt_level": "N5",
     "structure": "V-ない + でください",
@@ -567,6 +591,7 @@
     ]
   },
   {
+    "id": 239,
     "title": "〜てもいい",
     "jlpt_level": "N5",
     "structure": "V-て + もいい",
@@ -590,6 +615,7 @@
     ]
   },
   {
+    "id": 240,
     "title": "〜てはいけない",
     "jlpt_level": "N5",
     "structure": "V-て + はいけない",
@@ -614,6 +640,7 @@
     ]
   },
   {
+    "id": 241,
     "title": "〜なければならない / 〜なくてはいけない",
     "jlpt_level": "N5",
     "structure": "V-ない (bỏ い) + ければならない / V-ない (bỏ い) + くてはいけない",
@@ -638,6 +665,7 @@
     ]
   },
   {
+    "id": 242,
     "title": "〜なくてもいい",
     "jlpt_level": "N5",
     "structure": "V-ない (bỏ い) + くてもいい",
@@ -662,6 +690,7 @@
     ]
   },
   {
+    "id": 243,
     "title": "〜ている",
     "jlpt_level": "N5",
     "structure": "V-て + いる",
@@ -686,6 +715,7 @@
     ]
   },
   {
+    "id": 244,
     "title": "〜て (nối hành động)",
     "jlpt_level": "N5",
     "structure": "V-て + Câu",
@@ -710,6 +740,7 @@
     ]
   },
   {
+    "id": 245,
     "title": "〜てから",
     "jlpt_level": "N5",
     "structure": "V-て + から",
@@ -734,6 +765,7 @@
     ]
   },
   {
+    "id": 246,
     "title": "〜たり〜たりする",
     "jlpt_level": "N5",
     "structure": "V-た + り + V-た + りする",
@@ -758,6 +790,7 @@
     ]
   },
   {
+    "id": 247,
     "title": "〜たことがある",
     "jlpt_level": "N5",
     "structure": "V-た + ことがある",
@@ -782,6 +815,7 @@
     ]
   },
   {
+    "id": 248,
     "title": "〜前に",
     "jlpt_level": "N5",
     "structure": "V-từ điển + 前に / N + の + 前に",
@@ -806,6 +840,7 @@
     ]
   },
   {
+    "id": 249,
     "title": "〜後で",
     "jlpt_level": "N5",
     "structure": "V-た + 後で / N + の + 後で",
@@ -830,6 +865,7 @@
     ]
   },
   {
+    "id": 250,
     "title": "〜ながら",
     "jlpt_level": "N5",
     "structure": "V-ます + ながら",
@@ -854,6 +890,7 @@
     ]
   },
   {
+    "id": 251,
     "title": "〜に行く",
     "jlpt_level": "N5",
     "structure": "V-ます + に行く / N + に行く",
@@ -878,6 +915,7 @@
     ]
   },
   {
+    "id": 252,
     "title": "〜が好き / 〜が嫌い",
     "jlpt_level": "N5",
     "structure": "N + が好き / N + が嫌い / V-từ điển + の + が好き",
@@ -902,6 +940,7 @@
     ]
   },
   {
+    "id": 253,
     "title": "〜が上手 / 〜が下手",
     "jlpt_level": "N5",
     "structure": "N + が上手 / N + が下手",
@@ -926,6 +965,7 @@
     ]
   },
   {
+    "id": 254,
     "title": "〜がある / 〜がいる",
     "jlpt_level": "N5",
     "structure": "N + がある / N + がいる",
@@ -950,6 +990,7 @@
     ]
   },
   {
+    "id": 255,
     "title": "〜から (lý do)",
     "jlpt_level": "N5",
     "structure": "Câu + から",
@@ -974,6 +1015,7 @@
     ]
   },
   {
+    "id": 256,
     "title": "〜でしょう",
     "jlpt_level": "N5",
     "structure": "V-thể thường / Adj-い / Adj-な / N + でしょう",
@@ -997,6 +1039,7 @@
     ]
   },
   {
+    "id": 257,
     "title": "〜くなる / 〜になる",
     "jlpt_level": "N5",
     "structure": "Adj-い (bỏ い) + くなる / Adj-な + になる / N + になる",
@@ -1020,6 +1063,7 @@
     ]
   },
   {
+    "id": 258,
     "title": "〜にする (quyết định)",
     "jlpt_level": "N5",
     "structure": "N + にする",
@@ -1044,6 +1088,7 @@
     ]
   },
   {
+    "id": 259,
     "title": "まだ〜ていない",
     "jlpt_level": "N5",
     "structure": "まだ + V-て + いない / いません",
@@ -1068,6 +1113,7 @@
     ]
   },
   {
+    "id": 260,
     "title": "もう〜た",
     "jlpt_level": "N5",
     "structure": "もう + V-た / もう + V-ます + ました",
@@ -1092,6 +1138,7 @@
     ]
   },
   {
+    "id": 261,
     "title": "あまり〜ない",
     "jlpt_level": "N5",
     "structure": "あまり + V-ない / Adj-く + ない / Adj-な + じゃない",
@@ -1116,6 +1163,7 @@
     ]
   },
   {
+    "id": 262,
     "title": "全然〜ない",
     "jlpt_level": "N5",
     "structure": "全然 + V-ない / Adj-く + ない / Adj-な + じゃない",
@@ -1140,6 +1188,7 @@
     ]
   },
   {
+    "id": 263,
     "title": "〜だけ",
     "jlpt_level": "N5",
     "structure": "N + だけ / V-từ điển + だけ",
@@ -1164,6 +1213,7 @@
     ]
   },
   {
+    "id": 264,
     "title": "〜くらい / 〜ぐらい (khoảng)",
     "jlpt_level": "N5",
     "structure": "N + くらい / N + ぐらい",
@@ -1188,6 +1238,7 @@
     ]
   },
   {
+    "id": 265,
     "title": "〜ごろ",
     "jlpt_level": "N5",
     "structure": "N + ごろ",
@@ -1212,6 +1263,7 @@
     ]
   },
   {
+    "id": 266,
     "title": "何も〜ない / 誰も〜ない",
     "jlpt_level": "N5",
     "structure": "何も + V-ない / 誰も + V-ない",
@@ -1236,6 +1288,7 @@
     ]
   },
   {
+    "id": 267,
     "title": "何か / 誰か / どこか",
     "jlpt_level": "N5",
     "structure": "Từ để hỏi + か",
@@ -1260,6 +1313,7 @@
     ]
   },
   {
+    "id": 268,
     "title": "これ / それ / あれ / どれ",
     "jlpt_level": "N5",
     "structure": "これ / それ / あれ / どれ",
@@ -1283,6 +1337,7 @@
     ]
   },
   {
+    "id": 269,
     "title": "この / その / あの / どの",
     "jlpt_level": "N5",
     "structure": "この / その / あの / どの + N",
@@ -1306,6 +1361,7 @@
     ]
   },
   {
+    "id": 270,
     "title": "ここ / そこ / あそこ / どこ",
     "jlpt_level": "N5",
     "structure": "ここ / そこ / あそこ / どこ",
@@ -1329,6 +1385,7 @@
     ]
   },
   {
+    "id": 271,
     "title": "〜くない / 〜かった / 〜くなかった",
     "jlpt_level": "N5",
     "structure": "Adj-い (bỏ い) + くない / かった / くなかった",
@@ -1353,6 +1410,7 @@
     ]
   },
   {
+    "id": 272,
     "title": "〜な (tính từ đuôi な)",
     "jlpt_level": "N5",
     "structure": "Adj-な + な + N / Adj-な + です / ではありません / でした",
@@ -1377,6 +1435,7 @@
     ]
   },
   {
+    "id": 273,
     "title": "〜くて / 〜で",
     "jlpt_level": "N5",
     "structure": "Adj-い (bỏ い) + くて / Adj-な + で / N + で",
@@ -1401,6 +1460,7 @@
     ]
   },
   {
+    "id": 274,
     "title": "〜という (tên là)",
     "jlpt_level": "N5",
     "structure": "N + という + N",

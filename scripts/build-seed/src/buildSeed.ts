@@ -51,6 +51,7 @@ function readIf(path: string): string | null {
 }
 
 interface GrammarItem {
+  id: number;
   title: string;
   jlpt_level: string;
   structure?: string;
@@ -270,7 +271,7 @@ function main() {
 
   // --- Grammar (biên soạn) ---
   const insGrammar = db.prepare(
-    "INSERT INTO grammar (title, jlpt_level, structure, meaning_vi, explanation_vi, examples_json) VALUES (?,?,?,?,?,?)",
+    "INSERT INTO grammar (id, title, jlpt_level, structure, meaning_vi, explanation_vi, examples_json) VALUES (?,?,?,?,?,?,?)",
   );
   for (const path of paths.grammar) {
     const grammarRaw = readIf(path);
@@ -278,7 +279,10 @@ function main() {
     const items = JSON.parse(grammarRaw) as GrammarItem[];
     tx(() => {
       for (const g of items) {
+        // Thẻ ôn, bookmark, ghi chú lưu id này: mẫu mới lấy id lớn nhất + 1, không đổi id cũ.
+        if (!Number.isInteger(g.id)) throw new Error(`${path}: mẫu ${g.title} thiếu id.`);
         insGrammar.run(
+          g.id,
           g.title,
           g.jlpt_level,
           g.structure ?? null,

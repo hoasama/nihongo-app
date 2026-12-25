@@ -1,5 +1,6 @@
 [
   {
+    "id": 16,
     "title": "あげる / くれる / もらう",
     "jlpt_level": "N4",
     "structure": "N (người nhận) + に + N + を + あげる / N (người cho) + が + N + を + くれる / N (người cho) + に + N + を + もらう",
@@ -24,6 +25,7 @@
     ]
   },
   {
+    "id": 17,
     "title": "〜てあげる",
     "jlpt_level": "N4",
     "structure": "V-て + あげる",
@@ -48,6 +50,7 @@
     ]
   },
   {
+    "id": 18,
     "title": "〜てくれる",
     "jlpt_level": "N4",
     "structure": "V-て + くれる",
@@ -72,6 +75,7 @@
     ]
   },
   {
+    "id": 19,
     "title": "〜てもらう",
     "jlpt_level": "N4",
     "structure": "V-て + もらう",
@@ -96,6 +100,7 @@
     ]
   },
   {
+    "id": 20,
     "title": "〜てくださる / 〜ていただく",
     "jlpt_level": "N4",
     "structure": "V-て + くださる / V-て + いただく",
@@ -120,6 +125,7 @@
     ]
   },
   {
+    "id": 21,
     "title": "〜ていく",
     "jlpt_level": "N4",
     "structure": "V-て + いく",
@@ -144,6 +150,7 @@
     ]
   },
   {
+    "id": 22,
     "title": "〜てくる",
     "jlpt_level": "N4",
     "structure": "V-て + くる",
@@ -167,6 +174,7 @@
     ]
   },
   {
+    "id": 23,
     "title": "〜てしまう / 〜ちゃう",
     "jlpt_level": "N4",
     "structure": "V-て + しまう",
@@ -191,6 +199,7 @@
     ]
   },
   {
+    "id": 24,
     "title": "〜ておく",
     "jlpt_level": "N4",
     "structure": "V-て + おく",
@@ -214,6 +223,7 @@
     ]
   },
   {
+    "id": 25,
     "title": "〜てみる",
     "jlpt_level": "N4",
     "structure": "V-て + みる",
@@ -238,6 +248,7 @@
     ]
   },
   {
+    "id": 26,
     "title": "〜てある",
     "jlpt_level": "N4",
     "structure": "V-て + ある",
@@ -262,6 +273,7 @@
     ]
   },
   {
+    "id": 27,
     "title": "〜とき",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い / Adj-な + な / N + の + とき",
@@ -286,6 +298,7 @@
     ]
   },
   {
+    "id": 28,
     "title": "〜間 / 〜間に",
     "jlpt_level": "N4",
     "structure": "V-て + いる / V-từ điển / N + の + 間（に）",
@@ -310,6 +323,7 @@
     ]
   },
   {
+    "id": 29,
     "title": "〜そうだ（appearance）",
     "jlpt_level": "N4",
     "structure": "V-ます (gốc) / Adj-い (gốc) / Adj-な + そうだ",
@@ -334,6 +348,7 @@
     ]
   },
   {
+    "id": 30,
     "title": "〜そうだ（hearsay）",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い + そうだ / Adj-な + だ + そうだ / N + だ + そうだ",
@@ -358,6 +373,7 @@
     ]
   },
   {
+    "id": 31,
     "title": "〜らしい（hearsay/conjecture）",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い / Adj-な / N + らしい",
@@ -382,6 +398,7 @@
     ]
   },
   {
+    "id": 32,
     "title": "〜ようだ",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い + ようだ / Adj-な + な + ようだ / N + の + ようだ",
@@ -406,6 +423,7 @@
     ]
   },
   {
+    "id": 33,
     "title": "〜みたい",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い / Adj-な / N + みたい",
@@ -430,6 +448,7 @@
     ]
   },
   {
+    "id": 34,
     "title": "〜すぎる",
     "jlpt_level": "N4",
     "structure": "V-ます (gốc) / Adj-い (gốc) / Adj-な + すぎる",
@@ -454,6 +473,7 @@
     ]
   },
   {
+    "id": 35,
     "title": "〜方",
     "jlpt_level": "N4",
     "structure": "V-ます (gốc) + 方",
@@ -478,6 +498,7 @@
     ]
   },
   {
+    "id": 36,
     "title": "〜中",
     "jlpt_level": "N4",
     "structure": "N + 中",
@@ -502,6 +523,7 @@
     ]
   },
   {
+    "id": 37,
     "title": "〜つもり",
     "jlpt_level": "N4",
     "structure": "V-từ điển / V-ない + つもり",
@@ -526,6 +548,7 @@
     ]
   },
   {
+    "id": 38,
     "title": "〜予定",
     "jlpt_level": "N4",
     "structure": "V-từ điển + 予定 / N + の + 予定",
@@ -550,6 +573,7 @@
     ]
   },
   {
+    "id": 39,
     "title": "〜ことにする",
     "jlpt_level": "N4",
     "structure": "V-từ điển / V-ない + ことにする",
@@ -574,6 +598,7 @@
     ]
   },
   {
+    "id": 40,
     "title": "〜ことになる",
     "jlpt_level": "N4",
     "structure": "V-từ điển / V-ない + ことになる",
@@ -598,6 +623,7 @@
     ]
   },
   {
+    "id": 41,
     "title": "〜ことができる",
     "jlpt_level": "N4",
     "structure": "V-từ điển + ことができる",
@@ -622,6 +648,7 @@
     ]
   },
   {
+    "id": 42,
     "title": "〜える / 〜られる（potential）",
     "jlpt_level": "N4",
     "structure": "V-từ điển (Nhóm 1: âm u cuối → e) + る / V-ない (gốc) + られる (Nhóm 2)",
@@ -646,6 +673,7 @@
     ]
   },
   {
+    "id": 43,
     "title": "〜れる / 〜られる（passive）",
     "jlpt_level": "N4",
     "structure": "V-ない (gốc) + れる (Nhóm 1) / V-ない (gốc) + られる (Nhóm 2)",
@@ -670,6 +698,7 @@
     ]
   },
   {
+    "id": 44,
     "title": "〜せる / 〜させる",
     "jlpt_level": "N4",
     "structure": "V-ない (gốc) + せる (Nhóm 1) / V-ない (gốc) + させる (Nhóm 2)",
@@ -694,6 +723,7 @@
     ]
   },
   {
+    "id": 45,
     "title": "〜せられる / 〜させられる",
     "jlpt_level": "N4",
     "structure": "V-ない (gốc) + せられる (Nhóm 1; dạng ngắn される) / V-ない (gốc) + させられる (Nhóm 2)",
@@ -718,6 +748,7 @@
     ]
   },
   {
+    "id": 46,
     "title": "〜おう / 〜よう",
     "jlpt_level": "N4",
     "structure": "V-từ điển (Nhóm 1: âm u cuối → o) + う / V-ます (gốc) + よう (Nhóm 2)",
@@ -742,6 +773,7 @@
     ]
   },
   {
+    "id": 47,
     "title": "〜(よ)うと思う",
     "jlpt_level": "N4",
     "structure": "V-ý chí + と思う",
@@ -766,6 +798,7 @@
     ]
   },
   {
+    "id": 48,
     "title": "〜え / 〜ろ",
     "jlpt_level": "N4",
     "structure": "V-từ điển (Nhóm 1: âm u cuối → e) / V-ます (gốc) + ろ (Nhóm 2)",
@@ -790,6 +823,7 @@
     ]
   },
   {
+    "id": 49,
     "title": "〜な（prohibition）",
     "jlpt_level": "N4",
     "structure": "V-từ điển + な",
@@ -814,6 +848,7 @@
     ]
   },
   {
+    "id": 50,
     "title": "〜なさい",
     "jlpt_level": "N4",
     "structure": "V-ます (gốc) + なさい",
@@ -838,6 +873,7 @@
     ]
   },
   {
+    "id": 51,
     "title": "〜ば",
     "jlpt_level": "N4",
     "structure": "V-ば / Adj-い (gốc) + ければ / Adj-な + なら / N + なら",
@@ -862,6 +898,7 @@
     ]
   },
   {
+    "id": 52,
     "title": "〜たら",
     "jlpt_level": "N4",
     "structure": "V-た + ら / Adj-い (gốc) + かったら / Adj-な + だったら / N + だったら",
@@ -886,6 +923,7 @@
     ]
   },
   {
+    "id": 53,
     "title": "〜なら",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い / Adj-な / N + なら",
@@ -910,6 +948,7 @@
     ]
   },
   {
+    "id": 54,
     "title": "〜と（conditional）",
     "jlpt_level": "N4",
     "structure": "V-từ điển / V-ない / Adj-い + と / Adj-な + だ + と / N + だ + と",
@@ -934,6 +973,7 @@
     ]
   },
   {
+    "id": 55,
     "title": "〜ても / 〜でも",
     "jlpt_level": "N4",
     "structure": "V-て + も / Adj-く + ても / Adj-な + でも / N + でも",
@@ -958,6 +998,7 @@
     ]
   },
   {
+    "id": 56,
     "title": "〜のに（although）",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い + のに / Adj-な + な + のに / N + な + のに",
@@ -982,6 +1023,7 @@
     ]
   },
   {
+    "id": 57,
     "title": "〜のに（purpose）",
     "jlpt_level": "N4",
     "structure": "V-từ điển + のに / N + に",
@@ -1006,6 +1048,7 @@
     ]
   },
   {
+    "id": 58,
     "title": "〜ので",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い + ので / Adj-な + な + ので / N + な + ので",
@@ -1030,6 +1073,7 @@
     ]
   },
   {
+    "id": 59,
     "title": "〜て（reason）",
     "jlpt_level": "N4",
     "structure": "V-て / Adj-い (gốc) + くて / Adj-な + で / N + で",
@@ -1054,6 +1098,7 @@
     ]
   },
   {
+    "id": 60,
     "title": "〜し",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い + し / Adj-な + だ + し / N + だ + し",
@@ -1078,6 +1123,7 @@
     ]
   },
   {
+    "id": 61,
     "title": "〜けど / 〜けれども",
     "jlpt_level": "N4",
     "structure": "Câu + けど / けれども",
@@ -1102,6 +1148,7 @@
     ]
   },
   {
+    "id": 62,
     "title": "〜ために",
     "jlpt_level": "N4",
     "structure": "V-từ điển / V-た / N + の + ために",
@@ -1126,6 +1173,7 @@
     ]
   },
   {
+    "id": 63,
     "title": "〜ように（purpose）",
     "jlpt_level": "N4",
     "structure": "V-từ điển / V-ない + ように",
@@ -1150,6 +1198,7 @@
     ]
   },
   {
+    "id": 64,
     "title": "〜ようにする",
     "jlpt_level": "N4",
     "structure": "V-từ điển / V-ない + ようにする",
@@ -1174,6 +1223,7 @@
     ]
   },
   {
+    "id": 65,
     "title": "〜ようになる",
     "jlpt_level": "N4",
     "structure": "V-từ điển / V-ない + ようになる",
@@ -1198,6 +1248,7 @@
     ]
   },
   {
+    "id": 66,
     "title": "〜てほしい",
     "jlpt_level": "N4",
     "structure": "V-て + ほしい / V-ない + で + ほしい",
@@ -1222,6 +1273,7 @@
     ]
   },
   {
+    "id": 67,
     "title": "〜たがる",
     "jlpt_level": "N4",
     "structure": "V-ます (gốc) + たがる",
@@ -1246,6 +1298,7 @@
     ]
   },
   {
+    "id": 68,
     "title": "〜がる",
     "jlpt_level": "N4",
     "structure": "Adj-い (gốc) / Adj-な + がる",
@@ -1270,6 +1323,7 @@
     ]
   },
   {
+    "id": 69,
     "title": "〜かもしれない",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い / Adj-な / N + かもしれない",
@@ -1294,6 +1348,7 @@
     ]
   },
   {
+    "id": 70,
     "title": "〜だろう",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い / Adj-な / N + だろう",
@@ -1318,6 +1373,7 @@
     ]
   },
   {
+    "id": 71,
     "title": "〜はずだ",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い + はずだ / Adj-な + な + はずだ / N + の + はずだ",
@@ -1342,6 +1398,7 @@
     ]
   },
   {
+    "id": 72,
     "title": "〜はずがない",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い + はずがない / Adj-な + な + はずがない / N + の + はずがない",
@@ -1366,6 +1423,7 @@
     ]
   },
   {
+    "id": 73,
     "title": "〜んです / 〜のです",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い + んです / Adj-な + な + んです / N + な + んです",
@@ -1390,6 +1448,7 @@
     ]
   },
   {
+    "id": 74,
     "title": "〜かどうか",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い / Adj-な / N + かどうか",
@@ -1414,6 +1473,7 @@
     ]
   },
   {
+    "id": 75,
     "title": "〜か（embedded question）",
     "jlpt_level": "N4",
     "structure": "Từ để hỏi + ... + V-thể thường / Adj-い / Adj-な / N + か",
@@ -1438,6 +1498,7 @@
     ]
   },
   {
+    "id": 76,
     "title": "〜と思う",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い + と思う / Adj-な + だ + と思う / N + だ + と思う",
@@ -1462,6 +1523,7 @@
     ]
   },
   {
+    "id": 77,
     "title": "〜と言う",
     "jlpt_level": "N4",
     "structure": "「Câu」 + と言う / Câu (thể thường) + と言う",
@@ -1486,6 +1548,7 @@
     ]
   },
   {
+    "id": 78,
     "title": "〜しか〜ない",
     "jlpt_level": "N4",
     "structure": "N + しか + V-ない",
@@ -1510,6 +1573,7 @@
     ]
   },
   {
+    "id": 79,
     "title": "〜ばかり",
     "jlpt_level": "N4",
     "structure": "N + ばかり",
@@ -1534,6 +1598,7 @@
     ]
   },
   {
+    "id": 80,
     "title": "〜たばかり",
     "jlpt_level": "N4",
     "structure": "V-た + ばかり",
@@ -1558,6 +1623,7 @@
     ]
   },
   {
+    "id": 81,
     "title": "〜ところだ",
     "jlpt_level": "N4",
     "structure": "V-từ điển / V-て + いる / V-た + ところだ",
@@ -1582,6 +1648,7 @@
     ]
   },
   {
+    "id": 82,
     "title": "〜やすい / 〜にくい",
     "jlpt_level": "N4",
     "structure": "V-ます (gốc) + やすい / V-ます (gốc) + にくい",
@@ -1606,6 +1673,7 @@
     ]
   },
   {
+    "id": 83,
     "title": "〜始める / 〜終わる / 〜続ける",
     "jlpt_level": "N4",
     "structure": "V-ます (gốc) + 始める / V-ます (gốc) + 終わる / V-ます (gốc) + 続ける",
@@ -1630,6 +1698,7 @@
     ]
   },
   {
+    "id": 84,
     "title": "〜出す",
     "jlpt_level": "N4",
     "structure": "V-ます (gốc) + 出す",
@@ -1649,6 +1718,7 @@
     ]
   },
   {
+    "id": 85,
     "title": "〜ほど〜ない",
     "jlpt_level": "N4",
     "structure": "N / V-thể thường + ほど + Adj-く + ない / Adj-な + ではない",
@@ -1673,6 +1743,7 @@
     ]
   },
   {
+    "id": 86,
     "title": "なかなか〜ない",
     "jlpt_level": "N4",
     "structure": "なかなか + V-ない",
@@ -1697,6 +1768,7 @@
     ]
   },
   {
+    "id": 87,
     "title": "〜ずつ",
     "jlpt_level": "N4",
     "structure": "N (số lượng) + ずつ",
@@ -1720,6 +1792,7 @@
     ]
   },
   {
+    "id": 88,
     "title": "〜も（emphasis）",
     "jlpt_level": "N4",
     "structure": "N (số + lượng từ) + も",
@@ -1744,6 +1817,7 @@
     ]
   },
   {
+    "id": 89,
     "title": "〜までに",
     "jlpt_level": "N4",
     "structure": "N / V-từ điển + までに",
@@ -1768,6 +1842,7 @@
     ]
   },
   {
+    "id": 90,
     "title": "〜ことがある",
     "jlpt_level": "N4",
     "structure": "V-từ điển / V-ない + ことがある",
@@ -1792,6 +1867,7 @@
     ]
   },
   {
+    "id": 91,
     "title": "〜ないといけない / 〜なくちゃ",
     "jlpt_level": "N4",
     "structure": "V-ない + といけない / V-ない (gốc) + なくちゃ",
@@ -1816,6 +1892,7 @@
     ]
   },
   {
+    "id": 92,
     "title": "〜させてください",
     "jlpt_level": "N4",
     "structure": "V-ない (gốc) + せてください (Nhóm 1) / V-ない (gốc) + させてください (Nhóm 2)",
@@ -1840,6 +1917,7 @@
     ]
   },
   {
+    "id": 93,
     "title": "尊敬語",
     "jlpt_level": "N4",
     "structure": "いらっしゃる（行く・来る・いる） / 召し上がる（食べる・飲む） / おっしゃる（言う） / なさる（する） / ご覧になる（見る） / くださる（くれる）",
@@ -1864,6 +1942,7 @@
     ]
   },
   {
+    "id": 94,
     "title": "謙譲語",
     "jlpt_level": "N4",
     "structure": "参る（行く・来る） / おる（いる） / いただく（食べる・飲む・もらう） / 申す（言う） / いたす（する） / 拝見する（見る） / 伺う（聞く・訪ねる）",
@@ -1888,6 +1967,7 @@
     ]
   },
   {
+    "id": 95,
     "title": "お〜になる",
     "jlpt_level": "N4",
     "structure": "お + V-ます (gốc) + になる",
@@ -1912,6 +1992,7 @@
     ]
   },
   {
+    "id": 96,
     "title": "お〜する",
     "jlpt_level": "N4",
     "structure": "お + V-ます (gốc) + する / ご + N + する",
@@ -1936,6 +2017,7 @@
     ]
   },
   {
+    "id": 97,
     "title": "〜でございます",
     "jlpt_level": "N4",
     "structure": "N / Adj-な + でございます",
@@ -1960,6 +2042,7 @@
     ]
   },
   {
+    "id": 98,
     "title": "〜ても構わない",
     "jlpt_level": "N4",
     "structure": "V-て + も構わない / Adj-く + ても構わない / Adj-な + でも構わない / N + でも構わない",
@@ -1984,6 +2067,7 @@
     ]
   },
   {
+    "id": 99,
     "title": "〜の / 〜こと（nominalizer）",
     "jlpt_level": "N4",
     "structure": "V-thể thường + の / V-thể thường + こと",
@@ -2008,6 +2092,7 @@
     ]
   },
   {
+    "id": 100,
     "title": "〜ばよかった",
     "jlpt_level": "N4",
     "structure": "V-ば + よかった / V-ない (gốc) + なければよかった",
@@ -2032,6 +2117,7 @@
     ]
   },
   {
+    "id": 101,
     "title": "〜たらどう",
     "jlpt_level": "N4",
     "structure": "V-た + らどう",
@@ -2051,6 +2137,7 @@
     ]
   },
   {
+    "id": 102,
     "title": "〜ほうがいい",
     "jlpt_level": "N4",
     "structure": "V-た / V-ない + ほうがいい",
@@ -2075,6 +2162,7 @@
     ]
   },
   {
+    "id": 103,
     "title": "〜とか〜とか",
     "jlpt_level": "N4",
     "structure": "N + とか + N + とか / V-từ điển + とか + V-từ điển + とか",
@@ -2099,6 +2187,7 @@
     ]
   },
   {
+    "id": 104,
     "title": "〜など",
     "jlpt_level": "N4",
     "structure": "N + など",
@@ -2123,6 +2212,7 @@
     ]
   },
   {
+    "id": 105,
     "title": "〜でも（suggestion）",
     "jlpt_level": "N4",
     "structure": "N + でも",
@@ -2147,6 +2237,7 @@
     ]
   },
   {
+    "id": 106,
     "title": "〜さ",
     "jlpt_level": "N4",
     "structure": "Adj-い (gốc) + さ / Adj-な + さ",
@@ -2171,6 +2262,7 @@
     ]
   },
   {
+    "id": 107,
     "title": "〜目",
     "jlpt_level": "N4",
     "structure": "N (số + lượng từ) + 目",
@@ -2194,6 +2286,7 @@
     ]
   },
   {
+    "id": 108,
     "title": "〜おきに",
     "jlpt_level": "N4",
     "structure": "N (số + lượng từ) + おきに",
@@ -2218,6 +2311,7 @@
     ]
   },
   {
+    "id": 109,
     "title": "〜くする / 〜にする（make）",
     "jlpt_level": "N4",
     "structure": "Adj-く + する / Adj-な + に + する / N + に + する",
@@ -2242,6 +2336,7 @@
     ]
   },
   {
+    "id": 110,
     "title": "〜がする",
     "jlpt_level": "N4",
     "structure": "N + がする",
@@ -2266,6 +2361,7 @@
     ]
   },
   {
+    "id": 111,
     "title": "〜かな / 〜かしら",
     "jlpt_level": "N4",
     "structure": "V-thể thường / Adj-い / Adj-な / N + かな / かしら",
@@ -2290,6 +2386,7 @@
     ]
   },
   {
+    "id": 112,
     "title": "〜てくれませんか / 〜ていただけませんか",
     "jlpt_level": "N4",
     "structure": "V-て + くれませんか / V-て + いただけませんか",
@@ -2314,6 +2411,7 @@
     ]
   },
   {
+    "id": 113,
     "title": "〜ないで",
     "jlpt_level": "N4",
     "structure": "V-ない + で",
