@@ -3,7 +3,7 @@ import type { Queryable } from "../db/queryable";
 import {
   getDueCards,
   getCardContent,
-  introduceNewCards,
+  getNewCards,
   getDeckCounts,
   recordReview,
 } from "../db/srs.repo";
@@ -39,7 +39,7 @@ export function useStudyQueue(db: Queryable, deckId: number, newPerDay: number, 
   async function build() {
     const counts = await getDeckCounts(db, deckId, newPerDay);
     const due = newOnly ? [] : await getDueCards(db, deckId, 200);
-    const fresh = await introduceNewCards(db, deckId, counts.newRemaining);
+    const fresh = await getNewCards(db, deckId, counts.newRemaining);
     // Trộn cả thẻ ôn lẫn thẻ mới, cả hai chiều Nhật → Việt và Việt → Nhật.
     const cards = shuffle([...due, ...fresh]);
     queue.value = await Promise.all(
