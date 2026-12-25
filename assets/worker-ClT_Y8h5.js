@@ -102,15 +102,15 @@ CREATE TABLE IF NOT EXISTS notes (\r
 CREATE TABLE IF NOT EXISTS decks (\r
   id          INTEGER PRIMARY KEY AUTOINCREMENT,\r
   name        TEXT NOT NULL,\r
-  category    TEXT NOT NULL,          -- 'vocab' | 'kanji'\r
-  kind        TEXT NOT NULL,          -- 'jlpt_vocab'|'jlpt_kanji'|'bookmarks_vocab'|'bookmarks_kanji'\r
+  category    TEXT NOT NULL,          -- 'vocab' | 'kanji' | 'grammar'\r
+  kind        TEXT NOT NULL,          -- 'jlpt_vocab'|'jlpt_kanji'|'jlpt_grammar'|'bookmarks_vocab'|'bookmarks_kanji'\r
   level       TEXT,                   -- 'N5'…'N1' | NULL\r
   created_at  TEXT NOT NULL DEFAULT (datetime('now'))\r
 );\r
 CREATE TABLE IF NOT EXISTS cards (\r
   id            INTEGER PRIMARY KEY AUTOINCREMENT,\r
   deck_id       INTEGER NOT NULL REFERENCES decks(id),\r
-  item_type     TEXT NOT NULL,        -- 'word' | 'kanji'\r
+  item_type     TEXT NOT NULL,        -- 'word' | 'kanji' | 'grammar'\r
   item_id       INTEGER NOT NULL,\r
   direction     TEXT NOT NULL,        -- 'recognition' | 'production'\r
   ease_factor   REAL NOT NULL DEFAULT 2.5,\r
@@ -129,6 +129,6 @@ CREATE TABLE IF NOT EXISTS reviews (\r
   reviewed_at    TEXT NOT NULL DEFAULT (datetime('now')),\r
   interval_after REAL NOT NULL\r
 );\r
-`,i={version:`c2548f4ea26a`,bytes:46214441};const a=e=>self.postMessage(e),o=e=>`/seed-${e}.sqlite`;let s;function c(e,n=[]){return s.exec({sql:e,bind:n,rowMode:`object`,returnValue:`resultRows`})}const l=e=>e instanceof Error||e instanceof DOMException?`${e.name}: ${e.message}`:String(e);async function u(){let e=`probe-${Date.now()}`,n=`getDirectory`;try{let r=await navigator.storage.getDirectory();n=`getFileHandle`;let i=await r.getFileHandle(e,{create:!0});try{n=`createSyncAccessHandle`;let e=await i.createSyncAccessHandle();n=`write`;try{e.write(/* @__PURE__ */ new Uint8Array(4096))}finally{e.close()}}finally{await r.removeEntry(e).catch(()=>{})}return`Kiểm tra: file mới ghi được → file cũ đang bị giữ, hãy đóng các tab khác của app.`}catch(e){return`Kiểm tra: hỏng ở ${n} (${l(e)}). Nếu đang dùng tab ẩn danh, hãy mở bằng tab Safari thường.`}}async function d(e){for(let n=0;;n++)try{return await e.installOpfsSAHPoolVfs({preserveOnInitFailure:!0,forceReinitIfPreviouslyFailed:!0})}catch(e){if(n>=5)throw Error(`Không mở được bộ nhớ.
+`,i={version:`3638b445cf2f`,bytes:46199209};const a=e=>self.postMessage(e),o=e=>`/seed-${e}.sqlite`;let s;function c(e,n=[]){return s.exec({sql:e,bind:n,rowMode:`object`,returnValue:`resultRows`})}const l=e=>e instanceof Error||e instanceof DOMException?`${e.name}: ${e.message}`:String(e);async function u(){let e=`probe-${Date.now()}`,n=`getDirectory`;try{let r=await navigator.storage.getDirectory();n=`getFileHandle`;let i=await r.getFileHandle(e,{create:!0});try{n=`createSyncAccessHandle`;let e=await i.createSyncAccessHandle();n=`write`;try{e.write(/* @__PURE__ */ new Uint8Array(4096))}finally{e.close()}}finally{await r.removeEntry(e).catch(()=>{})}return`Kiểm tra: file mới ghi được → file cũ đang bị giữ, hãy đóng các tab khác của app.`}catch(e){return`Kiểm tra: hỏng ở ${n} (${l(e)}). Nếu đang dùng tab ẩn danh, hãy mở bằng tab Safari thường.`}}async function d(e){for(let n=0;;n++)try{return await e.installOpfsSAHPoolVfs({preserveOnInitFailure:!0,forceReinitIfPreviouslyFailed:!0})}catch(e){if(n>=5)throw Error(`Không mở được bộ nhớ.
 ${l(e)}
 ${await u()}`,{cause:e});await new Promise(e=>setTimeout(e,300))}}async function f(e,n){let r=await fetch(`${n}?v=${i.version}`);if(!r.ok||!r.body)throw Error(`Không tải được từ điển (HTTP ${r.status}).`);let c=0,l=r.body.pipeThrough(new TransformStream({transform(e,n){c+=e.length,a({progress:c/i.bytes}),n.enqueue(e)}})).pipeThrough(new DecompressionStream(`gzip`)).getReader(),u=o(i.version);new e.OpfsSAHPoolDb(u).close(),await e.importDb(u,async()=>(await l.read()).value),s.exec({sql:`INSERT INTO settings (key, value) VALUES ('seedVersion', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`,bind:[i.version]})}async function p(e){let a=await d(await n());s=new a.OpfsSAHPoolDb(`/user.sqlite`),s.exec(`PRAGMA temp_store = MEMORY`),s.exec(r);let l=c(`SELECT value FROM settings WHERE key = 'seedVersion'`)[0]?.value;l&&!a.getFileNames().includes(o(l))&&(l=void 0);for(let e of a.getFileNames())e.startsWith(`/seed-`)&&e!==(l&&o(l))&&a.unlink(e);l?l!==i.version&&f(a,e).catch(e=>console.error(`Cập nhật từ điển thất bại, lần mở sau tải lại:`,e)):(await f(a,e),l=i.version),s.exec({sql:`ATTACH DATABASE ? AS seed`,bind:[o(l)]})}self.onmessage=async({data:e})=>{try{let n;e.op===`init`?await p(e.seedUrl):e.op===`select`?n=c(e.sql,e.params):(s.exec({sql:e.sql,bind:e.params}),n={lastInsertRowid:Number(c(`SELECT last_insert_rowid() AS id`)[0].id),changes:s.changes()}),a({id:e.id,result:n})}catch(n){console.error(n),a({id:e.id,error:n instanceof Error?n.message:String(n)})}};
