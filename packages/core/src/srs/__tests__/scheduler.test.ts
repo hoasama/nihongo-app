@@ -15,18 +15,19 @@ describe("schedule (SM-2)", () => {
     expect(r.due.getTime()).toBe(NOW.getTime() + 10 * 60 * 1000);
   });
 
-  it("good lần đầu (reps 0) → interval 1 ngày, reps 1, ease giữ 2.5", () => {
+  it("good lần đầu (reps 0) → interval 2 ngày, reps 1, ease giữ 2.5", () => {
     const r = schedule(fresh, "good", NOW);
-    expect(r.state.intervalDays).toBe(1);
+    expect(r.state.intervalDays).toBe(2);
     expect(r.state.repetitions).toBe(1);
     expect(r.state.easeFactor).toBeCloseTo(2.5, 5);
-    expect(r.due.getTime()).toBe(NOW.getTime() + 1 * 86400000);
+    expect(r.due.getTime()).toBe(NOW.getTime() + 2 * 86400000);
   });
 
-  it("good lần 2 (reps 1) → interval 6 ngày", () => {
-    const r = schedule({ ...fresh, repetitions: 1, intervalDays: 1 }, "good", NOW);
-    expect(r.state.intervalDays).toBe(6);
-    expect(r.state.repetitions).toBe(2);
+  it("hai lần đúng đầu: khó/tốt/dễ → 1/2/4 rồi 3/6/8 ngày", () => {
+    const days = (repetitions: number) =>
+      (["hard", "good", "easy"] as const).map((r) => schedule({ ...fresh, repetitions }, r, NOW).state.intervalDays);
+    expect(days(0)).toEqual([1, 2, 4]);
+    expect(days(1)).toEqual([3, 6, 8]);
   });
 
   it("good lần 3 (reps 2, interval 6, EF 2.5) → round(6*2.5)=15", () => {

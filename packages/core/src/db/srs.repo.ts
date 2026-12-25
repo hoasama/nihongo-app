@@ -137,10 +137,12 @@ export async function introduceNewCards(
   return created;
 }
 
-/** Thẻ đến hạn của một deck (tham số: deck_id, giờ hiện tại). Deck "đã lưu" bỏ qua mục đã bỏ lưu, lưu lại thì học tiếp. */
+/** Thẻ đến hạn của một deck (tham số: deck_id, giờ hiện tại). Deck "đã lưu" bỏ qua mục đã bỏ lưu, lưu lại thì học tiếp; deck JLPT bỏ qua từ mà từ điển mới đã rút khỏi cấp đó. */
 const DUE_WHERE = `deck_id = ? AND due <= ? AND (
   deck_id NOT IN (SELECT id FROM decks WHERE kind IN ('bookmarks_vocab', 'bookmarks_kanji'))
-  OR EXISTS (SELECT 1 FROM bookmarks b WHERE b.item_type = cards.item_type AND b.item_id = cards.item_id))`;
+  OR EXISTS (SELECT 1 FROM bookmarks b WHERE b.item_type = cards.item_type AND b.item_id = cards.item_id))
+  AND NOT EXISTS (SELECT 1 FROM decks d JOIN words w ON w.id = cards.item_id
+    WHERE d.id = cards.deck_id AND d.kind = 'jlpt_vocab' AND w.jlpt_level IS NOT d.level)`;
 
 /** Số thẻ đến hạn + số mục mới còn được giới thiệu hôm nay (theo newPerDay). */
 export async function getDeckCounts(

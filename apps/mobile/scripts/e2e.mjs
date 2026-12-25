@@ -194,7 +194,7 @@ try {
   const root = await tab.js("return location.hash");
   check("bấm tab đang mở thì về trang gốc", root === "#/dictionary", root);
 
-  for (const word of ["a", "ăn", "食べる", "taberu", "ăn, uống?"]) {
+  for (const word of ["a", "ăn", "食べる", "taberu", "ăn, uống?", "偶々"]) {
     const r = await tab.search(word);
     check(`tìm ${word}`, !r.error && r.n > 0 && r.ms < 500, JSON.stringify(r));
   }
