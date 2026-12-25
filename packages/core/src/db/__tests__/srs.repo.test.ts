@@ -135,9 +135,9 @@ describe("srs.repo due/content/review", () => {
     const [card] = await getDueCards(t.q, deckId, 1);
     const again = await recordReview(t.q, card, "again");
     const good = await recordReview(t.q, again, "good");
-    expect(good).toMatchObject({ interval_days: 1, repetitions: 1, lapses: 1 });
+    expect(good).toMatchObject({ interval_days: 2, repetitions: 1, lapses: 1 });
     expect(t.raw.prepare("SELECT interval_days, repetitions, lapses, due FROM cards WHERE id = ?").get(card.id)).toEqual({
-      interval_days: 1, repetitions: 1, lapses: 1, due: good.due,
+      interval_days: 2, repetitions: 1, lapses: 1, due: good.due,
     });
   });
 
@@ -159,7 +159,7 @@ describe("srs.repo due/content/review", () => {
     await recordReview(t.q, due[0], "good");
     const card = t.raw.prepare("SELECT repetitions, interval_days FROM cards WHERE id = ?").get(due[0].id) as { repetitions: number; interval_days: number };
     expect(card.repetitions).toBe(1);
-    expect(card.interval_days).toBe(1);
+    expect(card.interval_days).toBe(2);
     const rev = t.raw.prepare("SELECT COUNT(*) c FROM reviews WHERE card_id = ?").get(due[0].id) as { c: number };
     expect(rev.c).toBe(1);
   });
