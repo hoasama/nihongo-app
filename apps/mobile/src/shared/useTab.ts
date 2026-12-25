@@ -7,6 +7,8 @@ const LABELS: Record<string, string> = {
   "/learn/grammar": "Ngữ pháp",
   "/learn/conjugation": "Chia thể",
   "/learn/reading": "Luyện đọc",
+  "/review": "Ôn tập",
+  "/review/progress": "Tiến độ",
   "/saved": "Đã lưu",
 };
 

@@ -60,3 +60,7 @@ export function highlightSegs(segs: FuriganaSeg[], parts: string[]): FuriganaSeg
   }
   return out;
 }
+
+/** Che các đoạn đã đánh dấu thành chỗ trống; các đoạn liền nhau thành một chỗ. */
+export const blankSegs = (segs: FuriganaSeg[]): FuriganaSeg[] =>
+  segs.flatMap((s, i) => (!s.hl ? [s] : segs[i - 1]?.hl ? [] : [{ base: "＿＿＿", hl: true }]));

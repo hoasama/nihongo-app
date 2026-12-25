@@ -73,10 +73,11 @@ export interface GrammarDetail extends GrammarSummary {
   examples: GrammarExample[];
 }
 
-export type DeckCategory = "vocab" | "kanji";
+export type DeckCategory = "vocab" | "kanji" | "grammar";
 export type DeckKind =
   | "jlpt_vocab"
   | "jlpt_kanji"
+  | "jlpt_grammar"
   | "bookmarks_vocab"
   | "bookmarks_kanji";
 export type CardDirection = "recognition" | "production";
@@ -98,7 +99,7 @@ export interface DeckCounts {
 export interface Card {
   id: number;
   deck_id: number;
-  item_type: "word" | "kanji";
+  item_type: ItemType;
   item_id: number;
   direction: CardDirection;
   ease_factor: number;
@@ -110,13 +111,13 @@ export interface Card {
 
 export interface CardContent {
   cardId: number;
-  itemType: "word" | "kanji";
+  itemType: ItemType;
   direction: CardDirection;
-  japanese: string; // headword hoặc literal kanji
+  japanese: string; // headword, literal kanji hoặc tên mẫu ngữ pháp
   reading: string | null;
   meaning: string | null;
   exampleJp: string | null;
   exampleFurigana: string | null;
-  exampleEn: string | null;
+  exampleEn: string | null; // riêng ngữ pháp là tiếng Việt
   strokeCount: number | null;
 }

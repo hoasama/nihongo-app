@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { toFurigana, furiganaToPlain, highlightSegs, parseFurigana } from "../furigana";
+import { blankSegs, toFurigana, furiganaToPlain, highlightSegs, parseFurigana } from "../furigana";
 
 it("parseFurigana tách chữ Hán kèm cách đọc, giữ nguyên phần còn lại", () => {
   expect(parseFurigana("もう{会|あ}った{人|ひと}")).toEqual([
@@ -36,4 +36,10 @@ describe("toFurigana", () => {
     ["します", "します", "します"],
     ["食べる", "くう", "{食べる|くう}"], // cách đọc không khớp
   ])("%s + %s", (w, k, out) => expect(toFurigana(w, k)).toBe(out));
+});
+
+it("blankSegs gộp các đoạn liền nhau thành một chỗ trống", () => {
+  expect(blankSegs([{ base: "に" }, { base: "行", rt: "い", hl: true }, { base: "きます", hl: true }, { base: "。" }])).toEqual([
+    { base: "に" }, { base: "＿＿＿", hl: true }, { base: "。" },
+  ]);
 });

@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { highlightSegs, parseFurigana } from "@nihongo/core/shared/furigana";
+import { blankSegs, highlightSegs, parseFurigana } from "@nihongo/core/shared/furigana";
 
-const props = defineProps<{ text: string; highlight?: string[] }>();
-const segs = computed(() => highlightSegs(parseFurigana(props.text), props.highlight ?? []));
+/** blank: che phần `highlight` thành chỗ trống thay vì tô màu. */
+const props = defineProps<{ text: string; highlight?: string[]; blank?: boolean }>();
+const segs = computed(() => {
+  const s = highlightSegs(parseFurigana(props.text), props.highlight ?? []);
+  return props.blank ? blankSegs(s) : s;
+});
 </script>
 
 <template>

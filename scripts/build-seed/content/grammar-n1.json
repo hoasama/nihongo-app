@@ -1,5 +1,6 @@
 [
   {
+    "id": 398,
     "title": "〜がてら",
     "jlpt_level": "N1",
     "structure": "V-ます (gốc) / N + がてら",
@@ -19,6 +20,7 @@
     ]
   },
   {
+    "id": 399,
     "title": "〜かたわら",
     "jlpt_level": "N1",
     "structure": "V-từ điển / N + の + かたわら",
@@ -38,6 +40,7 @@
     ]
   },
   {
+    "id": 400,
     "title": "〜が早いか",
     "jlpt_level": "N1",
     "structure": "V-từ điển + が早いか",
@@ -62,6 +65,7 @@
     ]
   },
   {
+    "id": 401,
     "title": "〜すら",
     "jlpt_level": "N1",
     "structure": "N (+ trợ từ) + すら",
@@ -86,6 +90,7 @@
     ]
   },
   {
+    "id": 402,
     "title": "〜ずくめ",
     "jlpt_level": "N1",
     "structure": "N + ずくめ",
@@ -110,6 +115,7 @@
     ]
   },
   {
+    "id": 403,
     "title": "〜たら最後 / 〜が最後",
     "jlpt_level": "N1",
     "structure": "V-た + ら最後 / V-た + が最後",
@@ -134,6 +140,7 @@
     ]
   },
   {
+    "id": 404,
     "title": "〜てからというもの",
     "jlpt_level": "N1",
     "structure": "V-て + からというもの",
@@ -158,6 +165,7 @@
     ]
   },
   {
+    "id": 405,
     "title": "〜てやまない",
     "jlpt_level": "N1",
     "structure": "V-て + やまない",
@@ -182,6 +190,7 @@
     ]
   },
   {
+    "id": 406,
     "title": "〜と相まって",
     "jlpt_level": "N1",
     "structure": "N + と相まって / N + も相まって",
@@ -206,6 +215,7 @@
     ]
   },
   {
+    "id": 407,
     "title": "〜ともなると / 〜ともなれば",
     "jlpt_level": "N1",
     "structure": "N / V-từ điển + ともなると / N / V-từ điển + ともなれば",
@@ -230,6 +240,7 @@
     ]
   },
   {
+    "id": 408,
     "title": "〜ならでは",
     "jlpt_level": "N1",
     "structure": "N + ならではの + N / N + ならではだ",
@@ -254,6 +265,7 @@
     ]
   },
   {
+    "id": 409,
     "title": "〜べく",
     "jlpt_level": "N1",
     "structure": "V-từ điển + べく (する → すべく)",
@@ -278,6 +290,7 @@
     ]
   },
   {
+    "id": 410,
     "title": "〜(よ)うものなら",
     "jlpt_level": "N1",
     "structure": "V-ý chí + ものなら",
@@ -302,6 +315,7 @@
     ]
   },
   {
+    "id": 411,
     "title": "〜に至る / 〜に至って / 〜に至っては",
     "jlpt_level": "N1",
     "structure": "N / V-từ điển + に至る / N / V-từ điển + に至って / N + に至っては",
@@ -326,6 +340,7 @@
     ]
   },
   {
+    "id": 412,
     "title": "〜を禁じ得ない",
     "jlpt_level": "N1",
     "structure": "N + を禁じ得ない",
@@ -350,6 +365,7 @@
     ]
   },
   {
+    "id": 413,
     "title": "〜を余儀なくされる",
     "jlpt_level": "N1",
     "structure": "N + を余儀なくされる",
@@ -374,6 +390,7 @@
     ]
   },
   {
+    "id": 414,
     "title": "〜あっての",
     "jlpt_level": "N1",
     "structure": "N + あっての + N / N + あってのことだ",
@@ -398,6 +415,7 @@
     ]
   },
   {
+    "id": 415,
     "title": "〜いかんで / 〜いかんによらず",
     "jlpt_level": "N1",
     "structure": "N (+ の) + いかんで / N (+ の) + いかんによらず",
@@ -422,6 +440,7 @@
     ]
   },
   {
+    "id": 416,
     "title": "〜(よ)うが / 〜(よ)うと",
     "jlpt_level": "N1",
     "structure": "V-ý chí + が / V-ý chí + と / Adj-い (gốc) + かろうが / Adj-な + だろうが / N + だろうが",
@@ -446,6 +465,7 @@
     ]
   },
   {
+    "id": 417,
     "title": "〜(よ)うが〜まいが / 〜(よ)うと〜まいと",
     "jlpt_level": "N1",
     "structure": "V-ý chí + が + V-từ điển + まいが / V-ý chí + と + V-từ điển + まいと",
@@ -470,6 +490,7 @@
     ]
   },
   {
+    "id": 418,
     "title": "〜(よ)うにも〜ない",
     "jlpt_level": "N1",
     "structure": "V-ý chí + にも + V-ない (thể khả năng của cùng động từ)",
@@ -494,6 +515,7 @@
     ]
   },
   {
+    "id": 419,
     "title": "〜かぎりだ",
     "jlpt_level": "N1",
     "structure": "Adj-い / Adj-な + な + かぎりだ",
@@ -518,6 +540,7 @@
     ]
   },
   {
+    "id": 420,
     "title": "〜かたがた",
     "jlpt_level": "N1",
     "structure": "N + かたがた",
@@ -542,6 +565,7 @@
     ]
   },
   {
+    "id": 421,
     "title": "〜かと思いきや",
     "jlpt_level": "N1",
     "structure": "V-thể thường / Adj-い / Adj-な / N + かと思いきや",
@@ -566,6 +590,7 @@
     ]
   },
   {
+    "id": 422,
     "title": "〜きらいがある",
     "jlpt_level": "N1",
     "structure": "V-từ điển / V-ない / N + の + きらいがある",
@@ -590,6 +615,7 @@
     ]
   },
   {
+    "id": 423,
     "title": "〜極まる / 〜極まりない",
     "jlpt_level": "N1",
     "structure": "Adj-な + 極まる / Adj-な + 極まりない",
@@ -614,6 +640,7 @@
     ]
   },
   {
+    "id": 424,
     "title": "〜の極み",
     "jlpt_level": "N1",
     "structure": "N + の極み",
@@ -638,6 +665,7 @@
     ]
   },
   {
+    "id": 425,
     "title": "〜ごとき / 〜ごとく",
     "jlpt_level": "N1",
     "structure": "N + の + ごとく / V-thể thường + (が) + ごとく / N + (の) + ごとき + N",
@@ -662,6 +690,7 @@
     ]
   },
   {
+    "id": 426,
     "title": "〜こととて",
     "jlpt_level": "N1",
     "structure": "V-thể thường / Adj-な + な / N + の + こととて",
@@ -686,6 +715,7 @@
     ]
   },
   {
+    "id": 427,
     "title": "〜ことなしに",
     "jlpt_level": "N1",
     "structure": "V-từ điển + ことなしに",
@@ -710,6 +740,7 @@
     ]
   },
   {
+    "id": 428,
     "title": "〜始末だ",
     "jlpt_level": "N1",
     "structure": "V-từ điển + 始末だ / この + 始末だ",
@@ -734,6 +765,7 @@
     ]
   },
   {
+    "id": 429,
     "title": "〜ずじまい",
     "jlpt_level": "N1",
     "structure": "V-ない (gốc) + ずじまい (する → せずじまい)",
@@ -758,6 +790,7 @@
     ]
   },
   {
+    "id": 430,
     "title": "〜ずにはおかない / 〜ないではおかない",
     "jlpt_level": "N1",
     "structure": "V-ない (gốc) + ずにはおかない (する → せずにはおかない) / V-ない + ではおかない",
@@ -782,6 +815,7 @@
     ]
   },
   {
+    "id": 431,
     "title": "〜ずにはすまない / 〜ないではすまない",
     "jlpt_level": "N1",
     "structure": "V-ない (gốc) + ずにはすまない (する → せずにはすまない) / V-ない + ではすまない",
@@ -806,6 +840,7 @@
     ]
   },
   {
+    "id": 432,
     "title": "〜そばから",
     "jlpt_level": "N1",
     "structure": "V-từ điển / V-た + そばから",
@@ -830,6 +865,7 @@
     ]
   },
   {
+    "id": 433,
     "title": "〜たりとも",
     "jlpt_level": "N1",
     "structure": "N (一 + từ đếm) + たりとも",
@@ -854,6 +890,7 @@
     ]
   },
   {
+    "id": 434,
     "title": "〜だに",
     "jlpt_level": "N1",
     "structure": "V-từ điển + だに / N + だに",
@@ -878,6 +915,7 @@
     ]
   },
   {
+    "id": 435,
     "title": "〜たる",
     "jlpt_level": "N1",
     "structure": "N + たる + N / N + たるもの",
@@ -902,6 +940,7 @@
     ]
   },
   {
+    "id": 436,
     "title": "〜つ〜つ",
     "jlpt_level": "N1",
     "structure": "V-ます (gốc) + つ + V-ます (gốc) + つ",
@@ -926,6 +965,7 @@
     ]
   },
   {
+    "id": 437,
     "title": "〜であれ / 〜であれ〜であれ",
     "jlpt_level": "N1",
     "structure": "N + であれ / Từ để hỏi + であれ / N + であれ + N + であれ",
@@ -950,6 +990,7 @@
     ]
   },
   {
+    "id": 438,
     "title": "〜てしかるべきだ",
     "jlpt_level": "N1",
     "structure": "V-て + しかるべきだ / Adj-く + て + しかるべきだ / Adj-な + であって + しかるべきだ",
@@ -974,6 +1015,7 @@
     ]
   },
   {
+    "id": 439,
     "title": "〜ではあるまいし",
     "jlpt_level": "N1",
     "structure": "N + ではあるまいし / V-từ điển + の + ではあるまいし",
@@ -998,6 +1040,7 @@
     ]
   },
   {
+    "id": 440,
     "title": "〜手前",
     "jlpt_level": "N1",
     "structure": "V-thể thường / N + の + 手前",
@@ -1022,6 +1065,7 @@
     ]
   },
   {
+    "id": 441,
     "title": "〜てもさしつかえない",
     "jlpt_level": "N1",
     "structure": "V-て + もさしつかえない / Adj-く + て + もさしつかえない / Adj-な + でもさしつかえない / N + でもさしつかえない",
@@ -1046,6 +1090,7 @@
     ]
   },
   {
+    "id": 442,
     "title": "〜とあって",
     "jlpt_level": "N1",
     "structure": "V-thể thường / Adj-い / Adj-な / N + とあって",
@@ -1070,6 +1115,7 @@
     ]
   },
   {
+    "id": 443,
     "title": "〜とあれば",
     "jlpt_level": "N1",
     "structure": "V-thể thường / N + とあれば",
@@ -1094,6 +1140,7 @@
     ]
   },
   {
+    "id": 444,
     "title": "〜といい〜といい",
     "jlpt_level": "N1",
     "structure": "N + といい + N + といい",
@@ -1118,6 +1165,7 @@
     ]
   },
   {
+    "id": 445,
     "title": "〜といったところだ",
     "jlpt_level": "N1",
     "structure": "N / V-từ điển + といったところだ",
@@ -1142,6 +1190,7 @@
     ]
   },
   {
+    "id": 446,
     "title": "〜といえども",
     "jlpt_level": "N1",
     "structure": "V-thể thường / Adj-い / Adj-な / N + といえども",
@@ -1166,6 +1215,7 @@
     ]
   },
   {
+    "id": 447,
     "title": "〜といったらない",
     "jlpt_level": "N1",
     "structure": "Adj-い / Adj-な / N + といったらない",
@@ -1190,6 +1240,7 @@
     ]
   },
   {
+    "id": 448,
     "title": "〜ときたら",
     "jlpt_level": "N1",
     "structure": "N + ときたら",
@@ -1214,6 +1265,7 @@
     ]
   },
   {
+    "id": 449,
     "title": "〜としたところで / 〜にしたところで",
     "jlpt_level": "N1",
     "structure": "V-thể thường / N + としたところで / N + にしたところで",
@@ -1238,6 +1290,7 @@
     ]
   },
   {
+    "id": 450,
     "title": "〜とは",
     "jlpt_level": "N1",
     "structure": "V-thể thường / Adj-い / Adj-な / N + とは",
@@ -1262,6 +1315,7 @@
     ]
   },
   {
+    "id": 451,
     "title": "〜とばかりに",
     "jlpt_level": "N1",
     "structure": "Câu + とばかりに",
@@ -1286,6 +1340,7 @@
     ]
   },
   {
+    "id": 452,
     "title": "〜ともなく / 〜ともなしに",
     "jlpt_level": "N1",
     "structure": "V-từ điển + ともなく / V-từ điển + ともなしに / Từ để hỏi + (trợ từ) + ともなく",
@@ -1310,6 +1365,7 @@
     ]
   },
   {
+    "id": 453,
     "title": "〜ないまでも",
     "jlpt_level": "N1",
     "structure": "V-ない + までも",
@@ -1334,6 +1390,7 @@
     ]
   },
   {
+    "id": 454,
     "title": "〜ないものでもない",
     "jlpt_level": "N1",
     "structure": "V-ない + ものでもない",
@@ -1358,6 +1415,7 @@
     ]
   },
   {
+    "id": 455,
     "title": "〜ながらに / 〜ながらの",
     "jlpt_level": "N1",
     "structure": "N + ながらに / N + ながらの + N / V-ます (gốc) + ながらに",
@@ -1382,6 +1440,7 @@
     ]
   },
   {
+    "id": 456,
     "title": "〜なくして(は)",
     "jlpt_level": "N1",
     "structure": "N + なくして(は)",
@@ -1406,6 +1465,7 @@
     ]
   },
   {
+    "id": 457,
     "title": "〜なしに(は)",
     "jlpt_level": "N1",
     "structure": "N + なしに(は)",
@@ -1430,6 +1490,7 @@
     ]
   },
   {
+    "id": 458,
     "title": "〜ならいざしらず / 〜はいざしらず",
     "jlpt_level": "N1",
     "structure": "N + ならいざしらず / N + はいざしらず / V-thể thường + (の) + ならいざしらず",
@@ -1454,6 +1515,7 @@
     ]
   },
   {
+    "id": 459,
     "title": "〜ならまだしも",
     "jlpt_level": "N1",
     "structure": "N + ならまだしも / V-thể thường + (の) + ならまだしも",
@@ -1478,6 +1540,7 @@
     ]
   },
   {
+    "id": 460,
     "title": "〜なり",
     "jlpt_level": "N1",
     "structure": "V-từ điển + なり",
@@ -1502,6 +1565,7 @@
     ]
   },
   {
+    "id": 461,
     "title": "〜なり〜なり",
     "jlpt_level": "N1",
     "structure": "N + なり + N + なり / V-từ điển + なり + V-từ điển + なり",
@@ -1526,6 +1590,7 @@
     ]
   },
   {
+    "id": 462,
     "title": "〜なりに / 〜なりの",
     "jlpt_level": "N1",
     "structure": "N + なりに / N + なりの + N / Adj-い + なりに / V-thể thường + なりに",
@@ -1550,6 +1615,7 @@
     ]
   },
   {
+    "id": 463,
     "title": "〜には当たらない",
     "jlpt_level": "N1",
     "structure": "V-từ điển + には当たらない / N + には当たらない",
@@ -1574,6 +1640,7 @@
     ]
   },
   {
+    "id": 464,
     "title": "〜にあって",
     "jlpt_level": "N1",
     "structure": "N + にあって(は / も)",
@@ -1598,6 +1665,7 @@
     ]
   },
   {
+    "id": 465,
     "title": "〜に難くない",
     "jlpt_level": "N1",
     "structure": "V-từ điển + に難くない / N + に難くない",
@@ -1622,6 +1690,7 @@
     ]
   },
   {
+    "id": 466,
     "title": "〜にして",
     "jlpt_level": "N1",
     "structure": "N + にして",
@@ -1646,6 +1715,7 @@
     ]
   },
   {
+    "id": 467,
     "title": "〜に即して",
     "jlpt_level": "N1",
     "structure": "N + に即して / N + に即した + N",
@@ -1670,6 +1740,7 @@
     ]
   },
   {
+    "id": 468,
     "title": "〜に堪える / 〜に堪えない",
     "jlpt_level": "N1",
     "structure": "V-từ điển + に堪える / N + に堪える / V-từ điển + に堪えない / N + に堪えない",
@@ -1694,6 +1765,7 @@
     ]
   },
   {
+    "id": 469,
     "title": "〜に足る",
     "jlpt_level": "N1",
     "structure": "V-từ điển + に足る + N / N + に足る + N",
@@ -1718,6 +1790,7 @@
     ]
   },
   {
+    "id": 470,
     "title": "〜にとどまらず",
     "jlpt_level": "N1",
     "structure": "N / V-thể thường + にとどまらず",
@@ -1742,6 +1815,7 @@
     ]
   },
   {
+    "id": 471,
     "title": "〜にひきかえ",
     "jlpt_level": "N1",
     "structure": "N + にひきかえ / V-thể thường + の + にひきかえ",
@@ -1766,6 +1840,7 @@
     ]
   },
   {
+    "id": 472,
     "title": "〜にもまして",
     "jlpt_level": "N1",
     "structure": "N + にもまして / Từ để hỏi + にもまして",
@@ -1790,6 +1865,7 @@
     ]
   },
   {
+    "id": 473,
     "title": "〜の至り",
     "jlpt_level": "N1",
     "structure": "N + の至り",
@@ -1814,6 +1890,7 @@
     ]
   },
   {
+    "id": 474,
     "title": "〜のみならず",
     "jlpt_level": "N1",
     "structure": "N / V-thể thường / Adj-い + のみならず / Adj-な + である + のみならず / N + である + のみならず",
@@ -1838,6 +1915,7 @@
     ]
   },
   {
+    "id": 475,
     "title": "〜はおろか",
     "jlpt_level": "N1",
     "structure": "N + はおろか",
@@ -1862,6 +1940,7 @@
     ]
   },
   {
+    "id": 476,
     "title": "〜ばこそ",
     "jlpt_level": "N1",
     "structure": "V-ば + こそ / Adj-い (gốc) + ければこそ / Adj-な + であればこそ / N + であればこそ",
@@ -1886,6 +1965,7 @@
     ]
   },
   {
+    "id": 477,
     "title": "〜ばそれまでだ",
     "jlpt_level": "N1",
     "structure": "V-ば + それまでだ",
@@ -1910,6 +1990,7 @@
     ]
   },
   {
+    "id": 478,
     "title": "〜べからず / 〜べからざる",
     "jlpt_level": "N1",
     "structure": "V-từ điển + べからず / V-từ điển + べからざる + N (する → すべからず)",
@@ -1934,6 +2015,7 @@
     ]
   },
   {
+    "id": 479,
     "title": "〜べくもない",
     "jlpt_level": "N1",
     "structure": "V-từ điển + べくもない (する → すべくもない)",
@@ -1958,6 +2040,7 @@
     ]
   },
   {
+    "id": 480,
     "title": "〜まじき",
     "jlpt_level": "N1",
     "structure": "N + に + あるまじき + N / V-từ điển + まじき + N",
@@ -1977,6 +2060,7 @@
     ]
   },
   {
+    "id": 481,
     "title": "〜までもない",
     "jlpt_level": "N1",
     "structure": "V-từ điển + までもない",
@@ -2001,6 +2085,7 @@
     ]
   },
   {
+    "id": 482,
     "title": "〜までだ / 〜までのことだ",
     "jlpt_level": "N1",
     "structure": "V-từ điển + までだ / V-た + までだ / V-từ điển + までのことだ",
@@ -2025,6 +2110,7 @@
     ]
   },
   {
+    "id": 483,
     "title": "〜まみれ",
     "jlpt_level": "N1",
     "structure": "N + まみれ",
@@ -2049,6 +2135,7 @@
     ]
   },
   {
+    "id": 484,
     "title": "〜めく",
     "jlpt_level": "N1",
     "structure": "N + めく / N + めいた + N",
@@ -2073,6 +2160,7 @@
     ]
   },
   {
+    "id": 485,
     "title": "〜もさることながら",
     "jlpt_level": "N1",
     "structure": "N + もさることながら",
@@ -2097,6 +2185,7 @@
     ]
   },
   {
+    "id": 486,
     "title": "〜ものを",
     "jlpt_level": "N1",
     "structure": "V-thể thường / Adj-い / Adj-な + な + ものを",
@@ -2121,6 +2210,7 @@
     ]
   },
   {
+    "id": 487,
     "title": "〜や否や",
     "jlpt_level": "N1",
     "structure": "V-từ điển + や否や / V-từ điển + や",
@@ -2145,6 +2235,7 @@
     ]
   },
   {
+    "id": 488,
     "title": "〜ゆえ(に)",
     "jlpt_level": "N1",
     "structure": "N + (の) + ゆえ(に) / V-thể thường + (が) + ゆえ(に) / Adj-い + (が) + ゆえ(に) / Adj-な + である + がゆえに",
@@ -2169,6 +2260,7 @@
     ]
   },
   {
+    "id": 489,
     "title": "〜をおいて",
     "jlpt_level": "N1",
     "structure": "N + をおいて(ほかに)〜ない",
@@ -2193,6 +2285,7 @@
     ]
   },
   {
+    "id": 490,
     "title": "〜を皮切りに",
     "jlpt_level": "N1",
     "structure": "N + を皮切りに / V-thể thường + の + を皮切りに",
@@ -2217,6 +2310,7 @@
     ]
   },
   {
+    "id": 491,
     "title": "〜を機に",
     "jlpt_level": "N1",
     "structure": "N + を機に / V-thể thường + の + を機に",
@@ -2241,6 +2335,7 @@
     ]
   },
   {
+    "id": 492,
     "title": "〜を限りに",
     "jlpt_level": "N1",
     "structure": "N + を限りに",
@@ -2265,6 +2360,7 @@
     ]
   },
   {
+    "id": 493,
     "title": "〜をもって",
     "jlpt_level": "N1",
     "structure": "N + をもって",
@@ -2289,6 +2385,7 @@
     ]
   },
   {
+    "id": 494,
     "title": "〜をものともせず",
     "jlpt_level": "N1",
     "structure": "N + をものともせず(に)",
@@ -2313,6 +2410,7 @@
     ]
   },
   {
+    "id": 495,
     "title": "〜をよそに",
     "jlpt_level": "N1",
     "structure": "N + をよそに",
@@ -2337,6 +2435,7 @@
     ]
   },
   {
+    "id": 496,
     "title": "〜んがため(に)",
     "jlpt_level": "N1",
     "structure": "V-ない (gốc) + んがため(に) (する → せんがため)",
@@ -2361,6 +2460,7 @@
     ]
   },
   {
+    "id": 497,
     "title": "〜んばかり",
     "jlpt_level": "N1",
     "structure": "V-ない (gốc) + んばかり (する → せんばかり)",
@@ -2385,6 +2485,7 @@
     ]
   },
   {
+    "id": 498,
     "title": "〜うえは",
     "jlpt_level": "N1",
     "structure": "V-từ điển / V-た + うえは",
@@ -2409,6 +2510,7 @@
     ]
   },
   {
+    "id": 499,
     "title": "ただ〜のみ",
     "jlpt_level": "N1",
     "structure": "ただ + N + のみ / ただ + V-từ điển + のみ",
@@ -2433,6 +2535,7 @@
     ]
   },
   {
+    "id": 500,
     "title": "〜だの〜だの",
     "jlpt_level": "N1",
     "structure": "N / V-thể thường / Adj-い / Adj-な + だの + ... + だの",
@@ -2457,6 +2560,7 @@
     ]
   },
   {
+    "id": 501,
     "title": "〜てはばからない",
     "jlpt_level": "N1",
     "structure": "V-て + はばからない",
@@ -2481,6 +2585,7 @@
     ]
   },
   {
+    "id": 502,
     "title": "〜ともあろう",
     "jlpt_level": "N1",
     "structure": "N + ともあろう + N",
@@ -2505,6 +2610,7 @@
     ]
   },
   {
+    "id": 503,
     "title": "〜にかこつけて",
     "jlpt_level": "N1",
     "structure": "N + にかこつけて",
@@ -2529,6 +2635,7 @@
     ]
   },
   {
+    "id": 504,
     "title": "〜に言わせれば",
     "jlpt_level": "N1",
     "structure": "N + に言わせれば / N + に言わせると",
@@ -2553,6 +2660,7 @@
     ]
   },
   {
+    "id": 505,
     "title": "〜にかまけて",
     "jlpt_level": "N1",
     "structure": "N + にかまけて",
@@ -2577,6 +2685,7 @@
     ]
   },
   {
+    "id": 506,
     "title": "〜かいもなく",
     "jlpt_level": "N1",
     "structure": "V-た + かいもなく / N + の + かいもなく",
@@ -2601,6 +2710,7 @@
     ]
   },
   {
+    "id": 507,
     "title": "〜きっての",
     "jlpt_level": "N1",
     "structure": "N + きっての + N",
@@ -2625,6 +2735,7 @@
     ]
   },
   {
+    "id": 508,
     "title": "〜ずとも",
     "jlpt_level": "N1",
     "structure": "V-ない (gốc) + ずとも (する → せずとも)",
@@ -2649,6 +2760,7 @@
     ]
   },
   {
+    "id": 509,
     "title": "〜とはいえ",
     "jlpt_level": "N1",
     "structure": "V-thể thường / Adj-い / Adj-な / N + とはいえ",
@@ -2673,6 +2785,7 @@
     ]
   },
   {
+    "id": 510,
     "title": "〜べくして",
     "jlpt_level": "N1",
     "structure": "V-từ điển + べくして + V-た (cùng động từ)",
@@ -2697,6 +2810,7 @@
     ]
   },
   {
+    "id": 511,
     "title": "〜じみる / 〜じみた",
     "jlpt_level": "N1",
     "structure": "N + じみる / N + じみた + N",
@@ -2721,6 +2835,7 @@
     ]
   },
   {
+    "id": 512,
     "title": "〜ぐるみ",
     "jlpt_level": "N1",
     "structure": "N + ぐるみ",
@@ -2745,6 +2860,7 @@
     ]
   },
   {
+    "id": 513,
     "title": "〜にもほどがある",
     "jlpt_level": "N1",
     "structure": "N / Adj-な / Adj-い / V-từ điển + にもほどがある",
@@ -2769,6 +2885,7 @@
     ]
   },
   {
+    "id": 514,
     "title": "〜をいいことに",
     "jlpt_level": "N1",
     "structure": "N + をいいことに / V-thể thường + の + をいいことに",
@@ -2793,6 +2910,7 @@
     ]
   },
   {
+    "id": 515,
     "title": "〜に則って",
     "jlpt_level": "N1",
     "structure": "N + に則って / N + に則った + N",
@@ -2817,6 +2935,7 @@
     ]
   },
   {
+    "id": 516,
     "title": "〜かれ〜かれ",
     "jlpt_level": "N1",
     "structure": "Adj-い (gốc) + かれ + Adj-い (gốc) + かれ",
@@ -2841,6 +2960,7 @@
     ]
   },
   {
+    "id": 517,
     "title": "〜ことこの上ない",
     "jlpt_level": "N1",
     "structure": "Adj-い + ことこの上ない / Adj-な + な + ことこの上ない",
@@ -2865,6 +2985,7 @@
     ]
   },
   {
+    "id": 518,
     "title": "〜とみえる / 〜とみえて",
     "jlpt_level": "N1",
     "structure": "V-thể thường / Adj-い / Adj-な / N + とみえる / V-thể thường / Adj-い / Adj-な / N + とみえて",
@@ -2889,6 +3010,7 @@
     ]
   },
   {
+    "id": 519,
     "title": "〜を踏まえて",
     "jlpt_level": "N1",
     "structure": "N + を踏まえて / N + を踏まえた + N",
@@ -2913,6 +3035,7 @@
     ]
   },
   {
+    "id": 520,
     "title": "〜ないとも限らない",
     "jlpt_level": "N1",
     "structure": "V-ない + とも限らない",
