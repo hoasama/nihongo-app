@@ -1,5 +1,5 @@
 // Logic phần luyện chia thể: chọn câu hỏi ngẫu nhiên và chấm câu trả lời.
-import { toHiragana } from "wanakana";
+import { toHiragana, toRomaji } from "wanakana";
 import { conjugate, type ConjForm, type ConjKind } from "./conjugate";
 import type { ConjugatableWord } from "../db/words.repo";
 
@@ -41,9 +41,14 @@ export function pickQuestion(
   return null;
 }
 
-/** Đúng nếu khớp dạng kana hoặc dạng viết; nhận cả romaji (kaite → かいて). */
+// NFKC: bàn phím Nhật gõ chữ rộng (ｎ, ｋａｉｔｅ); katakana thì đổi về hiragana.
+const clean = (s: string) => s.replace(/\s+/g, "").normalize("NFKC").toLowerCase();
+const toKana = (s: string) => toHiragana(clean(s));
+
+/** Đúng nếu khớp dạng kana hoặc dạng viết; nhận cả romaji (kaite → かいて). Hai phía luôn đổi về cùng một dạng rồi mới so. */
 export function isCorrect(input: string, form: ConjForm): boolean {
-  const a = input.trim().replace(/\s+/g, "").normalize("NFC");
+  const a = toKana(input);
   if (!a) return false;
-  return [a, toHiragana(a)].some((x) => x === form.k || x === form.w);
+  // So thêm bằng romaji: "katazukeru" đổi ra kana thành ず, không khớp かたづける. Gõ kana thì vẫn phải phân biệt ず/づ.
+  return a === toKana(form.k) || a === toKana(form.w) || clean(input) === toRomaji(form.k);
 }

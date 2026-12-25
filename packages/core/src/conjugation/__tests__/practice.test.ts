@@ -14,6 +14,15 @@ describe("practice", () => {
     expect(isCorrect("", te)).toBe(false);
   });
 
+  it("chấm theo nội dung, không theo kiểu bàn phím: chữ rộng, romaji, katakana", () => {
+    const f = (w: string, k: string) => ({ ...te, w, k });
+    expect(isCorrect("かきませｎ", f("書きません", "かきません"))).toBe(true); // ｎ chưa xác nhận
+    expect(isCorrect("ｋａｉｔｅ", te)).toBe(true);
+    expect(isCorrect("tesutosuru", f("テストする", "テストする"))).toBe(true);
+    expect(isCorrect("katazukeru", f("片付ける", "かたづける"))).toBe(true);
+    expect(isCorrect("かたずける", f("片付ける", "かたづける"))).toBe(false); // gõ kana sai chính tả vẫn là sai
+  });
+
   it("vốn từ bỏ danh từ + する và từ sai loại", () => {
     const pool = practicePool(
       [w(1, "書く", "かく", "&v5k;"), w(2, "勉強", "べんきょう", "&n;,&vs;"), w(3, "高い", "たかい", "&adj-i;")],
