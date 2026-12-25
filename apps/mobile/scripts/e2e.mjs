@@ -123,6 +123,7 @@ async function openTab() {
   return {
     js,
     until,
+    send: (method, params) => send(method, params, sessionId),
     go: (url) => send("Page.navigate", { url }, sessionId),
     close: () => send("Target.closeTarget", { targetId }),
     /** Đánh dấu trang hiện tại, làm `action`, rồi chờ một trang mới có danh sách từ. */
@@ -352,6 +353,22 @@ try {
   await type("");
   await tab.until(`(await window.__sql("SELECT count(*) n FROM notes"))[0].n === 0`);
   check("xoá trắng ghi chú không mất ô nhập", await tab.js(`return !!${NOTE}`));
+
+  // Máy cảm ứng: đang gõ thì ẩn thanh tab (bàn phím đẩy nó lên), gõ xong hiện lại. Kiểu iOS: nút quay lại thẳng lề nội dung.
+  await tab.send("Emulation.setTouchEmulationEnabled", { enabled: true });
+  await tab.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await tab.send("Emulation.setFocusEmulationEnabled", { enabled: true });
+  await tab.go(`${APP}?ionic:mode=ios#/dictionary/word/1358280`);
+  await tab.until(`document.documentElement.classList.contains("ios") && document.querySelector(".add")`);
+  const tabBar = () => tab.js(`return document.querySelector("ion-tab-bar").offsetHeight`);
+  const shown = await tabBar();
+  await tab.js(`document.querySelector(".add").click()`);
+  await tab.until(`document.activeElement === ${NOTE}`);
+  const typing = await tabBar();
+  await tab.js("document.activeElement.blur()");
+  check("đang gõ thì ẩn thanh tab", shown > 0 && typing === 0 && (await tabBar()) === shown, `${shown} → ${typing} px`);
+  const left = await tab.js(`return document.querySelector("ion-back-button").shadowRoot.querySelector("ion-icon").getBoundingClientRect().left`);
+  check("nút quay lại không sát viền", left >= 8 && left <= 16, `${left} px`);
 
   await tab.js(`window.__failDb = true; location.hash = "#/dictionary/word/1000000"`);
   await tab.until(`document.body.innerText.includes("Không đọc được dữ liệu")`);
