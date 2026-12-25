@@ -234,7 +234,12 @@ try {
   const ANSWER = `document.querySelector('input[aria-label="Câu trả lời"]')`;
   await tab.until(`${text("書いて")} && ${ANSWER}`);
   const submit = `${ANSWER}.form.requestSubmit()`;
-  await tab.js(`${ANSWER}.value = "x"; ${ANSWER}.dispatchEvent(new Event("input", { bubbles: true })); ${submit}`);
+  // Bàn phím Nhật: chữ còn gạch chân (chưa xác nhận) cũng phải bấm Kiểm tra được.
+  const compose = (input, v) => `{ const i = ${input}; i.dispatchEvent(new CompositionEvent("compositionstart")); i.value = "${v}"; i.dispatchEvent(new Event("input", { bubbles: true })); }`;
+  const canSubmit = (input) => `!${input}.form.querySelector("[type=submit]").disabled`;
+  await tab.js(compose(ANSWER, "x"));
+  await tab.until(canSubmit(ANSWER));
+  await tab.js(submit);
   await tab.until(`${text("Chưa đúng")}`);
   await tab.js(submit);
   await tab.until(`!${text("Chưa đúng")} && ${ANSWER}.value === "" && document.activeElement === ${ANSWER}`);
@@ -248,6 +253,9 @@ try {
   const TOPIC = `document.querySelector('input[aria-label="Chủ đề"]')`;
   await tab.until(TOPIC);
   await sleep(500);
+  await tab.js(compose(TOPIC, "chợ"));
+  await tab.until(canSubmit(TOPIC));
+  check("đang gõ dở vẫn bấm được nút", true);
   const reading = { titleJp: "{市場|いちば}", titleVi: "Chợ thử", sentences: [{ jp: "{市場|いちば}へ{行|い}きます。", vi: "Tôi đi chợ thử." }] };
   await tab.js(`window.__fetch = window.fetch; window.__status = 400;
     window.fetch = async (url, init) => { window.__sent = { url: String(url), key: init.headers["x-goog-api-key"] };
@@ -256,7 +264,12 @@ try {
     set(${TOPIC}, "đi chợ"); set(document.querySelector('input[type="password"]'), "khoa-thu"); ${TOPIC}.form.requestSubmit()`);
   await tab.until(`${text("Lỗi API 400")} && !${text("Đang tạo…")}`);
   check("tạo bài lỗi thì báo, giữ chủ đề", (await tab.js(`return ${TOPIC}.value`)) === "đi chợ");
-  await tab.js(`window.__status = 200; ${TOPIC}.form.requestSubmit()`);
+  await go(`${PAGE}.querySelector("ion-back-button").click()`);
+  await tab.until(`location.hash === "#/learn/reading" && !document.querySelector("a.status")`);
+  check("xem lỗi rồi thì danh sách không báo lại", true);
+  await go(`document.querySelector(".new").click()`);
+  await tab.until(TOPIC);
+  await tab.js(`window.__status = 200; ${compose(TOPIC, "đi chợ")} ${TOPIC}.form.requestSubmit()`);
   await tab.until(`location.hash.includes("/learn/reading/gen-") && ${text("Tôi đi chợ thử.")}`);
   const sent = await tab.js(`window.fetch = window.__fetch; return window.__sent`);
   check("tạo bài xong thì mở bài", sent.key === "khoa-thu" && !sent.url.includes("khoa-thu"), sent.url);

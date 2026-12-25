@@ -2,7 +2,7 @@
 // Tạo bài đọc bằng AI, dùng API key của người học (lưu trên máy này).
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
-import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonToolbar, useIonRouter } from "@ionic/vue";
+import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonToolbar, onIonViewWillLeave, useIonRouter } from "@ionic/vue";
 import { PROVIDERS, SUGGESTED_MODELS, getLlmConfig, keyPageOf, setLlmConfig, type Provider } from "@nihongo/core/reading/generate";
 import type { ReadingLevel } from "@nihongo/core/reading/readings";
 import SegmentPicker from "../shared/SegmentPicker.vue";
@@ -20,6 +20,8 @@ function switchProvider(e: Event) {
   llm.value = getLlmConfig((e.target as HTMLSelectElement).value as Provider);
   setLlmConfig(llm.value);
 }
+
+onIonViewWillLeave(() => (genError.value = "")); // đã xem lỗi rồi thì danh sách không báo lại
 
 const { currentRoute } = useRouter();
 const ionRouter = useIonRouter();
@@ -47,7 +49,15 @@ async function submit() {
         <SegmentPicker v-model="level" label="Trình độ" :options="GEN_LEVELS" />
         <label>
           <span>Chủ đề</span>
-          <input v-model="topic" aria-label="Chủ đề" placeholder="Đi chợ, lễ hội mùa hè…" autocomplete="off" enterkeyhint="go" />
+          <!-- Không dùng v-model: nó bỏ qua chữ bàn phím đang gõ dở, nút Tạo bài sẽ bị khoá -->
+          <input
+            :value="topic"
+            aria-label="Chủ đề"
+            placeholder="Đi chợ, lễ hội mùa hè…"
+            autocomplete="off"
+            enterkeyhint="go"
+            @input="topic = ($event.target as HTMLInputElement).value"
+          />
         </label>
         <button type="submit" class="main-btn" :disabled="genLoading || !topic.trim()">{{ genLoading ? "Đang tạo…" : "Tạo bài" }}</button>
         <p v-if="genLoading" role="status" class="muted">Có thể mất hơn một phút. Hãy để app mở, đừng khoá máy.</p>

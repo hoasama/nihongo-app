@@ -1,7 +1,7 @@
 // Sinh bài đọc bằng LLM người dùng tự chọn (Gemini / OpenAI-compatible / Claude)
 // theo chủ đề + level. Gọi trực tiếp API từ trình duyệt / renderer.
 // Bài sinh ra khớp interface Reading sẵn có.
-import Anthropic from "@anthropic-ai/sdk";
+import type Anthropic from "@anthropic-ai/sdk";
 import type { Reading, ReadingLevel } from "./readings";
 import type { Queryable } from "../db/queryable";
 import { listWords } from "../db/words.repo";
@@ -220,10 +220,14 @@ async function callOpenAI(c: LlmConfig, prompt: string): Promise<string> {
   return text;
 }
 
+// SDK nặng (~390 KB) mà chỉ Claude cần: khi gọi mới tải.
+const loadSdk = async () => (await import("@anthropic-ai/sdk")).default;
+
 // Model nhận server-side fallback khi bị từ chối (refusal); model khác gửi tham số này sẽ lỗi 400.
 const CLAUDE_FALLBACK_MODELS = ["claude-opus-5-5", "claude-opus-5", "claude-fable-5-2", "claude-fable-5-1", "claude-sonnet-5-5"];
 
 async function callClaude(c: LlmConfig, prompt: string): Promise<string> {
+  const Anthropic = await loadSdk();
   // Key do chính người dùng nhập và chỉ lưu trên máy họ, nên gọi thẳng từ client là chấp nhận được.
   const client = new Anthropic({ apiKey: c.key, dangerouslyAllowBrowser: true, timeout: TIMEOUT_MS, maxRetries: 1 });
   const fallback = CLAUDE_FALLBACK_MODELS.includes(c.model);
@@ -283,6 +287,7 @@ export async function listModels(c: LlmConfig): Promise<string[]> {
     const data = await getJson(`${c.baseUrl.replace(/\/+$/, "")}/models`, c.key ? { authorization: `Bearer ${c.key}` } : {});
     return (data?.data ?? []).map((m: { id: string }) => m.id).sort();
   }
+  const Anthropic = await loadSdk();
   const client = new Anthropic({ apiKey: c.key, dangerouslyAllowBrowser: true, maxRetries: 0 });
   const ids: string[] = [];
   for await (const m of client.models.list({ limit: 100 })) ids.push(m.id);

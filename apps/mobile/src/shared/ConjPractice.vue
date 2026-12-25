@@ -44,9 +44,10 @@ async function onSubmit() {
     </div>
     <div v-if="q.word.gloss" class="muted">{{ q.word.gloss }}</div>
     <div class="ask">Chia sang <span class="hl">{{ q.form.name }}</span></div>
+    <!-- Không dùng v-model: nó bỏ qua chữ đang gõ dở bằng bàn phím Nhật, nút Kiểm tra sẽ bị khoá -->
     <input
       ref="input"
-      v-model="answer"
+      :value="answer"
       lang="ja"
       :readonly="result !== null"
       aria-label="Câu trả lời"
@@ -56,6 +57,7 @@ async function onSubmit() {
       autocorrect="off"
       spellcheck="false"
       enterkeyhint="go"
+      @input="answer = ($event.target as HTMLInputElement).value"
     />
     <div role="status">
       <div v-if="result !== null" class="result" :class="{ right: result }">
