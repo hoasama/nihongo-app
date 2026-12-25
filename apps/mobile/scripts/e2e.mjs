@@ -1,7 +1,7 @@
 // Chạy bản build (dist/) trong Edge/Chrome ẩn với hồ sơ tạm: tải từ điển, tìm, lưu từ, khoá file, offline.
 // Dùng: npm run test:mobile (ở gốc repo)
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
@@ -41,13 +41,18 @@ let seedHits = 0;
 let flaky = false;
 let newVersion = ""; // khác rỗng: worker trả về đòi phiên bản từ điển này
 let resumeSeed; // khi có newVersion, seed.bin gửi một nửa rồi treo tới khi gọi hàm này
+const SDK = readdirSync(join(DIST, "assets")).find((f) => /^sdk-.*\.js$/.test(f)); // phần chỉ tải khi cần
+const NEW_SDK = "sdk-e2e.js";
+let deployed = false; // true: server đã lên bản mới, SDK đổi tên và file tên cũ không còn
 const SEED_VERSION = JSON.parse(readFileSync(join(import.meta.dirname, "../src/seed.json"), "utf8")).version;
 const server = createServer((req, res) => {
   const { pathname } = new URL(req.url, "http://x");
-  const file = pathname.startsWith("/app/") ? pathname.slice(5) || "index.html" : "";
+  let file = pathname.startsWith("/app/") ? pathname.slice(5) || "index.html" : "";
+  if (deployed && file.startsWith("assets/sdk-")) file = file.endsWith(NEW_SDK) ? `assets/${SDK}` : "";
   if (!file || !existsSync(join(DIST, file))) return res.writeHead(404).end();
   if (file === "seed.bin") seedHits++;
   let body = readFileSync(join(DIST, file));
+  if (deployed && file === "sw.js") body = Buffer.from(body.toString().replaceAll(SDK, NEW_SDK));
   if (newVersion && /worker-.*\.js$/.test(file)) body = Buffer.from(body.toString().replaceAll(SEED_VERSION, newVersion));
   if (flaky && /worker-.*\.js$/.test(file)) {
     flaky = false; // chỉ cho trang, không để service worker lưu lại bản này
@@ -394,11 +399,23 @@ try {
   await tab.js(`location.hash = "#/"`);
   await tab.renew("location.reload()"); // nạp lại worker gốc và service worker
   await tab.js("await navigator.serviceWorker.ready");
+
+  // Lên bản mới khi app đang mở: trang cũ vẫn tải được phần của nó, đóng rồi mở lại mới sang bản mới.
+  const cached = `(await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.includes("/sdk-")).map((u) => u.split("/").pop()).join()`;
+  deployed = true;
+  await tab.until(`(await (await navigator.serviceWorker.ready).update(), (${cached}).includes("${NEW_SDK}")) && !(await navigator.serviceWorker.ready).installing`);
+  await sleep(500);
+  const lazy = await tab.js(`return import("${APP}assets/${SDK}").then(() => "ok", (e) => e.message)`);
+  check("có bản mới khi app đang mở: trang cũ vẫn chạy đủ", lazy === "ok", lazy);
   await tab.close();
+  await sleep(1500); // mở lại trong vài ms thì đôi khi trình duyệt để bản mới chờ thêm một lần mở nữa
   server.closeAllConnections();
   await new Promise((r) => server.close(r));
   tab = await openTab();
   await tab.go(APP);
+  await tab.until(`(${cached}) === "${NEW_SDK}"`);
+  check("mở lại app thì sang bản mới", true);
+  await sleep(500); // chờ trang tự nạp lại bằng bản mới
   await tab.until(LIST);
   check("offline: tìm", (await tab.search("食べる")).n > 0);
   await openWord(tab);

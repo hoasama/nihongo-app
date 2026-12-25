@@ -39,6 +39,13 @@ const details = (tab: string) => [
   { path: `${tab}/grammar/:id`, component: GrammarPage },
 ];
 
+// Bản mới tải sẵn từ lần mở trước (xem registerType trong vite.config.ts): chuyển sang ngay lúc khởi động, khi chưa có gì dở dang.
+navigator.serviceWorker?.getRegistration().then((reg) => {
+  if (!reg?.waiting) return;
+  navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
+  reg.waiting.postMessage({ type: "SKIP_WAITING" });
+});
+
 // hash history: host tĩnh (GitHub Pages) không cần cấu hình chuyển hướng
 const router = createRouter({
   history: createWebHashHistory(),
