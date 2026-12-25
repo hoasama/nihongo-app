@@ -13,7 +13,7 @@ import {
   type OpenJlptEntry,
 } from "./parseOpenJlpt";
 import { type JlptLevel } from "./jlptLevels";
-import { assignViMeanings, parseKanjiVi, parseViMeanings } from "./parseViMeanings";
+import { assignViMeanings, parseHomonyms, parseKanjiVi, parseViMeanings } from "./parseViMeanings";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const base = join(here, ".."); // scripts/build-seed
@@ -39,6 +39,7 @@ const paths = {
     : ["n5", "n4", "n3", "n2", "n1"].map((l) => raw(`openjlpt-kanji-${l}.json`)),
   // Nghĩa tiếng Việt (khớp theo kanji + kana). File đứng trước thắng khi trùng: viết tay > dịch tự động.
   vi: ["vi-curated", "vi-auto", "vi-llm", "vi-llm-n2n1"].map((f) => join(base, `content/${f}.tsv`)),
+  homonyms: join(base, "content/vi-homonyms.tsv"),
   // Nghĩa tiếng Việt cho kanji (+ âm Hán-Việt sửa tay khi KANJIDIC2 sai).
   kanjiVi: join(base, "content/kanji-vi.tsv"),
   // Thứ tự nét (KanjiVG, file gộp kanjivg-YYYYMMDD.xml). Thiếu file → kanji không có animation nét.
@@ -132,21 +133,34 @@ function main() {
     // words.id = ent_seq: bookmark/thẻ SRS của người dùng lưu id này, nên id phải giữ nguyên giữa các lần build.
     if (words.some((w) => !Number.isInteger(w.ent_seq)))
       throw new Error("JMdict thiếu <ent_seq>: tải lại JMdict_e.gz bản gốc (xem raw/README.md).");
-    const { byIdx: viByIdx, missed: viMissed } = assignViMeanings(words, viMeaning);
+    const homonyms = parseHomonyms(readIf(paths.homonyms) ?? "");
+    const byId = new Map(words.map((w) => [w.ent_seq, w]));
+    const kanjiForm = new Map<number, string>(); // cách viết bị thay bằng kana (段々 → だんだん), vẫn phải tìm ra được
+    for (const [id, h] of homonyms) {
+      const w = byId.get(id);
+      if (w) {
+        if (w.headword !== h.headword) kanjiForm.set(id, w.headword);
+        w.headword = h.headword;
+      } else if (!SAMPLE) throw new Error(`vi-homonyms.tsv: không có mục ${id} (${h.headword}) trong JMdict.`);
+    }
+    const { byIdx: viByIdx, missed: viMissed, others } = assignViMeanings(words, viMeaning, homonyms);
     if (viMissed.length)
       console.log(`Nghĩa Việt không khớp từ JMdict nào (${viMissed.length}):`, viMissed.join(", "));
     tx(() => {
       for (const [wi, w] of words.entries()) {
         const romaji = toRomaji(w.reading_kana);
-        const level = vocabLevel.get(w.headword) ?? null;
+        const level = others.has(wi) ? null : (vocabLevel.get(w.headword) ?? null);
         const id = w.ent_seq;
         insWord.run(id, w.headword, w.reading_kana, romaji, level, w.is_common ? 1 : 0, w.freq_rank);
-        wordIdByHeadword.set(w.headword, id);
+        // Câu ví dụ thuộc về từ JLPT, không phải từ đồng âm hiếm (バス: xe buýt, không phải cá vược).
+        if (!others.has(wi)) wordIdByHeadword.set(w.headword, id);
         readingById.set(id, w.reading_kana);
         stats.words++;
         const glossEn: string[] = [];
         // Một nghĩa Việt gộp cho cả từ → gắn vào nghĩa đầu tiên; các nghĩa sau vẫn chỉ có tiếng Anh.
         const vi = viByIdx.get(wi) ?? null;
+        if (!SAMPLE && homonyms.has(id) && !(level && vi))
+          throw new Error(`vi-homonyms.tsv: mục ${id} (${w.headword}) thiếu ${level ? "nghĩa Việt" : "cấp JLPT"}, kiểm tra cách viết.`);
         w.senses.forEach((s, i) => {
           insSense.run(id, s.part_of_speech, s.gloss_en, i === 0 ? vi : null, i);
           glossEn.push(s.gloss_en);
@@ -154,7 +168,7 @@ function main() {
           if (i === 0 && vi) stats.sensesVi++;
         });
         insFts.run(
-          w.headword,
+          kanjiForm.has(id) ? `${w.headword} ${kanjiForm.get(id)}` : w.headword,
           w.reading_kana,
           romaji,
           glossEn.join("; "),
@@ -163,6 +177,8 @@ function main() {
         );
       }
     });
+    // Đảo ngược để mục ghi trước trong file thắng.
+    for (const [id, h] of [...homonyms].reverse()) if (byId.has(id)) wordIdByHeadword.set(h.headword, id);
   }
 
   // --- Kanji ---

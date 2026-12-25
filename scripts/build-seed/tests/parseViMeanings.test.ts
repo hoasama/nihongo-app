@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
-import { assignViMeanings, parseKanjiVi, parseViMeanings, viKey } from "../src/parseViMeanings";
+import { assignViMeanings, parseHomonyms, parseKanjiVi, parseViMeanings, viKey } from "../src/parseViMeanings";
 
 describe("parseKanjiVi", () => {
   it("cột Hán-Việt: trống = giữ, '-' = xoá, có giá trị = thay", () => {
@@ -35,6 +35,15 @@ describe("assignViMeanings", () => {
     const words = [w("擦る", "する", true, 36), w("為る", "する", true, 50, true)];
     const { byIdx } = assignViMeanings(words, new Map([[viKey("する", "する"), "làm"]]));
     expect([...byIdx]).toEqual([[1, "làm"]]);
+  });
+
+  it("mục trùng kanji+kana: chỉ mục thông dụng nhất, hoặc các mục được chỉ định, nhận nghĩa", () => {
+    const words = [w("バス", "バス"), w("バス", "バス", true, 50), w("コート", "コート", true, 50), w("コート", "コート"), w("コート", "コート", true, 1)]
+      .map((x, i) => ({ ...x, ent_seq: i }));
+    const vi = new Map([[viKey("バス", "バス"), "xe buýt"], [viKey("コート", "コート"), "áo khoác dài"]]);
+    const { byIdx, others } = assignViMeanings(words, vi, parseHomonyms("# c\n2|コート|\n3|コート|sân\n"));
+    expect([...byIdx]).toEqual([[1, "xe buýt"], [2, "áo khoác dài"], [3, "sân"]]);
+    expect([...others]).toEqual([0, 4]);
   });
 });
 

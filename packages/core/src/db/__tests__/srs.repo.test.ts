@@ -154,6 +154,13 @@ describe("srs.repo due/content/review", () => {
     expect(await due()).toEqual([2, 2]);
   });
 
+  it("deck JLPT: từ bị rút khỏi cấp thì thẻ không còn đến hạn", async () => {
+    const [{ item_id }] = await getDueCards(t.q, deckId, 1);
+    t.raw.exec(`UPDATE words SET jlpt_level = NULL WHERE id = ${item_id}`);
+    expect(await getDueCards(t.q, deckId, 10)).toEqual([]);
+    expect((await getDeckCounts(t.q, deckId, 0)).due).toBe(0);
+  });
+
   it("recordReview good: cập nhật card + ghi 1 dòng reviews", async () => {
     const due = await getDueCards(t.q, deckId, 10);
     await recordReview(t.q, due[0], "good");

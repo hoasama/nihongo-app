@@ -36,6 +36,17 @@ export function parseKanjiVi(tsv: string): Map<string, { meaning: string; hanVie
   return out;
 }
 
+/** Đọc vi-homonyms.tsv (`ent_seq|cách viết|nghĩa`), nghĩa trống = lấy theo khoá kanji|kana. */
+export function parseHomonyms(tsv: string): Map<number, { headword: string; vi: string }> {
+  const out = new Map<number, { headword: string; vi: string }>();
+  for (const line of tsv.split(/\r?\n/)) {
+    if (!line.trim() || line.startsWith("#")) continue;
+    const [id, headword, vi] = line.split("|").map((s) => s.trim());
+    out.set(Number(id), { headword, vi: vi.normalize("NFC") });
+  }
+  return out;
+}
+
 const better = (a: WordRecord, b: WordRecord) =>
   Number(b.is_common) - Number(a.is_common) || (a.freq_rank ?? 1e9) - (b.freq_rank ?? 1e9);
 
@@ -45,12 +56,29 @@ const better = (a: WordRecord, b: WordRecord) =>
  *  1. cùng cách viết, khác cách đọc (四|よん → entry 四 đọc し)
  *  2. bỏ đuôi する (勉強する → 勉強)
  *  3. từ chỉ viết kana mà JMdict ghi bằng kanji (する → 為る), khớp theo cách đọc, ưu tiên entry &uk;
+ * Nhiều mục trùng cả kanji+kana (バス: xe buýt / bồn tắm / cá vược) thì chỉ mục có trong `homonyms`, hoặc mục
+ * thông dụng nhất, là từ JLPT; các mục còn lại trả về ở `others`: không nhận nghĩa Việt lẫn cấp JLPT.
  */
-export function assignViMeanings(words: WordRecord[], vi: Map<string, string>) {
+export function assignViMeanings(words: WordRecord[], vi: Map<string, string>, homonyms: ReturnType<typeof parseHomonyms> = new Map()) {
   const byIdx = new Map<number, string>();
   const used = new Set<string>();
+  const others = new Set<number>();
+  const same = new Map<string, number[]>();
   words.forEach((w, i) => {
-    const m = vi.get(viKey(w.headword, w.reading_kana));
+    const key = viKey(w.headword, w.reading_kana);
+    const g = same.get(key);
+    if (g) g.push(i);
+    else same.set(key, [i]);
+  });
+  for (const g of same.values()) {
+    if (g.length < 2) continue;
+    const listed = g.filter((i) => homonyms.has(words[i].ent_seq));
+    const keep = listed.length ? listed : [[...g].sort((a, b) => better(words[a], words[b]))[0]];
+    for (const i of g) if (!keep.includes(i)) others.add(i);
+  }
+  words.forEach((w, i) => {
+    if (others.has(i)) return;
+    const m = homonyms.get(w.ent_seq)?.vi || vi.get(viKey(w.headword, w.reading_kana));
     if (m) {
       byIdx.set(i, m);
       used.add(viKey(w.headword, w.reading_kana));
@@ -75,10 +103,10 @@ export function assignViMeanings(words: WordRecord[], vi: Map<string, string>) {
       kanji === kana ? (byKana.get(kana) ?? []) : [],
     ];
     const pick = tries
-      .map((c) => c.filter((i) => !byIdx.has(i)).sort((a, b) => better(words[a], words[b]))[0])
+      .map((c) => c.filter((i) => !byIdx.has(i) && !others.has(i)).sort((a, b) => better(words[a], words[b]))[0])
       .find((i) => i !== undefined);
     if (pick === undefined) missed.push(key);
     else byIdx.set(pick, m);
   }
-  return { byIdx, missed };
+  return { byIdx, missed, others };
 }

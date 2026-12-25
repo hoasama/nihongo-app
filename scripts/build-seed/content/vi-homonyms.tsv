@@ -1,0 +1,72 @@
+# Từ viết và đọc giống hệt nhau: chỉ rõ mục JMdict nào là từ JLPT và nghĩa của từng mục.
+# ent_seq|cách viết|nghĩa (bỏ trống = lấy nghĩa ở các file vi-*.tsv)
+# Nhóm không có ở đây: mục thông dụng nhất nhận nghĩa Việt và cấp JLPT, mục còn lại chỉ có tiếng Anh.
+#
+# JMdict ghi mục đúng bằng chữ Hán (其れ), còn mục viết kana lại là từ khác (それ = "nhìn kìa!")
+1000580|あれ|
+1628530|これ|
+1006970|それ|
+1008910|どう|
+1375610|なる|
+1012500|もし|
+1050390|コップ|
+1128430|マッチ|
+1597180|たまたま|
+1076650|ダース|
+1572500|ぼろ|
+1597350|だんだん|dần dần
+1005580|しばしば|thường xuyên, hay
+1570120|やや|hơi, một chút
+1457320|トン|tấn (1000 kg)
+1168660|よる|do, bởi; tùy theo
+#
+# Nhiều mục cùng thông dụng: tách nghĩa gộp ra từng mục. Câu ví dụ gắn vào mục ghi trước.
+1021010|イエス|Chúa Giê-su
+2843921|イエス|vâng, có
+1038500|カラー|màu sắc; nét đặc trưng; nhuộm tóc
+2853151|カラー|cổ áo
+1041980|キャリア|sự nghiệp; kinh nghiệm
+2851543|キャリア|nhà mạng; người mang mầm bệnh
+1050310|コック|đầu bếp
+2862559|コック|vòi (nước, gas)
+1049000|コート|
+2842174|コート|sân (quần vợt, bóng rổ)
+1049010|コード|mã
+2855837|コード|dây điện
+1059450|シート|ghế ngồi
+2851348|シート|tấm (giấy, nhựa)
+1075270|ソース|nước sốt
+2843727|ソース|nguồn; mã nguồn
+1076860|ダイヤ|kim cương
+2855660|ダイヤ|lịch chạy tàu
+1077740|チップ|tiền boa
+2850287|チップ|chip (vi mạch)
+1099230|バット|gậy bóng chày
+2843630|バット|khay
+2849429|バン|xe tải nhỏ, xe van
+1103110|パンク|thủng lốp; quá tải
+2846311|パンク|nhạc punk
+1119210|ベース|nền tảng; căn cứ
+2845313|ベース|đàn bass; âm trầm
+1119530|ベスト|tốt nhất
+2856634|ベスト|áo gi-lê
+1121740|ホーム|sân ga
+2855797|ホーム|nhà
+1122130|ホール|
+2841290|ホール|lỗ
+1124390|ボルト|vôn
+2853387|ボルト|bu lông
+1124650|ポーズ|tư thế, dáng
+2858735|ポーズ|tạm dừng
+1130650|ミス|lỗi
+2849826|ミス|hoa hậu, cô
+1137880|ライター|
+2844121|ライター|người viết, nhà văn
+1144380|レース|cuộc đua
+2848479|レース|ren
+2855138|レバー|cần gạt
+1145720|レバー|gan
+1154340|位|
+1155400|位|ngôi vị; địa vị
+1260670|元|nguồn gốc
+2219590|元|trước đây; cựu
