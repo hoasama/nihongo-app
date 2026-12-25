@@ -7,7 +7,7 @@ import type { DeckCategory } from "@nihongo/core/shared/types";
 
 const settings = useSettings();
 const CATEGORIES: DeckCategory[] = ["vocab", "kanji"];
-const CAT_LABEL: Record<DeckCategory, string> = { vocab: "Từ vựng", kanji: "Kanji" };
+const CAT_LABEL: Record<DeckCategory, string> = { vocab: "Từ vựng", kanji: "Kanji", grammar: "Ngữ pháp" };
 
 const { data: groups } = useQuery({
   queryKey: ["srs-decks"],

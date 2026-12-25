@@ -1,0 +1,126 @@
+// @vitest-environment node
+import { beforeEach, describe, expect, it } from "vitest";
+import { makeTestDb, type TestDb } from "./makeTestDb";
+import { getActivity, getForecast, getLevelProgress, listWeakItems } from "../progress.repo";
+import { ensurePresetDecks, getCardContent, getDeckCounts, getDueCards, listDecks, listGrammarCards, recordReview, removeGrammar, startGrammar } from "../srs.repo";
+
+let t: TestDb;
+beforeEach(async () => {
+  t = makeTestDb();
+  t.raw.exec(`INSERT INTO grammar (id, title, jlpt_level, meaning_vi, examples_json) VALUES
+    (5, '〜も', 'N5', 'cũng ~', '[{"jp":"わたしも 学生です。","vi":"Tôi cũng là học sinh."},{"jp":"はい。","vi":"Vâng."}]'),
+    (6, '〜を', 'N5', 'tân ngữ', '[]'),
+    (24, '〜ておく', 'N4', 'làm trước', '[{"jp":"予約しておきます。","vi":"Tôi đặt trước."}]')`);
+  await ensurePresetDecks(t.q);
+});
+const n5 = async () => (await listDecks(t.q, "grammar")).find((d) => d.level === "N5")!.id;
+
+describe("ôn ngữ pháp", () => {
+  it("đánh dấu đã học: một thẻ ở đúng cấp, bấm lại không thêm; không tự thêm mẫu mới", async () => {
+    await startGrammar(t.q, 5);
+    await startGrammar(t.q, 5);
+    expect(await getDeckCounts(t.q, await n5(), 10)).toEqual({ due: 1, newRemaining: 0 });
+    expect(await listGrammarCards(t.q)).toMatchObject([{ item_id: 5 }]);
+  });
+
+  it("thẻ lấy câu che được; không có thì vẫn có câu ví dụ", async () => {
+    await startGrammar(t.q, 5);
+    const [card] = await getDueCards(t.q, await n5(), 10);
+    for (let i = 0; i < 10; i++)
+      expect(await getCardContent(t.q, card)).toMatchObject({ japanese: "〜も", meaning: "cũng ~", exampleJp: "わたしも 学生です。" });
+    expect(await getCardContent(t.q, { ...card, item_id: 24 })).toMatchObject({ exampleEn: "Tôi đặt trước." });
+    expect(await getCardContent(t.q, { ...card, item_id: 6 })).toMatchObject({ meaning: "tân ngữ", exampleJp: null });
+  });
+
+  it("thẻ của hôm nay ôn được từ đầu ngày; thẻ vừa quên chờ đúng giờ, thẻ ngày mai chưa tới", async () => {
+    await startGrammar(t.q, 5);
+    const due = async (days: number, hours: number) => {
+      t.raw.prepare("UPDATE cards SET interval_days = ?, due = ?").run(days, new Date(new Date().setHours(hours, 0, 0, -1)).toISOString());
+      return [(await getDeckCounts(t.q, await n5(), 0)).due, (await getDueCards(t.q, await n5(), 10)).length];
+    };
+    expect(await due(2, 24)).toEqual([1, 1]);
+    expect(await due(0, 24)).toEqual([0, 0]);
+    expect(await due(2, 25)).toEqual([0, 0]);
+  });
+
+  it("bỏ đánh dấu xoá thẻ và lịch sử của riêng mẫu đó", async () => {
+    await startGrammar(t.q, 5);
+    await startGrammar(t.q, 6);
+    for (const c of await getDueCards(t.q, await n5(), 10)) await recordReview(t.q, c, "good");
+    await removeGrammar(t.q, 5);
+    expect(await listGrammarCards(t.q)).toMatchObject([{ item_id: 6 }]);
+    expect(t.raw.prepare("SELECT COUNT(*) n FROM reviews").get()).toEqual({ n: 1 });
+  });
+});
+
+describe("tiến độ", () => {
+  const card = (deck: number, item: number, dir: string, days: number, due = "now", lapses = 0) =>
+    t.raw.exec(`INSERT INTO cards (deck_id, item_type, item_id, direction, interval_days, lapses, due)
+      VALUES (${deck}, 'word', ${item}, '${dir}', ${days}, ${lapses}, strftime('%Y-%m-%dT%H:%M:%fZ', '${due}'))`);
+  const review = (when: string) =>
+    t.raw.exec(`INSERT INTO reviews (card_id, rating, interval_after, reviewed_at) VALUES (1, 'good', 1, datetime('now', '${when}'))`);
+
+  beforeEach(() => {
+    t.raw.exec(`INSERT INTO words (id, headword, reading_kana, jlpt_level) VALUES (1,'食べる','たべる','N5'),(2,'飲む','のむ','N5'),(3,'見る','みる','N5')`);
+  });
+
+  it("đã thuộc khi cả hai chiều đủ 21 ngày; từ ở hai bộ thẻ chỉ đếm một lần", async () => {
+    const [deck] = await listDecks(t.q, "vocab");
+    const saved = (await listDecks(t.q, "vocab")).at(-1)!;
+    card(deck.id, 1, "recognition", 30);
+    card(deck.id, 1, "production", 21);
+    card(saved.id, 1, "recognition", 0);
+    card(saved.id, 1, "production", 0);
+    card(deck.id, 2, "recognition", 60);
+    card(deck.id, 2, "production", 3);
+    const [word, , grammar] = await getLevelProgress(t.q, "N5");
+    expect(word).toEqual({ type: "word", total: 3, started: 2, known: 1 });
+    expect(grammar).toEqual({ type: "grammar", total: 2, started: 0, known: 0 });
+  });
+
+  it("chuỗi ngày: đứt quãng thì tính lại, hôm nay chưa ôn vẫn giữ chuỗi", async () => {
+    expect(await getActivity(t.q)).toEqual({ reviewedToday: 0, streak: 0, reviewedWeek: 0, newWeek: 0 });
+    card(1, 1, "recognition", 1);
+    review("-4 days");
+    expect((await getActivity(t.q)).streak).toBe(0);
+    review("-2 days");
+    review("-1 days");
+    expect(await getActivity(t.q)).toMatchObject({ reviewedToday: 0, streak: 2 });
+    review("+0 days");
+    review("+0 days");
+    expect(await getActivity(t.q)).toMatchObject({ reviewedToday: 1, streak: 3 });
+  });
+
+  it("7 ngày qua: không đếm lượt cũ hơn, từ cũ mới lưu thêm không phải mục mới", async () => {
+    const decks = await listDecks(t.q, "vocab");
+    card(decks[0].id, 1, "recognition", 1);
+    t.raw.exec("UPDATE cards SET created_at = datetime('now', '-30 days')");
+    review("-7 days");
+    expect(await getActivity(t.q)).toMatchObject({ reviewedWeek: 0, newWeek: 0 });
+    review("-6 days");
+    card(decks.at(-1)!.id, 1, "recognition", 1);
+    card(decks[0].id, 2, "recognition", 1);
+    card(decks[0].id, 2, "production", 1);
+    expect(await getActivity(t.q)).toMatchObject({ reviewedWeek: 1, newWeek: 1 });
+  });
+
+  it("dự báo gộp thẻ quá hạn vào hôm nay, bỏ thẻ đã bỏ lưu", async () => {
+    const decks = await listDecks(t.q, "vocab");
+    card(decks[0].id, 1, "recognition", 1, "2020-01-01");
+    card(decks[0].id, 1, "production", 1);
+    t.raw.exec(`INSERT INTO cards (deck_id, item_type, item_id, direction, due) VALUES
+      (${decks[0].id}, 'word', 2, 'recognition', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '+2 days')),
+      (${decks[0].id}, 'word', 2, 'production', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '+30 days'))`);
+    card(decks.at(-1)!.id, 3, "recognition", 1);
+    expect(await getForecast(t.q)).toEqual([2, 0, 1, 0, 0, 0, 0]);
+  });
+
+  it("mục hay quên: cộng các chiều, bỏ mục không còn trong từ điển", async () => {
+    card(1, 1, "recognition", 1, "now", 2);
+    card(1, 1, "production", 1, "now", 1);
+    card(1, 2, "recognition", 1, "now", 1);
+    card(1, 99, "recognition", 1, "now", 9);
+    card(1, 3, "recognition", 60, "now", 5); // đã thuộc
+    expect(await listWeakItems(t.q)).toEqual([{ item_type: "word", item_id: 1, lapses: 3, label: "食べる", meaning: null }]);
+  });
+});

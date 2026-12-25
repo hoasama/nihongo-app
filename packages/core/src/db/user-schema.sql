@@ -24,15 +24,15 @@ CREATE TABLE IF NOT EXISTS notes (
 CREATE TABLE IF NOT EXISTS decks (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   name        TEXT NOT NULL,
-  category    TEXT NOT NULL,          -- 'vocab' | 'kanji'
-  kind        TEXT NOT NULL,          -- 'jlpt_vocab'|'jlpt_kanji'|'bookmarks_vocab'|'bookmarks_kanji'
+  category    TEXT NOT NULL,          -- 'vocab' | 'kanji' | 'grammar'
+  kind        TEXT NOT NULL,          -- 'jlpt_vocab'|'jlpt_kanji'|'jlpt_grammar'|'bookmarks_vocab'|'bookmarks_kanji'
   level       TEXT,                   -- 'N5'…'N1' | NULL
   created_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE TABLE IF NOT EXISTS cards (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
   deck_id       INTEGER NOT NULL REFERENCES decks(id),
-  item_type     TEXT NOT NULL,        -- 'word' | 'kanji'
+  item_type     TEXT NOT NULL,        -- 'word' | 'kanji' | 'grammar'
   item_id       INTEGER NOT NULL,
   direction     TEXT NOT NULL,        -- 'recognition' | 'production'
   ease_factor   REAL NOT NULL DEFAULT 2.5,

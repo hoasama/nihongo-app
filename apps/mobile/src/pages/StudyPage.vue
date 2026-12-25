@@ -5,6 +5,8 @@ import { useRoute } from "vue-router";
 import { IonContent, IonFooter, IonHeader, IonPage, IonToolbar, useIonRouter } from "@ionic/vue";
 import { writtenForms } from "@nihongo/core/conjugation/conjugate";
 import { getWordDetail } from "@nihongo/core/db/words.repo";
+import { hasCloze, highlightsOf } from "@nihongo/core/grammar/pattern";
+import { blankSegs, highlightSegs, parseFurigana } from "@nihongo/core/shared/furigana";
 import type { Rating } from "@nihongo/core/shared/types";
 import { useSpeak } from "@nihongo/core/shared/useSpeak";
 import { schedule } from "@nihongo/core/srs/scheduler";
@@ -28,13 +30,18 @@ const router = useIonRouter();
 const { base } = useTab();
 
 const c = computed(() => current.value?.content);
+// Thẻ ngữ pháp: điền phần bị che trong câu ví dụ; mẫu không che được câu nào thì hỏi bằng nghĩa.
+const sentence = computed(() => c.value?.exampleFurigana || c.value?.exampleJp || "");
+const cloze = computed(() => c.value?.itemType === "grammar" && hasCloze(sentence.value, c.value.japanese));
 const askVi = computed(() => c.value?.direction === "production" && !revealed.value);
 // Từ vựng đọc theo kana (辛い: からい / つらい); kanji có nhiều âm nên đọc chính chữ đó.
-const spoken = computed(() => (c.value?.itemType === "word" && c.value.reading) || c.value?.japanese || "");
+const spoken = computed(() => (c.value?.itemType === "grammar" && c.value.exampleJp) || (c.value?.itemType === "word" && c.value.reading) || c.value?.japanese || "");
 const size = computed(() => `${Math.max(32, Math.min(96, Math.floor(300 / (c.value?.japanese.length || 1))))}px`);
 const cardLabel = computed(() => {
   const v = c.value;
   if (!v) return "";
+  if (cloze.value && !revealed.value)
+    return `Điền chỗ trống: ${blankSegs(highlightSegs(parseFurigana(sentence.value), highlight.value)).map((s) => s.base).join("")} ${v.exampleEn}, chạm để lật`;
   return revealed.value
     ? `Mặt sau: ${[v.japanese, v.reading, v.meaning].filter(Boolean).join(", ")}`
     : `Thẻ ${askVi.value ? v.meaning : v.japanese}, chạm để lật`;
@@ -47,7 +54,7 @@ const { data: word } = useQuery({
   queryFn: () => getWordDetail(getDb(), wordId.value),
   enabled: computed(() => !!wordId.value),
 });
-const highlight = computed(() => (word.value ? writtenForms(word.value) : [c.value?.japanese ?? ""]));
+const highlight = computed(() => c.value?.itemType === "grammar" ? highlightsOf(c.value.japanese) : (word.value ? writtenForms(word.value) : [c.value?.japanese ?? ""]));
 
 // Các nút ở chân màn thay nhau tại cùng một chỗ, nên lần chạm thứ hai của một cú chạm đúp sẽ trúng nút khác: bỏ qua nó.
 const DOUBLE_TAP_MS = 400;
@@ -91,15 +98,23 @@ const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, 
         <p class="muted">{{ left ? `Còn ${left} thẻ cần ôn.` : "Hôm nay không còn thẻ nào cần ôn." }}</p>
       </div>
       <button v-else-if="c" type="button" class="flash" :aria-label="cardLabel" @click="flip">
-        <span v-if="askVi" class="ask">{{ c.meaning }}</span>
+        <template v-if="cloze">
+          <FuriganaText :text="sentence" :highlight="highlight" :blank="!revealed" class="sentence" />
+          <span class="tr">{{ c.exampleEn }}</span>
+        </template>
+        <span v-else-if="askVi" class="ask">{{ c.meaning }}</span>
         <span v-else lang="ja" class="jp" :style="{ fontSize: size }">{{ c.japanese }}</span>
         <span v-if="!revealed" class="hint muted">Chạm để lật thẻ</span>
+        <span v-else-if="cloze" class="example">
+          <span lang="ja" class="reading">{{ c.japanese }}</span>
+          <span class="tr">{{ c.meaning }}</span>
+        </span>
         <template v-else>
           <span v-if="c.reading && c.reading !== c.japanese" lang="ja" class="reading">{{ c.reading }}</span>
           <span class="meaning">{{ c.meaning }}</span>
           <span v-if="c.exampleJp" class="example">
-            <FuriganaText :text="c.exampleFurigana || c.exampleJp" :highlight="highlight" />
-            <span lang="en" class="tr">{{ c.exampleEn }}</span>
+            <FuriganaText :text="sentence" :highlight="highlight" />
+            <span :lang="c.itemType === 'grammar' ? 'vi' : 'en'" class="tr">{{ c.exampleEn }}</span>
           </span>
         </template>
       </button>
@@ -130,6 +145,8 @@ ion-content { --padding-top: 16px; --padding-bottom: 0; }
 .ask { font-size: 34px; line-height: 1.3; font-weight: 600; }
 .hint { margin-top: 24px; font-size: 15px; }
 .reading { font-size: 26px; color: var(--accent); }
+.sentence :deep(*) { font-size: 24px; }
+.sentence :deep(rt) { font-size: 12px; }
 .meaning { font-size: 22px; font-weight: 600; }
 .example { width: 100%; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .tr { display: block; font-size: 15px; color: var(--text2); }

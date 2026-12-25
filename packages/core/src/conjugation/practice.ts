@@ -42,8 +42,8 @@ export function pickQuestion(
 }
 
 // NFKC: bàn phím Nhật gõ chữ rộng (ｎ, ｋａｉｔｅ); katakana thì đổi về hiragana.
-const clean = (s: string) => s.replace(/\s+/g, "").normalize("NFKC").toLowerCase();
-const toKana = (s: string) => toHiragana(clean(s));
+export const clean = (s: string) => s.replace(/\s+/g, "").normalize("NFKC").toLowerCase();
+export const toKana = (s: string) => toHiragana(clean(s));
 
 /** Đúng nếu khớp dạng kana hoặc dạng viết; nhận cả romaji (kaite → かいて). Hai phía luôn đổi về cùng một dạng rồi mới so. */
 export function isCorrect(input: string, form: ConjForm): boolean {

@@ -19,6 +19,7 @@ import ReadingNewPage from "./pages/ReadingNewPage.vue";
 import ReadingPage from "./pages/ReadingPage.vue";
 import ReviewPage from "./pages/ReviewPage.vue";
 import StudyPage from "./pages/StudyPage.vue";
+import ProgressPage from "./pages/ProgressPage.vue";
 import SavedPage from "./pages/SavedPage.vue";
 import "@ionic/vue/css/core.css";
 import "@ionic/vue/css/normalize.css";
@@ -66,8 +67,9 @@ const router = createRouter({
         { path: "learn/reading/new", component: ReadingNewPage },
         { path: "learn/reading/:id", component: ReadingPage },
         { path: "review", component: ReviewPage },
+        { path: "review/progress", component: ProgressPage },
         { path: "saved", component: SavedPage },
-        ...["dictionary", "kanji", "learn", "saved"].flatMap(details),
+        ...["dictionary", "kanji", "learn", "review", "saved"].flatMap(details),
         ...["review", "saved"].map((tab) => ({ path: `${tab}/session/:deckId`, component: StudyPage })),
       ],
     },

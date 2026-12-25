@@ -1,5 +1,7 @@
 import type { Queryable } from "./queryable";
-import type { Deck, DeckCategory, Card, CardDirection, CardContent, Rating } from "../shared/types";
+import type { Deck, DeckCategory, Card, CardDirection, CardContent, ItemType, Rating } from "../shared/types";
+import { hasCloze } from "../grammar/pattern";
+import { getGrammarDetail } from "./grammar.repo";
 import { schedule } from "../srs/scheduler";
 
 const PRESET_DECKS: Omit<Deck, "id">[] = [
@@ -15,6 +17,11 @@ const PRESET_DECKS: Omit<Deck, "id">[] = [
   { name: "N2 Kanji", category: "kanji", kind: "jlpt_kanji", level: "N2" },
   { name: "N1 Kanji", category: "kanji", kind: "jlpt_kanji", level: "N1" },
   { name: "Kanji đã lưu", category: "kanji", kind: "bookmarks_kanji", level: null },
+  { name: "N5 Ngữ pháp", category: "grammar", kind: "jlpt_grammar", level: "N5" },
+  { name: "N4 Ngữ pháp", category: "grammar", kind: "jlpt_grammar", level: "N4" },
+  { name: "N3 Ngữ pháp", category: "grammar", kind: "jlpt_grammar", level: "N3" },
+  { name: "N2 Ngữ pháp", category: "grammar", kind: "jlpt_grammar", level: "N2" },
+  { name: "N1 Ngữ pháp", category: "grammar", kind: "jlpt_grammar", level: "N1" },
 ];
 
 /** Tạo deck preset còn thiếu (theo kind + level), nên người dùng cũ cũng nhận deck mới. Idempotent. */
@@ -52,9 +59,7 @@ async function getDeck(db: Queryable, deckId: number): Promise<Deck | undefined>
   return r[0];
 }
 
-function itemTypeOf(deck: Deck): "word" | "kanji" {
-  return deck.category === "vocab" ? "word" : "kanji";
-}
+const ITEM_TYPE: Record<DeckCategory, ItemType> = { vocab: "word", kanji: "kanji", grammar: "grammar" };
 
 /** item_id của vùng chứa deck (từ seed hoặc bookmarks). */
 async function poolItemIds(db: Queryable, deck: Deck): Promise<number[]> {
@@ -82,7 +87,7 @@ async function poolItemIds(db: Queryable, deck: Deck): Promise<number[]> {
         "SELECT item_id AS id FROM bookmarks WHERE item_type = 'kanji' ORDER BY id",
       );
       break;
-    default:
+    default: // ngữ pháp: người học tự đưa mẫu vào ôn (startGrammar), không có mục mới tự động
       rows = [];
   }
   return rows.map((r) => r.id);
@@ -105,7 +110,7 @@ export async function introduceNewCards(
   if (n <= 0) return [];
   const deck = await getDeck(db, deckId);
   if (!deck) return [];
-  const itemType = itemTypeOf(deck);
+  const itemType = ITEM_TYPE[deck.category];
   const pool = await poolItemIds(db, deck);
   const carded = await cardedItemIds(db, deckId);
   const fresh = pool.filter((id) => !carded.has(id)).slice(0, n);
@@ -137,12 +142,14 @@ export async function introduceNewCards(
   return created;
 }
 
-/** Thẻ đến hạn của một deck (tham số: deck_id, giờ hiện tại). Deck "đã lưu" bỏ qua mục đã bỏ lưu, lưu lại thì học tiếp; deck JLPT bỏ qua từ mà từ điển mới đã rút khỏi cấp đó. */
-const DUE_WHERE = `deck_id = ? AND due <= ? AND (
+/** Thẻ còn trong vùng chứa của deck. Deck "đã lưu" bỏ qua mục đã bỏ lưu, lưu lại thì học tiếp; deck JLPT bỏ qua từ mà từ điển mới đã rút khỏi cấp đó. */
+export const ACTIVE = `(
   deck_id NOT IN (SELECT id FROM decks WHERE kind IN ('bookmarks_vocab', 'bookmarks_kanji'))
   OR EXISTS (SELECT 1 FROM bookmarks b WHERE b.item_type = cards.item_type AND b.item_id = cards.item_id))
   AND NOT EXISTS (SELECT 1 FROM decks d JOIN words w ON w.id = cards.item_id
     WHERE d.id = cards.deck_id AND d.kind = 'jlpt_vocab' AND w.jlpt_level IS NOT d.level)`;
+/** Thẻ đến hạn của một deck (tham số: deck_id, giờ hiện tại). Thẻ hẹn theo ngày thì ôn được từ đầu ngày; thẻ vừa quên (khoảng ôn 0) chờ đúng giờ. */
+const DUE_WHERE = `deck_id = ? AND (due <= ? OR (interval_days > 0 AND date(due, 'localtime') <= date('now', 'localtime'))) AND ${ACTIVE}`;
 
 /** Số thẻ đến hạn + số mục mới còn được giới thiệu hôm nay (theo newPerDay). */
 export async function getDeckCounts(
@@ -239,6 +246,22 @@ export async function getCardContent(
     };
   }
 
+  if (card.item_type === "grammar") {
+    const g = await getGrammarDetail(db, card.item_id);
+    const all = g?.examples ?? [];
+    const cloze = all.filter((e) => hasCloze(e.furigana ?? e.jp, g!.title));
+    const pool = cloze.length ? cloze : all; // không che được câu nào thì thẻ hỏi bằng nghĩa
+    const ex = pool[Math.floor(Math.random() * pool.length)];
+    return {
+      ...base,
+      japanese: g?.title ?? "",
+      meaning: g?.meaning_vi ?? null,
+      exampleJp: ex?.jp ?? null,
+      exampleFurigana: ex?.furigana ?? null,
+      exampleEn: ex?.vi ?? null,
+    };
+  }
+
   // kanji
   const k = (
     await db.select<{
@@ -307,4 +330,30 @@ export async function recordReview(
     lapses: res.state.lapses,
     due: res.due.toISOString(),
   };
+}
+
+export interface GrammarCard {
+  deck_id: number;
+  item_id: number;
+}
+
+/** Các mẫu ngữ pháp đã học: có thẻ nghĩa là đã học. */
+export const listGrammarCards = (db: Queryable): Promise<GrammarCard[]> =>
+  db.select<GrammarCard>("SELECT deck_id, item_id FROM cards WHERE item_type = 'grammar'");
+
+/** Đánh dấu đã học một mẫu ngữ pháp: tạo thẻ, đến hạn ngay. */
+export async function startGrammar(db: Queryable, grammarId: number): Promise<void> {
+  await db.execute(
+    `INSERT OR IGNORE INTO cards (deck_id, item_type, item_id, direction, due)
+     SELECT d.id, 'grammar', g.id, 'production', ?
+     FROM grammar g JOIN decks d ON d.kind = 'jlpt_grammar' AND d.level = g.jlpt_level WHERE g.id = ?`,
+    [new Date().toISOString(), grammarId],
+  );
+}
+
+/** Bỏ đánh dấu: xoá thẻ cùng lịch sử ôn của mẫu. */
+export async function removeGrammar(db: Queryable, grammarId: number): Promise<void> {
+  const mine = "item_type = 'grammar' AND item_id = ?";
+  await db.execute(`DELETE FROM reviews WHERE card_id IN (SELECT id FROM cards WHERE ${mine})`, [grammarId]);
+  await db.execute(`DELETE FROM cards WHERE ${mine}`, [grammarId]);
 }

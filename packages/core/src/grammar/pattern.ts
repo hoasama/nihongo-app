@@ -1,5 +1,6 @@
 // Biến dữ liệu ngữ pháp dạng chữ (structure, title, explanation) thành phần nhỏ để hiển thị.
 import { conjugate } from "../conjugation/conjugate";
+import { highlightSegs, parseFurigana } from "../shared/furigana";
 
 export interface StructureToken {
   /** slot: chỗ điền (N1, V-て…) · jp: phần tiếng Nhật cố định · note: dấu "/", "…", ghi chú */
@@ -83,3 +84,7 @@ export function highlightsOf(title: string): string[] {
   const forms = own ? [...formsOf(title, "plain"), ...formsOf(title, "polite")] : [];
   return [...new Set([...titleParts(title), ...forms.map((f) => f.form)])];
 }
+
+/** Câu ví dụ có chứa phần cố định của mẫu, tức là che đi thì thành câu điền chỗ trống. */
+export const hasCloze = (text: string, title: string): boolean =>
+  highlightSegs(parseFurigana(text), highlightsOf(title)).some((s) => s.hl);

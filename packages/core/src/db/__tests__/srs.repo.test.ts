@@ -11,11 +11,12 @@ describe("srs.repo decks", () => {
     t = makeTestDb();
   });
 
-  it("ensurePresetDecks tạo đúng 12 deck (6 vocab + 6 kanji), idempotent", async () => {
+  it("ensurePresetDecks tạo đúng 17 deck (6 vocab + 6 kanji + 5 ngữ pháp), idempotent", async () => {
     await ensurePresetDecks(t.q);
     await ensurePresetDecks(t.q); // lần 2 không tạo thêm
     const all = t.raw.prepare("SELECT category, COUNT(*) c FROM decks GROUP BY category").all();
     expect(all).toEqual([
+      { category: "grammar", c: 5 },
       { category: "kanji", c: 6 },
       { category: "vocab", c: 6 },
     ]);

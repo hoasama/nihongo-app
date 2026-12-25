@@ -2,7 +2,9 @@
 import { computed } from "vue";
 import { useQuery, useQueryClient } from "@tanstack/vue-query";
 import { useRoute } from "vue-router";
+import { alertController } from "@ionic/vue";
 import { getGrammarDetail } from "@nihongo/core/db/grammar.repo";
+import { listGrammarCards, removeGrammar, startGrammar } from "@nihongo/core/db/srs.repo";
 import { setSetting } from "@nihongo/core/db/user.repo";
 import { formsOf, highlightsOf, parseStructure, splitExplanation } from "@nihongo/core/grammar/pattern";
 import { getDb } from "../db/client";
@@ -15,8 +17,27 @@ const { data: grammar, isError, isLoading } = useQuery({
   queryKey: ["grammar", id],
   queryFn: () => getGrammarDetail(getDb(), id),
 });
-// Cho mục "Học tiếp" ở tab Học
-void setSetting(getDb(), "lastGrammarId", String(id)).then(() => qc.invalidateQueries({ queryKey: ["last-grammar"] }));
+const refresh = () => qc.invalidateQueries({ queryKey: ["grammar-cards"] });
+// Cho mục "Học tiếp" ở tab Học: biết đang học cấp nào
+void setSetting(getDb(), "lastGrammarId", String(id)).then(refresh);
+
+// Có thẻ ôn nghĩa là đã học mẫu này.
+const { data: cards } = useQuery({ queryKey: ["grammar-cards"], queryFn: () => listGrammarCards(getDb()) });
+const card = computed(() => cards.value?.find((c) => c.item_id === id));
+const learn = () => startGrammar(getDb(), id).then(refresh);
+const forget = () => removeGrammar(getDb(), id).then(refresh);
+// Luôn hỏi lại: nút này hiện đúng chỗ nút "Đã học" vừa bấm, chạm đúp là trúng.
+async function unmark() {
+  const alert = await alertController.create({
+    header: "Bỏ đánh dấu mẫu này?",
+    message: "Lịch ôn và các lần ôn của mẫu sẽ bị xoá. Chuỗi ngày học có thể giảm.",
+    buttons: [
+      { text: "Huỷ", role: "cancel" },
+      { text: "Bỏ đánh dấu", role: "destructive", handler: () => void forget() },
+    ],
+  });
+  await alert.present();
+}
 
 const points = computed(() => splitExplanation(grammar.value?.explanation_vi ?? ""));
 const forms = computed(() => (grammar.value ? formsOf(grammar.value.title) : []));
@@ -56,6 +77,14 @@ const highlight = computed(() => (grammar.value ? highlightsOf(grammar.value.tit
           <ExampleCard v-for="(e, i) in grammar.examples" :key="i" :jp="e.jp" :furigana="e.furigana" :translation="e.vi" :highlight="highlight" />
         </div>
       </template>
+
+      <div v-if="cards" class="learned">
+        <button v-if="!card" type="button" class="main-btn" @click="learn">Đã học, đưa vào ôn</button>
+        <div v-else class="card status">
+          <span aria-live="polite">Đã đưa vào ôn</span>
+          <button type="button" class="more" @click="unmark">Bỏ đánh dấu</button>
+        </div>
+      </div>
     </template>
   </DetailPage>
 </template>
@@ -73,4 +102,6 @@ ul { margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column
 .form .muted { font-size: 13px; }
 .pair { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 17px; }
 .ex { font-size: 15px; color: var(--text2); }
+.learned { margin-top: 24px; }
+.status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 52px; padding: 4px 16px; }
 </style>
