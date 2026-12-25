@@ -1,6 +1,6 @@
 // Nội dung học cho từng thể: quy tắc theo nhóm, lưu ý, mẫu ngữ pháp liên quan (khớp theo tiêu đề
 // trong bảng grammar). Dạng chia thực tế lấy từ conjugate.ts, ở đây chỉ là lời giải thích.
-import type { ConjKind } from "@nihongo/core/conjugation/conjugate";
+import { conjugate, type ConjKind } from "./conjugate";
 
 export interface FormInfo {
   /** Dùng để làm gì, 1–2 câu */
@@ -310,3 +310,13 @@ export const ADJ_INFO: Record<string, FormInfo> = {
 
 export const infoOf = (kind: ConjKind, id: string): FormInfo | undefined =>
   (kind === "verb" ? VERB_INFO : ADJ_INFO)[id];
+
+/** Ví dụ minh hoạ: chia các từ mẫu sang thể `id`, gom theo nhóm quy tắc. */
+export function examplesOf(kind: ConjKind, id: string) {
+  const out: Record<string, { base: string; w: string; k: string }[]> = {};
+  for (const [w, k, pos, group] of EXAMPLES[kind]) {
+    const f = conjugate(w, k, [pos])?.forms.find((x) => x.id === id);
+    if (f) (out[group] ??= []).push({ base: w, w: f.w, k: f.k });
+  }
+  return out;
+}

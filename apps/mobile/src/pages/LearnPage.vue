@@ -9,8 +9,8 @@ import Icon from "../shared/Icon.vue";
 
 const ITEMS = [
   { char: "文", title: "Ngữ pháp", desc: "Mẫu câu N5–N1 kèm ví dụ", to: "/learn/grammar" },
-  { char: "活", title: "Chia thể", desc: "Luyện chia động từ, tính từ" },
-  { char: "読", title: "Luyện đọc", desc: "Đoạn văn ngắn có furigana" },
+  { char: "活", title: "Chia thể", desc: "Luyện chia động từ, tính từ", to: "/learn/conjugation" },
+  { char: "読", title: "Luyện đọc", desc: "Đoạn văn ngắn có furigana", to: "/learn/reading" },
 ];
 
 // Mẫu ngữ pháp mở gần nhất (GrammarPage ghi lại).
@@ -33,15 +33,14 @@ const { data: last } = useQuery({
     </ion-header>
     <ion-content>
       <div class="stack">
-        <component :is="it.to ? RouterLink : 'div'" v-for="it in ITEMS" :key="it.title" :to="it.to" class="card item" :class="{ press: it.to }">
+        <RouterLink v-for="it in ITEMS" :key="it.title" :to="it.to" class="card press item">
           <span lang="ja" aria-hidden="true" class="char">{{ it.char }}</span>
           <span class="text">
             <span class="title">{{ it.title }}</span>
             <span class="desc muted">{{ it.desc }}</span>
           </span>
-          <Icon v-if="it.to" name="next" :size="16" class="muted" />
-          <span v-else class="tag pos">Sắp có</span>
-        </component>
+          <Icon name="next" :size="16" class="muted" />
+        </RouterLink>
       </div>
       <template v-if="last">
         <h2 class="h2">Học tiếp</h2>

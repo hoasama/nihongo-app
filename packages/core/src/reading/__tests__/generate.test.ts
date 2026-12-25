@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect, beforeEach } from "vitest";
-import { makeTestDb, type TestDb } from "@nihongo/core/db/__tests__/makeTestDb";
+import { makeTestDb, type TestDb } from "../../db/__tests__/makeTestDb";
 import { buildPrompt, loadControlledLists } from "../generate";
 
 describe("danh sách kiểm soát cho bài đọc", () => {

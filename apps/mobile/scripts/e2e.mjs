@@ -1,7 +1,7 @@
 // Chạy bản build (dist/) trong Edge/Chrome ẩn với hồ sơ tạm: tải từ điển, tìm, lưu từ, khoá file, offline.
 // Dùng: npm run test:mobile (ở gốc repo)
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
@@ -41,13 +41,18 @@ let seedHits = 0;
 let flaky = false;
 let newVersion = ""; // khác rỗng: worker trả về đòi phiên bản từ điển này
 let resumeSeed; // khi có newVersion, seed.bin gửi một nửa rồi treo tới khi gọi hàm này
+const SDK = readdirSync(join(DIST, "assets")).find((f) => /^sdk-.*\.js$/.test(f)); // phần chỉ tải khi cần
+const NEW_SDK = "sdk-e2e.js";
+let deployed = false; // true: server đã lên bản mới, SDK đổi tên và file tên cũ không còn
 const SEED_VERSION = JSON.parse(readFileSync(join(import.meta.dirname, "../src/seed.json"), "utf8")).version;
 const server = createServer((req, res) => {
   const { pathname } = new URL(req.url, "http://x");
-  const file = pathname.startsWith("/app/") ? pathname.slice(5) || "index.html" : "";
+  let file = pathname.startsWith("/app/") ? pathname.slice(5) || "index.html" : "";
+  if (deployed && file.startsWith("assets/sdk-")) file = file.endsWith(NEW_SDK) ? `assets/${SDK}` : "";
   if (!file || !existsSync(join(DIST, file))) return res.writeHead(404).end();
   if (file === "seed.bin") seedHits++;
   let body = readFileSync(join(DIST, file));
+  if (deployed && file === "sw.js") body = Buffer.from(body.toString().replaceAll(SDK, NEW_SDK));
   if (newVersion && /worker-.*\.js$/.test(file)) body = Buffer.from(body.toString().replaceAll(SEED_VERSION, newVersion));
   if (flaky && /worker-.*\.js$/.test(file)) {
     flaky = false; // chỉ cho trang, không để service worker lưu lại bản này
@@ -220,12 +225,76 @@ try {
     ["learn/grammar", `document.querySelectorAll('a[href*="/learn/grammar/"]').length > 50`],
     ["learn/grammar/1", `${text("Các thể")} && ${text("じゃありませんでした")}`],
     ["learn", `${text("Học tiếp")} && ${text("〜は〜です")}`],
+    ["learn/conjugation", `document.querySelectorAll('a[href*="/learn/conjugation/verb/"]').length > 25`],
+    ["learn/reading", `document.querySelectorAll('a.item[href*="/learn/reading/"]').length === 7`],
+    ["learn/reading/n5-watashi-no-ichinichi", text("Mỗi sáng tôi dậy lúc 6 giờ.")],
     ["review", `document.querySelectorAll(".go").length > 5`],
   ];
   for (const [path, ready] of SCREENS) {
     await tab.js(`location.hash = "#/${path}"`);
     check(`màn ${path}`, true, `${await tab.until(ready)} ms`);
   }
+
+  // Luyện chia thể: trả lời sai rồi sang câu tiếp.
+  await tab.js(`location.hash = "#/learn/conjugation/verb/te"`);
+  const ANSWER = `document.querySelector('input[aria-label="Câu trả lời"]')`;
+  await tab.until(`${text("書いて")} && ${ANSWER}`);
+  const submit = `${ANSWER}.form.requestSubmit()`;
+  // Bàn phím Nhật: chữ còn gạch chân (chưa xác nhận) cũng phải bấm Kiểm tra được.
+  const compose = (input, v) => `{ const i = ${input}; i.dispatchEvent(new CompositionEvent("compositionstart")); i.value = "${v}"; i.dispatchEvent(new Event("input", { bubbles: true })); }`;
+  const canSubmit = (input) => `!${input}.form.querySelector("[type=submit]").disabled`;
+  await tab.js(compose(ANSWER, "x"));
+  await tab.until(canSubmit(ANSWER));
+  await tab.js(submit);
+  await tab.until(`${text("Chưa đúng")}`);
+  await tab.js(submit);
+  await tab.until(`!${text("Chưa đúng")} && ${ANSWER}.value === "" && document.activeElement === ${ANSWER}`);
+  check("luyện chia thể: chấm rồi sang câu tiếp", true);
+
+  // Tạo bài đọc bằng AI (API giả): lỗi thì báo, được thì mở bài mới, còn sau khi tải lại, xoá được.
+  await tab.js(`location.hash = "#/learn/reading"`);
+  await tab.until(`document.querySelector(".new")`);
+  await sleep(500);
+  await tab.js(`document.querySelector(".new").click()`);
+  const TOPIC = `document.querySelector('input[aria-label="Chủ đề"]')`;
+  await tab.until(TOPIC);
+  await sleep(500);
+  await tab.js(compose(TOPIC, "chợ"));
+  await tab.until(canSubmit(TOPIC));
+  check("đang gõ dở vẫn bấm được nút", true);
+  const reading = { titleJp: "{市場|いちば}", titleVi: "Chợ thử", sentences: [{ jp: "{市場|いちば}へ{行|い}きます。", vi: "Tôi đi chợ thử." }] };
+  await tab.js(`window.__fetch = window.fetch; window.__status = 400;
+    window.fetch = async (url, init) => { window.__sent = { url: String(url), key: init.headers["x-goog-api-key"] };
+      return new Response(${JSON.stringify(JSON.stringify({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: JSON.stringify(reading) }] } }] }))}, { status: window.__status }); };
+    const set = (el, v) => { el.value = v; for (const t of ["input", "change"]) el.dispatchEvent(new Event(t, { bubbles: true })); };
+    set(${TOPIC}, "đi chợ"); set(document.querySelector('input[type="password"]'), "khoa-thu"); ${TOPIC}.form.requestSubmit()`);
+  await tab.until(`${text("Lỗi API 400")} && !${text("Đang tạo…")}`);
+  check("tạo bài lỗi thì báo, giữ chủ đề", (await tab.js(`return ${TOPIC}.value`)) === "đi chợ");
+  await go(`${PAGE}.querySelector("ion-back-button").click()`);
+  await tab.until(`location.hash === "#/learn/reading" && !document.querySelector("a.status")`);
+  check("xem lỗi rồi thì danh sách không báo lại", true);
+  await go(`document.querySelector(".new").click()`);
+  await tab.until(TOPIC);
+  await tab.js(`window.__status = 200; ${compose(TOPIC, "đi chợ")} ${TOPIC}.form.requestSubmit()`);
+  await tab.until(`location.hash.includes("/learn/reading/gen-") && ${text("Tôi đi chợ thử.")}`);
+  const sent = await tab.js(`window.fetch = window.__fetch; return window.__sent`);
+  check("tạo bài xong thì mở bài", sent.key === "khoa-thu" && !sent.url.includes("khoa-thu"), sent.url);
+  await sleep(700);
+  await go(`${PAGE}.querySelector("ion-back-button").click()`);
+  const backTo = await tab.js("return location.hash");
+  check("quay lại từ bài mới về danh sách", backTo === "#/learn/reading", backTo);
+  await tab.js("window.__old = 1; location.reload()").catch(() => {});
+  await tab.until(`!window.__old && ${text("Chợ thử")}`);
+  await tab.js(`document.querySelector('a[href*="/learn/reading/gen-"]').click()`);
+  await tab.until(`document.querySelector(".delete")`);
+  await sleep(500);
+  await tab.js(`document.querySelector(".delete").click()`);
+  await tab.until(`document.querySelector("ion-alert .alert-button-role-destructive")`);
+  await sleep(500);
+  await tab.js(`document.querySelector("ion-alert .alert-button-role-destructive").click()`);
+  await tab.until(`location.hash === "#/learn/reading" && !document.querySelector('a[href*="/learn/reading/gen-"]') && localStorage.getItem("reading.generated") === "[]"`);
+  check("bài AI còn sau khi tải lại, xoá được", true);
+
   await tab.js(`location.hash = "#/kanji"`);
   for (const [hanViet, literal] of [["phát", "発"], ["lục", "緑"], ["hắc", "黒"], ["vi", "微"], ["ác", "握"]]) {
     await tab.js(`const i = document.querySelector('input[aria-label="Tìm kanji"]'); i.value = "${hanViet}"; i.dispatchEvent(new Event("input", { bubbles: true }))`);
@@ -330,11 +399,23 @@ try {
   await tab.js(`location.hash = "#/"`);
   await tab.renew("location.reload()"); // nạp lại worker gốc và service worker
   await tab.js("await navigator.serviceWorker.ready");
+
+  // Lên bản mới khi app đang mở: trang cũ vẫn tải được phần của nó, đóng rồi mở lại mới sang bản mới.
+  const cached = `(await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.includes("/sdk-")).map((u) => u.split("/").pop()).join()`;
+  deployed = true;
+  await tab.until(`(await (await navigator.serviceWorker.ready).update(), (${cached}).includes("${NEW_SDK}")) && !(await navigator.serviceWorker.ready).installing`);
+  await sleep(500);
+  const lazy = await tab.js(`return import("${APP}assets/${SDK}").then(() => "ok", (e) => e.message)`);
+  check("có bản mới khi app đang mở: trang cũ vẫn chạy đủ", lazy === "ok", lazy);
   await tab.close();
+  await sleep(1500); // mở lại trong vài ms thì đôi khi trình duyệt để bản mới chờ thêm một lần mở nữa
   server.closeAllConnections();
   await new Promise((r) => server.close(r));
   tab = await openTab();
   await tab.go(APP);
+  await tab.until(`(${cached}) === "${NEW_SDK}"`);
+  check("mở lại app thì sang bản mới", true);
+  await sleep(500); // chờ trang tự nạp lại bằng bản mới
   await tab.until(LIST);
   check("offline: tìm", (await tab.search("食べる")).n > 0);
   await openWord(tab);

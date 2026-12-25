@@ -2,11 +2,11 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import { flushPromises, mount } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
-import type { Reading } from "../readings";
+import type { Reading } from "@nihongo/core/reading/readings";
 
 const api = vi.hoisted(() => ({ reply: (_r: unknown) => {} }));
-vi.mock("../generate", async (original) => ({
-  ...(await original<typeof import("../generate")>()),
+vi.mock("@nihongo/core/reading/generate", async (original) => ({
+  ...(await original<typeof import("@nihongo/core/reading/generate")>()),
   generateReading: () => new Promise((resolve) => (api.reply = resolve)),
 }));
 

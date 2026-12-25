@@ -8,7 +8,9 @@ export default defineConfig({
   plugins: [
     vue(),
     VitePWA({
-      registerType: "autoUpdate",
+      // Bản mới tải sẵn rồi chờ, lần mở app sau mới dùng (main.ts). "autoUpdate" thay ngay khi app đang mở và xoá file của bản
+      // cũ, nên trang đang chạy không tải được các phần chỉ tải khi cần (vd SDK Claude).
+      registerType: "prompt",
       manifest: {
         name: "Nihongo — Học tiếng Nhật",
         short_name: "Nihongo",
@@ -22,7 +24,7 @@ export default defineConfig({
         ],
       },
       // seed.bin không nằm trong cache này: worker tải một lần rồi lưu vào OPFS.
-      workbox: { globPatterns: ["**/*.{js,css,html,wasm,png,svg,woff2}"] },
+      workbox: { clientsClaim: true, globPatterns: ["**/*.{js,css,html,wasm,png,svg,woff2}"] },
     }),
   ],
   worker: { format: "es" },

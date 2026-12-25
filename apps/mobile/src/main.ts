@@ -12,6 +12,11 @@ import KanjiPage from "./pages/KanjiPage.vue";
 import LearnPage from "./pages/LearnPage.vue";
 import GrammarListPage from "./pages/GrammarListPage.vue";
 import GrammarPage from "./pages/GrammarPage.vue";
+import ConjListPage from "./pages/ConjListPage.vue";
+import ConjPage from "./pages/ConjPage.vue";
+import ReadingListPage from "./pages/ReadingListPage.vue";
+import ReadingNewPage from "./pages/ReadingNewPage.vue";
+import ReadingPage from "./pages/ReadingPage.vue";
 import ReviewPage from "./pages/ReviewPage.vue";
 import StudyPage from "./pages/StudyPage.vue";
 import SavedPage from "./pages/SavedPage.vue";
@@ -34,6 +39,13 @@ const details = (tab: string) => [
   { path: `${tab}/grammar/:id`, component: GrammarPage },
 ];
 
+// Bản mới tải sẵn từ lần mở trước (xem registerType trong vite.config.ts): chuyển sang ngay lúc khởi động, khi chưa có gì dở dang.
+navigator.serviceWorker?.getRegistration().then((reg) => {
+  if (!reg?.waiting) return;
+  navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
+  reg.waiting.postMessage({ type: "SKIP_WAITING" });
+});
+
 // hash history: host tĩnh (GitHub Pages) không cần cấu hình chuyển hướng
 const router = createRouter({
   history: createWebHashHistory(),
@@ -48,6 +60,11 @@ const router = createRouter({
         { path: "kanji", component: KanjiListPage },
         { path: "learn", component: LearnPage },
         { path: "learn/grammar", component: GrammarListPage },
+        { path: "learn/conjugation", component: ConjListPage },
+        { path: "learn/conjugation/:kind/:form", component: ConjPage },
+        { path: "learn/reading", component: ReadingListPage },
+        { path: "learn/reading/new", component: ReadingNewPage },
+        { path: "learn/reading/:id", component: ReadingPage },
         { path: "review", component: ReviewPage },
         { path: "saved", component: SavedPage },
         ...["dictionary", "kanji", "learn", "saved"].flatMap(details),

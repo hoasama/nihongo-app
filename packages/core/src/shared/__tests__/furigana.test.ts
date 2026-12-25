@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { expect, it } from "vitest";
-import { highlightSegs, parseFurigana } from "../furigana";
+import { describe, expect, it } from "vitest";
+import { toFurigana, furiganaToPlain, highlightSegs, parseFurigana } from "../furigana";
 
 it("parseFurigana tách chữ Hán kèm cách đọc, giữ nguyên phần còn lại", () => {
   expect(parseFurigana("もう{会|あ}った{人|ひと}")).toEqual([
@@ -11,6 +11,7 @@ it("parseFurigana tách chữ Hán kèm cách đọc, giữ nguyên phần còn 
   ]);
   expect(parseFurigana("かな{x}|")).toEqual([{ base: "かな{x}|" }]);
   expect(parseFurigana("")).toEqual([]);
+  expect(furiganaToPlain("もう{会|あ}った{人|ひと}")).toBe("もう会った人");
 });
 
 it("highlightSegs tô phần của mẫu ngữ pháp, không tô trợ từ nằm giữa từ khác", () => {
@@ -24,4 +25,15 @@ it("highlightSegs tô phần của mẫu ngữ pháp, không tô trợ từ nằ
   const segs = highlightSegs(parseFurigana("{田中|たなか}さんは {先生|せんせい}です。"), ["は", "です"]);
   expect(segs.map((s) => s.base).join("")).toBe("田中さんは 先生です。");
   expect(segs.map((s) => s.rt).filter(Boolean)).toEqual(["たなか", "せんせい"]);
+});
+
+describe("toFurigana", () => {
+  it.each([
+    ["開けません", "あけません", "{開|あ}けません"],
+    ["来ない", "こない", "{来|こ}ない"],
+    ["取り替えて", "とりかえて", "{取|と}り{替|か}えて"],
+    ["食べ物", "たべもの", "{食|た}べ{物|もの}"],
+    ["します", "します", "します"],
+    ["食べる", "くう", "{食べる|くう}"], // cách đọc không khớp
+  ])("%s + %s", (w, k, out) => expect(toFurigana(w, k)).toBe(out));
 });
