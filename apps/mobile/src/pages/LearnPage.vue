@@ -9,7 +9,7 @@ import Icon from "../shared/Icon.vue";
 
 const ITEMS = [
   { char: "文", title: "Ngữ pháp", desc: "Mẫu câu N5–N1 kèm ví dụ", to: "/learn/grammar" },
-  { char: "活", title: "Chia thể", desc: "Luyện chia động từ, tính từ" },
+  { char: "活", title: "Chia thể", desc: "Luyện chia động từ, tính từ", to: "/learn/conjugation" },
   { char: "読", title: "Luyện đọc", desc: "Đoạn văn ngắn có furigana" },
 ];
 

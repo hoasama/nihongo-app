@@ -1,12 +1,12 @@
 <script setup lang="ts">
 // Luyện chia thể: cho một từ cùng cấp + một thể, người học gõ dạng đã chia (kana, kanji hoặc romaji).
-import { computed, nextTick, ref, watch } from "vue";
+import { nextTick, ref, watch } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 import { getDb } from "../../db/client";
 import { listConjugatableWords } from "@nihongo/core/db/words.repo";
 import type { ConjKind, ConjLevel } from "@nihongo/core/conjugation/conjugate";
 import SpeakButton from "../../shared/tts/SpeakButton.vue";
-import { isCorrect, pickQuestion, practicePool, type Question } from "@nihongo/core/conjugation/practice";
+import { useConjPractice } from "@nihongo/core/conjugation/useConjPractice";
 
 const props = defineProps<{ kind: ConjKind; formIds: string[]; defaultLevel: ConjLevel; hideLevel?: boolean }>();
 
@@ -18,37 +18,10 @@ const { data: words, isLoading } = useQuery({
   queryKey: ["conj-pool", level, () => props.kind],
   queryFn: () => listConjugatableWords(getDb(), level.value, props.kind),
 });
-const pool = computed(() => practicePool(words.value ?? [], props.kind));
+const { q, answer, result, score, next, submit } = useConjPractice(words, () => props.kind, () => props.formIds);
 
-const q = ref<Question | null>(null);
-const answer = ref("");
-const result = ref<boolean | null>(null);
-const score = ref({ right: 0, total: 0 });
 const inputEl = ref<{ focus: () => void } | null>(null);
-
-function next() {
-  q.value = pickQuestion(pool.value, props.kind, props.formIds);
-  answer.value = "";
-  result.value = null;
-  nextTick(() => inputEl.value?.focus());
-}
-// Đổi cấp, loại từ hoặc tập thể → câu mới, điểm về 0.
-watch(
-  [pool, () => props.formIds.join()],
-  () => {
-    score.value = { right: 0, total: 0 };
-    next();
-  },
-  { immediate: true },
-);
-
-function submit() {
-  if (!q.value) return;
-  if (result.value !== null) return next(); // Enter lần 2 = câu tiếp
-  if (!answer.value.trim()) return;
-  result.value = isCorrect(answer.value, q.value.form);
-  score.value = { right: score.value.right + (result.value ? 1 : 0), total: score.value.total + 1 };
-}
+watch(q, () => nextTick(() => inputEl.value?.focus()), { immediate: true });
 </script>
 
 <template>

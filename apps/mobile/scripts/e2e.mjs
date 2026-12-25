@@ -219,12 +219,25 @@ try {
     ["learn/grammar", `document.querySelectorAll('a[href*="/learn/grammar/"]').length > 50`],
     ["learn/grammar/1", `${text("Các thể")} && ${text("じゃありませんでした")}`],
     ["learn", `${text("Học tiếp")} && ${text("〜は〜です")}`],
+    ["learn/conjugation", `document.querySelectorAll('a[href*="/learn/conjugation/verb/"]').length > 25`],
     ["review", `document.querySelectorAll(".go").length > 5`],
   ];
   for (const [path, ready] of SCREENS) {
     await tab.js(`location.hash = "#/${path}"`);
     check(`màn ${path}`, true, `${await tab.until(ready)} ms`);
   }
+
+  // Luyện chia thể: trả lời sai rồi sang câu tiếp.
+  await tab.js(`location.hash = "#/learn/conjugation/verb/te"`);
+  const ANSWER = `document.querySelector('input[aria-label="Câu trả lời"]')`;
+  await tab.until(`${text("書いて")} && ${ANSWER}`);
+  const submit = `${ANSWER}.form.requestSubmit()`;
+  await tab.js(`${ANSWER}.value = "x"; ${ANSWER}.dispatchEvent(new Event("input", { bubbles: true })); ${submit}`);
+  await tab.until(`${text("Chưa đúng")}`);
+  await tab.js(submit);
+  await tab.until(`!${text("Chưa đúng")} && ${ANSWER}.value === "" && document.activeElement === ${ANSWER}`);
+  check("luyện chia thể: chấm rồi sang câu tiếp", true);
+
   await tab.js(`location.hash = "#/kanji"`);
   for (const [hanViet, literal] of [["phát", "発"], ["lục", "緑"], ["hắc", "黒"], ["vi", "微"], ["ác", "握"]]) {
     await tab.js(`const i = document.querySelector('input[aria-label="Tìm kanji"]'); i.value = "${hanViet}"; i.dispatchEvent(new Event("input", { bubbles: true }))`);

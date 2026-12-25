@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { ADJ_INFO, VERB_INFO } from "../../conjugation/formInfo";
+import { ADJ_INFO, VERB_INFO } from "@nihongo/core/conjugation/formInfo";
 import { CONJUGABLE, formsOf, highlightsOf, parseStructure, splitExplanation } from "@nihongo/core/grammar/pattern";
 
 // [chỗ điền] phần cố định (ghi chú)

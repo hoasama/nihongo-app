@@ -6,12 +6,12 @@ import { useRoute, useRouter, RouterLink } from "vue-router";
 import { useQuery } from "@tanstack/vue-query";
 import { getDb } from "../../db/client";
 import { listGrammarByTitles } from "@nihongo/core/db/grammar.repo";
-import { ADJ_FORMS, VERB_FORMS, conjugate, type ConjKind, type ConjLevel } from "@nihongo/core/conjugation/conjugate";
+import { ADJ_FORMS, VERB_FORMS, type ConjKind, type ConjLevel } from "@nihongo/core/conjugation/conjugate";
 import { useScrollToCurrent } from "../../shared/useScrollToCurrent";
 import LevelTag from "../../shared/LevelTag.vue";
 import SpeakButton from "../../shared/tts/SpeakButton.vue";
 import ConjPractice from "./ConjPractice.vue";
-import { EXAMPLES, RULE_LABEL, infoOf } from "./formInfo";
+import { RULE_LABEL, examplesOf, infoOf } from "@nihongo/core/conjugation/formInfo";
 
 const LEVELS: ConjLevel[] = ["N5", "N4", "N3"];
 const KINDS = [
@@ -34,18 +34,7 @@ const groups = computed(() =>
 const current = computed(() => forms.value.find((f) => f.id === formId.value) ?? null);
 const info = computed(() => (current.value ? infoOf(kind.value, current.value.id) : undefined));
 
-// Ví dụ minh hoạ: chia các từ mẫu sang thể đang chọn, gom theo nhóm quy tắc.
-const examples = computed(() => {
-  const id = current.value?.id;
-  if (!id) return {};
-  const out: Record<string, { base: string; w: string; k: string }[]> = {};
-  for (const [w, k, pos, group] of EXAMPLES[kind.value]) {
-    const t = conjugate(w, k, [pos]);
-    const f = t?.forms.find((x) => x.id === id);
-    if (t && f) (out[group] ??= []).push({ base: w, w: f.w, k: f.k });
-  }
-  return out;
-});
+const examples = computed(() => (current.value ? examplesOf(kind.value, current.value.id) : {}));
 
 const { data: grammar } = useQuery({
   queryKey: ["conj-grammar", kind, formId],

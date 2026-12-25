@@ -18,6 +18,17 @@ export function parseFurigana(t: string): FuriganaSeg[] {
   return segs;
 }
 
+/** Ghép cách đọc lên phần chữ Hán: (開けません, あけません) → "{開|あ}けません". Không khớp được thì đặt cách đọc trên cả từ. */
+export function toFurigana(written: string, kana: string): string {
+  if (written === kana) return written;
+  const parts = written.match(/[ぁ-ゖァ-ヺー]+|[^ぁ-ゖァ-ヺー]+/g) ?? [];
+  const isKana = (p: string) => /^[ぁ-ゖァ-ヺー]/.test(p);
+  const m = new RegExp(`^${parts.map((p) => (isKana(p) ? p : "(.+?)")).join("")}$`).exec(kana);
+  if (!m) return `{${written}|${kana}}`;
+  let i = 1;
+  return parts.map((p) => (isKana(p) ? p : `{${p}|${m[i++]}}`)).join("");
+}
+
 /**
  * Đánh dấu các đoạn `parts` trong câu, chữ Hán có furigana thì tô cả cụm.
  * Trợ từ một chữ (は, が…) chỉ nhận khi chữ sau không phải hiragana, để khỏi tô nhầm giữa từ (は trong はな).
