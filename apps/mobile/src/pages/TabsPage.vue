@@ -32,7 +32,7 @@ function toTabRoot(e: Event) {
         <ion-tab-button v-for="t in TABS" :key="t.tab" :tab="t.tab" :href="`/${t.tab}`" :class="{ raised: t.tab === 'learn' }">
           <template v-if="t.tab === 'learn'">
             <span class="float">
-              <!-- Hoa anh đào của public/icon.svg, bỏ nền -->
+              <!-- Cùng hình với icon app (public/icon.svg) -->
               <svg aria-hidden="true" width="40" height="40" viewBox="70 70 372 372">
                 <g v-for="i in 5" :key="i" :transform="`rotate(${i * 72} 256 256)`">
                   <path class="petal" d="M256 256C189.600 233.900 163.800 145.400 206.200 84.600L256 108.500L305.800 84.600C348.200 145.400 322.400 233.900 256 256Z" />
@@ -55,6 +55,11 @@ function toTabRoot(e: Event) {
 
 <style scoped>
 .studying ion-tab-bar { display: none; }
+/* Đang gõ chữ trên máy cảm ứng: bàn phím đẩy thanh tab lên, che mất chỗ. Ionic chỉ tự ẩn trong app native.
+   shortcut: dựa vào focus, Android đóng bàn phím bằng nút Back thì thanh tab còn ẩn tới khi chạm ra ngoài; cần đúng hơn thì dùng visualViewport. */
+@media (pointer: coarse) {
+  ion-tabs:has(input:focus, textarea:focus) ion-tab-bar { display: none; }
+}
 .pill { width: 56px; height: 28px; border-radius: 14px; display: grid; place-items: center; }
 ion-tab-button { font-size: 11px; --padding-start: 0; --padding-end: 0; }
 ion-label { margin: 2px 0 0; font-size: 11px; font-weight: 500; }

@@ -19,7 +19,13 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 // EF-0.2 (kiểu Anki), KHÔNG chạy công thức EF — entry again:1 ở đây không được dùng.
 const Q: Record<Rating, number> = { again: 1, hard: 3, good: 4, easy: 5 };
 
-/** SM-2 thuần. Không đụng DB/Vue — toàn bộ "bộ não" xếp lịch nằm ở đây. */
+// Số ngày cho lần đúng thứ 1 và thứ 2. SM-2 gốc cố định 1 và 6 ngày, ở đây tách theo mức chấm.
+const FIRST_DAYS = [
+  { hard: 1, good: 2, easy: 4 },
+  { hard: 3, good: 6, easy: 8 },
+];
+
+/** SM-2, trừ hai mốc đầu. Không đụng DB/Vue — toàn bộ "bộ não" xếp lịch nằm ở đây. */
 export function schedule(state: CardState, rating: Rating, now: Date): ScheduleResult {
   if (rating === "again") {
     return {
@@ -35,8 +41,7 @@ export function schedule(state: CardState, rating: Rating, now: Date): ScheduleR
 
   // đúng (hard/good/easy)
   let intervalDays: number;
-  if (state.repetitions === 0) intervalDays = 1;
-  else if (state.repetitions === 1) intervalDays = 6;
+  if (state.repetitions < FIRST_DAYS.length) intervalDays = FIRST_DAYS[state.repetitions][rating];
   else {
     const factor =
       rating === "hard" ? 1.2 : rating === "easy" ? state.easeFactor * 1.3 : state.easeFactor;

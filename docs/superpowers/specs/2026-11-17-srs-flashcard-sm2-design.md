@@ -124,8 +124,8 @@ export function schedule(state: CardState, rating: Rating, now: Date): ScheduleR
 
 - **again:** `repetitions = 0`, `lapses += 1`, `due = now + 10 phút`, `easeFactor` giảm theo công thức (kẹp ≥ 1.3), `intervalDays = 0`.
 - **hard/good/easy (đúng):**
-  - `repetitions === 0` → `intervalDays = 1`
-  - `repetitions === 1` → `intervalDays = 6`
+  - `repetitions === 0` → `intervalDays` = 1 / 2 / 4 (hard / good / easy)
+  - `repetitions === 1` → `intervalDays` = 3 / 6 / 8 (hard / good / easy)
   - còn lại → `intervalDays = round(intervalDays × easeFactor)`; **hard** dùng hệ số thấp hơn (~1.2) thay cho easeFactor; **easy** có thưởng (×1.3)
   - `easeFactor += 0.1 − (5 − q) × (0.08 + (5 − q) × 0.02)`, kẹp **≥ 1.3**
   - `repetitions += 1`, `due = now + intervalDays ngày`

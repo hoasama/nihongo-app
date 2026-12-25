@@ -86,6 +86,7 @@ const reading = (b: BookmarkDetailed) => (b.item_type === "kanji" ? b.reading?.s
 
     <ion-content>
       <template v-if="items.length">
+        <p class="tip muted">Vuốt sang trái để bỏ lưu.</p>
         <div class="card list">
           <ion-item-sliding v-for="b in items" :key="b.id">
             <ion-item button :detail="false" lines="none" @click="tap(b)">
@@ -103,7 +104,6 @@ const reading = (b: BookmarkDetailed) => (b.item_type === "kanji" ? b.reading?.s
             </ion-item-options>
           </ion-item-sliding>
         </div>
-        <p class="tip muted">Vuốt sang trái để bỏ lưu.</p>
       </template>
       <p v-else-if="isError" class="empty">Không đọc được dữ liệu. Hãy đóng app rồi mở lại.</p>
       <p v-else-if="data" class="empty">Chưa lưu mục nào. Mở một mục rồi bấm nút lưu ở góc trên.</p>
@@ -122,9 +122,9 @@ const reading = (b: BookmarkDetailed) => (b.item_type === "kanji" ? b.reading?.s
 <style scoped>
 .on { color: var(--accent); }
 .tabs { margin-bottom: 16px; }
-ion-item { --padding-start: 0; --inner-padding-end: 0; --background: var(--panel); --background-activated: var(--line); --background-activated-opacity: 1; font-size: 16px; }
+ion-item { --padding-start: 0; --inner-padding-end: 0; --background: var(--panel); --background-activated: var(--line2); --background-activated-opacity: 1; font-size: 16px; }
 ion-item-options { border: 0; }
 ion-item-option { min-width: 72px; --background: var(--danger); --color: #ffffff; }
-.tip { margin: 12px 4px 0; font-size: 14px; }
+.tip { margin: 0 4px 8px; font-size: 14px; }
 .foot { padding: 12px 16px 32px; /* nút Học nổi lấn lên 24px */ background: var(--bg); }
 </style>

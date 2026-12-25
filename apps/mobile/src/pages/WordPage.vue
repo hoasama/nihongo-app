@@ -69,7 +69,7 @@ const highlight = computed(() => (word.value ? writtenForms(word.value) : []));
         </li>
       </ol>
       <button v-if="allSenses || moreSenses || hasEn" type="button" class="more" :aria-expanded="allSenses" @click="allSenses = !allSenses">
-        {{ allSenses ? "Thu gọn" : moreSenses ? "Xem thêm" : "Xem nghĩa tiếng Anh" }}<span v-if="!allSenses && moreSenses" class="sr"> nghĩa</span>
+        {{ allSenses ? "Thu gọn" : "Xem thêm" }}<span v-if="!allSenses" class="sr"> nghĩa</span>
       </button>
 
       <template v-if="word.sentences.length">
