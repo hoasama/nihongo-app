@@ -71,7 +71,8 @@ const DICT = `${APP}#/dictionary`; // app mở ở màn Hôm nay
 
 // ---- Trình duyệt, điều khiển qua DevTools protocol ----
 const profile = mkdtempSync(join(tmpdir(), "nihongo-e2e-"));
-const browser = spawn(exe, ["--headless=new", "--disable-gpu", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--remote-debugging-port=0", "--no-first-run", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
+// --disable-sync: Edge tự kéo tiện ích của người dùng về hồ sơ thử, chúng mở tab đè lên app làm chuyển màn đứng lại.
+const browser = spawn(exe, ["--headless=new", "--disable-gpu", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--remote-debugging-port=0", "--no-first-run", "--disable-sync", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
 
 async function connect() {
   for (let i = 0; i < 400; i++, await sleep(50)) {
@@ -439,8 +440,25 @@ try {
   await go(`${PAGE}.querySelector(".start").click()`);
   await tab.until(text("Còn 4 thẻ"));
   await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
-  await tab.js(`await window.__sql("DELETE FROM reviews WHERE card_id IN (SELECT id FROM cards WHERE item_type = 'kanji')"); await window.__sql("DELETE FROM cards WHERE item_type = 'kanji'")`);
   check("học thẻ mới và ôn thẻ đến hạn là hai lượt riêng, chấm rồi mới tính", true);
+  // Học lại Kanji N5 từ đầu: chưa chọn phần nào thì không xoá, chọn rồi thì chỉ xoá kanji.
+  const COUNT = `(await window.__sql("SELECT group_concat(item_type || n) c FROM (SELECT item_type, count(*) n FROM cards GROUP BY item_type)"))[0].c`;
+  const before = await tab.js(`return ${COUNT}`);
+  const AGAIN = `document.querySelector("ion-alert .alert-button-role-destructive")`;
+  await sleep(450);
+  await go(`document.querySelector(".progress").click()`);
+  await tab.until(`${PAGE}.querySelector(".reset")`);
+  await tab.js(`${PAGE}.querySelector(".reset").click()`);
+  await tab.until(AGAIN);
+  await sleep(500);
+  await tab.js(`${AGAIN}.click()`);
+  await sleep(500);
+  const untouched = await tab.js(`return !!${AGAIN} && ${COUNT}`);
+  await tab.js(`[...document.querySelectorAll("ion-alert .alert-checkbox")].find((b) => b.innerText.includes("Kanji")).click()`);
+  await tab.js(`${AGAIN}.click()`);
+  await tab.until(`!${AGAIN} && ${text("Đã học 0 / 84")}`);
+  const after = await tab.js(`return ${COUNT}`);
+  check("học lại từ đầu chỉ xoá phần đã chọn", untouched === before && before.includes("kanji") && after === before.split(",").filter((c) => !c.startsWith("kanji")).join(), `${before} → ${after}`);
   await tab.js(`[...document.querySelectorAll("ion-tab-button")].find((b) => b.tab === "dictionary").click()`);
   await tab.until(`location.hash.startsWith("#/dictionary") && document.querySelector("ion-tab-button.tab-selected")?.tab === "dictionary"`);
 
