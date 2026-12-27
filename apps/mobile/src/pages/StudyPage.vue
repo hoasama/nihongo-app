@@ -75,9 +75,8 @@ function flip() {
 /** Bao lâu nữa gặp lại thẻ nếu chấm mức này. */
 function nextTime(rating: Rating) {
   const { ease_factor, interval_days, repetitions, lapses } = current.value!.card;
-  const now = new Date();
-  const { state, due } = schedule({ easeFactor: ease_factor, intervalDays: interval_days, repetitions, lapses }, rating, now);
-  return state.intervalDays ? `${state.intervalDays} ngày` : `${Math.round((due.getTime() - now.getTime()) / 60000)} phút`;
+  const { state } = schedule({ easeFactor: ease_factor, intervalDays: interval_days, repetitions, lapses }, rating, new Date());
+  return state.intervalDays ? `${state.intervalDays} ngày` : "cuối lượt";
 }
 const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, "back", "replace"));
 </script>

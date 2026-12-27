@@ -85,7 +85,7 @@ describe("srs.repo introduce + counts", () => {
     const [card, other] = await getNewCards(t.q, n5VocabId, 2);
     const again = await recordReview(t.q, card, "again");
     expect(again.id).toBeGreaterThan(0);
-    expect(await getDeckCounts(t.q, n5VocabId, 10)).toEqual({ due: 1, newRemaining: 1 });
+    expect(await getDeckCounts(t.q, n5VocabId, 10)).toEqual({ due: 2, newRemaining: 1 }); // thẻ vừa quên + chiều còn lại
     await recordReview(t.q, again, "good");
     await recordReview(t.q, other, "good");
     expect(t.raw.prepare("SELECT COUNT(*) c, MIN(repetitions) r FROM cards").get()).toEqual({ c: 2, r: 1 });

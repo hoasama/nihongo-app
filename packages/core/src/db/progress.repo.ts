@@ -9,7 +9,7 @@ export interface Activity {
   /** số ngày học liên tiếp; hôm nay chưa ôn thì tính tới hôm qua */
   streak: number;
   reviewedToday: number;
-  /** thẻ đã ôn và mục mới đưa vào ôn trong 7 ngày, tính cả hôm nay */
+  /** thẻ đã chấm (cả thẻ mới lẫn thẻ ôn) và mục mới đưa vào ôn trong 7 ngày, tính cả hôm nay */
   reviewedWeek: number;
   newWeek: number;
 }

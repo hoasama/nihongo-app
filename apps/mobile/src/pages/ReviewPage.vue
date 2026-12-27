@@ -59,7 +59,7 @@ onIonViewWillEnter(() => {
         <section v-else class="today finished">
           <p class="title"><Icon name="done" :size="24" />{{ data.reviewedToday ? "Hôm nay ôn xong rồi" : "Hôm nay không có thẻ cần ôn" }}</p>
           <p v-if="data.reviewedToday || data.streak" class="sub">
-            <template v-if="data.reviewedToday">Đã ôn {{ data.reviewedToday }} thẻ · </template><Icon name="flame" :size="16" />{{ data.streak }} ngày liên tiếp
+            <template v-if="data.reviewedToday">Đã học {{ data.reviewedToday }} thẻ · </template><Icon name="flame" :size="16" />{{ data.streak }} ngày liên tiếp
           </p>
           <p v-if="data.tomorrow" class="sub">Ngày mai có {{ data.tomorrow }} thẻ</p>
         </section>

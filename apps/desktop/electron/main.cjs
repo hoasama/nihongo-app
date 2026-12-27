@@ -56,6 +56,7 @@ function initDb() {
 
   db = new Database(path.join(userDir, "user.sqlite"));
   db.pragma("journal_mode = WAL");
+  db.pragma("foreign_keys = OFF"); // như bản mobile: xoá thẻ vẫn giữ lượt ôn (bảng reviews tạo từ bản cũ còn ràng buộc)
   db.exec(USER_DDL);
   // ATTACH seed → bảng words/kanji/... phân giải sang 'seed' khi dùng tên không prefix.
   db.exec(`ATTACH DATABASE '${seedDest.replace(/\\/g, "/")}' AS seed`);

@@ -30,7 +30,7 @@ const forget = () => removeGrammar(getDb(), id).then(refresh);
 async function unmark() {
   const alert = await alertController.create({
     header: "Bỏ đánh dấu mẫu này?",
-    message: "Lịch ôn và các lần ôn của mẫu sẽ bị xoá. Chuỗi ngày học có thể giảm.",
+    message: "Lịch ôn của mẫu sẽ bị xoá, đánh dấu lại thì ôn từ đầu.",
     buttons: [
       { text: "Huỷ", role: "cancel" },
       { text: "Bỏ đánh dấu", role: "destructive", handler: () => void forget() },

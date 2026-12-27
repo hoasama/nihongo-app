@@ -157,8 +157,8 @@ export const ACTIVE = `(
   OR EXISTS (SELECT 1 FROM bookmarks b WHERE b.item_type = cards.item_type AND b.item_id = cards.item_id))
   AND NOT EXISTS (SELECT 1 FROM decks d JOIN words w ON w.id = cards.item_id
     WHERE d.id = cards.deck_id AND d.kind = 'jlpt_vocab' AND w.jlpt_level IS NOT d.level)`;
-/** Thẻ đến hạn của một deck, hoặc mọi deck nếu deck_id là null (tham số: deck_id, giờ hiện tại). Thẻ hẹn theo ngày thì ôn được từ đầu ngày; thẻ vừa quên (khoảng ôn 0) chờ đúng giờ. */
-const DUE_WHERE = `deck_id = COALESCE(?, deck_id) AND (due <= ? OR (interval_days > 0 AND date(due, 'localtime') <= date('now', 'localtime'))) AND ${ACTIVE}`;
+/** Thẻ đến hạn của một deck, hoặc mọi deck nếu deck_id là null (tham số: deck_id). Tính theo ngày, như getForecast: thẻ của hôm nay ôn được từ đầu ngày. */
+const DUE_WHERE = `deck_id = COALESCE(?, deck_id) AND date(due, 'localtime') <= date('now', 'localtime') AND ${ACTIVE}`;
 
 /** Số thẻ đến hạn + số mục mới còn được giới thiệu hôm nay (theo newPerDay). deckId null: thẻ đến hạn của mọi deck. */
 export async function getDeckCounts(
@@ -166,10 +166,9 @@ export async function getDeckCounts(
   deckId: number | null,
   newPerDay: number,
 ): Promise<{ due: number; newRemaining: number }> {
-  const nowIso = new Date().toISOString();
   const dueRow = await db.select<{ n: number }>(
     `SELECT COUNT(*) AS n FROM cards WHERE ${DUE_WHERE}`,
-    [deckId, nowIso],
+    [deckId],
   );
   const deck = deckId === null ? undefined : await getDeck(db, deckId);
   if (!deck || deckId === null) return { due: dueRow[0]?.n ?? 0, newRemaining: 0 };
@@ -196,12 +195,11 @@ export async function getDueCards(
   deckId: number | null,
   limit: number,
 ): Promise<Card[]> {
-  const nowIso = new Date().toISOString();
   return db.select<Card>(
     `SELECT id, deck_id, item_type, item_id, direction,
             ease_factor, interval_days, repetitions, lapses, due
      FROM cards WHERE ${DUE_WHERE} ORDER BY due LIMIT ?`,
-    [deckId, nowIso, limit],
+    [deckId, limit],
   );
 }
 
@@ -364,9 +362,7 @@ export async function startGrammar(db: Queryable, grammarId: number): Promise<vo
   );
 }
 
-/** Bỏ đánh dấu: xoá thẻ cùng lịch sử ôn của mẫu. */
+/** Bỏ đánh dấu: xoá thẻ, giữ lượt ôn để chuỗi ngày và số thẻ đã học không đổi. */
 export async function removeGrammar(db: Queryable, grammarId: number): Promise<void> {
-  const mine = "item_type = 'grammar' AND item_id = ?";
-  await db.execute(`DELETE FROM reviews WHERE card_id IN (SELECT id FROM cards WHERE ${mine})`, [grammarId]);
-  await db.execute(`DELETE FROM cards WHERE ${mine}`, [grammarId]);
+  await db.execute("DELETE FROM cards WHERE item_type = 'grammar' AND item_id = ?", [grammarId]);
 }

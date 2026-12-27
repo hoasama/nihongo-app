@@ -55,7 +55,6 @@ function migrateSeedIds(db, backupPath) {
       );
       // Dòng còn id dương: từ/kanji không còn trong seed mới hoặc bị trùng → xoá thay vì trỏ sai.
       const stale = `SELECT id FROM ${t} WHERE item_type IN ('word','kanji') AND item_id > 0`;
-      if (t === "cards") db.exec(`DELETE FROM reviews WHERE card_id IN (${stale})`);
       dropped += Number(db.prepare(`DELETE FROM ${t} WHERE id IN (${stale})`).run().changes);
       db.exec(`UPDATE ${t} SET item_id = -item_id WHERE item_type IN ('word','kanji') AND item_id < 0`);
     }

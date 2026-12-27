@@ -32,24 +32,28 @@ describe("ôn ngữ pháp", () => {
     expect(await getCardContent(t.q, { ...card, item_id: 6 })).toMatchObject({ meaning: "tân ngữ", exampleJp: null });
   });
 
-  it("thẻ của hôm nay ôn được từ đầu ngày; thẻ vừa quên chờ đúng giờ, thẻ ngày mai chưa tới", async () => {
+  it("thẻ của hôm nay ôn được từ đầu ngày, thẻ ngày mai chưa tới; thẻ vừa quên vẫn là cần ôn", async () => {
     await startGrammar(t.q, 5);
     const due = async (days: number, hours: number) => {
       t.raw.prepare("UPDATE cards SET interval_days = ?, due = ?").run(days, new Date(new Date().setHours(hours, 0, 0, -1)).toISOString());
       return [(await getDeckCounts(t.q, await n5(), 0)).due, (await getDueCards(t.q, await n5(), 10)).length];
     };
     expect(await due(2, 24)).toEqual([1, 1]);
-    expect(await due(0, 24)).toEqual([0, 0]);
     expect(await due(2, 25)).toEqual([0, 0]);
+    await due(2, 24);
+    await recordReview(t.q, (await getDueCards(t.q, await n5(), 1))[0], "again"); // rồi thoát giữa chừng
+    expect([(await getDeckCounts(t.q, null, 0)).due, (await getForecast(t.q))[0]]).toEqual([1, 1]);
   });
 
-  it("bỏ đánh dấu xoá thẻ và lịch sử của riêng mẫu đó", async () => {
+  it("bỏ đánh dấu chỉ xoá thẻ của mẫu đó, chuỗi ngày và số đã học giữ nguyên", async () => {
     await startGrammar(t.q, 5);
     await startGrammar(t.q, 6);
     for (const c of await getDueCards(t.q, await n5(), 10)) await recordReview(t.q, c, "good");
+    const { streak, reviewedToday } = await getActivity(t.q);
     await removeGrammar(t.q, 5);
     expect(await listGrammarCards(t.q)).toMatchObject([{ item_id: 6 }]);
-    expect(t.raw.prepare("SELECT COUNT(*) n FROM reviews").get()).toEqual({ n: 1 });
+    expect([streak, reviewedToday]).toEqual([1, 2]);
+    expect(await getActivity(t.q)).toMatchObject({ streak, reviewedToday });
   });
 });
 
