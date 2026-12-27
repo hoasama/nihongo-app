@@ -70,7 +70,8 @@ const APP = `http://127.0.0.1:${port}/app/`;
 
 // ---- Trình duyệt, điều khiển qua DevTools protocol ----
 const profile = mkdtempSync(join(tmpdir(), "nihongo-e2e-"));
-const browser = spawn(exe, ["--headless=new", "--remote-debugging-port=0", "--no-first-run", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
+// --disable-sync: Edge tự kéo tiện ích của người dùng về hồ sơ thử, chúng mở tab đè lên app làm chuyển màn đứng lại.
+const browser = spawn(exe, ["--headless=new", "--remote-debugging-port=0", "--no-first-run", "--disable-sync", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
 
 async function connect() {
   for (let i = 0; i < 400; i++, await sleep(50)) {
