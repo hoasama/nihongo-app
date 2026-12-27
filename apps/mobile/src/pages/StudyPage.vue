@@ -24,10 +24,14 @@ const GRADES: { rating: Rating; label: string }[] = [
   { rating: "easy", label: "Dễ" },
 ];
 
-const { current, done, loading, failed, remaining, left, revealed, grade, start } = useStudyQueue(getDb(), Number(useRoute().params.deckId), NEW_PER_DAY);
+const { base } = useTab();
+const route = useRoute();
+const newOnly = "new" in route.query; // nút "Học" ở tab Ôn tập; nút "Ôn" ở đó chỉ gồm thẻ đến hạn
+const { current, done, loading, failed, remaining, left, revealed, grade, start } = useStudyQueue(
+  getDb(), Number(route.params.deckId), base === "/review" && !newOnly ? 0 : NEW_PER_DAY, newOnly,
+);
 const { speak } = useSpeak();
 const router = useIonRouter();
-const { base } = useTab();
 
 const c = computed(() => current.value?.content);
 // Thẻ ngữ pháp: điền phần bị che trong câu ví dụ; mẫu không che được câu nào thì hỏi bằng nghĩa.
@@ -95,7 +99,7 @@ const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, 
       <div v-else-if="done" class="finish">
         <Icon name="done" :size="64" class="tick" />
         <h1>{{ left ? "Xong lượt này!" : "Xong rồi!" }}</h1>
-        <p class="muted">{{ left ? `Còn ${left} thẻ cần ôn.` : "Hôm nay không còn thẻ nào cần ôn." }}</p>
+        <p class="muted">{{ left ? `Còn ${left} thẻ cần ôn.` : newOnly ? "Các thẻ này sẽ quay lại khi đến ngày ôn." : "Hôm nay không còn thẻ nào cần ôn." }}</p>
       </div>
       <button v-else-if="c" type="button" class="flash" :aria-label="cardLabel" @click="flip">
         <template v-if="cloze">

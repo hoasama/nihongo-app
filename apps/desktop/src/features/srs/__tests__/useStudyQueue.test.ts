@@ -7,7 +7,7 @@ vi.mock("../../../db/client", () => ({ getDb: () => ({}) }));
 vi.mock("@nihongo/core/db/srs.repo", () => ({
   getDeckCounts,
   getDueCards,
-  introduceNewCards: async () => [],
+  getNewCards: async () => [],
   getCardContent: async () => ({}),
   recordReview,
 }));

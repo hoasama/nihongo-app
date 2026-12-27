@@ -228,7 +228,7 @@ try {
     ["learn/conjugation", `document.querySelectorAll('a[href*="/learn/conjugation/verb/"]').length > 25`],
     ["learn/reading", `document.querySelectorAll('a.item[href*="/learn/reading/"]').length === 7`],
     ["learn/reading/n5-watashi-no-ichinichi", text("Mỗi sáng tôi dậy lúc 6 giờ.")],
-    ["review", `document.querySelectorAll(".go").length > 5`],
+    ["review", `${text("Hôm nay đã ôn xong")} && document.querySelectorAll(".go").length === 2`],
   ];
   for (const [path, ready] of SCREENS) {
     await tab.js(`location.hash = "#/${path}"`);
@@ -395,6 +395,25 @@ try {
   await tab.until(text("Ngữ pháp N4 · Bài 1"));
   check("học hết N5 thì gợi ý N4", true);
   await tab.js(`await window.__sql("DELETE FROM cards WHERE item_type = 'grammar'")`);
+
+  // "Học" chỉ gồm thẻ mới, "Ôn" chỉ gồm thẻ đến hạn; mục chưa chấm vẫn là mới, mục đã chấm một chiều thì chiều kia vào phần cần ôn.
+  await goTab("review");
+  const GO = (label) => `${PAGE}.querySelector('.go[aria-label="${label}"]')`;
+  await tab.until(GO("Học N5 Kanji"));
+  await tab.js(`await window.__sql("INSERT INTO cards (deck_id, item_type, item_id, direction, due, created_at) SELECT d.id, 'kanji', k.id, 'recognition', '2000-01-01', '2000-01-01' FROM kanji k JOIN decks d ON d.kind = 'jlpt_kanji' AND d.level = 'N5' WHERE k.jlpt_level = 'N5' LIMIT 3")`);
+  await go(`${GO("Học N5 Kanji")}.click()`);
+  await tab.until(text("Còn 20 thẻ"));
+  await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
+  await tab.until(`${text("3 thẻ đến hạn")} && ${text("10 kanji mới hôm nay")}`);
+  await go(`${GO("Học N5 Kanji")}.click()`);
+  await review("good", "Còn 19 thẻ");
+  await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
+  await tab.until(`${text("4 thẻ đến hạn")} && ${text("9 kanji mới hôm nay")}`);
+  await go(`${GO("Ôn N5 Kanji")}.click()`);
+  await tab.until(text("Còn 4 thẻ"));
+  await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
+  await tab.js(`await window.__sql("DELETE FROM reviews WHERE card_id IN (SELECT id FROM cards WHERE item_type = 'kanji')"); await window.__sql("DELETE FROM cards WHERE item_type = 'kanji'")`);
+  check("học thẻ mới và ôn thẻ đến hạn là hai lượt riêng, chấm rồi mới tính", true);
   await tab.js(`[...document.querySelectorAll("ion-tab-button")].find((b) => b.tab === "dictionary").click()`);
   await tab.until(`location.hash.startsWith("#/dictionary") && document.querySelector("ion-tab-button.tab-selected")?.tab === "dictionary"`);
 

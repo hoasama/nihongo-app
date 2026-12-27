@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { makeTestDb, type TestDb } from "./makeTestDb";
 import { ensurePresetDecks, listDecks } from "../srs.repo";
-import { introduceNewCards, getDeckCounts } from "../srs.repo";
+import { getNewCards, saveNewCard, getDeckCounts } from "../srs.repo";
 import { getDueCards, getCardContent, recordReview } from "../srs.repo";
 
 describe("srs.repo decks", () => {
@@ -48,6 +48,10 @@ describe("srs.repo decks", () => {
   });
 });
 
+async function introduce(t: TestDb, deckId: number, n: number) {
+  for (const c of await getNewCards(t.q, deckId, n)) await saveNewCard(t.q, c);
+}
+
 function seedVocab(t: TestDb) {
   t.raw.exec(`INSERT INTO words (id, headword, reading_kana, reading_romaji, jlpt_level, is_common) VALUES
     (1,'食べる','たべる','taberu','N5',1),
@@ -66,19 +70,40 @@ describe("srs.repo introduce + counts", () => {
     n5VocabId = d.find((x) => x.level === "N5")!.id;
   });
 
-  it("introduceNewCards tạo 2 thẻ/mục (recognition+production), tôn trọng limit", async () => {
-    const created = await introduceNewCards(t.q, n5VocabId, 1); // 1 mục mới
+  it("getNewCards: 2 thẻ/mục (recognition+production), tôn trọng limit, chưa ghi vào DB", async () => {
+    const created = await getNewCards(t.q, n5VocabId, 1); // 1 mục mới
     expect(created).toHaveLength(2);
     expect(new Set(created.map((c) => c.direction))).toEqual(
       new Set(["recognition", "production"]),
     );
     const total = t.raw.prepare("SELECT COUNT(*) c FROM cards").get() as { c: number };
-    expect(total.c).toBe(2);
+    expect(total.c).toBe(0);
+    expect((await getDeckCounts(t.q, n5VocabId, 10)).newRemaining).toBe(2);
   });
 
-  it("introduceNewCards không lặp mục đã có thẻ", async () => {
-    await introduceNewCards(t.q, n5VocabId, 1);
-    await introduceNewCards(t.q, n5VocabId, 1); // mục kế, không trùng
+  it("chấm lần đầu mới tính là đã học; chiều còn lại của mục đó chuyển sang cần ôn", async () => {
+    const [card, other] = await getNewCards(t.q, n5VocabId, 2);
+    const again = await recordReview(t.q, card, "again");
+    expect(again.id).toBeGreaterThan(0);
+    expect(await getDeckCounts(t.q, n5VocabId, 10)).toEqual({ due: 1, newRemaining: 1 });
+    await recordReview(t.q, again, "good");
+    await recordReview(t.q, other, "good");
+    expect(t.raw.prepare("SELECT COUNT(*) c, MIN(repetitions) r FROM cards").get()).toEqual({ c: 2, r: 1 });
+    expect(t.raw.prepare("SELECT COUNT(*) c FROM reviews").get()).toEqual({ c: 3 });
+  });
+
+  it("mở app: thẻ bản cũ ghi sẵn mà chưa chấm thì về lại mới, mục đã chấm một chiều giữ nguyên", async () => {
+    await introduce(t, n5VocabId, 2);
+    const [card] = await getDueCards(t.q, n5VocabId, 1);
+    await recordReview(t.q, card, "good");
+    await ensurePresetDecks(t.q);
+    expect(t.raw.prepare("SELECT DISTINCT item_id FROM cards").all()).toEqual([{ item_id: card.item_id }]);
+    expect(await getDeckCounts(t.q, n5VocabId, 10)).toEqual({ due: 1, newRemaining: 1 });
+  });
+
+  it("getNewCards không lặp mục đã có thẻ", async () => {
+    await introduce(t, n5VocabId, 1);
+    await introduce(t, n5VocabId, 1); // mục kế, không trùng
     const items = t.raw
       .prepare("SELECT DISTINCT item_id FROM cards ORDER BY item_id")
       .all() as { item_id: number }[];
@@ -91,7 +116,7 @@ describe("srs.repo introduce + counts", () => {
     expect(before.due).toBe(0);
     expect(before.newRemaining).toBe(2); // min(pool=2, limit=10)
 
-    await introduceNewCards(t.q, n5VocabId, 2); // giới thiệu cả 2 mục hôm nay
+    await introduce(t, n5VocabId, 2); // giới thiệu cả 2 mục hôm nay
     const after = await getDeckCounts(t.q, n5VocabId, 10);
     expect(after.due).toBe(4); // 2 mục × 2 thẻ, due = now
     expect(after.newRemaining).toBe(0); // pool cạn
@@ -112,7 +137,7 @@ describe("srs.repo due/content/review", () => {
     t.raw.exec(`INSERT INTO sentence_words (sentence_id, word_id) VALUES (1,1)`);
     await ensurePresetDecks(t.q);
     deckId = (await listDecks(t.q, "vocab")).find((d) => d.level === "N5")!.id;
-    await introduceNewCards(t.q, deckId, 1);
+    await introduce(t, deckId, 1);
   });
 
   it("getDueCards trả thẻ đến hạn của deck", async () => {
@@ -147,7 +172,7 @@ describe("srs.repo due/content/review", () => {
     const save = () => t.raw.exec("INSERT INTO bookmarks (item_type, item_id) VALUES ('word', 1)");
     const due = async () => [(await getDueCards(t.q, saved, 10)).length, (await getDeckCounts(t.q, saved, 0)).due];
     save();
-    await introduceNewCards(t.q, saved, 10);
+    await introduce(t, saved, 10);
     expect(await due()).toEqual([2, 2]);
     t.raw.exec("DELETE FROM bookmarks");
     expect(await due()).toEqual([0, 0]);

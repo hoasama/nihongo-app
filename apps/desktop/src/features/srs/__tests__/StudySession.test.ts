@@ -22,7 +22,7 @@ vi.mock("../../../db/client", () => ({ getDb: () => ({}) }));
 vi.mock("@nihongo/core/db/srs.repo", () => ({
   getDeckCounts: vi.fn().mockResolvedValue({ due: 1, newRemaining: 0 }),
   getDueCards: vi.fn().mockResolvedValue([card]),
-  introduceNewCards: vi.fn().mockResolvedValue([]),
+  getNewCards: vi.fn().mockResolvedValue([]),
   getCardContent: vi.fn().mockResolvedValue(content),
   recordReview: (...a: unknown[]) => recordReview(...a),
 }));
