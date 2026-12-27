@@ -26,7 +26,7 @@ const GRADES: { rating: Rating; label: string }[] = [
 
 const { base } = useTab();
 const route = useRoute();
-const newOnly = "new" in route.query; // nút "Học" ở tab Ôn tập; nút "Ôn" ở đó chỉ gồm thẻ đến hạn
+const newOnly = "new" in route.query; // nút "Học" ở màn Hôm nay; nút "Ôn" ở đó chỉ gồm thẻ đến hạn
 const { current, done, loading, failed, remaining, left, revealed, grade, start } = useStudyQueue(
   getDb(), route.params.deckId === "all" ? null : Number(route.params.deckId), base === "/review" && !newOnly ? 0 : NEW_PER_DAY, newOnly,
 );

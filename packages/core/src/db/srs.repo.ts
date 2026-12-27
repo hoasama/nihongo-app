@@ -1,7 +1,7 @@
 import type { Queryable } from "./queryable";
 import type { Deck, DeckCategory, Card, CardDirection, CardContent, ItemType, Rating } from "../shared/types";
 import { hasCloze } from "../grammar/pattern";
-import { getGrammarDetail } from "./grammar.repo";
+import { getGrammarDetail, listGrammar } from "./grammar.repo";
 import { schedule } from "../srs/scheduler";
 
 const PRESET_DECKS: Omit<Deck, "id">[] = [
@@ -133,6 +133,37 @@ export async function getNewCards(
       due,
     })),
   );
+}
+
+/** Các cấp đang học (đã có thẻ ở bộ JLPT), cấp vừa học mục mới gần nhất đứng đầu. */
+export async function listActiveLevels(db: Queryable): Promise<string[]> {
+  const rows = await db.select<{ level: string }>(
+    "SELECT d.level FROM cards c JOIN decks d ON d.id = c.deck_id WHERE d.level IS NOT NULL GROUP BY d.level ORDER BY MAX(c.id) DESC",
+  );
+  return rows.map((r) => r.level);
+}
+
+export interface Upcoming {
+  id: number;
+  label: string;
+  /** số thứ tự bài ngữ pháp trong cấp */
+  lesson?: number;
+}
+
+/** `n` mục sắp học của một bộ thẻ JLPT, đúng thứ tự sẽ học. Rỗng nghĩa là đã học hết. */
+export async function listUpcoming(db: Queryable, deck: Deck, n: number): Promise<Upcoming[]> {
+  if (deck.category === "grammar") {
+    const learned = await cardedItemIds(db, deck.id);
+    const lessons = await listGrammar(db, deck.level!);
+    return lessons.map((g, i) => ({ id: g.id, label: g.title, lesson: i + 1 })).filter((g) => !learned.has(g.id)).slice(0, n);
+  }
+  const ids = [...new Set((await getNewCards(db, deck.id, n)).map((c) => c.item_id))];
+  const [column, table] = deck.category === "vocab" ? ["headword", "words"] : ["literal", "kanji"];
+  const rows = await db.select<Upcoming>(
+    `SELECT id, ${column} AS label FROM ${table} WHERE id IN (${ids.map(() => "?").join(",")})`,
+    ids,
+  );
+  return ids.map((id) => rows.find((r) => r.id === id)!);
 }
 
 /** Ghi mục mới vào DB, trả id của thẻ. Ghi cả hai chiều: thoát giữa chừng thì chiều kia nằm trong phần cần ôn. */

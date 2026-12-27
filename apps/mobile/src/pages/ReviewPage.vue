@@ -1,38 +1,68 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
-import { useQuery } from "@tanstack/vue-query";
-import { IonContent, IonHeader, IonPage, IonToolbar, onIonViewWillEnter } from "@ionic/vue";
-import { getActivity, getForecast } from "@nihongo/core/db/progress.repo";
-import { getDeckCounts, listDecks } from "@nihongo/core/db/srs.repo";
-import type { DeckCategory } from "@nihongo/core/shared/types";
+import { keepPreviousData, useQuery } from "@tanstack/vue-query";
+import { actionSheetController, IonContent, IonHeader, IonPage, IonToolbar, onIonViewWillEnter } from "@ionic/vue";
+import { getActivity, getForecast, getLevelProgress } from "@nihongo/core/db/progress.repo";
+import { getDeckCounts, listActiveLevels, listDecks, listUpcoming } from "@nihongo/core/db/srs.repo";
 import { getDb } from "../db/client";
 import Icon from "../shared/Icon.vue";
-import SegmentPicker from "../shared/SegmentPicker.vue";
-import { LEVELS, NEW_PER_DAY, NOUN } from "../shared/constants";
-import { useNextGrammar } from "../shared/useNextGrammar";
+import LevelBar from "../shared/LevelBar.vue";
+import { LEVEL_HINT, LEVELS, NEW_PER_DAY, NOUN } from "../shared/constants";
 
 const CARDS_PER_MINUTE = 5; // ước chừng để báo thời gian ôn
-const level = ref("N5");
+const PARTS = [
+  { type: "word", category: "vocab", label: "Từ vựng" },
+  { type: "kanji", category: "kanji", label: "Kanji" },
+  { type: "grammar", category: "grammar", label: "Ngữ pháp" },
+] as const;
+
+const first = ref("N5"); // cấp người mới chọn
+const added = ref<string[]>(JSON.parse(localStorage.getItem("today.added") ?? "[]")); // cấp tự thêm; cấp đã có thẻ thì luôn hiện
+function setAdded(levels: string[]) {
+  added.value = levels;
+  localStorage.setItem("today.added", JSON.stringify(levels));
+}
 const { data, isError, refetch } = useQuery({
-  queryKey: ["srs-decks"],
+  queryKey: ["srs-decks", added],
+  placeholderData: keepPreviousData,
   refetchOnWindowFocus: true, // số thẻ đến hạn đổi theo giờ, để app qua đêm vẫn đúng
   queryFn: async () => {
-    const all = (await Promise.all((["grammar", "vocab", "kanji"] as const).map((c) => listDecks(getDb(), c)))).flat();
-    const decks = await Promise.all(all.map(async (d) => ({ ...d, ...(await getDeckCounts(getDb(), d.id, NEW_PER_DAY)) })));
-    const [, tomorrow] = await getForecast(getDb());
-    return { decks, due: decks.reduce((n, d) => n + d.due, 0), tomorrow, ...(await getActivity(getDb())) };
+    const db = getDb();
+    const all = (await Promise.all(PARTS.map((p) => listDecks(db, p.category)))).flat();
+    const decks = await Promise.all(all.map(async (d) => ({ ...d, ...(await getDeckCounts(db, d.id, NEW_PER_DAY)) })));
+    const active = await listActiveLevels(db);
+    const levels = LEVELS.map((l) => l.value).filter((l) => active.includes(l) || added.value.includes(l));
+    const plan = await Promise.all(levels.map(async (level) => {
+      const progress = await getLevelProgress(db, level);
+      const parts = await Promise.all(PARTS.map(async (part) => {
+        const deck = decks.find((d) => d.level === level && d.category === part.category)!;
+        return { ...part, deck, bar: progress.find((p) => p.type === part.type)!, next: await listUpcoming(db, deck, 3) };
+      }));
+      return { level, parts, started: active.includes(level) };
+    }));
+    const [, tomorrow] = await getForecast(db);
+    return { decks, plan, latest: active[0] ?? levels[0], due: decks.reduce((n, d) => n + d.due, 0), tomorrow, ...(await getActivity(db)) };
   },
 });
-const toReview = computed(() => data.value?.decks.filter((d) => d.due).sort((a, b) => b.due - a.due) ?? []);
-// Mẫu ngữ pháp mới được thêm từ trang chi tiết, từ và kanji đã lưu học ở tab Đã lưu.
-const toLearn = computed(() => data.value?.decks.filter((d) => d.level === level.value && d.category !== "grammar") ?? []);
-const noun = (category: DeckCategory) => NOUN[category === "vocab" ? "word" : "kanji"];
-const { data: nextGrammar, refetch: refetchGrammar } = useNextGrammar();
-onIonViewWillEnter(() => {
-  void refetch();
-  void refetchGrammar();
-});
+const firstDeck = computed(() => data.value?.decks.find((d) => d.level === first.value && d.category === "vocab"));
+const otherLevels = computed(() => LEVELS.map((l) => l.value).filter((l) => !data.value?.plan.some((p) => p.level === l)));
+onIonViewWillEnter(() => void refetch());
+
+// Tự mở cấp vừa học gần nhất, các cấp khác thu gọn; khối đã chạm thì theo người dùng tới khi đóng app.
+const touched = ref<Record<string, boolean>>({});
+const isOpen = (level: string) => touched.value[level] ?? level === data.value?.latest;
+
+async function addLevel() {
+  const sheet = await actionSheetController.create({
+    header: "Học thêm cấp khác",
+    buttons: [
+      ...otherLevels.value.map((l) => ({ text: `${l} · ${LEVEL_HINT[l]}`, handler: () => { touched.value[l] = true; setAdded([...added.value, l]); } })),
+      { text: "Huỷ", role: "cancel" },
+    ],
+  });
+  await sheet.present();
+}
 </script>
 
 <template>
@@ -41,7 +71,7 @@ onIonViewWillEnter(() => {
       <ion-toolbar>
         <div class="head">
           <div class="head-row">
-            <h1>Ôn tập</h1>
+            <h1>Hôm nay</h1>
             <RouterLink to="/review/progress" class="progress">Tiến độ</RouterLink>
           </div>
         </div>
@@ -56,6 +86,10 @@ onIonViewWillEnter(() => {
           </p>
           <RouterLink to="/review/session/all" class="main-btn start">Ôn ngay</RouterLink>
         </section>
+        <section v-else-if="!data.plan.length && !data.streak" class="today">
+          <p class="title">Bắt đầu học thôi!</p>
+          <p class="sub">Chọn cấp của bạn rồi học {{ NEW_PER_DAY }} từ đầu tiên. Những ngày sau app sẽ nhắc bạn ôn lại.</p>
+        </section>
         <section v-else class="today finished">
           <p class="title"><Icon name="done" :size="24" />{{ data.reviewedToday ? "Hôm nay ôn xong rồi" : "Hôm nay không có thẻ cần ôn" }}</p>
           <p v-if="data.reviewedToday || data.streak" class="sub">
@@ -64,45 +98,40 @@ onIonViewWillEnter(() => {
           <p v-if="data.tomorrow" class="sub">Ngày mai có {{ data.tomorrow }} thẻ</p>
         </section>
 
-        <template v-if="toReview.length">
-          <h2 class="h2">Gồm có</h2>
-          <div class="card list">
-            <RouterLink v-for="d in toReview" :key="d.id" :to="`/review/session/${d.id}`" class="press row" :aria-label="`Ôn ${d.name}, ${d.due} thẻ`">
-              <span class="name">{{ d.name }}</span>
-              <span class="muted">{{ d.due }} thẻ</span>
-              <Icon name="next" :size="16" class="muted" />
-            </RouterLink>
+        <template v-if="data.plan.length">
+          <div class="plan-head">
+            <h2 class="h2">Đang học</h2>
+            <div class="legend muted"><i class="known" />Đã thuộc <i class="learning" />Đang học</div>
           </div>
+          <details v-for="{ level, parts, started } in data.plan" :key="level" class="card list level" :open="isOpen(level)">
+            <summary class="press" @click.prevent="touched[level] = !isOpen(level)"><h3>{{ level }}</h3><Icon name="next" :size="16" class="muted" /></summary>
+            <div v-for="{ type, label, deck, bar, next } in parts" :key="type" class="row">
+              <div class="text">
+                <LevelBar :label="label" :total="bar.total" :started="bar.started" :known="bar.known" />
+                <p v-if="!next.length" class="muted">Đã học hết {{ level }}</p>
+                <p v-else-if="type === 'grammar'" class="muted">Bài {{ next[0].lesson }}: <span lang="ja" class="next">{{ next[0].label }}</span></p>
+                <template v-else>
+                  <p class="muted">{{ deck.newRemaining ? `${deck.newRemaining} ${NOUN[type]} mới · ${deck.newRemaining * 2} thẻ` : "Đã học đủ hôm nay" }}</p>
+                  <p class="muted">{{ deck.newRemaining ? "Sắp tới" : "Ngày mai" }}: <span lang="ja" class="next">{{ next.map((x) => x.label).join("、") }}</span></p>
+                </template>
+              </div>
+              <RouterLink v-if="type === 'grammar' && next.length" :to="`/review/grammar/${next[0].id}`" class="go view" :aria-label="`Xem ngữ pháp ${level} bài ${next[0].lesson}`">Xem</RouterLink>
+              <RouterLink v-else-if="deck.newRemaining" :to="`/review/session/${deck.id}?new`" class="go" :aria-label="`Học ${deck.name}`">Học</RouterLink>
+              <Icon v-else name="done" :size="24" class="ok" />
+            </div>
+            <button v-if="!started" type="button" class="more remove" @click="setAdded(added.filter((l) => l !== level))">Bỏ {{ level }} khỏi màn này</button>
+          </details>
+          <button v-if="otherLevels.length" type="button" class="more add-level" @click="addLevel">+ Học thêm cấp khác</button>
         </template>
-
-        <h2 class="h2">Học mới</h2>
-        <SegmentPicker v-model="level" class="levels" label="Cấp JLPT" :options="LEVELS" />
-        <div class="card list">
-          <div v-for="d in toLearn" :key="d.id" class="row">
-            <span class="text">
-              <span class="name">{{ d.category === "vocab" ? "Từ vựng" : "Kanji" }}</span>
-              <span class="muted">{{ d.newRemaining ? `${d.newRemaining} ${noun(d.category)} mới hôm nay` : "Đã học đủ hôm nay" }}</span>
-            </span>
-            <RouterLink v-if="d.newRemaining" :to="`/review/session/${d.id}?new`" class="go" :class="{ main: !data.due }" :aria-label="`Học ${d.name}`">Học</RouterLink>
-            <Icon v-else name="done" :size="24" class="ok" />
+        <template v-else>
+          <h2 class="h2">Bạn đang ở đâu?</h2>
+          <div class="card list" role="group" aria-label="Cấp JLPT">
+            <button v-for="{ value } in LEVELS" :key="value" type="button" class="press row pick" :aria-pressed="first === value" @click="first = value">
+              <b>{{ value }}</b><span class="text">{{ LEVEL_HINT[value] }}</span>
+              <Icon v-if="first === value" name="done" :size="24" />
+            </button>
           </div>
-        </div>
-
-        <template v-if="!data.due">
-          <h2 class="h2">Muốn học thêm?</h2>
-          <div class="card list">
-            <RouterLink :to="nextGrammar ? `/review/grammar/${nextGrammar.id}` : '/learn/grammar'" class="press row">
-              <span class="text">
-                <span class="name">Ngữ pháp{{ nextGrammar ? ` ${nextGrammar.jlpt_level} · Bài ${nextGrammar.lesson}` : "" }}</span>
-                <span v-if="nextGrammar" lang="ja" class="muted">{{ nextGrammar.title }}</span>
-              </span>
-              <Icon name="next" :size="16" class="muted" />
-            </RouterLink>
-            <RouterLink to="/learn/reading" class="press row">
-              <span class="name">Luyện đọc</span>
-              <Icon name="next" :size="16" class="muted" />
-            </RouterLink>
-          </div>
+          <RouterLink v-if="firstDeck?.newRemaining" :to="`/review/session/${firstDeck.id}?new`" class="main-btn start">Học {{ firstDeck.newRemaining }} từ {{ first }} đầu tiên</RouterLink>
         </template>
       </template>
       <p v-if="isError" class="empty">Không đọc được dữ liệu. Hãy đóng app rồi mở lại.</p>
@@ -122,12 +151,27 @@ onIonViewWillEnter(() => {
 .start { margin-top: 14px; }
 .today.finished { background: var(--lv-bg); color: var(--lv-fg); }
 .today .sub { margin-top: 4px; }
-.levels { margin-bottom: 8px; }
+.plan-head { display: flex; align-items: baseline; justify-content: space-between; }
+.legend { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; }
+.known { background: var(--btn); }
+.learning { margin-left: 6px; background: var(--muted); }
+.level + .level { margin-top: 10px; }
+.level summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; list-style: none; cursor: pointer; }
+.level summary::-webkit-details-marker { display: none; }
+.level[open] summary svg { transform: rotate(90deg); }
+.level h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.level p { margin: 4px 0 0; }
+.next { color: var(--text); }
+.remove { display: block; width: 100%; }
+.add-level { display: block; width: 100%; margin-top: 4px; }
+.pick { width: 100%; text-align: left; }
+.pick b { width: 26px; }
+.pick[aria-pressed="true"] { background: var(--acc-bg); color: var(--acc-fg); }
 .row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 16px; }
 .text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.name { flex: 1; font-size: 17px; font-weight: 600; }
 .row .muted { font-size: 14px; }
 .go { display: grid; place-items: center; min-width: 64px; min-height: 44px; border-radius: 12px; background: var(--acc-bg); color: var(--acc-fg); font-weight: 600; }
-.go.main { background: var(--btn); color: var(--on-btn); }
-.ok { color: var(--lv-fg); }
+.go.view { background: transparent; border: 1px solid var(--line2); color: var(--text); }
+.ok { width: 64px; color: var(--lv-fg); }
 </style>

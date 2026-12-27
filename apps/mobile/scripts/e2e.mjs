@@ -67,11 +67,11 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const { port } = server.address();
 const APP = `http://127.0.0.1:${port}/app/`;
-const DICT = `${APP}#/dictionary`; // app mở ở tab Ôn
+const DICT = `${APP}#/dictionary`; // app mở ở màn Hôm nay
 
 // ---- Trình duyệt, điều khiển qua DevTools protocol ----
 const profile = mkdtempSync(join(tmpdir(), "nihongo-e2e-"));
-const browser = spawn(exe, ["--headless=new", "--disable-gpu", "--remote-debugging-port=0", "--no-first-run", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
+const browser = spawn(exe, ["--headless=new", "--disable-gpu", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--remote-debugging-port=0", "--no-first-run", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
 
 async function connect() {
   for (let i = 0; i < 400; i++, await sleep(50)) {
@@ -86,8 +86,9 @@ async function connect() {
 }
 
 // Ghi lại tiến độ tải và thời gian từng truy vấn; window.__sql(câu lệnh) hỏi thẳng worker; window.__failDb = true thì mọi truy vấn trả lỗi.
-// Tắt hiệu ứng chuyển màn: trình duyệt ẩn có lúc chỉ vẽ vài khung hình mỗi giây, hiệu ứng kẹt giữa chừng.
-const PATCH = `{ const Native = Worker; window.__q = []; window.Ionic = { config: { animated: false } };
+// Trình duyệt ẩn có lúc vẽ rất chậm hoặc ngừng vẽ, mà Ionic chờ nhịp vẽ mới chuyển màn và mở hộp hỏi:
+// tắt hiệu ứng chuyển màn, thay nhịp vẽ bằng hẹn giờ.
+const PATCH = `{ const Native = Worker; window.__q = []; window.Ionic = { config: { animated: false } }; window.requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), 16); window.cancelAnimationFrame = clearTimeout;
   window.Worker = class extends Native {
     sent = {};
     constructor(...a) { super(...a); this.addEventListener("message", ({ data: m }) => {
@@ -153,6 +154,8 @@ const button = (label) => `document.querySelector('button[aria-label="${label}"]
 const SAVE = button("Lưu từ này");
 const UNSAVE = button("Bỏ lưu từ này");
 const ALERT = `document.querySelector("[role=alert]")`;
+// Nút trong hộp hỏi đang hiện: hộp vừa tạo còn ẩn mà bấm thì Ionic không đóng được nó.
+const inOverlay = (selector) => `[...document.querySelectorAll("${selector}")].find((b) => b.checkVisibility())`;
 const openWord = (tab) => tab.js(`location.hash = "#/dictionary/word/1358280"`); // 食べる
 
 try {
@@ -175,7 +178,7 @@ try {
 
   let tab = await openTab();
   await tab.go(APP);
-  check("tải từ điển lần đầu", true, `${await tab.until(`location.hash === "#/review" && document.body.innerText.includes("Hôm nay không có thẻ cần ôn")`, 60000)} ms`);
+  check("tải từ điển lần đầu", true, `${await tab.until(`location.hash === "#/review" && document.body.innerText.includes("Bắt đầu học thôi!")`, 60000)} ms`);
   await tab.js(`location.hash = "#/dictionary"`);
   await tab.until(LIST);
 
@@ -235,7 +238,7 @@ try {
     ["learn/conjugation", `document.querySelectorAll('a[href*="/learn/conjugation/verb/"]').length > 25`],
     ["learn/reading", `document.querySelectorAll('a.item[href*="/learn/reading/"]').length === 7`],
     ["learn/reading/n5-watashi-no-ichinichi", text("Mỗi sáng tôi dậy lúc 6 giờ.")],
-    ["review", `${text("Hôm nay không có thẻ cần ôn")} && document.querySelectorAll(".go").length === 2`],
+    ["review", `${text("Học 10 từ N5 đầu tiên")} && document.querySelectorAll(".pick").length === 5`],
   ];
   for (const [path, ready] of SCREENS) {
     await tab.js(`location.hash = "#/${path}"`);
@@ -296,9 +299,9 @@ try {
   await tab.until(`document.querySelector(".delete")`);
   await sleep(500);
   await tab.js(`document.querySelector(".delete").click()`);
-  await tab.until(`document.querySelector("ion-alert .alert-button-role-destructive")`);
+  await tab.until(`${inOverlay("ion-alert .alert-button-role-destructive")}`);
   await sleep(500);
-  await tab.js(`document.querySelector("ion-alert .alert-button-role-destructive").click()`);
+  await tab.js(`${inOverlay("ion-alert .alert-button-role-destructive")}.click()`);
   await tab.until(`location.hash === "#/learn/reading" && !document.querySelector('a[href*="/learn/reading/gen-"]') && localStorage.getItem("reading.generated") === "[]"`);
   check("bài AI còn sau khi tải lại, xoá được", true);
 
@@ -367,25 +370,42 @@ try {
   await tab.until(text("Đã học 1 / 75"));
   check("tìm ngữ pháp bằng romaji ở mọi cấp", true);
   await tab.js(`location.hash = "#/review"`);
-  const GRAMMAR_GO = `document.querySelector('.row[aria-label="Ôn N5 Ngữ pháp, 1 thẻ"]')`;
-  await tab.until(GRAMMAR_GO);
-  await tab.js(`${GRAMMAR_GO}.click()`);
+  await tab.until(text("1 thẻ cần ôn hôm nay"));
+  await go(`document.querySelector(".today .start").click()`);
   await tab.until(`${text("＿＿＿")} && !${text("〜も")}`);
   await review("good", "Xong rồi!");
   check("ôn ngữ pháp điền chỗ trống", true);
   await tab.js(`await window.__sql("UPDATE cards SET lapses = 3 WHERE item_type = 'grammar'")`);
   await sleep(450);
   await go(`document.querySelector(".finish").closest(".ion-page").querySelector(".main-btn").click()`);
-  await tab.until(`${text("Hôm nay ôn xong rồi")} && ${text("1 ngày liên tiếp")}`);
+  await tab.until(`${text("Hôm nay ôn xong rồi")} && ${text("1 ngày liên tiếp")} && document.querySelectorAll(".level h3").length === 1`);
+  check("ngữ pháp tiếp theo đúng cấp", (await tab.js(`return document.querySelector('.go.view').getAttribute("href")`)) === "#/review/grammar/1");
+  await go(`document.querySelector(".add-level").click()`);
+  await tab.until(`${inOverlay("ion-action-sheet button")} && document.querySelectorAll("ion-action-sheet button").length === 5`);
+  await go(`[...document.querySelectorAll("ion-action-sheet button")].find((b) => b.textContent.includes("N4")).click()`);
+  await tab.until(`[...document.querySelectorAll(".level h3")].map((h) => h.textContent).join() === "N5,N4" && document.querySelectorAll(".level .go").length === 6`);
+  check("học thêm cấp khác: mỗi cấp một khối, có mục sắp tới", (await tab.js(`return [...document.querySelectorAll(".level .next")].filter((x) => x.textContent).length`)) === 6);
+  const OPEN = `[...document.querySelectorAll("details.level")].map((d) => d.open).join()`;
+  const opened = [await tab.js(`return ${OPEN}`)];
+  await go(`document.querySelector(".level summary").click()`);
+  opened.push(await tab.js(`return ${OPEN}`));
+  await tab.js("window.__old = 1; location.reload()").catch(() => {});
+  const LEVEL_NAMES = `[...document.querySelectorAll(".level h3")].map((h) => h.textContent).join()`;
+  await tab.until(`!window.__old && ${LEVEL_NAMES} === "N5,N4" && document.querySelectorAll(".remove").length === 1`);
+  opened.push(await tab.js(`return ${OPEN}`));
+  check("chạm để thu gọn; mở lại app thì chỉ mở cấp học gần nhất", opened.join(" ") === "true,true false,true true,false", opened.join(" "));
+  await go(`document.querySelector(".remove").click()`);
+  await tab.until(`${LEVEL_NAMES} === "N5" && localStorage.getItem("today.added") === "[]"`);
+  check("cấp đã thêm còn sau khi tải lại, bỏ được khi chưa học", true);
   await go(`document.querySelector(".progress").click()`);
   await tab.until(`${text("Đã học 1 / 75")} && ${text("Quên 3 lần")} && document.querySelectorAll(".week li").length === 7`);
   await go(`document.querySelector(".weak").click()`);
   await tab.until(`location.hash === "#/review/grammar/5" && ${text("Đã đưa vào ôn")}`);
   check("trang tiến độ, mở mục hay quên", true);
   await tab.js(`[...document.querySelectorAll(".learned .more")].find((b) => b.offsetParent).click()`);
-  await tab.until(`document.querySelector("ion-alert .alert-button-role-destructive")`);
+  await tab.until(`${inOverlay("ion-alert .alert-button-role-destructive")}`);
   await sleep(500);
-  await tab.js(`document.querySelector("ion-alert .alert-button-role-destructive").click()`);
+  await tab.js(`${inOverlay("ion-alert .alert-button-role-destructive")}.click()`);
   await tab.until(`${LEARN} && (await window.__sql("SELECT count(*) n FROM cards WHERE item_type = 'grammar'"))[0].n === 0`);
   check("bỏ đánh dấu có hỏi lại, xoá thẻ", true);
   // Học nốt mẫu cuối của N5; chạm đúp trúng nút bỏ đánh dấu thì chỉ hiện hộp hỏi.
@@ -393,9 +413,9 @@ try {
   await tab.js(`${LEARN}.click()`);
   await tab.until(text("Đã đưa vào ôn"));
   await tab.js(`[...document.querySelectorAll(".learned .more")].find((b) => b.offsetParent).click()`);
-  await tab.until(`document.querySelector("ion-alert .alert-button-role-cancel")`);
+  await tab.until(`${inOverlay("ion-alert .alert-button-role-cancel")}`);
   await sleep(500);
-  await go(`document.querySelector("ion-alert .alert-button-role-cancel").click()`);
+  await go(`${inOverlay("ion-alert .alert-button-role-cancel")}.click()`);
   check("mẫu chưa ôn cũng hỏi trước khi bỏ đánh dấu", (await tab.js(`return (await window.__sql("SELECT count(*) n FROM cards WHERE item_type = 'grammar'"))[0].n`)) === 75);
   await goTab("learn");
   await tab.js(`location.hash = "#/learn"`);
@@ -404,19 +424,18 @@ try {
   await tab.js(`await window.__sql("DELETE FROM cards WHERE item_type = 'grammar'")`);
 
   // "Học" chỉ gồm thẻ mới, "Ôn" chỉ gồm thẻ đến hạn; mục chưa chấm vẫn là mới, mục đã chấm một chiều thì chiều kia vào phần cần ôn.
+  await tab.js(`await window.__sql("INSERT INTO cards (deck_id, item_type, item_id, direction, due, created_at) SELECT d.id, 'kanji', k.id, 'recognition', '2000-01-01', '2000-01-01' FROM kanji k JOIN decks d ON d.kind = 'jlpt_kanji' AND d.level = 'N5' WHERE k.jlpt_level = 'N5' LIMIT 3")`);
   await goTab("review");
   const GO = (label) => `${PAGE}.querySelector('.go[aria-label="${label}"]')`;
-  const badge = (n) => `document.querySelector("ion-tab-bar .badge")?.textContent === "${n}"`;
   await tab.until(GO("Học N5 Kanji"));
-  await tab.js(`await window.__sql("INSERT INTO cards (deck_id, item_type, item_id, direction, due, created_at) SELECT d.id, 'kanji', k.id, 'recognition', '2000-01-01', '2000-01-01' FROM kanji k JOIN decks d ON d.kind = 'jlpt_kanji' AND d.level = 'N5' WHERE k.jlpt_level = 'N5' LIMIT 3")`);
   await go(`${GO("Học N5 Kanji")}.click()`);
   await tab.until(text("Còn 20 thẻ"));
   await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
-  await tab.until(`${text("3 thẻ cần ôn hôm nay")} && ${badge(3)} && ${text("10 kanji mới hôm nay")}`);
+  await tab.until(`${text("3 thẻ cần ôn hôm nay")} && ${text("10 kanji mới · 20 thẻ")}`);
   await go(`${GO("Học N5 Kanji")}.click()`);
   await review("good", "Còn 19 thẻ");
   await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
-  await tab.until(`${text("4 thẻ cần ôn hôm nay")} && ${badge(4)} && ${text("9 kanji mới hôm nay")}`);
+  await tab.until(`${text("4 thẻ cần ôn hôm nay")} && ${text("9 kanji mới · 18 thẻ")}`);
   await go(`${PAGE}.querySelector(".start").click()`);
   await tab.until(text("Còn 4 thẻ"));
   await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
@@ -442,6 +461,7 @@ try {
   await other.go(DICT);
   await other.until(LIST);
   await other.close();
+  await tab.send("Page.bringToFront"); // app chỉ mở lại dữ liệu khi trang đang hiện
   await tab.js("history.back()").catch(() => {});
   await tab.until(`location.hostname === "127.0.0.1" && !window.__old && ${LIST}`);
   check("rời trang rồi quay lại", (await tab.search("taberu")).n > 0);
