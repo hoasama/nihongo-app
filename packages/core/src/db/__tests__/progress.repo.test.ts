@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from "vitest";
 import { makeTestDb, type TestDb } from "./makeTestDb";
-import { getActivity, getForecast, getLevelProgress, listWeakItems } from "../progress.repo";
+import { getActivity, getForecast, getLevelProgress, listWeakItems, resetProgress } from "../progress.repo";
 import { ensurePresetDecks, getCardContent, getDeckCounts, getDueCards, listDecks, listGrammarCards, recordReview, removeGrammar, startGrammar } from "../srs.repo";
 
 let t: TestDb;
@@ -80,6 +80,26 @@ describe("tiến độ", () => {
     const [word, , grammar] = await getLevelProgress(t.q, "N5");
     expect(word).toEqual({ type: "word", total: 3, started: 2, known: 1 });
     expect(grammar).toEqual({ type: "grammar", total: 2, started: 0, known: 0 });
+  });
+
+  it("học lại từ đầu: chỉ xoá đúng mảng và cấp đã chọn, kể cả thẻ ở bộ đã lưu; lượt ôn, mục đã lưu và ghi chú còn nguyên", async () => {
+    t.raw.exec(`INSERT INTO words (id, headword, reading_kana, jlpt_level) VALUES (4,'届く','とどく','N4');
+      INSERT INTO kanji (id, literal, jlpt_level) VALUES (1,'食','N5');
+      INSERT INTO bookmarks (item_type, item_id) VALUES ('word', 1);
+      INSERT INTO notes (item_type, item_id, body) VALUES ('word', 1, 'ghi chú')`);
+    const vocab = await listDecks(t.q, "vocab");
+    card(vocab[0].id, 1, "recognition", 30);
+    card(vocab.at(-1)!.id, 1, "recognition", 30);
+    card(vocab[1].id, 4, "recognition", 30);
+    // cùng id 1 với từ 食べる: không được xoá nhầm
+    t.raw.exec("INSERT INTO cards (deck_id, item_type, item_id, direction, due) VALUES (7, 'kanji', 1, 'recognition', '2020-01-01')");
+    await startGrammar(t.q, 5);
+    t.raw.exec("INSERT INTO reviews (card_id, rating, interval_after) SELECT id, 'good', 1 FROM cards");
+
+    await resetProgress(t.q, "N5", ["word", "grammar"]);
+    const left = "SELECT item_type, item_id FROM cards ORDER BY id";
+    expect(t.raw.prepare(left).all()).toEqual([{ item_type: "word", item_id: 4 }, { item_type: "kanji", item_id: 1 }]);
+    expect(t.raw.prepare("SELECT (SELECT COUNT(*) FROM cards) c, (SELECT COUNT(*) FROM reviews) r, (SELECT COUNT(*) FROM bookmarks) b, (SELECT COUNT(*) FROM notes) n").get()).toEqual({ c: 2, r: 5, b: 1, n: 1 });
   });
 
   it("chuỗi ngày: đứt quãng thì tính lại, hôm nay chưa ôn vẫn giữ chuỗi", async () => {
