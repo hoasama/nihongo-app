@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { makeTestDb, type TestDb } from "./makeTestDb";
 import { getActivity, getForecast, getLevelProgress, listWeakItems, resetProgress } from "../progress.repo";
-import { ensurePresetDecks, getCardContent, getDeckCounts, getDueCards, listDecks, listGrammarCards, recordReview, removeGrammar, startGrammar } from "../srs.repo";
+import { ensurePresetDecks, getCardContent, getDeckCounts, getDueCards, getNewCards, listActiveLevels, listDecks, listGrammarCards, listUpcoming, recordReview, removeGrammar, startGrammar } from "../srs.repo";
 
 let t: TestDb;
 beforeEach(async () => {
@@ -126,6 +126,26 @@ describe("tiến độ", () => {
     card(decks[0].id, 2, "recognition", 1);
     card(decks[0].id, 2, "production", 1);
     expect(await getActivity(t.q)).toMatchObject({ reviewedWeek: 1, newWeek: 1 });
+  });
+
+  it("cấp đang học và mục sắp tới của từng cấp, đúng thứ tự sẽ học", async () => {
+    expect(await listActiveLevels(t.q)).toEqual([]);
+    const [vocab] = await listDecks(t.q, "vocab");
+    const [grammar] = await listDecks(t.q, "grammar");
+    const saved = (await listDecks(t.q, "vocab")).at(-1)!;
+    t.raw.exec("UPDATE words SET is_common = 1, freq_rank = 4 - id");
+    card(saved.id, 3, "recognition", 1);
+    expect(await listActiveLevels(t.q)).toEqual([]); // từ đã lưu không thuộc cấp nào
+    expect((await listUpcoming(t.q, vocab, 2)).map((x) => x.label)).toEqual(["見る", "飲む"]);
+    await recordReview(t.q, (await getNewCards(t.q, vocab.id, 1))[0], "good");
+    expect((await listUpcoming(t.q, vocab, 3)).map((x) => x.label)).toEqual(["飲む", "食べる"]);
+    await startGrammar(t.q, 24);
+    expect(await listActiveLevels(t.q)).toEqual(["N4", "N5"]); // vừa học N4
+    await startGrammar(t.q, 5);
+    expect(await listActiveLevels(t.q)).toEqual(["N5", "N4"]);
+    expect(await listUpcoming(t.q, grammar, 1)).toEqual([{ id: 6, label: "〜を", lesson: 2 }]);
+    await startGrammar(t.q, 6);
+    expect(await listUpcoming(t.q, grammar, 1)).toEqual([]);
   });
 
   it("dự báo gộp thẻ quá hạn vào hôm nay, bỏ thẻ đã bỏ lưu", async () => {

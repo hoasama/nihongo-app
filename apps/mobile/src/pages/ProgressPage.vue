@@ -83,7 +83,7 @@ const nextDay = computed(() => days.value.slice(1).find((d) => d.n));
   <ion-page>
     <ion-header class="ion-no-border">
       <ion-toolbar>
-        <ion-buttons slot="start"><ion-back-button default-href="/review" text="Ôn tập" /></ion-buttons>
+        <ion-buttons slot="start"><ion-back-button default-href="/review" text="Hôm nay" /></ion-buttons>
       </ion-toolbar>
       <ion-toolbar><div class="head"><div class="head-row"><h1>Tiến độ</h1></div></div></ion-toolbar>
     </ion-header>
