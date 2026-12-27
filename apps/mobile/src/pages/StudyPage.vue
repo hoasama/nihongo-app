@@ -28,7 +28,7 @@ const { base } = useTab();
 const route = useRoute();
 const newOnly = "new" in route.query; // nút "Học" ở tab Ôn tập; nút "Ôn" ở đó chỉ gồm thẻ đến hạn
 const { current, done, loading, failed, remaining, left, revealed, grade, start } = useStudyQueue(
-  getDb(), Number(route.params.deckId), base === "/review" && !newOnly ? 0 : NEW_PER_DAY, newOnly,
+  getDb(), route.params.deckId === "all" ? null : Number(route.params.deckId), base === "/review" && !newOnly ? 0 : NEW_PER_DAY, newOnly,
 );
 const { speak } = useSpeak();
 const router = useIonRouter();
@@ -45,7 +45,7 @@ const cardLabel = computed(() => {
   const v = c.value;
   if (!v) return "";
   if (cloze.value && !revealed.value)
-    return `Điền chỗ trống: ${blankSegs(highlightSegs(parseFurigana(sentence.value), highlight.value)).map((s) => s.base).join("")} ${v.exampleEn}, chạm để lật`;
+    return `Điền chỗ trống: ${blankSegs(highlightSegs(parseFurigana(sentence.value), highlight.value)).map((s) => s.base).join("")} ${v.exampleVi}, chạm để lật`;
   return revealed.value
     ? `Mặt sau: ${[v.japanese, v.reading, v.meaning].filter(Boolean).join(", ")}`
     : `Thẻ ${askVi.value ? v.meaning : v.japanese}, chạm để lật`;
@@ -75,9 +75,8 @@ function flip() {
 /** Bao lâu nữa gặp lại thẻ nếu chấm mức này. */
 function nextTime(rating: Rating) {
   const { ease_factor, interval_days, repetitions, lapses } = current.value!.card;
-  const now = new Date();
-  const { state, due } = schedule({ easeFactor: ease_factor, intervalDays: interval_days, repetitions, lapses }, rating, now);
-  return state.intervalDays ? `${state.intervalDays} ngày` : `${Math.round((due.getTime() - now.getTime()) / 60000)} phút`;
+  const { state } = schedule({ easeFactor: ease_factor, intervalDays: interval_days, repetitions, lapses }, rating, new Date());
+  return state.intervalDays ? `${state.intervalDays} ngày` : "cuối lượt";
 }
 const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, "back", "replace"));
 </script>
@@ -88,7 +87,7 @@ const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, 
       <ion-toolbar>
         <div v-if="!done || left" class="bar">
           <button type="button" class="ico" aria-label="Dừng ôn" @click="leave"><Icon name="close" :size="20" /></button>
-          <span v-if="!loading && !failed && !done" aria-live="polite" class="sr">Còn {{ remaining }} thẻ</span>
+          <span v-if="!loading && !failed && !done" aria-live="polite" class="muted">Còn {{ remaining }} thẻ</span>
         </div>
       </ion-toolbar>
     </ion-header>
@@ -104,7 +103,7 @@ const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, 
       <button v-else-if="c" type="button" class="flash" :aria-label="cardLabel" @click="flip">
         <template v-if="cloze">
           <FuriganaText :text="sentence" :highlight="highlight" :blank="!revealed" class="sentence" />
-          <span class="tr">{{ c.exampleEn }}</span>
+          <span class="tr">{{ c.exampleVi }}</span>
         </template>
         <span v-else-if="askVi" class="ask">{{ c.meaning }}</span>
         <span v-else lang="ja" class="jp" :style="{ fontSize: size }">{{ c.japanese }}</span>
@@ -118,7 +117,7 @@ const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, 
           <span class="meaning">{{ c.meaning }}</span>
           <span v-if="c.exampleJp" class="example">
             <FuriganaText :text="sentence" :highlight="highlight" />
-            <span :lang="c.itemType === 'grammar' ? 'vi' : 'en'" class="tr">{{ c.exampleEn }}</span>
+            <span :lang="c.exampleVi ? 'vi' : 'en'" class="tr">{{ c.exampleVi ?? c.exampleEn }}</span>
           </span>
         </template>
       </button>

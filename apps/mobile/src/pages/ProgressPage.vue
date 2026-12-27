@@ -33,7 +33,7 @@ onIonViewWillEnter(() => {
 
 const stats = computed(() => {
   const a = cards.value?.activity;
-  return a ? [[a.streak, "ngày liên tiếp"], [a.reviewedWeek, "thẻ đã ôn"], [a.newWeek, "mục mới"]] : [];
+  return a ? [[a.streak, "ngày liên tiếp"], [a.reviewedWeek, "thẻ đã học"], [a.newWeek, "mục mới"]] : [];
 });
 const days = computed(() => {
   if (!cards.value) return [];
@@ -68,7 +68,7 @@ const nextDay = computed(() => days.value.slice(1).find((d) => d.n));
         <div class="stats">
           <div v-for="[n, label] in stats" :key="label" class="card stat"><b>{{ n }}</b><span class="muted">{{ label }}</span></div>
         </div>
-        <p class="note muted">Thẻ đã ôn và mục mới tính trong 7 ngày qua.</p>
+        <p class="note muted">Thẻ đã học và mục mới tính trong 7 ngày qua.</p>
 
         <section class="card plan">
           <h2 class="h2">Lịch ôn 7 ngày</h2>

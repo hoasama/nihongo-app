@@ -47,7 +47,7 @@ describe("migrateSeedIds", () => {
     ]);
     expect(ids(db, "SELECT item_id FROM notes")).toEqual([[26412]]);
     expect(ids(db, "SELECT id, item_id FROM cards")).toEqual([[1, 1358280]]);
-    expect(ids(db, "SELECT card_id FROM reviews")).toEqual([[1]]);
+    expect(ids(db, "SELECT card_id FROM reviews")).toEqual([[1], [2]]); // thẻ mất, lịch sử ôn còn
   });
 
   it("seed cũ đã dùng id ổn định → không làm gì", () => {

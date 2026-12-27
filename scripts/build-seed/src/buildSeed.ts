@@ -7,13 +7,14 @@ import { parseJmdictEntry } from "./parseJmdict";
 import { parseKanjidicChar } from "./parseKanjidic";
 import { parseKanjiVg } from "./parseKanjiVg";
 import {
+  matchJlpt,
   parseOpenJlpt,
   parseOpenJlptKanji,
   resolveFurigana,
   type OpenJlptEntry,
 } from "./parseOpenJlpt";
 import { type JlptLevel } from "./jlptLevels";
-import { assignViMeanings, parseHomonyms, parseKanjiVi, parseViMeanings } from "./parseViMeanings";
+import { assignViMeanings, parseHomonyms, parseKanjiVi, parseSentencesVi, parseViMeanings } from "./parseViMeanings";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const base = join(here, ".."); // scripts/build-seed
@@ -40,6 +41,7 @@ const paths = {
   // Nghĩa tiếng Việt (khớp theo kanji + kana). File đứng trước thắng khi trùng: viết tay > dịch tự động.
   vi: ["vi-curated", "vi-auto", "vi-llm", "vi-llm-n2n1"].map((f) => join(base, `content/${f}.tsv`)),
   homonyms: join(base, "content/vi-homonyms.tsv"),
+  sentencesVi: join(base, "content/sentences-vi.tsv"),
   // Nghĩa tiếng Việt cho kanji (+ âm Hán-Việt sửa tay khi KANJIDIC2 sai).
   kanjiVi: join(base, "content/kanji-vi.tsv"),
   // Thứ tự nét (KanjiVG, file gộp kanjivg-YYYYMMDD.xml). Thiếu file → kanji không có animation nét.
@@ -77,15 +79,11 @@ function main() {
     }
   };
 
-  // OpenJLPT: gộp entry từ các file cấp; map headword → cấp thấp nhất khi trùng.
+  // OpenJLPT: gộp entry từ các file cấp.
   const openJlptEntries: OpenJlptEntry[] = [];
   for (const p of paths.openjlpt) {
     const txt = readIf(p);
     if (txt) openJlptEntries.push(...parseOpenJlpt(txt));
-  }
-  const vocabLevel = new Map<string, JlptLevel>();
-  for (const e of openJlptEntries) {
-    if (!vocabLevel.has(e.word)) vocabLevel.set(e.word, e.level);
   }
 
   // Cấp kanji: từ OpenJLPT kanji (thay KANJIDIC2 old-jlpt). File xếp N5 → N1, cấp thấp thắng khi trùng.
@@ -111,6 +109,7 @@ function main() {
     sensesVi: 0,
     kanji: 0,
     sentences: 0,
+    sentencesVi: 0,
     sentenceLinks: 0,
     grammar: 0,
     links: 0,
@@ -127,6 +126,7 @@ function main() {
     "INSERT INTO words_fts (headword, reading_kana, reading_romaji, gloss_en, gloss_vi, word_id) VALUES (?,?,?,?,?,?)",
   );
   const wordIdByHeadword = new Map<string, number>();
+  let wordIdOf = new Map<OpenJlptEntry, number>();
   const readingById = new Map<number, string>();
   const jmdictXml = readIf(paths.jmdict);
   if (jmdictXml) {
@@ -137,29 +137,35 @@ function main() {
     const homonyms = parseHomonyms(readIf(paths.homonyms) ?? "");
     const byId = new Map(words.map((w) => [w.ent_seq, w]));
     const kanjiForm = new Map<number, string>(); // cách viết bị thay bằng kana (段々 → だんだん), vẫn phải tìm ra được
+    const { levels, idOf, kanaForm } = matchJlpt(words, openJlptEntries, homonyms);
+    wordIdOf = idOf;
     for (const [id, h] of homonyms) {
-      const w = byId.get(id);
-      if (w) {
-        if (w.headword !== h.headword) kanjiForm.set(id, w.headword);
-        w.headword = h.headword;
-      } else if (!SAMPLE) throw new Error(`vi-homonyms.tsv: không có mục ${id} (${h.headword}) trong JMdict.`);
+      if (byId.has(id)) kanaForm.set(id, h.headword);
+      else if (!SAMPLE) throw new Error(`vi-homonyms.tsv: không có mục ${id} (${h.headword}) trong JMdict.`);
     }
-    const { byIdx: viByIdx, missed: viMissed, others } = assignViMeanings(words, viMeaning, homonyms);
+    for (const [id, form] of kanaForm) {
+      const w = byId.get(id)!;
+      if (w.headword !== form) kanjiForm.set(id, w.headword);
+      w.headword = form;
+    }
+    const { byIdx: viByIdx, missed: viMissed, others } = assignViMeanings(words, viMeaning, homonyms, levels, kanjiForm);
     if (viMissed.length)
       console.log(`Nghĩa Việt không khớp từ JMdict nào (${viMissed.length}):`, viMissed.join(", "));
+    const noVi: string[] = [];
     tx(() => {
       for (const [wi, w] of words.entries()) {
         const romaji = toRomaji(w.reading_kana);
-        const level = others.has(wi) ? null : (vocabLevel.get(w.headword) ?? null);
         const id = w.ent_seq;
+        const level = levels.get(id) ?? null;
+        // Một nghĩa Việt gộp cho cả từ → gắn vào nghĩa đầu tiên; các nghĩa sau vẫn chỉ có tiếng Anh.
+        const vi = viByIdx.get(wi) ?? null;
         insWord.run(id, w.headword, w.reading_kana, romaji, level, w.is_common ? 1 : 0, w.freq_rank);
-        // Câu ví dụ thuộc về từ JLPT, không phải từ đồng âm hiếm (バス: xe buýt, không phải cá vược).
+        // Chữ Hán liên kết với từ JLPT, không phải từ đồng âm hiếm.
         if (!others.has(wi)) wordIdByHeadword.set(w.headword, id);
+        if (level && !vi) noVi.push(`${level} ${w.headword}|${w.reading_kana}`);
         readingById.set(id, w.reading_kana);
         stats.words++;
         const glossEn: string[] = [];
-        // Một nghĩa Việt gộp cho cả từ → gắn vào nghĩa đầu tiên; các nghĩa sau vẫn chỉ có tiếng Anh.
-        const vi = viByIdx.get(wi) ?? null;
         if (!SAMPLE && homonyms.has(id) && !(level && vi))
           throw new Error(`vi-homonyms.tsv: mục ${id} (${w.headword}) thiếu ${level ? "nghĩa Việt" : "cấp JLPT"}, kiểm tra cách viết.`);
         w.senses.forEach((s, i) => {
@@ -178,6 +184,7 @@ function main() {
         );
       }
     });
+    if (!SAMPLE && noVi.length) console.log(`Từ JLPT chưa có nghĩa Việt (${noVi.length}):`, noVi.join(", "));
     // Đảo ngược để mục ghi trước trong file thắng.
     for (const [id, h] of [...homonyms].reverse()) if (byId.has(id)) wordIdByHeadword.set(h.headword, id);
   }
@@ -240,26 +247,30 @@ function main() {
     }
   });
 
-  // --- Sentences (ví dụ OpenJLPT) + sentence_words (link theo headword) ---
+  // --- Sentences (ví dụ OpenJLPT) + sentence_words (link theo jmdict_id) ---
   const insSentence = db.prepare(
-    "INSERT INTO sentences (jp_text, furigana, translation_en, source) VALUES (?,?,?,?)",
+    "INSERT INTO sentences (jp_text, furigana, translation_en, translation_vi, source) VALUES (?,?,?,?,?)",
   );
   const insSentLink = db.prepare(
     "INSERT OR IGNORE INTO sentence_words (sentence_id, word_id) VALUES (?,?)",
   );
+  const sentencesVi = parseSentencesVi(readIf(paths.sentencesVi) ?? "");
+  const usedVi = new Set<string>();
   // Dedup câu theo source (một câu có thể là ví dụ của nhiều từ).
   const sentenceIdBySource = new Map<string, number>();
   tx(() => {
     for (const e of openJlptEntries) {
-      const wordId = wordIdByHeadword.get(e.word);
-      if (!wordId) continue; // không khớp headword JMdict → bỏ (câu sẽ thành mồ côi)
+      const wordId = wordIdOf.get(e);
+      if (!wordId) continue; // không có trong JMdict → bỏ (câu sẽ thành mồ côi)
       for (const ex of e.examples) {
         const source = ex.tatoeba_id != null ? `tatoeba:${ex.tatoeba_id}` : null;
         let sentId: number | undefined =
           source != null ? sentenceIdBySource.get(source) : undefined;
         if (sentId === undefined) {
+          const vi = sentencesVi.get(ex.ja) ?? null;
+          if (vi) usedVi.add(ex.ja);
           sentId = Number(
-            insSentence.run(ex.ja, ex.furigana && resolveFurigana(ex.furigana, readingById), ex.en, source).lastInsertRowid,
+            insSentence.run(ex.ja, ex.furigana && resolveFurigana(ex.furigana, readingById), ex.en, vi, source).lastInsertRowid,
           );
           if (source != null) sentenceIdBySource.set(source, sentId);
           stats.sentences++;
@@ -268,6 +279,10 @@ function main() {
       }
     }
   });
+
+  stats.sentencesVi = usedVi.size;
+  const unusedVi = [...sentencesVi.keys()].filter((jp) => !usedVi.has(jp));
+  if (!SAMPLE && unusedVi.length) console.log(`Câu dịch không khớp câu ví dụ nào (${unusedVi.length}):`, unusedVi.join(" "));
 
   // --- Grammar (biên soạn) ---
   const insGrammar = db.prepare(

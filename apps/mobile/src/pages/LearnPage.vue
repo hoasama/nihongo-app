@@ -1,13 +1,8 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
-import { useQuery } from "@tanstack/vue-query";
 import { IonContent, IonHeader, IonPage, IonToolbar } from "@ionic/vue";
-import { getGrammarDetail, listGrammar } from "@nihongo/core/db/grammar.repo";
-import { listGrammarCards } from "@nihongo/core/db/srs.repo";
-import { getSetting } from "@nihongo/core/db/user.repo";
-import { getDb } from "../db/client";
 import Icon from "../shared/Icon.vue";
-import { LEVELS } from "../shared/constants";
+import { useNextGrammar } from "../shared/useNextGrammar";
 
 const ITEMS = [
   { char: "文", title: "Ngữ pháp", desc: "Mẫu câu N5–N1 kèm ví dụ", to: "/learn/grammar" },
@@ -15,22 +10,7 @@ const ITEMS = [
   { char: "読", title: "Luyện đọc", desc: "Đoạn văn ngắn có furigana", to: "/learn/reading" },
 ];
 
-// Mẫu đầu tiên chưa đánh dấu đã học, từ cấp của mẫu mở gần nhất (GrammarPage ghi lại) trở lên.
-const { data: next } = useQuery({
-  queryKey: ["grammar-cards", "next"],
-  queryFn: async () => {
-    const id = Number(await getSetting(getDb(), "lastGrammarId"));
-    const g = id ? await getGrammarDetail(getDb(), id) : null;
-    if (!g) return null;
-    const learned = new Set((await listGrammarCards(getDb())).map((c) => c.item_id));
-    for (const { value } of LEVELS.slice(LEVELS.findIndex((l) => l.value === g.jlpt_level))) {
-      const list = await listGrammar(getDb(), value);
-      const i = list.findIndex((x) => !learned.has(x.id));
-      if (i >= 0) return { ...list[i], lesson: i + 1 };
-    }
-    return null;
-  },
-});
+const { data: next } = useNextGrammar();
 </script>
 
 <template>

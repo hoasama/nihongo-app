@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS cards (
 CREATE INDEX IF NOT EXISTS idx_cards_due ON cards(deck_id, due);
 CREATE TABLE IF NOT EXISTS reviews (
   id             INTEGER PRIMARY KEY AUTOINCREMENT,
-  card_id        INTEGER NOT NULL REFERENCES cards(id),
+  card_id        INTEGER NOT NULL,       -- cards.id; không ràng buộc: xoá thẻ vẫn giữ lịch sử (chuỗi ngày học)
   rating         TEXT NOT NULL,
   reviewed_at    TEXT NOT NULL DEFAULT (datetime('now')),
   interval_after REAL NOT NULL

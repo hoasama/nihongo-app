@@ -36,6 +36,18 @@ export function parseKanjiVi(tsv: string): Map<string, { meaning: string; hanVie
   return out;
 }
 
+/** Đọc sentences-vi.tsv (`câu tiếng Nhật|nghĩa Việt`). */
+export function parseSentencesVi(tsv: string): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const line of tsv.split(/\r?\n/)) {
+    if (!line.trim() || line.startsWith("#")) continue;
+    const [jp, vi] = line.split("|").map((s) => s.trim());
+    if (!jp || !vi || out.has(jp)) throw new Error(`sentences-vi.tsv: dòng thiếu cột hoặc trùng câu: ${line}`);
+    out.set(jp, vi.normalize("NFC"));
+  }
+  return out;
+}
+
 /** Đọc vi-homonyms.tsv (`ent_seq|cách viết|nghĩa`), nghĩa trống = lấy theo khoá kanji|kana. */
 export function parseHomonyms(tsv: string): Map<number, { headword: string; vi: string }> {
   const out = new Map<number, { headword: string; vi: string }>();
@@ -56,10 +68,17 @@ const better = (a: WordRecord, b: WordRecord) =>
  *  1. cùng cách viết, khác cách đọc (四|よん → entry 四 đọc し)
  *  2. bỏ đuôi する (勉強する → 勉強)
  *  3. từ chỉ viết kana mà JMdict ghi bằng kanji (する → 為る), khớp theo cách đọc, ưu tiên entry &uk;
- * Nhiều mục trùng cả kanji+kana (バス: xe buýt / bồn tắm / cá vược) thì chỉ mục có trong `homonyms`, hoặc mục
- * thông dụng nhất, là từ JLPT; các mục còn lại trả về ở `others`: không nhận nghĩa Việt lẫn cấp JLPT.
+ * Nhiều mục trùng cả kanji+kana (バス: xe buýt / bồn tắm / cá vược) thì chỉ mục có trong `homonyms`, không thì mục
+ * có cấp JLPT (`levels`), không thì mục thông dụng nhất nhận nghĩa Việt; các mục còn lại trả về ở `others`.
+ * `kanjiForm`: cách viết gốc của mục đã đổi sang kana (する ← 為る), file nghĩa có thể ghi theo cách đó.
  */
-export function assignViMeanings(words: WordRecord[], vi: Map<string, string>, homonyms: ReturnType<typeof parseHomonyms> = new Map()) {
+export function assignViMeanings(
+  words: WordRecord[],
+  vi: Map<string, string>,
+  homonyms: ReturnType<typeof parseHomonyms> = new Map(),
+  levels: Map<number, unknown> = new Map(),
+  kanjiForm: Map<number, string> = new Map(),
+) {
   const byIdx = new Map<number, string>();
   const used = new Set<string>();
   const others = new Set<number>();
@@ -72,16 +91,19 @@ export function assignViMeanings(words: WordRecord[], vi: Map<string, string>, h
   });
   for (const g of same.values()) {
     if (g.length < 2) continue;
-    const listed = g.filter((i) => homonyms.has(words[i].ent_seq));
-    const keep = listed.length ? listed : [[...g].sort((a, b) => better(words[a], words[b]))[0]];
+    const pick = [homonyms, levels].map((m) => g.filter((i) => m.has(words[i].ent_seq))).find((x) => x.length);
+    const keep = pick ?? [[...g].sort((a, b) => better(words[a], words[b]))[0]];
     for (const i of g) if (!keep.includes(i)) others.add(i);
   }
   words.forEach((w, i) => {
     if (others.has(i)) return;
-    const m = homonyms.get(w.ent_seq)?.vi || vi.get(viKey(w.headword, w.reading_kana));
+    // Khoá chữ Hán trước: こと ← 事 là "việc", còn khoá こと|こと là trợ từ.
+    const keys = [kanjiForm.get(w.ent_seq) ?? w.headword, w.headword].map((h) => viKey(h, w.reading_kana));
+    const key = keys.find((k) => vi.has(k)) ?? keys[1];
+    const m = homonyms.get(w.ent_seq)?.vi || vi.get(key);
     if (m) {
       byIdx.set(i, m);
-      used.add(viKey(w.headword, w.reading_kana));
+      used.add(key);
     }
   });
   const byHead = new Map<string, number[]>();

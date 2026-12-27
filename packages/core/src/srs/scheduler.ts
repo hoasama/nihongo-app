@@ -13,7 +13,6 @@ export interface ScheduleResult {
 }
 
 const MIN_EF = 1.3;
-const AGAIN_MS = 10 * 60 * 1000; // 10 phút
 const DAY_MS = 24 * 60 * 60 * 1000;
 // q (chất lượng SM-2) cho nhánh "đúng". "again" thoát sớm ở trên với phạt phẳng
 // EF-0.2 (kiểu Anki), KHÔNG chạy công thức EF — entry again:1 ở đây không được dùng.
@@ -35,7 +34,7 @@ export function schedule(state: CardState, rating: Rating, now: Date): ScheduleR
         repetitions: 0,
         lapses: state.lapses + 1,
       },
-      due: new Date(now.getTime() + AGAIN_MS),
+      due: now, // hỏi lại ngay cuối lượt; bỏ dở thì vẫn nằm trong phần cần ôn
     };
   }
 

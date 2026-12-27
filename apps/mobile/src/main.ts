@@ -55,7 +55,7 @@ const router = createRouter({
       path: "/",
       component: TabsPage,
       children: [
-        { path: "", redirect: "/dictionary" },
+        { path: "", redirect: "/review" },
         { path: "dictionary", component: DictionaryPage },
         { path: "dictionary/about", component: AboutPage },
         { path: "kanji", component: KanjiListPage },

@@ -1,4 +1,6 @@
+import { toHiragana } from "wanakana";
 import type { JlptLevel } from "./jlptLevels";
+import type { WordRecord } from "./parseJmdict";
 
 export interface OpenJlptExample {
   ja: string;
@@ -11,6 +13,7 @@ export interface OpenJlptEntry {
   word: string;
   reading: string;
   level: JlptLevel;
+  jmdict_id: number | null;
   examples: OpenJlptExample[];
 }
 
@@ -46,9 +49,50 @@ export function parseOpenJlpt(json: string): OpenJlptEntry[] {
       });
     }
 
-    out.push({ word, reading, level: level as JlptLevel, examples });
+    out.push({ word, reading, level: level as JlptLevel, jmdict_id: typeof e.jmdict_id === "number" ? e.jmdict_id : null, examples });
   }
   return out;
+}
+
+const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u;
+
+/**
+ * Tìm mục JMdict của từng từ OpenJLPT theo jmdict_id, không theo cách viết: nguồn ghi する, JMdict ghi 為る.
+ * Từ có trong `homonyms` thì dùng mục ghi ở đó, vì nguồn trỏ sai vài từ (せっけん → 節倹).
+ * `entries` xếp N5 → N1: một mục nằm ở nhiều cấp thì nhận cấp thấp nhất.
+ * `kanaForm`: cách viết nên hiện thay headword của JMdict khi chữ Hán ít dùng (為る → する, ９日 → 九日).
+ */
+export function matchJlpt(words: WordRecord[], entries: OpenJlptEntry[], homonyms: Map<number, { headword: string }>) {
+  const byId = new Map(words.map((w) => [w.ent_seq, w]));
+  const byForm = new Map(words.map((w) => [`${w.headword}|${w.reading_kana}`, w.ent_seq]));
+  const listed = new Map<string, number[]>();
+  for (const [id, h] of homonyms) if (byId.has(id)) listed.set(h.headword, [...(listed.get(h.headword) ?? []), id]);
+
+  const levels = new Map<number, JlptLevel>();
+  const idOf = new Map<OpenJlptEntry, number>(); // mục nhận câu ví dụ
+  const written = new Map<number, string[]>();
+  for (const e of entries) {
+    const own = e.jmdict_id !== null && byId.has(e.jmdict_id) ? e.jmdict_id : byForm.get(`${e.word}|${e.reading}`);
+    const ids = listed.get(e.word) ?? (own === undefined ? [] : [own]);
+    if (!ids.length) continue;
+    idOf.set(e, ids[0]);
+    for (const id of ids) {
+      if (!levels.has(id)) levels.set(id, e.level);
+      written.set(id, [...(written.get(id) ?? []), e.word]);
+    }
+  }
+
+  const kanaForm = new Map<number, string>();
+  for (const [id, forms] of written) {
+    const w = byId.get(id)!;
+    if (KANA_ONLY.test(w.headword)) continue;
+    const kana = forms
+      .map((f) => (f.endsWith("する") && !w.reading_kana.endsWith("する") ? f.slice(0, -2) : f))
+      .find((f) => KANA_ONLY.test(f) && toHiragana(f) === toHiragana(w.reading_kana));
+    if (kana && (w.usually_kana || !w.common_kanji)) kanaForm.set(id, kana);
+    else if (/[０-９]/.test(w.headword)) kanaForm.set(id, forms[0]);
+  }
+  return { levels, idOf, kanaForm };
 }
 
 /**
