@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
-import { useQuery } from "@tanstack/vue-query";
-import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonToolbar, onIonViewWillEnter } from "@ionic/vue";
-import { getActivity, getForecast, getLevelProgress, KNOWN_DAYS, listWeakItems } from "@nihongo/core/db/progress.repo";
+import { useQuery, useQueryClient } from "@tanstack/vue-query";
+import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonToolbar, alertController, onIonViewWillEnter } from "@ionic/vue";
+import { getActivity, getForecast, getLevelProgress, KNOWN_DAYS, listWeakItems, resetProgress } from "@nihongo/core/db/progress.repo";
+import type { ItemType } from "@nihongo/core/shared/types";
 import { getDb } from "../db/client";
 import LevelBar from "../shared/LevelBar.vue";
 import SegmentPicker from "../shared/SegmentPicker.vue";
-import { LEVELS } from "../shared/constants";
+import { LEVELS, NOUN } from "../shared/constants";
 
 const LABEL = { word: "Từ vựng", kanji: "Kanji", grammar: "Ngữ pháp" };
 const level = ref("N5");
-const { data: bars, isError: barsFailed, refetch: refetchBars } = useQuery({
+const { data: bars, isError: barsFailed, isPlaceholderData: barsOld, refetch: refetchBars } = useQuery({
   queryKey: ["progress", level],
   queryFn: () => getLevelProgress(getDb(), level.value),
   placeholderData: (old) => old, // đổi cấp: giữ thanh cũ tới khi có số mới, khỏi nháy
@@ -30,6 +31,30 @@ onIonViewWillEnter(() => {
   void refetchBars();
   void refetchCards();
 });
+
+const qc = useQueryClient();
+const learned = computed(() => bars.value?.filter((b) => b.started) ?? []);
+async function askReset() {
+  const lv = level.value;
+  const alert = await alertController.create({
+    header: `Học lại ${lv} từ đầu?`,
+    message: "Chọn phần bạn muốn học lại. Tiến độ cũ sẽ mất, kể cả của các mục đã lưu.",
+    inputs: learned.value.map((b) => ({
+      type: "checkbox",
+      value: b.type,
+      label: `${LABEL[b.type]} · ${b.started} ${b.type === "kanji" ? "chữ" : NOUN[b.type]}`,
+    })),
+    buttons: [
+      { text: "Huỷ", role: "cancel" },
+      { text: "Học lại", role: "destructive", handler: (types: ItemType[]) => {
+        if (!types.length) return false; // chưa chọn phần nào: giữ hộp thoại
+        // Tab khác cũng đang giữ số thẻ và dấu "Đã học": đọc lại hết.
+        void resetProgress(getDb(), lv, types).then(() => qc.invalidateQueries());
+      } },
+    ],
+  });
+  await alert.present();
+}
 
 const stats = computed(() => {
   const a = cards.value?.activity;
@@ -94,6 +119,7 @@ const nextDay = computed(() => days.value.slice(1).find((d) => d.n));
           <LevelBar v-for="b in bars" :key="b.type" class="level" :label="LABEL[b.type]" :total="b.total" :started="b.started" :known="b.known" />
         </div>
         <p class="note muted">Đã thuộc: khoảng ôn từ {{ KNOWN_DAYS }} ngày trở lên.</p>
+        <button v-if="learned.length" type="button" class="reset" :disabled="barsOld" @click="askReset">Học lại {{ level }} từ đầu</button>
 
         <template v-if="cards.weak.length">
           <h2 class="h2">Hay quên</h2>
@@ -132,6 +158,7 @@ const nextDay = computed(() => days.value.slice(1).find((d) => d.n));
 .known { background: var(--btn); }
 .learning { margin-left: 6px; background: var(--muted); }
 .levels { margin-bottom: 8px; }
+.reset { display: block; min-height: 44px; margin: 4px auto 0; padding: 0 16px; color: var(--danger); font-weight: 500; }
 .level { padding: 12px 16px 14px; }
 .weak { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
 .text { flex: 1; min-width: 0; display: flex; flex-direction: column; }

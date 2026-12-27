@@ -62,6 +62,16 @@ export function getLevelProgress(db: Queryable, level: string): Promise<LevelPro
   );
 }
 
+/** Học lại từ đầu các mảng của một cấp: xoá thẻ (cả ở bộ đã lưu) cùng lịch sử ôn. Mục đã lưu và ghi chú giữ nguyên. */
+export async function resetProgress(db: Queryable, level: string, types: ItemType[]): Promise<void> {
+  for (const [type, table] of TABLES) {
+    if (!types.includes(type)) continue;
+    const mine = `item_type = ? AND item_id IN (SELECT id FROM ${table} WHERE jlpt_level = ?)`;
+    await db.execute(`DELETE FROM reviews WHERE card_id IN (SELECT id FROM cards WHERE ${mine})`, [type, level]);
+    await db.execute(`DELETE FROM cards WHERE ${mine}`, [type, level]);
+  }
+}
+
 /** Số thẻ đến hạn của 7 ngày, bắt đầu từ hôm nay (gồm cả thẻ quá hạn). */
 export async function getForecast(db: Queryable): Promise<number[]> {
   const rows = await db.select<{ day: number; n: number }>(

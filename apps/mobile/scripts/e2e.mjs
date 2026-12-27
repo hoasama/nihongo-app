@@ -412,8 +412,25 @@ try {
   await go(`${GO("Ôn N5 Kanji")}.click()`);
   await tab.until(text("Còn 4 thẻ"));
   await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
-  await tab.js(`await window.__sql("DELETE FROM reviews WHERE card_id IN (SELECT id FROM cards WHERE item_type = 'kanji')"); await window.__sql("DELETE FROM cards WHERE item_type = 'kanji'")`);
   check("học thẻ mới và ôn thẻ đến hạn là hai lượt riêng, chấm rồi mới tính", true);
+  // Học lại Kanji N5 từ đầu: chưa chọn phần nào thì không xoá, chọn rồi thì chỉ xoá kanji.
+  const COUNT = `(await window.__sql("SELECT group_concat(item_type || n) c FROM (SELECT item_type, count(*) n FROM cards GROUP BY item_type)"))[0].c`;
+  const before = await tab.js(`return ${COUNT}`);
+  const AGAIN = `document.querySelector("ion-alert .alert-button-role-destructive")`;
+  await sleep(450);
+  await go(`document.querySelector(".today").click()`);
+  await tab.until(`${PAGE}.querySelector(".reset")`);
+  await tab.js(`${PAGE}.querySelector(".reset").click()`);
+  await tab.until(AGAIN);
+  await sleep(500);
+  await tab.js(`${AGAIN}.click()`);
+  await sleep(500);
+  const untouched = await tab.js(`return !!${AGAIN} && ${COUNT}`);
+  await tab.js(`[...document.querySelectorAll("ion-alert .alert-checkbox")].find((b) => b.innerText.includes("Kanji")).click()`);
+  await tab.js(`${AGAIN}.click()`);
+  await tab.until(`!${AGAIN} && ${text("Đã học 0 / 84")}`);
+  const after = await tab.js(`return ${COUNT}`);
+  check("học lại từ đầu chỉ xoá phần đã chọn", untouched === before && before.includes("kanji") && after === before.split(",").filter((c) => !c.startsWith("kanji")).join(), `${before} → ${after}`);
   await tab.js(`[...document.querySelectorAll("ion-tab-button")].find((b) => b.tab === "dictionary").click()`);
   await tab.until(`location.hash.startsWith("#/dictionary") && document.querySelector("ion-tab-button.tab-selected")?.tab === "dictionary"`);
 
