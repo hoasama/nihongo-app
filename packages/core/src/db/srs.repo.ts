@@ -157,13 +157,13 @@ export const ACTIVE = `(
   OR EXISTS (SELECT 1 FROM bookmarks b WHERE b.item_type = cards.item_type AND b.item_id = cards.item_id))
   AND NOT EXISTS (SELECT 1 FROM decks d JOIN words w ON w.id = cards.item_id
     WHERE d.id = cards.deck_id AND d.kind = 'jlpt_vocab' AND w.jlpt_level IS NOT d.level)`;
-/** Thẻ đến hạn của một deck (tham số: deck_id, giờ hiện tại). Thẻ hẹn theo ngày thì ôn được từ đầu ngày; thẻ vừa quên (khoảng ôn 0) chờ đúng giờ. */
-const DUE_WHERE = `deck_id = ? AND (due <= ? OR (interval_days > 0 AND date(due, 'localtime') <= date('now', 'localtime'))) AND ${ACTIVE}`;
+/** Thẻ đến hạn của một deck, hoặc mọi deck nếu deck_id là null (tham số: deck_id, giờ hiện tại). Thẻ hẹn theo ngày thì ôn được từ đầu ngày; thẻ vừa quên (khoảng ôn 0) chờ đúng giờ. */
+const DUE_WHERE = `deck_id = COALESCE(?, deck_id) AND (due <= ? OR (interval_days > 0 AND date(due, 'localtime') <= date('now', 'localtime'))) AND ${ACTIVE}`;
 
-/** Số thẻ đến hạn + số mục mới còn được giới thiệu hôm nay (theo newPerDay). */
+/** Số thẻ đến hạn + số mục mới còn được giới thiệu hôm nay (theo newPerDay). deckId null: thẻ đến hạn của mọi deck. */
 export async function getDeckCounts(
   db: Queryable,
-  deckId: number,
+  deckId: number | null,
   newPerDay: number,
 ): Promise<{ due: number; newRemaining: number }> {
   const nowIso = new Date().toISOString();
@@ -171,8 +171,8 @@ export async function getDeckCounts(
     `SELECT COUNT(*) AS n FROM cards WHERE ${DUE_WHERE}`,
     [deckId, nowIso],
   );
-  const deck = await getDeck(db, deckId);
-  if (!deck) return { due: dueRow[0]?.n ?? 0, newRemaining: 0 };
+  const deck = deckId === null ? undefined : await getDeck(db, deckId);
+  if (!deck || deckId === null) return { due: dueRow[0]?.n ?? 0, newRemaining: 0 };
 
   const pool = await poolItemIds(db, deck);
   const carded = await cardedItemIds(db, deckId);
@@ -193,7 +193,7 @@ export async function getDeckCounts(
 
 export async function getDueCards(
   db: Queryable,
-  deckId: number,
+  deckId: number | null,
   limit: number,
 ): Promise<Card[]> {
   const nowIso = new Date().toISOString();
@@ -217,9 +217,9 @@ export async function getCardContent(
     reading: null,
     meaning: null,
     exampleJp: null,
-    exampleVi: null,
     exampleFurigana: null,
     exampleEn: null,
+    exampleVi: null,
     strokeCount: null,
   };
 
@@ -251,9 +251,9 @@ export async function getCardContent(
       reading: w?.reading_kana ?? null,
       meaning: s?.m ?? null,
       exampleJp: ex?.jp_text ?? null,
-      exampleVi: ex?.translation_vi ?? null,
       exampleFurigana: ex?.furigana ?? null,
       exampleEn: ex?.translation_en ?? null,
+      exampleVi: ex?.translation_vi ?? null,
     };
   }
 

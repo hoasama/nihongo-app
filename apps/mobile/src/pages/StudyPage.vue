@@ -28,7 +28,7 @@ const { base } = useTab();
 const route = useRoute();
 const newOnly = "new" in route.query; // nút "Học" ở tab Ôn tập; nút "Ôn" ở đó chỉ gồm thẻ đến hạn
 const { current, done, loading, failed, remaining, left, revealed, grade, start } = useStudyQueue(
-  getDb(), Number(route.params.deckId), base === "/review" && !newOnly ? 0 : NEW_PER_DAY, newOnly,
+  getDb(), route.params.deckId === "all" ? null : Number(route.params.deckId), base === "/review" && !newOnly ? 0 : NEW_PER_DAY, newOnly,
 );
 const { speak } = useSpeak();
 const router = useIonRouter();
@@ -88,7 +88,7 @@ const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, 
       <ion-toolbar>
         <div v-if="!done || left" class="bar">
           <button type="button" class="ico" aria-label="Dừng ôn" @click="leave"><Icon name="close" :size="20" /></button>
-          <span v-if="!loading && !failed && !done" aria-live="polite" class="sr">Còn {{ remaining }} thẻ</span>
+          <span v-if="!loading && !failed && !done" aria-live="polite" class="muted">Còn {{ remaining }} thẻ</span>
         </div>
       </ion-toolbar>
     </ion-header>
