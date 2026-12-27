@@ -13,6 +13,7 @@ export interface WordRecord {
   is_common: boolean;
   freq_rank: number | null; // nhỏ = hay dùng hơn (từ thẻ nfXX của JMdict)
   usually_kana: boolean; // có nghĩa gắn thẻ &uk; (thường viết bằng kana, vd 為る → する)
+  common_kanji: boolean; // headword là cách viết thông dụng (本当), không phải chữ Hán hiếm (其れから)
 }
 
 // processEntities:false để không vỡ khi gặp entity DTD của JMdict (vd &v1;).
@@ -74,6 +75,7 @@ function toWord(e: RawEntry): WordRecord {
     is_common: freq_rank != null,
     freq_rank,
     usually_kana: (e.sense ?? []).some((s) => (s.misc ?? []).includes("&uk;")),
+    common_kanji: flattenPri([e.k_ele?.[0]?.ke_pri]).length > 0,
   };
 }
 

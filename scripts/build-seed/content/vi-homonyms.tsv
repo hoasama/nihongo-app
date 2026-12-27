@@ -1,9 +1,9 @@
-# Từ viết và đọc giống hệt nhau: chỉ rõ mục JMdict nào là từ JLPT và nghĩa của từng mục.
+# Từ có nhiều mục JMdict: chỉ rõ mục nào là từ JLPT và nghĩa của từng mục (thắng jmdict_id của OpenJLPT).
 # ent_seq|cách viết|nghĩa (bỏ trống = lấy nghĩa ở các file vi-*.tsv)
 # Nhóm không có ở đây: mục thông dụng nhất nhận nghĩa Việt và cấp JLPT, mục còn lại chỉ có tiếng Anh.
 #
 # JMdict ghi mục đúng bằng chữ Hán (其れ), còn mục viết kana lại là từ khác (それ = "nhìn kìa!")
-1000580|あれ|
+1000580|あれ|cái kia, cái đó
 1628530|これ|
 1006970|それ|
 1008910|どう|
@@ -70,3 +70,15 @@
 1155400|位|ngôi vị; địa vị
 1260670|元|nguồn gốc
 2219590|元|trước đây; cựu
+#
+# OpenJLPT trỏ jmdict_id sai mục (せっけん → 節倹 "tiết kiệm", 私 → わたくし)
+1311110|私|
+1382590|せっけん|xà phòng
+1255430|月|mặt trăng; tháng
+1319580|しかる|mắng, la
+2137720|そう|như thế, như vậy
+1594530|しまい|kết thúc, phần cuối
+1632200|どうか|xin, làm ơn; bằng cách nào đó
+2028980|で|ở, tại; bằng (phương tiện)
+1006570|せめて|ít nhất, chí ít
+1632010|しいんと|im phăng phắc

@@ -85,7 +85,7 @@ describe("srs.repo introduce + counts", () => {
     const [card, other] = await getNewCards(t.q, n5VocabId, 2);
     const again = await recordReview(t.q, card, "again");
     expect(again.id).toBeGreaterThan(0);
-    expect(await getDeckCounts(t.q, n5VocabId, 10)).toEqual({ due: 1, newRemaining: 1 });
+    expect(await getDeckCounts(t.q, n5VocabId, 10)).toEqual({ due: 2, newRemaining: 1 }); // thẻ vừa quên + chiều còn lại
     await recordReview(t.q, again, "good");
     await recordReview(t.q, other, "good");
     expect(t.raw.prepare("SELECT COUNT(*) c, MIN(repetitions) r FROM cards").get()).toEqual({ c: 2, r: 1 });
@@ -132,9 +132,10 @@ describe("srs.repo due/content/review", () => {
       (1,'食べる','たべる','taberu','N5',1)`);
     t.raw.exec(`INSERT INTO senses (word_id, part_of_speech, gloss_en, gloss_vi, order_idx) VALUES
       (1,'v1','to eat','ăn',0)`);
-    t.raw.exec(`INSERT INTO sentences (id, jp_text, furigana, translation_en, source) VALUES
-      (1,'ご飯を食べる。','ご{飯|はん}を{食|た}べる。','I eat rice.','tatoeba:1')`);
-    t.raw.exec(`INSERT INTO sentence_words (sentence_id, word_id) VALUES (1,1)`);
+    t.raw.exec(`INSERT INTO sentences (id, jp_text, furigana, translation_en, translation_vi, source) VALUES
+      (1,'パンを食べる。',NULL,'I eat bread.',NULL,'tatoeba:2'),
+      (2,'ご飯を食べる。','ご{飯|はん}を{食|た}べる。','I eat rice.','Tôi ăn cơm.','tatoeba:1')`);
+    t.raw.exec(`INSERT INTO sentence_words (sentence_id, word_id) VALUES (1,1),(2,1)`);
     await ensurePresetDecks(t.q);
     deckId = (await listDecks(t.q, "vocab")).find((d) => d.level === "N5")!.id;
     await introduce(t, deckId, 1);
@@ -153,7 +154,7 @@ describe("srs.repo due/content/review", () => {
     expect(content.reading).toBe("たべる");
     expect(content.meaning).toBe("ăn");
     expect(content.exampleJp).toBe("ご飯を食べる。");
-    expect(content.exampleEn).toBe("I eat rice.");
+    expect(content.exampleVi).toBe("Tôi ăn cơm."); // câu đã dịch đứng trước
   });
 
   it("recordReview trả thẻ mang lịch mới: quên rồi nhớ lại thì tính từ đầu", async () => {

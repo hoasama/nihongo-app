@@ -15,7 +15,8 @@ import { LEVELS } from "../shared/constants";
 const query = ref("");
 const level = ref("all");
 const wordType = ref<WordType>("all");
-const q = computed(() => query.value.trim());
+// Một chữ cái Latin khớp phần đầu của cả chục nghìn từ, tìm mất hơn nửa giây: chờ gõ thêm.
+const q = computed(() => query.value.trim().replace(/^[a-z]$/i, ""));
 
 const { data: list, isError, isPlaceholderData } = useQuery({
   queryKey: ["word-list", q, level, wordType],

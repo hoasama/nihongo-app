@@ -69,19 +69,19 @@ export async function getWordKanji(db: Queryable, wordId: number): Promise<Kanji
   );
 }
 
-/** 1 câu ví dụ chứa từ có kanji này (ưu tiên từ thông dụng, câu ngắn). */
+/** 1 câu ví dụ chứa từ có kanji này (ưu tiên câu có nghĩa Việt, từ thông dụng, câu ngắn). */
 export async function getKanjiExample(
   db: Queryable,
   kanjiId: number,
 ): Promise<Sentence | null> {
   const rows = await db.select<Sentence>(
-    `SELECT s.id, s.jp_text, s.furigana, s.translation_en
+    `SELECT s.id, s.jp_text, s.furigana, s.translation_en, s.translation_vi
      FROM kanji_words kw
      JOIN words w ON w.id = kw.word_id
      JOIN sentence_words sw ON sw.word_id = w.id
      JOIN sentences s ON s.id = sw.sentence_id
      WHERE kw.kanji_id = ?
-     ORDER BY w.is_common DESC, w.freq_rank IS NULL, w.freq_rank, length(w.headword), length(s.jp_text)
+     ORDER BY s.translation_vi IS NULL, w.is_common DESC, w.freq_rank IS NULL, w.freq_rank, length(w.headword), length(s.jp_text)
      LIMIT 1`,
     [kanjiId],
   );

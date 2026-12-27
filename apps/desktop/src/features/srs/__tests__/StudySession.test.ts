@@ -12,7 +12,7 @@ const { card, content, recordReview } = vi.hoisted(() => {
   const content: CardContent = {
     cardId: 1, itemType: "word", direction: "recognition",
     japanese: "食べる", reading: "たべる", meaning: "ăn",
-    exampleJp: "パンを食べる。", exampleFurigana: null, exampleEn: "I eat bread.", strokeCount: null,
+    exampleJp: "パンを食べる。", exampleFurigana: null, exampleEn: "I eat bread.", exampleVi: null, strokeCount: null,
   };
   const recordReview = vi.fn().mockResolvedValue(undefined);
   return { card, content, recordReview };

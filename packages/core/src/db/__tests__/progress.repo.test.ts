@@ -28,28 +28,32 @@ describe("ôn ngữ pháp", () => {
     const [card] = await getDueCards(t.q, await n5(), 10);
     for (let i = 0; i < 10; i++)
       expect(await getCardContent(t.q, card)).toMatchObject({ japanese: "〜も", meaning: "cũng ~", exampleJp: "わたしも 学生です。" });
-    expect(await getCardContent(t.q, { ...card, item_id: 24 })).toMatchObject({ exampleEn: "Tôi đặt trước." });
+    expect(await getCardContent(t.q, { ...card, item_id: 24 })).toMatchObject({ exampleVi: "Tôi đặt trước." });
     expect(await getCardContent(t.q, { ...card, item_id: 6 })).toMatchObject({ meaning: "tân ngữ", exampleJp: null });
   });
 
-  it("thẻ của hôm nay ôn được từ đầu ngày; thẻ vừa quên chờ đúng giờ, thẻ ngày mai chưa tới", async () => {
+  it("thẻ của hôm nay ôn được từ đầu ngày, thẻ ngày mai chưa tới; thẻ vừa quên vẫn là cần ôn", async () => {
     await startGrammar(t.q, 5);
     const due = async (days: number, hours: number) => {
       t.raw.prepare("UPDATE cards SET interval_days = ?, due = ?").run(days, new Date(new Date().setHours(hours, 0, 0, -1)).toISOString());
       return [(await getDeckCounts(t.q, await n5(), 0)).due, (await getDueCards(t.q, await n5(), 10)).length];
     };
     expect(await due(2, 24)).toEqual([1, 1]);
-    expect(await due(0, 24)).toEqual([0, 0]);
     expect(await due(2, 25)).toEqual([0, 0]);
+    await due(2, 24);
+    await recordReview(t.q, (await getDueCards(t.q, await n5(), 1))[0], "again"); // rồi thoát giữa chừng
+    expect([(await getDeckCounts(t.q, null, 0)).due, (await getForecast(t.q))[0]]).toEqual([1, 1]);
   });
 
-  it("bỏ đánh dấu xoá thẻ và lịch sử của riêng mẫu đó", async () => {
+  it("bỏ đánh dấu chỉ xoá thẻ của mẫu đó, chuỗi ngày và số đã học giữ nguyên", async () => {
     await startGrammar(t.q, 5);
     await startGrammar(t.q, 6);
     for (const c of await getDueCards(t.q, await n5(), 10)) await recordReview(t.q, c, "good");
+    const { streak, reviewedToday } = await getActivity(t.q);
     await removeGrammar(t.q, 5);
     expect(await listGrammarCards(t.q)).toMatchObject([{ item_id: 6 }]);
-    expect(t.raw.prepare("SELECT COUNT(*) n FROM reviews").get()).toEqual({ n: 1 });
+    expect([streak, reviewedToday]).toEqual([1, 2]);
+    expect(await getActivity(t.q)).toMatchObject({ streak, reviewedToday });
   });
 });
 
@@ -78,7 +82,7 @@ describe("tiến độ", () => {
     expect(grammar).toEqual({ type: "grammar", total: 2, started: 0, known: 0 });
   });
 
-  it("học lại từ đầu: chỉ xoá đúng mảng và cấp đã chọn, kể cả thẻ ở bộ đã lưu; mục đã lưu và ghi chú còn nguyên", async () => {
+  it("học lại từ đầu: chỉ xoá đúng mảng và cấp đã chọn, kể cả thẻ ở bộ đã lưu; lượt ôn, mục đã lưu và ghi chú còn nguyên", async () => {
     t.raw.exec(`INSERT INTO words (id, headword, reading_kana, jlpt_level) VALUES (4,'届く','とどく','N4');
       INSERT INTO kanji (id, literal, jlpt_level) VALUES (1,'食','N5');
       INSERT INTO bookmarks (item_type, item_id) VALUES ('word', 1);
@@ -93,9 +97,9 @@ describe("tiến độ", () => {
     t.raw.exec("INSERT INTO reviews (card_id, rating, interval_after) SELECT id, 'good', 1 FROM cards");
 
     await resetProgress(t.q, "N5", ["word", "grammar"]);
-    const left = "SELECT c.item_type, c.item_id FROM cards c JOIN reviews r ON r.card_id = c.id ORDER BY c.id";
+    const left = "SELECT item_type, item_id FROM cards ORDER BY id";
     expect(t.raw.prepare(left).all()).toEqual([{ item_type: "word", item_id: 4 }, { item_type: "kanji", item_id: 1 }]);
-    expect(t.raw.prepare("SELECT (SELECT COUNT(*) FROM cards) c, (SELECT COUNT(*) FROM reviews) r, (SELECT COUNT(*) FROM bookmarks) b, (SELECT COUNT(*) FROM notes) n").get()).toEqual({ c: 2, r: 2, b: 1, n: 1 });
+    expect(t.raw.prepare("SELECT (SELECT COUNT(*) FROM cards) c, (SELECT COUNT(*) FROM reviews) r, (SELECT COUNT(*) FROM bookmarks) b, (SELECT COUNT(*) FROM notes) n").get()).toEqual({ c: 2, r: 5, b: 1, n: 1 });
   });
 
   it("chuỗi ngày: đứt quãng thì tính lại, hôm nay chưa ôn vẫn giữ chuỗi", async () => {

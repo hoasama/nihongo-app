@@ -24,6 +24,7 @@ export interface Sentence {
   jp_text: string;
   furigana: string | null;
   translation_en: string | null;
+  translation_vi: string | null; // null = chưa dịch, hiện tiếng Anh
 }
 
 export interface WordDetail extends WordSummary {
@@ -118,6 +119,7 @@ export interface CardContent {
   meaning: string | null;
   exampleJp: string | null;
   exampleFurigana: string | null;
-  exampleEn: string | null; // riêng ngữ pháp là tiếng Việt
+  exampleEn: string | null;
+  exampleVi: string | null; // null = chưa dịch, hiện tiếng Anh
   strokeCount: number | null;
 }

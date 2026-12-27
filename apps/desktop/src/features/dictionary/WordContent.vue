@@ -26,7 +26,7 @@ defineProps<{ word: WordDetail; showPos?: boolean }>();
           :key="s.id"
           :jp="s.jp_text"
           :furigana="s.furigana"
-          :translation="s.translation_en"
+          :translation="s.translation_vi ?? s.translation_en"
         />
       </ul>
     </div>

@@ -23,8 +23,30 @@ function shuffle<T>(list: T[]): T[] {
   return list;
 }
 
-/** newPerDay = 0: chỉ ôn thẻ đến hạn. newOnly: chỉ học thẻ mới. */
-export function useStudyQueue(db: Queryable, deckId: number, newPerDay: number, newOnly = false) {
+/**
+ * Trộn thẻ; hai chiều của cùng một mục không đứng liền nhau (trừ khi chỉ có đúng mục đó).
+ * shortcut: một từ nằm ở hai bộ (cấp và đã lưu) tính là hai mục, có thể đứng gần nhau khi ôn gộp; cần tách thì gộp nhóm theo item_id.
+ */
+export function mixCards<T extends Pick<Card, "deck_id" | "item_type" | "item_id">>(cards: T[]): T[] {
+  const first = new Map<string, T>();
+  const second = new Map<string, T>();
+  for (const c of shuffle([...cards])) {
+    const key = `${c.deck_id}:${c.item_type}:${c.item_id}`;
+    (first.has(key) ? second : first).set(key, c);
+  }
+  // Lượt đầu hỏi mỗi mục một chiều bất kỳ, lượt sau hỏi chiều còn lại.
+  const pairs = [...first.keys()].filter((k) => second.has(k));
+  const half = Math.ceil(pairs.length / 2);
+  const again = [...shuffle(pairs.slice(0, half)), ...shuffle(pairs.slice(half))];
+  const out = [...pairs.map((k) => first.get(k)!), ...again.map((k) => second.get(k)!)];
+  // Thẻ lẻ chen vào chỗ bất kỳ; thẻ lẻ đầu tiên đứng giữa hai lượt để tách cặp duy nhất.
+  const singles = [...first].filter(([k]) => !second.has(k)).map(([, c]) => c);
+  singles.forEach((c, i) => out.splice(i ? Math.floor(Math.random() * (out.length + 1)) : pairs.length, 0, c));
+  return out;
+}
+
+/** deckId = null: ôn gộp mọi bộ. newPerDay = 0: chỉ ôn thẻ đến hạn. newOnly: chỉ học thẻ mới. */
+export function useStudyQueue(db: Queryable, deckId: number | null, newPerDay: number, newOnly = false) {
   const queue = ref<QueueItem[]>([]);
   const index = ref(0);
   const revealed = ref(false);
@@ -39,9 +61,9 @@ export function useStudyQueue(db: Queryable, deckId: number, newPerDay: number, 
   async function build() {
     const counts = await getDeckCounts(db, deckId, newPerDay);
     const due = newOnly ? [] : await getDueCards(db, deckId, 200);
-    const fresh = await getNewCards(db, deckId, counts.newRemaining);
+    const fresh = deckId === null ? [] : await getNewCards(db, deckId, counts.newRemaining);
     // Trộn cả thẻ ôn lẫn thẻ mới, cả hai chiều Nhật → Việt và Việt → Nhật.
-    const cards = shuffle([...due, ...fresh]);
+    const cards = mixCards([...due, ...fresh]);
     queue.value = await Promise.all(
       cards.map(async (card) => ({ card, content: await getCardContent(db, card) })),
     );

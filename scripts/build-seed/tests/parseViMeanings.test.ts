@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
-import { assignViMeanings, parseHomonyms, parseKanjiVi, parseViMeanings, viKey } from "../src/parseViMeanings";
+import { assignViMeanings, parseHomonyms, parseKanjiVi, parseSentencesVi, parseViMeanings, viKey } from "../src/parseViMeanings";
 
 describe("parseKanjiVi", () => {
   it("cột Hán-Việt: trống = giữ, '-' = xoá, có giá trị = thay", () => {
@@ -14,7 +14,13 @@ describe("parseKanjiVi", () => {
 import type { WordRecord } from "../src/parseJmdict";
 
 const w = (headword: string, reading_kana: string, is_common = false, freq_rank: number | null = null, usually_kana = false): WordRecord =>
-  ({ headword, reading_kana, senses: [], is_common, freq_rank, usually_kana });
+  ({ headword, reading_kana, senses: [], is_common, freq_rank, usually_kana, common_kanji: false });
+
+it("parseSentencesVi: khoá là câu Nhật; dòng thiếu cột hoặc trùng thì báo lỗi", () => {
+  expect([...parseSentencesVi("# c\n猫がいる。|Có con mèo.\n")]).toEqual([["猫がいる。", "Có con mèo."]]);
+  expect(() => parseSentencesVi("猫がいる。")).toThrow();
+  expect(() => parseSentencesVi("a|b\na|c")).toThrow();
+});
 
 describe("assignViMeanings", () => {
   it("khớp đúng trước, rồi dự phòng: khác cách đọc, bỏ する, từ kana ghi bằng kanji", () => {
@@ -45,6 +51,13 @@ describe("assignViMeanings", () => {
     expect([...byIdx]).toEqual([[1, "xe buýt"], [2, "áo khoác dài"], [3, "sân"]]);
     expect([...others]).toEqual([0, 4]);
   });
+});
+
+it("assignViMeanings: từ đổi sang kana lấy nghĩa theo chữ Hán gốc; mục có cấp thắng mục thông dụng hơn", () => {
+  const words = [w("こと", "こと"), w("こと", "こと", true, 1), w("そう", "そう", true, 1), w("そう", "そう")].map((x, i) => ({ ...x, ent_seq: i }));
+  const vi = new Map([[viKey("こと", "こと"), "trợ từ"], [viKey("事", "こと"), "việc"], [viKey("そう", "そう"), "như thế"]]);
+  const { byIdx } = assignViMeanings(words, vi, new Map(), new Map([[0, "N4"], [3, "N4"]]), new Map([[0, "事"]]));
+  expect([...byIdx]).toEqual([[0, "việc"], [3, "như thế"]]);
 });
 
 describe("parseViMeanings", () => {

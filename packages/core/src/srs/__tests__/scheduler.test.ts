@@ -6,13 +6,13 @@ const fresh: CardState = { easeFactor: 2.5, intervalDays: 0, repetitions: 0, lap
 const NOW = new Date("2026-11-17T00:00:00.000Z");
 
 describe("schedule (SM-2)", () => {
-  it("again: reset repetitions, lapses+1, hẹn ~10 phút, ease giảm", () => {
+  it("again: reset repetitions, lapses+1, đến hạn ngay, ease giảm", () => {
     const r = schedule({ ...fresh, repetitions: 3, easeFactor: 2.5 }, "again", NOW);
     expect(r.state.repetitions).toBe(0);
     expect(r.state.lapses).toBe(1);
     expect(r.state.intervalDays).toBe(0);
     expect(r.state.easeFactor).toBeCloseTo(2.3, 5);
-    expect(r.due.getTime()).toBe(NOW.getTime() + 10 * 60 * 1000);
+    expect(r.due.getTime()).toBe(NOW.getTime());
   });
 
   it("good lần đầu (reps 0) → interval 2 ngày, reps 1, ease giữ 2.5", () => {
