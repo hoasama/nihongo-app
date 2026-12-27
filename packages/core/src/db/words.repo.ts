@@ -189,9 +189,9 @@ export async function getWordDetail(
     [id],
   );
   const sentences = await db.select<Sentence>(
-    `SELECT s.id, s.jp_text, s.furigana, s.translation_en
+    `SELECT s.id, s.jp_text, s.furigana, s.translation_en, s.translation_vi
      FROM sentences s JOIN sentence_words sw ON sw.sentence_id = s.id
-     WHERE sw.word_id = ? LIMIT 5`,
+     WHERE sw.word_id = ? ORDER BY s.translation_vi IS NULL, s.id LIMIT 5`,
     [id],
   );
   return { ...w, senses, sentences };

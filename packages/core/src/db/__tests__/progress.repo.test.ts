@@ -28,7 +28,7 @@ describe("ôn ngữ pháp", () => {
     const [card] = await getDueCards(t.q, await n5(), 10);
     for (let i = 0; i < 10; i++)
       expect(await getCardContent(t.q, card)).toMatchObject({ japanese: "〜も", meaning: "cũng ~", exampleJp: "わたしも 学生です。" });
-    expect(await getCardContent(t.q, { ...card, item_id: 24 })).toMatchObject({ exampleEn: "Tôi đặt trước." });
+    expect(await getCardContent(t.q, { ...card, item_id: 24 })).toMatchObject({ exampleVi: "Tôi đặt trước." });
     expect(await getCardContent(t.q, { ...card, item_id: 6 })).toMatchObject({ meaning: "tân ngữ", exampleJp: null });
   });
 

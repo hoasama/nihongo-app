@@ -110,7 +110,7 @@ const GRADES = [
             <ExampleItem
               :jp="current.content.exampleJp"
               :furigana="current.content.exampleFurigana"
-              :translation="current.content.exampleEn"
+              :translation="current.content.exampleVi ?? current.content.exampleEn"
             />
           </ul>
         </div>

@@ -2,14 +2,14 @@
 import FuriganaText from "./FuriganaText.vue";
 import SpeakButton from "./SpeakButton.vue";
 
-defineProps<{ jp: string; furigana?: string | null; translation?: string | null; highlight?: string[] }>();
+defineProps<{ jp: string; furigana?: string | null; translation?: string | null; english?: boolean; highlight?: string[] }>();
 </script>
 
 <template>
   <div class="card example">
     <div class="text">
       <FuriganaText :text="furigana || jp" :highlight="highlight" />
-      <div class="tr">{{ translation }}</div>
+      <div :lang="english ? 'en' : undefined" class="tr">{{ translation }}</div>
     </div>
     <SpeakButton class="muted" :text="jp" label="Nghe câu ví dụ" />
   </div>

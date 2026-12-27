@@ -217,6 +217,7 @@ export async function getCardContent(
     reading: null,
     meaning: null,
     exampleJp: null,
+    exampleVi: null,
     exampleFurigana: null,
     exampleEn: null,
     strokeCount: null,
@@ -237,10 +238,10 @@ export async function getCardContent(
       )
     )[0];
     const ex = (
-      await db.select<{ jp_text: string; furigana: string | null; translation_en: string | null }>(
-        `SELECT s.jp_text, s.furigana, s.translation_en
+      await db.select<{ jp_text: string; furigana: string | null; translation_en: string | null; translation_vi: string | null }>(
+        `SELECT s.jp_text, s.furigana, s.translation_en, s.translation_vi
          FROM sentences s JOIN sentence_words sw ON sw.sentence_id = s.id
-         WHERE sw.word_id = ? LIMIT 1`,
+         WHERE sw.word_id = ? ORDER BY s.translation_vi IS NULL, s.id LIMIT 1`,
         [card.item_id],
       )
     )[0];
@@ -250,6 +251,7 @@ export async function getCardContent(
       reading: w?.reading_kana ?? null,
       meaning: s?.m ?? null,
       exampleJp: ex?.jp_text ?? null,
+      exampleVi: ex?.translation_vi ?? null,
       exampleFurigana: ex?.furigana ?? null,
       exampleEn: ex?.translation_en ?? null,
     };
@@ -267,7 +269,7 @@ export async function getCardContent(
       meaning: g?.meaning_vi ?? null,
       exampleJp: ex?.jp ?? null,
       exampleFurigana: ex?.furigana ?? null,
-      exampleEn: ex?.vi ?? null,
+      exampleVi: ex?.vi ?? null,
     };
   }
 

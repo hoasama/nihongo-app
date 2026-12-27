@@ -80,7 +80,8 @@ const highlight = computed(() => (word.value ? writtenForms(word.value) : []));
             :key="s.id"
             :jp="s.jp_text"
             :furigana="s.furigana"
-            :translation="s.translation_en"
+            :translation="s.translation_vi ?? s.translation_en"
+            :english="!s.translation_vi"
             :highlight="highlight"
           />
         </div>

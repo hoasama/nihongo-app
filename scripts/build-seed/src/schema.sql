@@ -56,6 +56,7 @@ CREATE TABLE sentences (
   jp_text       TEXT NOT NULL,
   furigana      TEXT,                   -- ký hiệu furigana OpenJLPT, vd "{会|あ}う"
   translation_en TEXT,
+  translation_vi TEXT,                  -- content/sentences-vi.tsv; NULL = chưa dịch
   source        TEXT                    -- "tatoeba:<id>" (duy nhất mỗi câu)
 );
 

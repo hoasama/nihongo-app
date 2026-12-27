@@ -94,7 +94,7 @@ const example = computed(() => {
     return e && { jp: e.jp, furigana: e.furigana, translation: e.vi, highlight: highlightsOf(v.d!.title) };
   }
   const s = v?.type === "kanji" ? kanjiExample.value : v?.d?.sentences[0];
-  return s && { jp: s.jp_text, furigana: s.furigana, translation: s.translation_en };
+  return s && { jp: s.jp_text, furigana: s.furigana, translation: s.translation_vi ?? s.translation_en };
 });
 
 // Hoàn tác bỏ lưu: giữ dòng vừa xoá 8 giây.
