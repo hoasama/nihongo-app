@@ -17,7 +17,6 @@ const PARTS = [
   { type: "grammar", category: "grammar", label: "Ngữ pháp" },
 ] as const;
 
-const first = ref("N5"); // cấp người mới chọn
 const added = ref<string[]>(JSON.parse(localStorage.getItem("today.added") ?? "[]")); // cấp tự thêm; cấp đã có thẻ thì luôn hiện
 function setAdded(levels: string[]) {
   added.value = levels;
@@ -45,7 +44,8 @@ const { data, isError, refetch } = useQuery({
     return { decks, plan, latest: active[0] ?? levels[0], due: decks.reduce((n, d) => n + d.due, 0), tomorrow, ...(await getActivity(db)) };
   },
 });
-const firstDeck = computed(() => data.value?.decks.find((d) => d.level === first.value && d.category === "vocab"));
+// Chưa học cấp nào: mới xem thử một cấp, quay lại danh sách cấp được.
+const browsing = computed(() => !data.value?.plan.some((p) => p.started));
 const otherLevels = computed(() => LEVELS.map((l) => l.value).filter((l) => !data.value?.plan.some((p) => p.level === l)));
 onIonViewWillEnter(() => void refetch());
 
@@ -53,11 +53,16 @@ onIonViewWillEnter(() => void refetch());
 const touched = ref<Record<string, boolean>>({});
 const isOpen = (level: string) => touched.value[level] ?? level === data.value?.latest;
 
+function add(level: string) {
+  touched.value[level] = true;
+  setAdded([...added.value, level]);
+}
+
 async function addLevel() {
   const sheet = await actionSheetController.create({
     header: "Học thêm cấp khác",
     buttons: [
-      ...otherLevels.value.map((l) => ({ text: `${l} · ${LEVEL_HINT[l]}`, handler: () => { touched.value[l] = true; setAdded([...added.value, l]); } })),
+      ...otherLevels.value.map((l) => ({ text: `${l} · ${LEVEL_HINT[l]}`, handler: () => add(l) })),
       { text: "Huỷ", role: "cancel" },
     ],
   });
@@ -79,6 +84,7 @@ async function addLevel() {
     </ion-header>
     <ion-content>
       <template v-if="data">
+        <button v-if="browsing && data.plan.length" type="button" class="more back" @click="setAdded([])"><Icon name="prev" :size="16" />Chọn cấp khác</button>
         <section v-if="data.due" class="today">
           <p class="count"><b>{{ data.due }}</b> thẻ cần ôn hôm nay</p>
           <p class="sub">
@@ -86,9 +92,15 @@ async function addLevel() {
           </p>
           <RouterLink to="/review/session/all" class="main-btn start">Ôn ngay</RouterLink>
         </section>
-        <section v-else-if="!data.plan.length && !data.streak" class="today">
-          <p class="title">Bắt đầu học thôi!</p>
-          <p class="sub">Chọn cấp của bạn rồi học {{ NEW_PER_DAY }} từ đầu tiên. Những ngày sau app sẽ nhắc bạn ôn lại.</p>
+        <section v-else-if="!data.streak && browsing" class="today">
+          <template v-if="data.plan.length">
+            <p class="title">Bạn muốn học gì trước?</p>
+            <p class="sub">Chưa biết chọn gì thì bắt đầu với từ vựng.</p>
+          </template>
+          <template v-else>
+            <p class="title">Bắt đầu học thôi!</p>
+            <p class="sub">Chọn cấp của bạn. Sau này thêm cấp khác được.</p>
+          </template>
         </section>
         <section v-else class="today finished">
           <p class="title"><Icon name="done" :size="24" />{{ data.reviewedToday ? "Hôm nay ôn xong rồi" : "Hôm nay không có thẻ cần ôn" }}</p>
@@ -100,8 +112,8 @@ async function addLevel() {
 
         <template v-if="data.plan.length">
           <div class="plan-head">
-            <h2 class="h2">Đang học</h2>
-            <div class="legend muted"><i class="known" />Đã thuộc <i class="learning" />Đang học</div>
+            <h2 class="h2">{{ browsing ? "Cấp này gồm" : "Đang học" }}</h2>
+            <div v-if="!browsing" class="legend muted"><i class="known" />Đã thuộc <i class="learning" />Đang học</div>
           </div>
           <details v-for="{ level, parts, started } in data.plan" :key="level" class="card list level" :open="isOpen(level)">
             <summary class="press" @click.prevent="touched[level] = !isOpen(level)"><h3>{{ level }}</h3><Icon name="next" :size="16" class="muted" /></summary>
@@ -116,22 +128,21 @@ async function addLevel() {
                 </template>
               </div>
               <RouterLink v-if="type === 'grammar' && next.length" :to="`/review/grammar/${next[0].id}`" class="go view" :aria-label="`Xem ngữ pháp ${level} bài ${next[0].lesson}`">Xem</RouterLink>
-              <RouterLink v-else-if="deck.newRemaining" :to="`/review/session/${deck.id}?new`" class="go" :aria-label="`Học ${deck.name}`">Học</RouterLink>
+              <RouterLink v-else-if="deck.newRemaining" :to="`/review/session/${deck.id}?new`" class="go" :class="{ first: type === 'word' }" :aria-label="`Học ${deck.name}`">Học</RouterLink>
               <Icon v-else name="done" :size="24" class="ok" />
             </div>
-            <button v-if="!started" type="button" class="more remove" @click="setAdded(added.filter((l) => l !== level))">Bỏ {{ level }} khỏi màn này</button>
+            <button v-if="!started && !browsing" type="button" class="more remove" @click="setAdded(added.filter((l) => l !== level))">Bỏ {{ level }} khỏi màn này</button>
           </details>
-          <button v-if="otherLevels.length" type="button" class="more add-level" @click="addLevel">+ Học thêm cấp khác</button>
+          <button v-if="otherLevels.length && !browsing" type="button" class="more add-level" @click="addLevel">+ Học thêm cấp khác</button>
         </template>
         <template v-else>
           <h2 class="h2">Bạn đang ở đâu?</h2>
           <div class="card list" role="group" aria-label="Cấp JLPT">
-            <button v-for="{ value } in LEVELS" :key="value" type="button" class="press row pick" :aria-pressed="first === value" @click="first = value">
+            <button v-for="{ value } in LEVELS" :key="value" type="button" class="press row pick" @click="add(value)">
               <b>{{ value }}</b><span class="text">{{ LEVEL_HINT[value] }}</span>
-              <Icon v-if="first === value" name="done" :size="24" />
+              <Icon name="next" :size="16" class="muted" />
             </button>
           </div>
-          <RouterLink v-if="firstDeck?.newRemaining" :to="`/review/session/${firstDeck.id}?new`" class="main-btn start">Học {{ firstDeck.newRemaining }} từ {{ first }} đầu tiên</RouterLink>
         </template>
       </template>
       <p v-if="isError" class="empty">Không đọc được dữ liệu. Hãy đóng app rồi mở lại.</p>
@@ -163,15 +174,16 @@ async function addLevel() {
 .level h3 { margin: 0; font-size: 18px; font-weight: 600; }
 .level p { margin: 4px 0 0; }
 .next { color: var(--text); }
+.back { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
 .remove { display: block; width: 100%; }
 .add-level { display: block; width: 100%; margin-top: 4px; }
 .pick { width: 100%; text-align: left; }
 .pick b { width: 26px; }
-.pick[aria-pressed="true"] { background: var(--acc-bg); color: var(--acc-fg); }
 .row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 16px; }
 .text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .row .muted { font-size: 14px; }
 .go { display: grid; place-items: center; min-width: 64px; min-height: 44px; border-radius: 12px; background: var(--acc-bg); color: var(--acc-fg); font-weight: 600; }
+.go.first { background: var(--btn); color: var(--on-btn); }
 .go.view { background: transparent; border: 1px solid var(--line2); color: var(--text); }
 .ok { width: 64px; color: var(--lv-fg); }
 </style>

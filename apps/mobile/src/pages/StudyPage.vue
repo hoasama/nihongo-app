@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 import { useRoute } from "vue-router";
 import { IonContent, IonFooter, IonHeader, IonPage, IonToolbar, useIonRouter } from "@ionic/vue";
@@ -10,7 +10,7 @@ import { blankSegs, highlightSegs, parseFurigana } from "@nihongo/core/shared/fu
 import type { Rating } from "@nihongo/core/shared/types";
 import { useSpeak } from "@nihongo/core/shared/useSpeak";
 import { schedule } from "@nihongo/core/srs/scheduler";
-import { useStudyQueue } from "@nihongo/core/srs/useStudyQueue";
+import { useStudyQueue, type QueueItem } from "@nihongo/core/srs/useStudyQueue";
 import { getDb } from "../db/client";
 import FuriganaText from "../shared/FuriganaText.vue";
 import Icon from "../shared/Icon.vue";
@@ -27,17 +27,28 @@ const GRADES: { rating: Rating; label: string }[] = [
 const { base } = useTab();
 const route = useRoute();
 const newOnly = "new" in route.query; // nút "Học" ở màn Hôm nay; nút "Ôn" ở đó chỉ gồm thẻ đến hạn
-const { current, done, loading, failed, remaining, left, revealed, grade, start } = useStudyQueue(
+const { queue, current, done, loading, failed, remaining, left, revealed, grade, start } = useStudyQueue(
   getDb(), route.params.deckId === "all" ? null : Number(route.params.deckId), base === "/review" && !newOnly ? 0 : NEW_PER_DAY, newOnly,
 );
 const { speak } = useSpeak();
 const router = useIonRouter();
 
-const c = computed(() => current.value?.content);
+// Học thẻ mới: xem qua từng mục trước, chưa chấm điểm, rồi mới hỏi thẻ.
+const intro = ref<QueueItem[]>([]);
+const step = ref(0);
+const viewing = computed(() => step.value < intro.value.length);
+const item = computed(() => (viewing.value ? intro.value[step.value] : current.value));
+const open = computed(() => viewing.value || revealed.value); // đang hiện đủ nghĩa
+watch(loading, () => {
+  if (newOnly) intro.value = [...new Map(queue.value.map((q) => [q.card.item_id, q])).values()]; // mỗi mục có 2 thẻ
+});
+
+const c = computed(() => item.value?.content);
+const noun = computed(() => (c.value?.itemType === "word" ? "Từ" : "Kanji"));
 // Thẻ ngữ pháp: điền phần bị che trong câu ví dụ; mẫu không che được câu nào thì hỏi bằng nghĩa.
 const sentence = computed(() => c.value?.exampleFurigana || c.value?.exampleJp || "");
 const cloze = computed(() => c.value?.itemType === "grammar" && hasCloze(sentence.value, c.value.japanese));
-const askVi = computed(() => c.value?.direction === "production" && !revealed.value);
+const askVi = computed(() => c.value?.direction === "production" && !open.value);
 // Từ vựng đọc theo kana (辛い: からい / つらい); kanji có nhiều âm nên đọc chính chữ đó.
 const spoken = computed(() => (c.value?.itemType === "grammar" && c.value.exampleJp) || (c.value?.itemType === "word" && c.value.reading) || c.value?.japanese || "");
 const size = computed(() => `${Math.max(32, Math.min(96, Math.floor(300 / (c.value?.japanese.length || 1))))}px`);
@@ -46,13 +57,15 @@ const cardLabel = computed(() => {
   if (!v) return "";
   if (cloze.value && !revealed.value)
     return `Điền chỗ trống: ${blankSegs(highlightSegs(parseFurigana(sentence.value), highlight.value)).map((s) => s.base).join("")} ${v.exampleVi}, chạm để lật`;
+  const back = [v.japanese, v.reading, v.meaning].filter(Boolean).join(", ");
+  if (viewing.value) return `${back}, chạm để nghe`;
   return revealed.value
-    ? `Mặt sau: ${[v.japanese, v.reading, v.meaning].filter(Boolean).join(", ")}`
+    ? `Mặt sau: ${back}`
     : `Thẻ ${askVi.value ? v.meaning : v.japanese}, chạm để lật`;
 });
 
 // Từ đang học trong câu ví dụ, kể cả khi đã chia (食べる → 食べました).
-const wordId = computed(() => (c.value?.itemType === "word" ? current.value!.card.item_id : 0));
+const wordId = computed(() => (c.value?.itemType === "word" ? item.value!.card.item_id : 0));
 const { data: word } = useQuery({
   queryKey: computed(() => ["word", wordId.value]),
   queryFn: () => getWordDetail(getDb(), wordId.value),
@@ -63,12 +76,14 @@ const highlight = computed(() => c.value?.itemType === "grammar" ? highlightsOf(
 // Các nút ở chân màn thay nhau tại cùng một chỗ, nên lần chạm thứ hai của một cú chạm đúp sẽ trúng nút khác: bỏ qua nó.
 const DOUBLE_TAP_MS = 400;
 let swappedAt = -DOUBLE_TAP_MS;
-watch([current, revealed], () => (swappedAt = performance.now()), { flush: "sync" });
+watch([current, revealed, step], () => (swappedAt = performance.now()), { flush: "sync" });
 function ignoreDoubleTap(e: Event) {
   if (performance.now() - swappedAt < DOUBLE_TAP_MS) e.stopPropagation();
 }
 
+watch(item, () => viewing.value && speak(spoken.value));
 function flip() {
+  if (viewing.value) return speak(spoken.value);
   revealed.value = !revealed.value;
   if (revealed.value) speak(spoken.value);
 }
@@ -87,7 +102,7 @@ const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, 
       <ion-toolbar>
         <div v-if="!done || left" class="bar">
           <button type="button" class="ico" aria-label="Dừng ôn" @click="leave"><Icon name="close" :size="20" /></button>
-          <span v-if="!loading && !failed && !done" aria-live="polite" class="muted">Còn {{ remaining }} thẻ</span>
+          <span v-if="!loading && !failed && !done" aria-live="polite" class="muted">{{ viewing ? `${noun} mới ${step + 1}/${intro.length}` : `Còn ${remaining} thẻ` }}</span>
         </div>
       </ion-toolbar>
     </ion-header>
@@ -107,7 +122,7 @@ const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, 
         </template>
         <span v-else-if="askVi" class="ask">{{ c.meaning }}</span>
         <span v-else lang="ja" class="jp" :style="{ fontSize: size }">{{ c.japanese }}</span>
-        <span v-if="!revealed" class="hint muted">Chạm để lật thẻ</span>
+        <span v-if="!open" class="hint muted">Chạm để lật thẻ</span>
         <span v-else-if="cloze" class="example">
           <span lang="ja" class="reading">{{ c.japanese }}</span>
           <span class="tr">{{ c.meaning }}</span>
@@ -119,13 +134,18 @@ const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, 
             <FuriganaText :text="sentence" :highlight="highlight" />
             <span :lang="c.exampleVi ? 'vi' : 'en'" class="tr">{{ c.exampleVi ?? c.exampleEn }}</span>
           </span>
+          <span v-if="viewing" class="again-hint muted"><Icon name="speak" :size="16" />Chạm để nghe lại</span>
         </template>
       </button>
     </ion-content>
 
     <ion-footer v-if="!loading && !failed" class="ion-no-border">
       <div class="foot" @click.capture="ignoreDoubleTap">
-        <button v-if="done && left" type="button" class="main-btn" @click="start">Ôn tiếp</button>
+        <div v-if="viewing" class="intro">
+          <button v-if="step" type="button" class="more" @click="step--">{{ noun }} trước</button>
+          <button type="button" class="main-btn" @click="step++">{{ step + 1 < intro.length ? "Tiếp" : `Bắt đầu ôn ${remaining} thẻ` }}</button>
+        </div>
+        <button v-else-if="done && left" type="button" class="main-btn" @click="start">Ôn tiếp</button>
         <button v-else-if="done" type="button" class="main-btn" @click="leave">{{ base === '/saved' ? "Về mục đã lưu" : "Về bộ thẻ" }}</button>
         <button v-else-if="!revealed" type="button" class="main-btn" @click="flip">Hiện đáp án</button>
         <div v-else class="grades">
@@ -147,6 +167,7 @@ ion-content { --padding-top: 16px; --padding-bottom: 0; }
 .jp { line-height: 1.1; font-weight: 500; overflow-wrap: anywhere; }
 .ask { font-size: 34px; line-height: 1.3; font-weight: 600; }
 .hint { margin-top: 24px; font-size: 15px; }
+.again-hint { display: flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 14px; }
 .reading { font-size: 26px; color: var(--accent); }
 .sentence :deep(*) { font-size: 24px; }
 .sentence :deep(rt) { font-size: 12px; }
@@ -158,6 +179,8 @@ ion-content { --padding-top: 16px; --padding-bottom: 0; }
 .finish p { margin: 0; }
 .foot { background: var(--bg); padding: 16px 16px calc(16px + var(--ion-safe-area-bottom, 0px)); }
 .foot .main-btn, .grades { min-height: 56px; }
+.intro { display: flex; gap: 12px; }
+.intro .more { flex: none; padding: 0 8px; }
 .grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .grades button { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 14px; line-height: 1.3; }
 .g { font-size: 16px; font-weight: 600; }
