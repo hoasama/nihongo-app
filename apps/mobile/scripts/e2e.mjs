@@ -239,12 +239,18 @@ try {
     ["learn/conjugation", `document.querySelectorAll('a[href*="/learn/conjugation/verb/"]').length > 25`],
     ["learn/reading", `document.querySelectorAll('a.item[href*="/learn/reading/"]').length === 7`],
     ["learn/reading/n5-watashi-no-ichinichi", text("Mỗi sáng tôi dậy lúc 6 giờ.")],
-    ["review", `${text("Học 10 từ N5 đầu tiên")} && document.querySelectorAll(".pick").length === 5`],
+    ["review", `${text("Bắt đầu học thôi!")} && document.querySelectorAll(".pick").length === 5`],
   ];
   for (const [path, ready] of SCREENS) {
     await tab.js(`location.hash = "#/${path}"`);
     check(`màn ${path}`, true, `${await tab.until(ready)} ms`);
   }
+  // Người mới: chọn cấp thì hiện ba mảng để chọn, chưa học thì quay lại chọn cấp khác được.
+  await go(`document.querySelector(".pick").click()`);
+  await tab.until(`${text("Bạn muốn học gì trước?")} && document.querySelectorAll(".level[open] .go").length === 3`);
+  await go(`document.querySelector(".back").click()`);
+  await tab.until(`document.querySelectorAll(".pick").length === 5`);
+  check("chọn cấp, xem ba mảng rồi quay lại được", true);
 
   // Luyện chia thể: trả lời sai rồi sang câu tiếp.
   await tab.js(`location.hash = "#/learn/conjugation/verb/te"`);
@@ -430,10 +436,18 @@ try {
   const GO = (label) => `${PAGE}.querySelector('.go[aria-label="${label}"]')`;
   await tab.until(GO("Học N5 Kanji"));
   await go(`${GO("Học N5 Kanji")}.click()`);
-  await tab.until(text("Còn 20 thẻ"));
+  await tab.until(text("Kanji mới 1/10"));
   await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
   await tab.until(`${text("3 thẻ cần ôn hôm nay")} && ${text("10 kanji mới · 20 thẻ")}`);
   await go(`${GO("Học N5 Kanji")}.click()`);
+  // Xem 10 mục rồi mới hỏi; chạm đúp chỉ tính một lần.
+  for (let i = 1; i <= 10; i++) {
+    await tab.until(text(`Kanji mới ${i}/10`));
+    await sleep(450);
+    await tab.js(`for (let n = 0; n < 2; n++) { document.querySelector(".foot .main-btn").click(); await new Promise((r) => setTimeout(r, 50)); }`);
+  }
+  await tab.until(`${text("Còn 20 thẻ")} && document.querySelector(".hint")`);
+  check("xem 10 mục mới rồi mới hỏi thẻ, chạm đúp không nhảy cóc", true);
   await review("good", "Còn 19 thẻ");
   await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
   await tab.until(`${text("4 thẻ cần ôn hôm nay")} && ${text("9 kanji mới · 18 thẻ")}`);

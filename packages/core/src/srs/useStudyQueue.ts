@@ -109,5 +109,5 @@ export function useStudyQueue(db: Queryable, deckId: number | null, newPerDay: n
   }
   start();
 
-  return { current, done, loading, failed, remaining, left, revealed, reveal, grade, start };
+  return { queue, current, done, loading, failed, remaining, left, revealed, reveal, grade, start };
 }
