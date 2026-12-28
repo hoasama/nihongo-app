@@ -7,6 +7,7 @@ import { writtenForms } from "@nihongo/core/conjugation/conjugate";
 import { getWordDetail } from "@nihongo/core/db/words.repo";
 import { hasCloze, highlightsOf } from "@nihongo/core/grammar/pattern";
 import { blankSegs, highlightSegs, parseFurigana } from "@nihongo/core/shared/furigana";
+import { parseReadings } from "@nihongo/core/shared/readings";
 import type { Rating } from "@nihongo/core/shared/types";
 import { useSpeak } from "@nihongo/core/shared/useSpeak";
 import { schedule } from "@nihongo/core/srs/scheduler";
@@ -14,7 +15,7 @@ import { useStudyQueue, type QueueItem } from "@nihongo/core/srs/useStudyQueue";
 import { getDb } from "../db/client";
 import FuriganaText from "../shared/FuriganaText.vue";
 import Icon from "../shared/Icon.vue";
-import { NEW_PER_DAY } from "../shared/constants";
+import { NEW_PER_DAY, NOUN } from "../shared/constants";
 import { useTab } from "../shared/useTab";
 
 const GRADES: { rating: Rating; label: string }[] = [
@@ -37,6 +38,7 @@ const router = useIonRouter();
 const intro = ref<QueueItem[]>([]);
 const step = ref(0);
 const viewing = computed(() => step.value < intro.value.length);
+const ready = computed(() => !!intro.value.length && step.value === intro.value.length); // xem xong, báo sắp hỏi thẻ
 const item = computed(() => (viewing.value ? intro.value[step.value] : current.value));
 const open = computed(() => viewing.value || revealed.value); // đang hiện đủ nghĩa
 watch(loading, () => {
@@ -51,7 +53,13 @@ const cloze = computed(() => c.value?.itemType === "grammar" && hasCloze(sentenc
 const askVi = computed(() => c.value?.direction === "production" && !open.value);
 // Từ vựng đọc theo kana (辛い: からい / つらい); kanji có nhiều âm nên đọc chính chữ đó.
 const spoken = computed(() => (c.value?.itemType === "grammar" && c.value.exampleJp) || (c.value?.itemType === "word" && c.value.reading) || c.value?.japanese || "");
+// Chỉ cho nghe khi mặt thẻ đã hiện đủ tiếng Nhật, không thì lộ đáp án.
+const canHear = computed(() => open.value || (!askVi.value && !cloze.value));
 const size = computed(() => `${Math.max(32, Math.min(96, Math.floor(300 / (c.value?.japanese.length || 1))))}px`);
+// Kanji: "On / Kun" tách thành hai dòng; chữ chỉ có một loại thì nhận ra nhờ On viết bằng katakana.
+const readings = computed(() => c.value?.itemType !== "kanji" || !c.value.reading ? [] : c.value.reading.split(" / ").map((r, i) => (
+  { label: i || /^[ぁ-ゖ-]/.test(r) ? "Kun" : "On", list: parseReadings(r).map((x) => x.stem + (x.oku ? `(${x.oku})` : "")) }
+)));
 const cardLabel = computed(() => {
   const v = c.value;
   if (!v) return "";
@@ -115,35 +123,48 @@ const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, 
         <h1>{{ left ? "Xong lượt này!" : "Xong rồi!" }}</h1>
         <p class="muted">{{ left ? `Còn ${left} thẻ cần ôn.` : newOnly ? "Các thẻ này sẽ quay lại khi đến ngày ôn." : "Hôm nay không còn thẻ nào cần ôn." }}</p>
       </div>
-      <button v-else-if="c" type="button" class="flash" :aria-label="cardLabel" @click="flip">
-        <template v-if="cloze">
-          <FuriganaText :text="sentence" :highlight="highlight" :blank="!revealed" class="sentence" />
-          <span class="tr">{{ c.exampleVi }}</span>
-        </template>
-        <span v-else-if="askVi" class="ask">{{ c.meaning }}</span>
-        <span v-else lang="ja" class="jp" :style="{ fontSize: size }">{{ c.japanese }}</span>
-        <span v-if="!open" class="hint muted">Chạm để lật thẻ</span>
-        <span v-else-if="cloze" class="example">
-          <span lang="ja" class="reading">{{ c.japanese }}</span>
-          <span class="tr">{{ c.meaning }}</span>
-        </span>
-        <template v-else>
-          <span v-if="c.reading && c.reading !== c.japanese" lang="ja" class="reading">{{ c.reading }}</span>
-          <span class="meaning">{{ c.meaning }}</span>
-          <span v-if="c.exampleJp" class="example">
-            <FuriganaText :text="sentence" :highlight="highlight" />
-            <span :lang="c.exampleVi ? 'vi' : 'en'" class="tr">{{ c.exampleVi ?? c.exampleEn }}</span>
+      <div v-else-if="ready && c" class="finish">
+        <Icon name="done" :size="64" class="tick" />
+        <h1>Xem xong {{ intro.length }} {{ NOUN[c.itemType] }} mới!</h1>
+        <p class="muted">Giờ thử nhớ lại qua {{ remaining }} thẻ. Chấm thẻ rồi mới tính là đã học.</p>
+      </div>
+      <div v-else-if="c" class="card-box">
+        <button type="button" class="flash" :aria-label="cardLabel" @click="flip">
+          <template v-if="cloze">
+            <FuriganaText :text="sentence" :highlight="highlight" :blank="!revealed" class="sentence" />
+            <span class="tr">{{ c.exampleVi }}</span>
+          </template>
+          <span v-else-if="askVi" class="ask">{{ c.meaning }}</span>
+          <span v-else lang="ja" class="jp" :style="{ fontSize: size }">{{ c.japanese }}</span>
+          <span v-if="!open" class="hint muted">Chạm để lật thẻ</span>
+          <span v-else-if="cloze" class="example">
+            <span lang="ja" class="reading">{{ c.japanese }}</span>
+            <span class="tr">{{ c.meaning }}</span>
           </span>
-          <span v-if="viewing" class="again-hint muted"><Icon name="speak" :size="16" />Chạm để nghe lại</span>
-        </template>
-      </button>
+          <template v-else>
+            <span v-if="readings.length" class="readings">
+              <template v-for="r in readings" :key="r.label">
+                <span class="muted">{{ r.label }}</span>
+                <span lang="ja"><template v-for="(x, i) in r.list" :key="i"><span class="one">{{ x }}{{ i + 1 < r.list.length ? "、" : "" }}</span><wbr /></template></span>
+              </template>
+            </span>
+            <span v-else-if="c.reading && c.reading !== c.japanese" lang="ja" class="reading">{{ c.reading }}</span>
+            <span class="meaning">{{ c.meaning }}</span>
+            <span v-if="c.exampleJp" class="example">
+              <FuriganaText :text="sentence" :highlight="highlight" />
+              <span :lang="c.exampleVi ? 'vi' : 'en'" class="tr">{{ c.exampleVi ?? c.exampleEn }}</span>
+            </span>
+          </template>
+        </button>
+        <button v-if="canHear" type="button" class="more hear" @click="speak(spoken)"><Icon name="speak" :size="16" />Chạm để nghe lại</button>
+      </div>
     </ion-content>
 
     <ion-footer v-if="!loading && !failed" class="ion-no-border">
       <div class="foot" @click.capture="ignoreDoubleTap">
-        <div v-if="viewing" class="intro">
-          <button v-if="step" type="button" class="more" @click="step--">{{ noun }} trước</button>
-          <button type="button" class="main-btn" @click="step++">{{ step + 1 < intro.length ? "Tiếp" : `Bắt đầu ôn ${remaining} thẻ` }}</button>
+        <div v-if="viewing || ready" class="intro">
+          <button type="button" class="more" :disabled="!step" @click="step--">{{ noun }} trước</button>
+          <button type="button" class="main-btn" @click="step++">{{ ready ? "Bắt đầu ôn" : "Tiếp" }}</button>
         </div>
         <button v-else-if="done && left" type="button" class="main-btn" @click="start">Ôn tiếp</button>
         <button v-else-if="done" type="button" class="main-btn" @click="leave">{{ base === '/saved' ? "Về mục đã lưu" : "Về bộ thẻ" }}</button>
@@ -163,12 +184,16 @@ const leave = () => (router.canGoBack() ? router.back() : router.navigate(base, 
 .bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 10px; }
 ion-content { --padding-top: 16px; --padding-bottom: 0; }
 .flash, .finish { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 100%; text-align: center; }
-.flash { padding: 24px; border-radius: 24px; background: var(--panel); }
+.card-box { position: relative; display: grid; min-height: 100%; }
+.flash { padding: 24px 24px 64px; border-radius: 24px; background: var(--panel); }
 .jp { line-height: 1.1; font-weight: 500; overflow-wrap: anywhere; }
 .ask { font-size: 34px; line-height: 1.3; font-weight: 600; }
 .hint { margin-top: 24px; font-size: 15px; }
-.again-hint { display: flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 14px; }
+.hear { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 0 16px; white-space: nowrap; }
 .reading { font-size: 26px; color: var(--accent); }
+.readings { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: baseline; margin: 8px 0; font-size: 20px; text-align: left; color: var(--accent); }
+.readings .muted { font-size: 14px; }
+.one { white-space: nowrap; }
 .sentence :deep(*) { font-size: 24px; }
 .sentence :deep(rt) { font-size: 12px; }
 .meaning { font-size: 22px; font-weight: 600; }
@@ -179,8 +204,9 @@ ion-content { --padding-top: 16px; --padding-bottom: 0; }
 .finish p { margin: 0; }
 .foot { background: var(--bg); padding: 16px 16px calc(16px + var(--ion-safe-area-bottom, 0px)); }
 .foot .main-btn, .grades { min-height: 56px; }
-.intro { display: flex; gap: 12px; }
-.intro .more { flex: none; padding: 0 8px; }
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.intro .more { border: 1px solid var(--line2); border-radius: 14px; color: var(--text); font-size: 17px; }
+.intro .more:disabled { color: var(--muted); }
 .grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .grades button { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 14px; line-height: 1.3; }
 .g { font-size: 16px; font-weight: 600; }

@@ -44,8 +44,8 @@ const { data, isError, refetch } = useQuery({
     return { decks, plan, latest: active[0] ?? levels[0], due: decks.reduce((n, d) => n + d.due, 0), tomorrow, ...(await getActivity(db)) };
   },
 });
-// Chưa học cấp nào: mới xem thử một cấp, quay lại danh sách cấp được.
-const browsing = computed(() => !data.value?.plan.some((p) => p.started));
+// Chưa học cấp nào: mới xem thử một cấp, quay lại danh sách cấp được. Đã thêm từ hai cấp thì bỏ từng cấp như thường.
+const browsing = computed(() => !data.value?.plan.some((p) => p.started) && (data.value?.plan.length ?? 0) < 2);
 const otherLevels = computed(() => LEVELS.map((l) => l.value).filter((l) => !data.value?.plan.some((p) => p.level === l)));
 onIonViewWillEnter(() => void refetch());
 
@@ -115,8 +115,8 @@ async function addLevel() {
             <h2 class="h2">{{ browsing ? "Cấp này gồm" : "Đang học" }}</h2>
             <div v-if="!browsing" class="legend muted"><i class="known" />Đã thuộc <i class="learning" />Đang học</div>
           </div>
-          <details v-for="{ level, parts, started } in data.plan" :key="level" class="card list level" :open="isOpen(level)">
-            <summary class="press" @click.prevent="touched[level] = !isOpen(level)"><h3>{{ level }}</h3><Icon name="next" :size="16" class="muted" /></summary>
+          <details v-for="{ level, parts, started } in data.plan" :key="level" class="card list level" :open="browsing || isOpen(level)">
+            <summary class="press" @click.prevent="browsing || (touched[level] = !isOpen(level))"><h3>{{ level }}</h3><Icon v-if="!browsing" name="next" :size="16" class="muted" /></summary>
             <div v-for="{ type, label, deck, bar, next } in parts" :key="type" class="row">
               <div class="text">
                 <LevelBar :label="label" :total="bar.total" :started="bar.started" :known="bar.known" />

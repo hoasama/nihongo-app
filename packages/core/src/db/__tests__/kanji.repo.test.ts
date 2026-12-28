@@ -84,8 +84,8 @@ describe("kanji.repo", () => {
     t.raw.exec(`INSERT INTO words (id, headword, reading_kana, jlpt_level, is_common) VALUES (2,'日',  'ひ','N5',0)`);
     t.raw.exec(`INSERT INTO kanji_words (kanji_id, word_id) VALUES (1,2)`);
     t.raw.exec(`INSERT INTO sentences (id, jp_text, furigana, translation_en) VALUES
-      (1,'日曜日は休みです。',NULL,'Sunday off.'),(2,'日曜日です。',NULL,'It is Sunday.'),(3,'日が出る。',NULL,'The sun rises.')`);
-    t.raw.exec(`INSERT INTO sentence_words (sentence_id, word_id) VALUES (1,1),(2,1),(3,2)`);
+      (1,'日曜日は休みです。',NULL,'Sunday off.'),(2,'日曜日です。',NULL,'It is Sunday.'),(3,'日が出る。',NULL,'The sun rises.'),(4,'にちよう。',NULL,'Sunday.')`);
+    t.raw.exec(`INSERT INTO sentence_words (sentence_id, word_id) VALUES (1,1),(2,1),(3,2),(4,1)`);
     const s = await getKanjiExample(t.q, 1);
     expect(s?.id).toBe(2); // từ thông dụng (id 1) trước, trong đó câu ngắn nhất
   });

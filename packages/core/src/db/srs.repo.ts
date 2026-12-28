@@ -2,6 +2,7 @@ import type { Queryable } from "./queryable";
 import type { Deck, DeckCategory, Card, CardDirection, CardContent, ItemType, Rating } from "../shared/types";
 import { hasCloze } from "../grammar/pattern";
 import { getGrammarDetail, listGrammar } from "./grammar.repo";
+import { getKanjiExample } from "./kanji.repo";
 import { schedule } from "../srs/scheduler";
 
 const PRESET_DECKS: Omit<Deck, "id">[] = [
@@ -318,6 +319,7 @@ export async function getCardContent(
       [card.item_id],
     )
   )[0];
+  const ex = await getKanjiExample(db, card.item_id);
   const reading = [k?.on_readings, k?.kun_readings].filter(Boolean).join(" / ") || null;
   return {
     ...base,
@@ -326,6 +328,10 @@ export async function getCardContent(
     // "HỌC — học, nghiên cứu": âm Hán-Việt giúp người Việt nhớ kanji
     meaning:
       [k?.han_viet?.toLocaleUpperCase("vi"), k?.meaning_vi ?? k?.meaning_en].filter(Boolean).join(" — ") || null,
+    exampleJp: ex?.jp_text ?? null,
+    exampleFurigana: ex?.furigana ?? null,
+    exampleEn: ex?.translation_en ?? null,
+    exampleVi: ex?.translation_vi ?? null,
     strokeCount: k?.stroke_count ?? null,
   };
 }
