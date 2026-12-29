@@ -80,6 +80,21 @@ export async function getForecast(db: Queryable): Promise<number[]> {
   return Array.from({ length: 7 }, (_, i) => rows.find((r) => r.day === i)?.n ?? 0);
 }
 
+export interface TodayByType {
+  type: ItemType;
+  due: number;
+  /** hôm nay đã chấm ít nhất một thẻ loại này */
+  reviewed: number;
+}
+
+/** Thẻ đến hạn hôm nay theo loại; loại chưa học thì không có dòng. */
+export const getTodayByType = (db: Queryable): Promise<TodayByType[]> =>
+  db.select<TodayByType>(
+    `SELECT item_type AS type, SUM(date(due, 'localtime') <= date('now', 'localtime')) AS due,
+       MAX(id IN (SELECT card_id FROM reviews WHERE date(reviewed_at, 'localtime') = date('now', 'localtime'))) AS reviewed
+     FROM cards WHERE ${ACTIVE} GROUP BY item_type`,
+  );
+
 export interface WeakItem {
   item_type: ItemType;
   item_id: number;

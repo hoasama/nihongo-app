@@ -245,12 +245,14 @@ try {
     await tab.js(`location.hash = "#/${path}"`);
     check(`màn ${path}`, true, `${await tab.until(ready)} ms`);
   }
-  // Người mới: chọn cấp thì hiện ba mảng để chọn, chưa học thì quay lại chọn cấp khác được.
+  // Người mới: chọn cấp thì hiện ba mảng để chọn, đổi tab xem cấp khác được.
+  const LEVEL_TABS = (attr) => `[...document.querySelectorAll(".today ~ .seg button${attr}")].map((b) => b.textContent.trim()).join()`;
+  const pickLevel = (l) => go(`[...document.querySelectorAll(".today ~ .seg button")].find((b) => b.textContent.trim() === "${l}").click()`);
   await go(`document.querySelector(".pick").click()`);
-  await tab.until(`${text("Bạn muốn học gì trước?")} && document.querySelectorAll(".level[open] .go").length === 3`);
-  await go(`document.querySelector(".back").click()`);
-  await tab.until(`document.querySelectorAll(".pick").length === 5`);
-  check("chọn cấp, xem ba mảng rồi quay lại được", true);
+  await tab.until(`${text("Bạn muốn học gì trước?")} && document.querySelectorAll(".level .go").length === 3`);
+  await pickLevel("N4");
+  await tab.until(`document.querySelector('.level [aria-label="Học N4 Từ vựng"]') && ${LEVEL_TABS('[aria-pressed=true]')} === "N4" && !document.querySelector(".today ~ .seg .mark")`);
+  check("người mới chọn cấp, đổi tab xem cấp khác được", true);
 
   // Luyện chia thể: trả lời sai rồi sang câu tiếp.
   await tab.js(`location.hash = "#/learn/conjugation/verb/te"`);
@@ -267,6 +269,20 @@ try {
   await tab.js(submit);
   await tab.until(`!${text("Chưa đúng")} && ${ANSWER}.value === "" && document.activeElement === ${ANSWER}`);
   check("luyện chia thể: chấm rồi sang câu tiếp", true);
+  // Làm sai nốt 9 câu còn lại, ghi đáp án đúng; lượt hỏi lại thì trả lời đúng hết.
+  const seen = await tab.js(`const wait = () => new Promise((r) => setTimeout(r, 30)); const input = () => ${ANSWER};
+    const send = async (v) => { if (v) { input().value = v; input().dispatchEvent(new Event("input", { bubbles: true })); await wait(); } input().form.requestSubmit(); await wait(); };
+    const word = () => input().form.querySelector(".base").textContent;
+    const forms = {}; const read = () => { const f = input().form.querySelector(".form").cloneNode(true); f.querySelectorAll("rt").forEach((e) => e.remove()); return f.textContent; };
+    for (let i = 0; i < 9; i++) { await send("x"); forms[word()] = read(); await send(); }
+    const total = input().form.querySelector(".top").innerText.trim(); const missed = word();
+    await send("x"); forms[missed] = read(); await send();
+    for (let i = 0; i < 10; i++) { await send(forms[word()] ?? "?"); await send(); }
+    return Object.keys(forms).length + " " + total;`);
+  await tab.until(`${text("Đúng 0/10")} && ${text("Làm lượt nữa")}`);
+  await go(`document.querySelector(".finish .main-btn").click()`);
+  await tab.until(`${text("1/10")} && document.activeElement === ${ANSWER}`);
+  check("luyện chia thể: lượt 10 từ, câu sai hỏi lại, làm lượt nữa", seen === "10 11/20", seen);
 
   // Tạo bài đọc bằng AI (API giả): lỗi thì báo, được thì mở bài mới, còn sau khi tải lại, xoá được.
   await tab.js(`location.hash = "#/learn/reading"`);
@@ -377,33 +393,43 @@ try {
   await tab.until(text("Đã học 1 / 75"));
   check("tìm ngữ pháp bằng romaji ở mọi cấp", true);
   await tab.js(`location.hash = "#/review"`);
-  await tab.until(text("1 thẻ cần ôn hôm nay"));
-  await go(`document.querySelector(".today .start").click()`);
+  await tab.until(text("1 thẻ cần ôn"));
+  await tab.js(`location.hash = "#/review/session/all"`);
   await tab.until(`${text("＿＿＿")} && !${text("〜も")}`);
   await review("good", "Xong rồi!");
   check("ôn ngữ pháp điền chỗ trống", true);
+  // Ôn riêng ngữ pháp: trắc nghiệm. Không nhớ thì hiện đáp án và hỏi lại cuối lượt, chọn đúng thì xong.
+  await tab.js(`await window.__sql("UPDATE cards SET due = '2000-01-01' WHERE item_type = 'grammar'")`);
+  await sleep(450);
+  await go(`document.querySelector(".finish").closest(".ion-page").querySelector(".main-btn").click()`);
+  await tab.until(text("1 thẻ cần ôn"));
+  await go(`document.querySelector(".today .start").click()`);
+  await tab.until(`location.hash === "#/review/session/grammar" && ${text("Điền vào chỗ trống")} && document.querySelectorAll(".options button").length === 4 && !document.querySelector(".why")`);
+  await sleep(450);
+  await tab.js(`const foot = document.querySelector(".skip").closest(".foot"); for (let n = 0; n < 2; n++) { foot.querySelector("button").click(); await new Promise((r) => setTimeout(r, 50)); }`); // chạm đúp
+  await tab.until(`${text("Đáp án là も")} && ${text("Câu này sẽ quay lại ở cuối phiên ôn.")} && document.querySelector(".options .right").textContent === "も"`);
+  await sleep(450);
+  await go(`document.querySelector(".why").closest(".ion-page").querySelector(".foot .main-btn").click()`);
+  await tab.until(`${text("2/2")} && !document.querySelector(".why")`);
+  await tab.js(`[...document.querySelectorAll(".options button")].find((b) => b.textContent === "も").click()`);
+  await tab.until(text("Đúng rồi!"));
+  await sleep(450);
+  await go(`document.querySelector(".why").closest(".ion-page").querySelector(".foot .main-btn").click()`);
+  await tab.until(text("Ngữ pháp không còn thẻ nào cần ôn."));
+  const graded = await tab.js(`return (await window.__sql("SELECT group_concat(rating) r FROM (SELECT rating FROM reviews ORDER BY id DESC LIMIT 2)"))[0].r`);
+  check("trắc nghiệm ngữ pháp: không nhớ thì hỏi lại, đúng thì xong", graded === "good,again", graded);
   await tab.js(`await window.__sql("UPDATE cards SET lapses = 3 WHERE item_type = 'grammar'")`);
   await sleep(450);
   await go(`document.querySelector(".finish").closest(".ion-page").querySelector(".main-btn").click()`);
-  await tab.until(`${text("Hôm nay ôn xong rồi")} && ${text("1 ngày liên tiếp")} && document.querySelectorAll(".level h3").length === 1`);
-  check("ngữ pháp tiếp theo đúng cấp", (await tab.js(`return document.querySelector('.go.view').getAttribute("href")`)) === "#/review/grammar/1");
-  await go(`document.querySelector(".add-level").click()`);
-  await tab.until(`${inOverlay("ion-action-sheet button")} && document.querySelectorAll("ion-action-sheet button").length === 5`);
-  await go(`[...document.querySelectorAll("ion-action-sheet button")].find((b) => b.textContent.includes("N4")).click()`);
-  await tab.until(`[...document.querySelectorAll(".level h3")].map((h) => h.textContent).join() === "N5,N4" && document.querySelectorAll(".level .go").length === 6`);
-  check("học thêm cấp khác: mỗi cấp một khối, có mục sắp tới", (await tab.js(`return [...document.querySelectorAll(".level .next")].filter((x) => x.textContent).length`)) === 6);
-  const OPEN = `[...document.querySelectorAll("details.level")].map((d) => d.open).join()`;
-  const opened = [await tab.js(`return ${OPEN}`)];
-  await go(`document.querySelector(".level summary").click()`);
-  opened.push(await tab.js(`return ${OPEN}`));
+  await tab.until(`${text("Đã ôn xong hôm nay")} && /Lượt tới: \\d+ thẻ vào (ngày mai|thứ |Chủ Nhật)/.test(document.querySelector(".today").innerText.normalize("NFC")) && document.querySelector(".legend") && document.querySelector('.streak[aria-label="1 ngày liên tiếp"]') && ${LEVEL_TABS(":has(.mark)")} === "N5"`);
+  await pickLevel("N5");
+  await tab.until(`document.querySelector('.level [aria-label="Học N5 Từ vựng"]')`);
+  check("ngữ pháp tiếp theo đúng cấp", (await tab.js(`return document.querySelector('.go[aria-label^="Học ngữ pháp"]').getAttribute("href")`)) === "#/review/grammar/1");
+  await pickLevel("N4");
+  await tab.until(`document.querySelectorAll('.level [aria-label*="N4"]').length === 3`);
   await tab.js("window.__old = 1; location.reload()").catch(() => {});
-  const LEVEL_NAMES = `[...document.querySelectorAll(".level h3")].map((h) => h.textContent).join()`;
-  await tab.until(`!window.__old && ${LEVEL_NAMES} === "N5,N4" && document.querySelectorAll(".remove").length === 1`);
-  opened.push(await tab.js(`return ${OPEN}`));
-  check("chạm để thu gọn; mở lại app thì chỉ mở cấp học gần nhất", opened.join(" ") === "true,true false,true true,false", opened.join(" "));
-  await go(`document.querySelector(".remove").click()`);
-  await tab.until(`${LEVEL_NAMES} === "N5" && localStorage.getItem("today.added") === "[]"`);
-  check("cấp đã thêm còn sau khi tải lại, bỏ được khi chưa học", true);
+  await tab.until(`!window.__old && document.querySelectorAll('.level [aria-label*="N5"]').length === 3 && ${LEVEL_TABS('[aria-pressed=true]')} === "N5"`);
+  check("mở lại app thì chọn sẵn cấp học gần nhất", true);
   await go(`document.querySelector(".progress").click()`);
   await tab.until(`${text("Đã học 1 / 75")} && ${text("Quên 3 lần")} && document.querySelectorAll(".week li").length === 7`);
   await go(`document.querySelector(".weak").click()`);
@@ -438,23 +464,40 @@ try {
   await go(`${GO("Học N5 Kanji")}.click()`);
   await tab.until(text("Kanji mới 1/10"));
   await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
-  await tab.until(`${text("3 thẻ cần ôn hôm nay")} && ${text("10 kanji mới · 20 thẻ")}`);
+  await tab.until(`${text("3 thẻ cần ôn")} && [...document.querySelectorAll(".today .part")].some((d) => d.textContent === "Kanji3 thẻ") && ${text("10 kanji mới · khoảng 10 phút")}`);
   await go(`${GO("Học N5 Kanji")}.click()`);
   // Xem 10 mục rồi mới hỏi; chạm đúp chỉ tính một lần.
+  const cards = [];
   for (let i = 1; i <= 10; i++) {
     await tab.until(text(`Kanji mới ${i}/10`));
+    cards.push(await tab.js(`return document.querySelector(".flash .jp").textContent + [...document.querySelectorAll(".flash .readings .muted")].map((e) => e.textContent).join() + (document.querySelector('.flash .example .hl') && document.querySelector('.flash [aria-label="Nghe câu ví dụ"]') ? " câu" : "")`));
     await sleep(450);
     await tab.js(`for (let n = 0; n < 2; n++) { document.querySelector(".foot .main-btn").click(); await new Promise((r) => setTimeout(r, 50)); }`);
   }
+  await tab.until(text("Xem xong 10 kanji mới!"));
+  await sleep(450);
+  await go(`document.querySelector(".foot .main-btn").click()`);
   await tab.until(`${text("Còn 20 thẻ")} && document.querySelector(".hint")`);
-  check("xem 10 mục mới rồi mới hỏi thẻ, chạm đúp không nhảy cóc", true);
+  check("nghe được trước khi lật, trừ thẻ hỏi bằng nghĩa", await tab.js(`return !!document.querySelector(".ask") !== !!document.querySelector('.flash [aria-label="Nghe lại"]')`));
+  check("thẻ kanji tách On/Kun, có câu ví dụ", cards.every((x) => x.includes("On,Kun")) && cards.filter((x) => x.endsWith("câu")).length === 9, cards.join(" ")); // 九: từ điển chỉ có câu viết ９つ
+  check("xem 10 mục mới, báo xem xong rồi mới hỏi thẻ, chạm đúp không nhảy cóc", true);
   await review("good", "Còn 19 thẻ");
   await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
-  await tab.until(`${text("4 thẻ cần ôn hôm nay")} && ${text("9 kanji mới · 18 thẻ")}`);
+  await tab.until(`${text("4 thẻ cần ôn")} && ${text("9 kanji mới")}`);
   await go(`${PAGE}.querySelector(".start").click()`);
   await tab.until(text("Còn 4 thẻ"));
   await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
   check("học thẻ mới và ôn thẻ đến hạn là hai lượt riêng, chấm rồi mới tính", true);
+  check("một loại có thẻ thì không có ôn riêng", await tab.js(`return !document.querySelector(".today a.part")`));
+  // Hai loại cùng đến hạn: ôn riêng kanji thì không lẫn từ vựng.
+  await tab.js(`await window.__sql("UPDATE cards SET due = '2000-01-01' WHERE item_type = 'word'")`);
+  await goTab("saved");
+  await goTab("review");
+  await tab.until(`${text("6 thẻ cần ôn")} && document.querySelectorAll(".today a.part").length === 2`);
+  await go(`document.querySelector('.today a[href="#/review/session/kanji"]').click()`);
+  await tab.until(text("Còn 4 thẻ"));
+  await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);
+  check("ôn riêng một loại", true);
   // Học lại Kanji N5 từ đầu: chưa chọn phần nào thì không xoá, chọn rồi thì chỉ xoá kanji.
   const COUNT = `(await window.__sql("SELECT group_concat(item_type || n) c FROM (SELECT item_type, count(*) n FROM cards GROUP BY item_type)"))[0].c`;
   const before = await tab.js(`return ${COUNT}`);
