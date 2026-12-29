@@ -189,21 +189,23 @@ export const ACTIVE = `(
   OR EXISTS (SELECT 1 FROM bookmarks b WHERE b.item_type = cards.item_type AND b.item_id = cards.item_id))
   AND NOT EXISTS (SELECT 1 FROM decks d JOIN words w ON w.id = cards.item_id
     WHERE d.id = cards.deck_id AND d.kind = 'jlpt_vocab' AND w.jlpt_level IS NOT d.level)`;
-/** Thẻ đến hạn của một deck, hoặc mọi deck nếu deck_id là null (tham số: deck_id). Tính theo ngày, như getForecast: thẻ của hôm nay ôn được từ đầu ngày. */
-const DUE_WHERE = `deck_id = COALESCE(?, deck_id) AND date(due, 'localtime') <= date('now', 'localtime') AND ${ACTIVE}`;
+/** Phạm vi ôn: một deck (id), một loại gộp mọi deck, hoặc tất cả (null). */
+export type ReviewScope = number | ItemType | null;
+/** Thẻ đến hạn trong một ReviewScope (tham số). Tính theo ngày, như getForecast: thẻ của hôm nay ôn được từ đầu ngày. */
+const DUE_WHERE = `COALESCE(?, deck_id) IN (deck_id, item_type) AND date(due, 'localtime') <= date('now', 'localtime') AND ${ACTIVE}`;
 
-/** Số thẻ đến hạn + số mục mới còn được giới thiệu hôm nay (theo newPerDay). deckId null: thẻ đến hạn của mọi deck. */
+/** Số thẻ đến hạn + số mục mới còn được giới thiệu hôm nay (theo newPerDay). Phạm vi nhiều deck thì không có mục mới. */
 export async function getDeckCounts(
   db: Queryable,
-  deckId: number | null,
+  deckId: ReviewScope,
   newPerDay: number,
 ): Promise<{ due: number; newRemaining: number }> {
   const dueRow = await db.select<{ n: number }>(
     `SELECT COUNT(*) AS n FROM cards WHERE ${DUE_WHERE}`,
     [deckId],
   );
-  const deck = deckId === null ? undefined : await getDeck(db, deckId);
-  if (!deck || deckId === null) return { due: dueRow[0]?.n ?? 0, newRemaining: 0 };
+  const deck = typeof deckId === "number" ? await getDeck(db, deckId) : undefined;
+  if (!deck || typeof deckId !== "number") return { due: dueRow[0]?.n ?? 0, newRemaining: 0 };
 
   const pool = await poolItemIds(db, deck);
   const carded = await cardedItemIds(db, deckId);
@@ -224,7 +226,7 @@ export async function getDeckCounts(
 
 export async function getDueCards(
   db: Queryable,
-  deckId: number | null,
+  deckId: ReviewScope,
   limit: number,
 ): Promise<Card[]> {
   return db.select<Card>(

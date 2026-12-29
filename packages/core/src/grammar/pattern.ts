@@ -35,7 +35,7 @@ export function parseStructure(s: string): StructureToken[] {
 export const splitExplanation = (s: string) => s.split(/(?<=\.)\s+(?!\p{Ll})|;\s+(?=「)/u).filter(Boolean);
 
 /** Phần tiếng Nhật cố định trong tên mẫu: "〜は〜です" → は, です. */
-const titleParts = (title: string) =>
+export const titleParts = (title: string) =>
   title
     .replace(/[(（][^)）]*[)）]/g, "")
     .split(/[〜/／\s]+/)

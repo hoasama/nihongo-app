@@ -6,6 +6,7 @@ import {
   getNewCards,
   getDeckCounts,
   recordReview,
+  type ReviewScope,
 } from "../db/srs.repo";
 import type { Card, CardContent, Rating } from "../shared/types";
 
@@ -45,8 +46,8 @@ export function mixCards<T extends Pick<Card, "deck_id" | "item_type" | "item_id
   return out;
 }
 
-/** deckId = null: ôn gộp mọi bộ. newPerDay = 0: chỉ ôn thẻ đến hạn. newOnly: chỉ học thẻ mới. */
-export function useStudyQueue(db: Queryable, deckId: number | null, newPerDay: number, newOnly = false) {
+/** deckId là loại hoặc null: ôn gộp nhiều bộ, không có thẻ mới. newPerDay = 0: chỉ ôn thẻ đến hạn. newOnly: chỉ học thẻ mới. */
+export function useStudyQueue(db: Queryable, deckId: ReviewScope, newPerDay: number, newOnly = false) {
   const queue = ref<QueueItem[]>([]);
   const index = ref(0);
   const revealed = ref(false);
@@ -61,7 +62,7 @@ export function useStudyQueue(db: Queryable, deckId: number | null, newPerDay: n
   async function build() {
     const counts = await getDeckCounts(db, deckId, newPerDay);
     const due = newOnly ? [] : await getDueCards(db, deckId, 200);
-    const fresh = deckId === null ? [] : await getNewCards(db, deckId, counts.newRemaining);
+    const fresh = typeof deckId === "number" ? await getNewCards(db, deckId, counts.newRemaining) : [];
     // Trộn cả thẻ ôn lẫn thẻ mới, cả hai chiều Nhật → Việt và Việt → Nhật.
     const cards = mixCards([...due, ...fresh]);
     queue.value = await Promise.all(

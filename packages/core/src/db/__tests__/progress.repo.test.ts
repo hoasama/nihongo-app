@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from "vitest";
 import { makeTestDb, type TestDb } from "./makeTestDb";
-import { getActivity, getForecast, getLevelProgress, listWeakItems, resetProgress } from "../progress.repo";
+import { getActivity, getForecast, getLevelProgress, getTodayByType, listWeakItems, resetProgress } from "../progress.repo";
 import { ensurePresetDecks, getCardContent, getDeckCounts, getDueCards, getNewCards, listActiveLevels, listDecks, listGrammarCards, listUpcoming, recordReview, removeGrammar, startGrammar } from "../srs.repo";
 
 let t: TestDb;
@@ -43,6 +43,23 @@ describe("ôn ngữ pháp", () => {
     await due(2, 24);
     await recordReview(t.q, (await getDueCards(t.q, await n5(), 1))[0], "again"); // rồi thoát giữa chừng
     expect([(await getDeckCounts(t.q, null, 0)).due, (await getForecast(t.q))[0]]).toEqual([1, 1]);
+  });
+
+  it("đếm thẻ hôm nay theo loại: ôn hết thì còn 0 và ghi là đã ôn, loại chưa học thì không có", async () => {
+    expect(await getTodayByType(t.q)).toEqual([]);
+    await startGrammar(t.q, 5);
+    await startGrammar(t.q, 6);
+    expect(await getTodayByType(t.q)).toEqual([{ type: "grammar", due: 2, reviewed: 0 }]);
+    for (const c of await getDueCards(t.q, await n5(), 10)) await recordReview(t.q, c, "good");
+    expect(await getTodayByType(t.q)).toEqual([{ type: "grammar", due: 0, reviewed: 1 }]);
+  });
+
+  it("ôn riêng một loại: gộp mọi cấp, không lẫn loại khác", async () => {
+    await startGrammar(t.q, 5);
+    await startGrammar(t.q, 24);
+    expect((await getDueCards(t.q, "grammar", 10)).map((c) => c.item_id).sort()).toEqual([24, 5].sort());
+    expect(await getDeckCounts(t.q, "grammar", 10)).toEqual({ due: 2, newRemaining: 0 });
+    expect(await getDueCards(t.q, "word", 10)).toEqual([]);
   });
 
   it("bỏ đánh dấu chỉ xoá thẻ của mẫu đó, chuỗi ngày và số đã học giữ nguyên", async () => {

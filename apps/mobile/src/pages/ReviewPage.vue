@@ -2,72 +2,60 @@
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
 import { keepPreviousData, useQuery } from "@tanstack/vue-query";
-import { actionSheetController, IonContent, IonHeader, IonPage, IonToolbar, onIonViewWillEnter } from "@ionic/vue";
-import { getActivity, getForecast, getLevelProgress } from "@nihongo/core/db/progress.repo";
+import { IonContent, IonHeader, IonPage, IonToolbar, onIonViewWillEnter } from "@ionic/vue";
+import { getActivity, getForecast, getLevelProgress, getTodayByType } from "@nihongo/core/db/progress.repo";
 import { getDeckCounts, listActiveLevels, listDecks, listUpcoming } from "@nihongo/core/db/srs.repo";
 import { getDb } from "../db/client";
 import Icon from "../shared/Icon.vue";
-import LevelBar from "../shared/LevelBar.vue";
+import SegmentPicker from "../shared/SegmentPicker.vue";
 import { LEVEL_HINT, LEVELS, NEW_PER_DAY, NOUN } from "../shared/constants";
 
-const CARDS_PER_MINUTE = 5; // ước chừng để báo thời gian ôn
+// Ước chừng để báo thời gian: thẻ ôn mỗi phút, và số phút học một mục mới (xem trước rồi hỏi hai chiều).
+const CARDS_PER_MINUTE = 5;
+const MINUTES_PER_NEW = { word: 0.8, kanji: 1 };
+const DATE = new Intl.DateTimeFormat("vi-VN", { weekday: "long", day: "numeric", month: "long" });
+const WEEKDAY = new Intl.DateTimeFormat("vi-VN", { weekday: "long" });
+/** Ngày gần nhất có thẻ trong 7 ngày tới, vd "22 thẻ vào thứ Năm". */
+function nextReview(forecast: number[]) {
+  const day = forecast.findIndex((n, i) => i > 0 && n > 0);
+  if (day < 0) return "";
+  const date = new Date();
+  date.setDate(date.getDate() + day);
+  return `${forecast[day]} thẻ vào ${day === 1 ? "ngày mai" : WEEKDAY.format(date).replace("Thứ", "thứ")}`;
+}
 const PARTS = [
   { type: "word", category: "vocab", label: "Từ vựng" },
   { type: "kanji", category: "kanji", label: "Kanji" },
   { type: "grammar", category: "grammar", label: "Ngữ pháp" },
 ] as const;
 
-const added = ref<string[]>(JSON.parse(localStorage.getItem("today.added") ?? "[]")); // cấp tự thêm; cấp đã có thẻ thì luôn hiện
-function setAdded(levels: string[]) {
-  added.value = levels;
-  localStorage.setItem("today.added", JSON.stringify(levels));
-}
+const picked = ref(""); // cấp tự chọn, tới khi đóng app; chưa chọn thì theo cấp học gần nhất
 const { data, isError, refetch } = useQuery({
-  queryKey: ["srs-decks", added],
+  queryKey: ["srs-decks", picked],
   placeholderData: keepPreviousData,
   refetchOnWindowFocus: true, // số thẻ đến hạn đổi theo giờ, để app qua đêm vẫn đúng
   queryFn: async () => {
     const db = getDb();
-    const all = (await Promise.all(PARTS.map((p) => listDecks(db, p.category)))).flat();
-    const decks = await Promise.all(all.map(async (d) => ({ ...d, ...(await getDeckCounts(db, d.id, NEW_PER_DAY)) })));
     const active = await listActiveLevels(db);
-    const levels = LEVELS.map((l) => l.value).filter((l) => active.includes(l) || added.value.includes(l));
-    const plan = await Promise.all(levels.map(async (level) => {
-      const progress = await getLevelProgress(db, level);
-      const parts = await Promise.all(PARTS.map(async (part) => {
-        const deck = decks.find((d) => d.level === level && d.category === part.category)!;
-        return { ...part, deck, bar: progress.find((p) => p.type === part.type)!, next: await listUpcoming(db, deck, 3) };
-      }));
-      return { level, parts, started: active.includes(level) };
+    const level = picked.value || active[0];
+    const progress = level ? await getLevelProgress(db, level) : [];
+    const parts = await Promise.all((level ? PARTS : []).map(async (part) => {
+      const deck = (await listDecks(db, part.category)).find((d) => d.level === level)!;
+      const { newRemaining } = await getDeckCounts(db, deck.id, NEW_PER_DAY);
+      return { ...part, deck, newRemaining, total: progress.find((p) => p.type === part.type)!.total, next: (await listUpcoming(db, deck, 1))[0] };
     }));
-    const [, tomorrow] = await getForecast(db);
-    return { decks, plan, latest: active[0] ?? levels[0], due: decks.reduce((n, d) => n + d.due, 0), tomorrow, ...(await getActivity(db)) };
+    const byType = await getTodayByType(db);
+    const today = PARTS.flatMap(({ type, label }) => byType.filter((t) => t.type === type).map((t) => ({ ...t, label })));
+    return { active, level, parts, today, date: DATE.format(new Date()), due: today.reduce((n, t) => n + t.due, 0), upcoming: nextReview(await getForecast(db)), ...(await getActivity(db)) };
   },
 });
-// Chưa học cấp nào: mới xem thử một cấp, quay lại danh sách cấp được. Đã thêm từ hai cấp thì bỏ từng cấp như thường.
-const browsing = computed(() => !data.value?.plan.some((p) => p.started) && (data.value?.plan.length ?? 0) < 2);
-const otherLevels = computed(() => LEVELS.map((l) => l.value).filter((l) => !data.value?.plan.some((p) => p.level === l)));
 onIonViewWillEnter(() => void refetch());
 
-// Tự mở cấp vừa học gần nhất, các cấp khác thu gọn; khối đã chạm thì theo người dùng tới khi đóng app.
-const touched = ref<Record<string, boolean>>({});
-const isOpen = (level: string) => touched.value[level] ?? level === data.value?.latest;
-
-function add(level: string) {
-  touched.value[level] = true;
-  setAdded([...added.value, level]);
-}
-
-async function addLevel() {
-  const sheet = await actionSheetController.create({
-    header: "Học thêm cấp khác",
-    buttons: [
-      ...otherLevels.value.map((l) => ({ text: `${l} · ${LEVEL_HINT[l]}`, handler: () => add(l) })),
-      { text: "Huỷ", role: "cancel" },
-    ],
-  });
-  await sheet.present();
-}
+const level = computed({ get: () => picked.value || data.value?.level || "", set: (v) => (picked.value = v) });
+const levels = computed(() => LEVELS.map((l) => ({ ...l, mark: data.value?.active.includes(l.value) ? "đang học" : undefined })));
+// Chỉ một loại có thẻ thì ôn riêng trùng với nút "Bắt đầu ôn": nút đó mở thẳng phiên của loại ấy.
+const due = computed(() => data.value?.today.filter((t) => t.due) ?? []);
+const split = computed(() => due.value.length > 1);
 </script>
 
 <template>
@@ -76,69 +64,81 @@ async function addLevel() {
       <ion-toolbar>
         <div class="head">
           <div class="head-row">
-            <h1>Hôm nay</h1>
-            <RouterLink to="/review/progress" class="progress">Tiến độ</RouterLink>
+            <div>
+              <h1>Hôm nay</h1>
+              <p class="date muted">{{ data?.date }}</p>
+            </div>
+            <div class="actions">
+              <span v-if="data?.streak" class="streak" role="img" :aria-label="`${data.streak} ngày liên tiếp`"><Icon name="flame" :size="18" />{{ data.streak }}</span>
+              <RouterLink to="/review/progress" class="ico progress" aria-label="Tiến độ"><Icon name="chart" :size="24" /></RouterLink>
+            </div>
           </div>
         </div>
       </ion-toolbar>
     </ion-header>
     <ion-content>
       <template v-if="data">
-        <button v-if="browsing && data.plan.length" type="button" class="more back" @click="setAdded([])"><Icon name="prev" :size="16" />Chọn cấp khác</button>
-        <section v-if="data.due" class="today">
-          <p class="count"><b>{{ data.due }}</b> thẻ cần ôn hôm nay</p>
-          <p class="sub">
-            <template v-if="data.streak"><Icon name="flame" :size="16" />{{ data.streak }} ngày liên tiếp · </template>khoảng {{ Math.ceil(data.due / CARDS_PER_MINUTE) }} phút
-          </p>
-          <RouterLink to="/review/session/all" class="main-btn start">Ôn ngay</RouterLink>
+        <section v-if="data.due" class="card today">
+          <p class="count"><b>{{ data.due }}</b> thẻ cần ôn</p>
+          <p class="sub">Khoảng {{ Math.ceil(data.due / CARDS_PER_MINUTE) }} phút</p>
+          <RouterLink :to="`/review/session/${split ? 'all' : due[0].type}`" class="main-btn start">Bắt đầu ôn</RouterLink>
+          <div class="parts">
+            <p v-if="split" class="or muted">Hoặc ôn riêng từng mảng</p>
+            <component :is="split && t.due ? RouterLink : 'div'" v-for="t in data.today" :key="t.type" :to="split && t.due ? `/review/session/${t.type}` : undefined" class="part">
+              <span>{{ t.label }}</span>
+              <span v-if="t.due" class="state">{{ t.due }} thẻ<Icon v-if="split" name="next" :size="16" class="muted" /></span>
+              <span v-else-if="t.reviewed" class="state ok"><Icon name="check" :size="16" />Đã ôn xong</span>
+              <span v-else class="muted">Không có thẻ</span>
+            </component>
+          </div>
         </section>
-        <section v-else-if="!data.streak && browsing" class="today">
-          <template v-if="data.plan.length">
+        <section v-else-if="!data.streak && !data.active.length" class="card today">
+          <template v-if="data.level">
             <p class="title">Bạn muốn học gì trước?</p>
             <p class="sub">Chưa biết chọn gì thì bắt đầu với từ vựng.</p>
           </template>
           <template v-else>
             <p class="title">Bắt đầu học thôi!</p>
-            <p class="sub">Chọn cấp của bạn. Sau này thêm cấp khác được.</p>
+            <p class="sub">Chọn cấp của bạn. Sau này đổi cấp khác được.</p>
           </template>
         </section>
-        <section v-else class="today finished">
-          <p class="title"><Icon name="done" :size="24" />{{ data.reviewedToday ? "Hôm nay ôn xong rồi" : "Hôm nay không có thẻ cần ôn" }}</p>
-          <p v-if="data.reviewedToday || data.streak" class="sub">
-            <template v-if="data.reviewedToday">Đã học {{ data.reviewedToday }} thẻ · </template><Icon name="flame" :size="16" />{{ data.streak }} ngày liên tiếp
-          </p>
-          <p v-if="data.tomorrow" class="sub">Ngày mai có {{ data.tomorrow }} thẻ</p>
+        <section v-else class="card today finished">
+          <span class="tick"><Icon name="check" :size="20" /></span>
+          <div>
+            <p class="title">{{ data.reviewedToday ? "Đã ôn xong hôm nay" : "Hôm nay không có thẻ cần ôn" }}</p>
+            <p v-if="data.upcoming" class="sub">Lượt tới: {{ data.upcoming }}</p>
+          </div>
         </section>
 
-        <template v-if="data.plan.length">
-          <div class="plan-head">
-            <h2 class="h2">{{ browsing ? "Cấp này gồm" : "Đang học" }}</h2>
-            <div v-if="!browsing" class="legend muted"><i class="known" />Đã thuộc <i class="learning" />Đang học</div>
+        <template v-if="data.level">
+          <div class="new-head">
+            <h2 class="h2">Học mới</h2>
+            <span v-if="data.active.length" class="legend muted" aria-hidden="true">Đang học</span>
           </div>
-          <details v-for="{ level, parts, started } in data.plan" :key="level" class="card list level" :open="browsing || isOpen(level)">
-            <summary class="press" @click.prevent="browsing || (touched[level] = !isOpen(level))"><h3>{{ level }}</h3><Icon v-if="!browsing" name="next" :size="16" class="muted" /></summary>
-            <div v-for="{ type, label, deck, bar, next } in parts" :key="type" class="row">
+          <SegmentPicker v-model="level" label="Cấp JLPT" :options="levels" />
+          <div class="card list level">
+            <div v-for="{ type, label, deck, newRemaining, total, next } in data.parts" :key="type" class="row">
               <div class="text">
-                <LevelBar :label="label" :total="bar.total" :started="bar.started" :known="bar.known" />
-                <p v-if="!next.length" class="muted">Đã học hết {{ level }}</p>
-                <p v-else-if="type === 'grammar'" class="muted">Bài {{ next[0].lesson }}: <span lang="ja" class="next">{{ next[0].label }}</span></p>
-                <template v-else>
-                  <p class="muted">{{ deck.newRemaining ? `${deck.newRemaining} ${NOUN[type]} mới · ${deck.newRemaining * 2} thẻ` : "Đã học đủ hôm nay" }}</p>
-                  <p class="muted">{{ deck.newRemaining ? "Sắp tới" : "Ngày mai" }}: <span lang="ja" class="next">{{ next.map((x) => x.label).join("、") }}</span></p>
-                </template>
+                <span class="name">{{ label }}</span>
+                <span class="muted">
+                  <template v-if="!data.active.includes(data.level)">{{ total }} {{ NOUN[type] }} · </template>
+                  <template v-if="!next">Đã học hết {{ data.level }}</template>
+                  <template v-else-if="type === 'grammar'">Bài {{ next.lesson }} · <span lang="ja">{{ next.label }}</span></template>
+                  <template v-else-if="newRemaining">{{ newRemaining }} {{ NOUN[type] }} mới · khoảng {{ Math.ceil(newRemaining * MINUTES_PER_NEW[type]) }} phút</template>
+                  <template v-else>Đã học đủ hôm nay</template>
+                </span>
               </div>
-              <RouterLink v-if="type === 'grammar' && next.length" :to="`/review/grammar/${next[0].id}`" class="go view" :aria-label="`Xem ngữ pháp ${level} bài ${next[0].lesson}`">Xem</RouterLink>
-              <RouterLink v-else-if="deck.newRemaining" :to="`/review/session/${deck.id}?new`" class="go" :class="{ first: type === 'word' }" :aria-label="`Học ${deck.name}`">Học</RouterLink>
+              <RouterLink v-if="type === 'grammar' && next" :to="`/review/grammar/${next.id}`" class="go" :aria-label="`Học ngữ pháp ${data.level} bài ${next.lesson}`">Học</RouterLink>
+              <RouterLink v-else-if="newRemaining" :to="`/review/session/${deck.id}?new`" class="go" :aria-label="`Học ${deck.name}`">Học</RouterLink>
               <Icon v-else name="done" :size="24" class="ok" />
             </div>
-            <button v-if="!started && !browsing" type="button" class="more remove" @click="setAdded(added.filter((l) => l !== level))">Bỏ {{ level }} khỏi màn này</button>
-          </details>
-          <button v-if="otherLevels.length && !browsing" type="button" class="more add-level" @click="addLevel">+ Học thêm cấp khác</button>
+          </div>
+          <p v-if="data.due" class="tip muted">Ôn hết thẻ cũ trước rồi hãy học mới, để thẻ không dồn sang ngày mai.</p>
         </template>
         <template v-else>
           <h2 class="h2">Bạn đang ở đâu?</h2>
           <div class="card list" role="group" aria-label="Cấp JLPT">
-            <button v-for="{ value } in LEVELS" :key="value" type="button" class="press row pick" @click="add(value)">
+            <button v-for="{ value } in LEVELS" :key="value" type="button" class="press row pick" @click="picked = value">
               <b>{{ value }}</b><span class="text">{{ LEVEL_HINT[value] }}</span>
               <Icon name="next" :size="16" class="muted" />
             </button>
@@ -151,39 +151,39 @@ async function addLevel() {
 </template>
 
 <style scoped>
-.progress { display: grid; place-items: center; min-height: 44px; padding: 0 4px; color: var(--accent); font-weight: 500; }
-.today { padding: 16px; border-radius: 16px; background: var(--acc-bg); color: var(--acc-fg); }
+.head h1 { font-size: 28px; }
+.date { margin: 0; min-height: 21px; font-size: 14px; }
+.actions { display: flex; align-items: center; gap: 8px; }
+.streak { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 16px; background: var(--panel); font-size: 15px; font-weight: 600; }
+.streak svg { color: var(--flame); }
+.progress { color: var(--muted); }
+.today { padding: 20px; }
 .today p { margin: 0; }
-.count { font-size: 17px; }
-.count b { margin-right: 4px; font-size: 42px; line-height: 1.1; }
-.title { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 600; }
-.sub { margin-top: 4px; font-size: 14px; }
-.sub svg { margin-right: 4px; vertical-align: -2px; }
-.start { margin-top: 14px; }
-.today.finished { background: var(--lv-bg); color: var(--lv-fg); }
-.today .sub { margin-top: 4px; }
-.plan-head { display: flex; align-items: baseline; justify-content: space-between; }
-.legend { display: flex; align-items: center; gap: 6px; font-size: 12px; }
-.legend i { width: 10px; height: 10px; border-radius: 3px; }
-.known { background: var(--btn); }
-.learning { margin-left: 6px; background: var(--muted); }
-.level + .level { margin-top: 10px; }
-.level summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; list-style: none; cursor: pointer; }
-.level summary::-webkit-details-marker { display: none; }
-.level[open] summary svg { transform: rotate(90deg); }
-.level h3 { margin: 0; font-size: 18px; font-weight: 600; }
-.level p { margin: 4px 0 0; }
-.next { color: var(--text); }
-.back { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
-.remove { display: block; width: 100%; }
-.add-level { display: block; width: 100%; margin-top: 4px; }
+.count { font-size: 18px; font-weight: 600; }
+.count b { margin-right: 4px; font-size: 52px; line-height: 1; font-weight: 700; color: var(--accent); }
+.title { font-size: 20px; font-weight: 600; }
+.finished { display: flex; align-items: center; gap: 14px; }
+.tick { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--lv-bg); color: var(--lv-fg); }
+.today .sub { margin-top: 4px; font-size: 15px; color: var(--muted); }
+.start { margin-top: 16px; }
+.parts { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 15px; }
+.or { padding: 4px 0 2px; font-size: 13px; }
+.part { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.state { display: flex; align-items: center; gap: 8px; }
+.state.ok { font-weight: 600; }
+.ok { color: var(--lv-fg); }
+.h2 { font-size: 20px; font-weight: 700; }
+.new-head { display: flex; align-items: baseline; justify-content: space-between; }
+.legend { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.legend::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); } /* như dấu chấm trên tab cấp */
+.level { margin-top: 10px; }
+.tip { margin: 10px 4px 0; font-size: 14px; }
 .pick { width: 100%; text-align: left; }
 .pick b { width: 26px; }
 .row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 16px; }
 .text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.name { font-weight: 600; }
 .row .muted { font-size: 14px; }
-.go { display: grid; place-items: center; min-width: 64px; min-height: 44px; border-radius: 12px; background: var(--acc-bg); color: var(--acc-fg); font-weight: 600; }
-.go.first { background: var(--btn); color: var(--on-btn); }
-.go.view { background: transparent; border: 1px solid var(--line2); color: var(--text); }
-.ok { width: 64px; color: var(--lv-fg); }
+.go { display: grid; place-items: center; min-width: 66px; min-height: 44px; border-radius: 12px; background: var(--acc-bg); color: var(--acc-fg); font-weight: 600; }
+.row > .ok { width: 66px; }
 </style>
