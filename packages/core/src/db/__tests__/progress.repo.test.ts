@@ -28,7 +28,7 @@ describe("ôn ngữ pháp", () => {
     const [card] = await getDueCards(t.q, await n5(), 10);
     for (let i = 0; i < 10; i++)
       expect(await getCardContent(t.q, card)).toMatchObject({ japanese: "〜も", meaning: "cũng ~", exampleJp: "わたしも 学生です。" });
-    expect(await getCardContent(t.q, { ...card, item_id: 24 })).toMatchObject({ exampleVi: "Tôi đặt trước." });
+    expect(await getCardContent(t.q, { ...card, item_id: 24 })).toMatchObject({ exampleVi: "Tôi đặt trước.", level: "N4" });
     expect(await getCardContent(t.q, { ...card, item_id: 6 })).toMatchObject({ meaning: "tân ngữ", exampleJp: null });
   });
 
@@ -120,7 +120,7 @@ describe("tiến độ", () => {
   });
 
   it("chuỗi ngày: đứt quãng thì tính lại, hôm nay chưa ôn vẫn giữ chuỗi", async () => {
-    expect(await getActivity(t.q)).toEqual({ reviewedToday: 0, streak: 0, reviewedWeek: 0, newWeek: 0 });
+    expect(await getActivity(t.q)).toEqual({ reviewedToday: 0, streak: 0, best: 0, week: Array(7).fill(false), reviewedWeek: 0, newWeek: 0 });
     card(1, 1, "recognition", 1);
     review("-4 days");
     expect((await getActivity(t.q)).streak).toBe(0);
@@ -129,7 +129,9 @@ describe("tiến độ", () => {
     expect(await getActivity(t.q)).toMatchObject({ reviewedToday: 0, streak: 2 });
     review("+0 days");
     review("+0 days");
-    expect(await getActivity(t.q)).toMatchObject({ reviewedToday: 1, streak: 3 });
+    expect(await getActivity(t.q)).toMatchObject({ reviewedToday: 1, streak: 3, best: 3, week: [false, false, true, false, true, true, true] });
+    for (const d of [10, 11, 12, 13]) review(`-${d} days`);
+    expect(await getActivity(t.q)).toMatchObject({ streak: 3, best: 4 });
   });
 
   it("7 ngày qua: không đếm lượt cũ hơn, từ cũ mới lưu thêm không phải mục mới", async () => {

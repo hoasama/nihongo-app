@@ -11,6 +11,7 @@ import { schedule } from "@nihongo/core/srs/scheduler";
 import { useStudyQueue } from "@nihongo/core/srs/useStudyQueue";
 import { getDb } from "../db/client";
 import { settings } from "../shared/settings";
+import Bloom from "../shared/Bloom.vue";
 import Icon from "../shared/Icon.vue";
 import SpeakButton from "../shared/SpeakButton.vue";
 
@@ -26,6 +27,11 @@ const answered = computed(() => chosen.value !== undefined);
 const right = computed(() => chosen.value === q.value?.answer);
 const rating = computed<Rating>(() => (right.value ? "good" : "again"));
 const position = computed(() => queue.value.length - remaining.value + 1);
+// Mẫu trả lời sai được thêm lại vào cuối lượt, nên mẫu chỉ có một lần là đúng ngay.
+const tally = computed(() => {
+  const ids = queue.value.map((x) => x.card.id);
+  return { total: new Set(ids).size, first: ids.filter((id) => ids.indexOf(id) === ids.lastIndexOf(id)).length };
+});
 const sentence = computed(() => q.value?.segs.map((s) => s.base).join("") ?? "");
 const days = computed(() => {
   const { ease_factor, interval_days, repetitions, lapses } = current.value!.card;
@@ -82,9 +88,11 @@ async function leave() {
     <ion-content>
       <p v-if="failed" class="empty">Không đọc được dữ liệu. Hãy đóng app rồi mở lại.</p>
       <div v-else-if="done" class="finish">
-        <Icon name="done" :size="64" class="tick" />
-        <h1>{{ left ? "Xong lượt này!" : "Xong rồi!" }}</h1>
-        <p class="muted">{{ left ? `Còn ${left} thẻ cần ôn.` : "Ngữ pháp không còn thẻ nào cần ôn." }}</p>
+        <Bloom v-if="!left" :size="96" :fall="!!queue.length" />
+        <Icon v-else name="done" :size="64" class="tick" />
+        <h1>{{ left ? "Xong lượt này!" : "Xong ngữ pháp hôm nay" }}</h1>
+        <p v-if="tally.total" class="muted">{{ tally.total }} mẫu · đúng ngay {{ tally.first }} mẫu</p>
+        <p v-if="left || !tally.total" class="muted">{{ left ? `Còn ${left} thẻ cần ôn.` : "Ngữ pháp không còn thẻ nào cần ôn." }}</p>
       </div>
       <p v-else-if="loading || !q" class="empty">Đang tải…</p>
       <template v-else>

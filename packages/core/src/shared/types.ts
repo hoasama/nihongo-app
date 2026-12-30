@@ -122,4 +122,5 @@ export interface CardContent {
   exampleEn: string | null;
   exampleVi: string | null; // null = chưa dịch, hiện tiếng Anh
   strokeCount: number | null;
+  level: string | null; // cấp JLPT; null = từ ngoài danh sách
 }

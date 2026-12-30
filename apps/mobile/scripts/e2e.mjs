@@ -353,10 +353,11 @@ try {
   const START = `[...document.querySelectorAll(".main-btn")].find((b) => b.textContent.includes("Ôn 2 thẻ"))`;
   await tab.until(START);
   await tab.js(`${START}.click()`);
+  const flips = []; // số hiệu ứng đang chạy trên thẻ: ngay sau khi lật, và sau khi sang thẻ khác
   const review = async (grade, after) => {
     await tab.until(`document.querySelector(".hint")`);
     await sleep(450); // chân màn bỏ qua cú chạm ngay sau khi đổi nút
-    await tab.js(`document.querySelector(".hint").closest(".ion-page").querySelector(".main-btn").click()`);
+    flips.push(await tab.js(`const p = document.querySelector(".hint").closest(".ion-page"), n = p.querySelector(".flash").getAnimations().length; p.querySelector(".main-btn").click(); return n + "→" + p.querySelector(".flash").getAnimations().length`));
     await tab.until(`document.querySelector(".grades .${grade}")`);
     await tab.js(`document.querySelector(".grades .good").click()`); // lần chạm thứ hai của cú chạm đúp: không được tính
     await sleep(450);
@@ -365,11 +366,19 @@ try {
   };
   await review("again", "Còn 2 thẻ");
   await review("good", "Còn 1 thẻ");
+  check("lật thẻ có hiệu ứng, sang thẻ mới thì không", flips.join() === "0→1,0→1", flips.join());
   await tab.js(`await window.__sql("UPDATE cards SET due = '2000-01-01' WHERE interval_days > 0")`); // thẻ kia lại đến hạn trong lúc ôn
   await review("good", "Còn 1 thẻ cần ôn.");
   await sleep(450);
   await tab.js(`document.querySelector(".finish").closest(".ion-page").querySelector(".main-btn").click()`); // Ôn tiếp
+  check("còn thẻ thì chưa có hoa", await tab.js(`return !document.querySelector(".petals")`));
   await review("good", "Xong rồi!");
+  // Cánh hoa phủ đúng khung màn ôn, không chặn chạm, không làm màn cuộn được; chạm bông hoa thì rơi lại.
+  const petals = await tab.js(`const p = document.querySelector(".petals"), a = p.getBoundingClientRect(), b = p.closest(".ion-page").getBoundingClientRect();
+    const s = await document.querySelector(".finish").closest("ion-content").getScrollElement(); const pass = getComputedStyle(p).pointerEvents === "none";
+    document.querySelector(".finish .bloom").click(); await new Promise((r) => setTimeout(r, 50));
+    return { n: p.children.length, box: [a.left, a.top, a.width, a.height].join() === [b.left, b.top, b.width, b.height].join(), pass, scroll: s.scrollHeight - s.clientHeight, again: document.querySelectorAll(".petals").length === 1 && document.querySelector(".petals") !== p };`);
+  check("ôn xong thì cánh hoa rơi", petals.n === 7 && petals.box && petals.pass && petals.scroll <= 0 && petals.again, JSON.stringify(petals));
   const reviews = await tab.js(`return (await window.__sql("SELECT group_concat(rating) r FROM reviews"))[0].r`);
   check("ôn flashcard ghi đúng 4 lượt, còn thẻ thì ôn tiếp", reviews === "again,good,good,good", reviews);
   await sleep(450);
@@ -416,13 +425,24 @@ try {
   await tab.until(text("Đúng rồi!"));
   await sleep(450);
   await go(`document.querySelector(".why").closest(".ion-page").querySelector(".foot .main-btn").click()`);
-  await tab.until(text("Ngữ pháp không còn thẻ nào cần ôn."));
+  await tab.until(`${text("Xong ngữ pháp hôm nay")} && ${text("1 mẫu · đúng ngay 0 mẫu")}`);
   const graded = await tab.js(`return (await window.__sql("SELECT group_concat(rating) r FROM (SELECT rating FROM reviews ORDER BY id DESC LIMIT 2)"))[0].r`);
   check("trắc nghiệm ngữ pháp: không nhớ thì hỏi lại, đúng thì xong", graded === "good,again", graded);
   await tab.js(`await window.__sql("UPDATE cards SET lapses = 3 WHERE item_type = 'grammar'")`);
   await sleep(450);
   await go(`document.querySelector(".finish").closest(".ion-page").querySelector(".main-btn").click()`);
   await tab.until(`${text("Đã ôn xong hôm nay")} && /Lượt tới: \\d+ thẻ vào (ngày mai|thứ |Chủ Nhật)/.test(document.querySelector(".today").innerText.normalize("NFC")) && document.querySelector(".legend") && document.querySelector('.progress[aria-label^="Chuỗi 1 ngày"]') && ${LEVEL_TABS(":has(.mark)")} === "N5"`);
+  // Hoa ở màn Hôm nay: rơi hết hoặc sang tab khác giữa chừng thì cánh hoa bị gỡ, quay lại không tự rơi.
+  const tapBloom = () => tab.js(`document.querySelector(".today .bloom").click(); await new Promise((r) => setTimeout(r, 300)); return document.querySelectorAll(".petals svg").length`);
+  const fell = [await tapBloom()];
+  await tab.until(`!document.querySelector(".petals")`);
+  fell.push(await tapBloom());
+  await goTab("kanji");
+  await tab.until(`!document.querySelector(".petals")`);
+  await goTab("review");
+  await sleep(300);
+  fell.push(await tab.js(`return document.querySelectorAll(".petals").length`));
+  check("quay lại màn Hôm nay thì hoa không tự rơi", fell.join() === "7,7,0", fell.join());
   await pickLevel("N5");
   await tab.until(`document.querySelector('.level [aria-label="Học N5 Từ vựng"]')`);
   check("ngữ pháp tiếp theo đúng cấp", (await tab.js(`return document.querySelector('.go[aria-label^="Học ngữ pháp"]').getAttribute("href")`)) === "#/review/grammar/1");
@@ -432,7 +452,7 @@ try {
   await tab.until(`!window.__old && document.querySelectorAll('.level [aria-label*="N5"]').length === 3 && ${LEVEL_TABS('[aria-pressed=true]')} === "N5"`);
   check("mở lại app thì chọn sẵn cấp học gần nhất", true);
   await go(`document.querySelector(".progress").click()`);
-  await tab.until(`${text("Đã học 1 / 75")} && ${text("Quên 3 lần")} && document.querySelectorAll(".week li").length === 7`);
+  await tab.until(`${text("Đã học 1 / 75")} && ${text("Quên 3 lần")} && document.querySelectorAll(".week li").length === 7 && document.querySelectorAll(".branch li").length === 7 && document.querySelectorAll(".branch .flower").length === 1 && document.querySelector(".branch .today .flower")`);
   await go(`document.querySelector(".weak").click()`);
   await tab.until(`location.hash === "#/review/grammar/5" && ${text("Đã đưa vào ôn")}`);
   check("trang tiến độ, mở mục hay quên", true);
@@ -492,6 +512,7 @@ try {
   check("mặt trước thẻ kanji không có nút loa, kẻo lộ cách đọc", await tab.js(`return !document.querySelector(".flash button")`));
   check("thẻ kanji: loa ở cuối dòng On và Kun, đọc đúng âm của dòng", !badAudio.length, badAudio.join(" | "));
   check("thẻ kanji tách On/Kun, có câu ví dụ", cards.every((x) => x.includes("On,Kun")) && cards.filter((x) => x.endsWith("câu")).length === 9, cards.join(" ")); // 九: từ điển chỉ có câu viết ９つ
+  check("thẻ có tag cấp ở góc trên phải", await tab.js(`const t = document.querySelector(".flash .level"), a = t.getBoundingClientRect(), b = t.closest(".flash").getBoundingClientRect(); return t.textContent === "N5" && a.top - b.top === 16 && b.right - a.right === 16`));
   check("xem 10 mục mới, báo xem xong rồi mới hỏi thẻ, chạm đúp không nhảy cóc", true);
   await review("good", "Còn 19 thẻ");
   await go(`document.querySelector('.ico[aria-label="Dừng ôn"]').click()`);

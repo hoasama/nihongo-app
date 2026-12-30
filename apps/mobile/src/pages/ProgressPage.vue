@@ -6,6 +6,7 @@ import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonToolbar, 
 import { getActivity, getForecast, getLevelProgress, KNOWN_DAYS, listWeakItems, resetProgress } from "@nihongo/core/db/progress.repo";
 import type { ItemType } from "@nihongo/core/shared/types";
 import { getDb } from "../db/client";
+import Flower from "../shared/Flower.vue";
 import LevelBar from "../shared/LevelBar.vue";
 import SegmentPicker from "../shared/SegmentPicker.vue";
 import { LEVELS, NOUN } from "../shared/constants";
@@ -58,20 +59,27 @@ async function askReset() {
 
 const stats = computed(() => {
   const a = cards.value?.activity;
-  return a ? [[a.streak, "ngày liên tiếp"], [a.reviewedWeek, "thẻ đã học"], [a.newWeek, "mục mới"]] : [];
+  return a ? [[a.reviewedWeek, "thẻ đã học trong 7 ngày"], [a.newWeek, "mục mới trong 7 ngày"]] : [];
 });
+/** Tên của ngày cách hôm nay i ngày. */
+function dayName(i: number, weekday: "short" | "long") {
+  const d = new Date(cards.value!.today);
+  d.setDate(d.getDate() + i);
+  return d.toLocaleDateString("vi", { weekday });
+}
+const shortName = (i: number) => (i ? dayName(i, "short").replace("Thứ ", "T") : "Hôm nay");
+const TWIG_Y = [4.9, 1.7, 1.0, 3.5, 2.7, -3.4, -4.5]; // px: đường cành (.twig) lệch khỏi giữa ô tại từng cột; đổi nét vẽ thì tính lại
+// Cành hoa 7 ngày qua: ngày có học thì nở, hôm nay chưa học thì còn là nụ.
+const branch = computed(() => cards.value?.activity.week.map((studied, i) => ({ studied, today: i === 6, short: shortName(i - 6) })) ?? []);
 const days = computed(() => {
   if (!cards.value) return [];
-  const { today, forecast } = cards.value;
+  const { forecast } = cards.value;
   const max = Math.max(1, ...forecast);
   return forecast.map((n, i) => {
-    const d = new Date(today);
-    d.setDate(d.getDate() + i);
-    const name = (weekday: "short" | "long") => d.toLocaleDateString("vi", { weekday });
     return {
       n,
-      short: i ? name("short").replace("Thứ ", "T") : "Hôm nay",
-      long: i === 1 ? "ngày mai" : name("long").replace("Thứ", "thứ"),
+      short: shortName(i),
+      long: i === 1 ? "ngày mai" : dayName(i, "long").replace("Thứ", "thứ"),
       height: `${(n / max) * 64}px`,
     };
   });
@@ -90,10 +98,27 @@ const nextDay = computed(() => days.value.slice(1).find((d) => d.n));
     <ion-content>
       <p v-if="barsFailed || cardsFailed" class="empty">Không đọc được dữ liệu. Hãy đóng app rồi mở lại.</p>
       <template v-else-if="cards && bars">
+        <section class="card streak">
+          <h2><b>{{ cards.activity.streak }}</b> ngày học liên tiếp</h2>
+          <span v-if="cards.activity.best > cards.activity.streak" class="muted best">Kỷ lục {{ cards.activity.best }} ngày</span>
+          <div class="branch">
+            <svg class="twig" aria-hidden="true" viewBox="0 0 326 36" preserveAspectRatio="none"><path d="M-4 22C40 26 70 16 116 19S200 24 240 17S300 14 330 15" vector-effect="non-scaling-stroke" /></svg>
+            <ol>
+              <li v-for="(d, i) in branch" :key="d.short" :class="{ today: d.today }">
+                <span class="slot" :style="{ transform: `translateY(${TWIG_Y[i]}px)` }">
+                  <Flower v-if="d.studied" :size="30" />
+                  <svg v-else-if="d.today" class="bud" aria-hidden="true" width="22" height="22" viewBox="-12 -12 24 24"><path d="M0 -9C3.6 -6 3.8 -1 0 2C-3.8 -1 -3.6 -6 0 -9Z" /><path class="cup" d="M-3.4 0.6C-2 3.4 2 3.4 3.4 0.6" /></svg>
+                  <i v-else />
+                </span>
+                {{ d.short }}<span class="sr">{{ d.studied ? "đã học" : "chưa học" }}</span>
+              </li>
+            </ol>
+          </div>
+          <p v-if="!cards.activity.reviewedToday">Học hoặc ôn hôm nay để nụ cuối cùng nở.</p>
+        </section>
         <div class="stats">
           <div v-for="[n, label] in stats" :key="label" class="card stat"><b>{{ n }}</b><span class="muted">{{ label }}</span></div>
         </div>
-        <p class="note muted">Thẻ đã học và mục mới tính trong 7 ngày qua.</p>
 
         <section class="card plan">
           <h2 class="h2">Lịch ôn 7 ngày</h2>
@@ -139,8 +164,22 @@ const nextDay = computed(() => days.value.slice(1).find((d) => d.n));
 </template>
 
 <style scoped>
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.stat { display: flex; flex-direction: column; padding: 12px 10px; font-size: 12px; }
+.streak { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; padding: 16px 16px 12px; }
+.streak h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.streak h2 b { margin-right: 4px; font-size: 26px; line-height: 1.2; }
+.streak p { margin: 8px 0 0; font-size: 14px; color: var(--text2); }
+.best { font-size: 13px; }
+.branch { position: relative; width: 100%; margin-top: 10px; }
+.branch ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.branch li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; color: var(--muted); }
+.branch .today { font-size: 11px; font-weight: 700; color: var(--text); }
+.slot { display: grid; place-items: center; height: 36px; }
+.slot i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.twig { position: absolute; top: 0; left: 0; width: 100%; height: 36px; fill: none; stroke: var(--line2); stroke-width: 3; stroke-linecap: round; }
+.bud { fill: var(--acc-bg); stroke: var(--accent); stroke-width: 1.4; }
+.cup { fill: none; stroke: var(--lv-fg); stroke-width: 1.6; stroke-linecap: round; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.stat { display: flex; flex-direction: column; padding: 12px; font-size: 13px; }
 .stat b { font-size: 26px; line-height: 1.2; }
 .note { margin: 6px 0 0; font-size: 12px; }
 .plan { margin-top: 12px; padding: 16px; }
