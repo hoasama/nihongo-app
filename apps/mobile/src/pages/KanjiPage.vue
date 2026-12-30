@@ -8,6 +8,7 @@ import { useSpeak } from "@nihongo/core/shared/useSpeak";
 import { getDb } from "../db/client";
 import DetailPage from "../shared/DetailPage.vue";
 import Icon from "../shared/Icon.vue";
+import SpeakButton from "../shared/SpeakButton.vue";
 import StrokeOrder from "../shared/StrokeOrder.vue";
 import WordRow from "../shared/WordRow.vue";
 import { useTab } from "../shared/useTab";
@@ -74,9 +75,12 @@ const readings = computed(() =>
       <template v-if="kanji.words.length">
         <h2 class="h2">Từ có chữ <span lang="ja">{{ kanji.literal }}</span></h2>
         <div class="card list">
-          <RouterLink v-for="w in allWords ? kanji.words : kanji.words.slice(0, WORDS)" :key="w.id" :to="`${base}/word/${w.id}`" class="press item">
-            <WordRow :headword="w.headword" :reading="w.reading_kana" :meaning="w.gloss" :english="!!w.gloss_is_en" />
-          </RouterLink>
+          <div v-for="w in allWords ? kanji.words : kanji.words.slice(0, WORDS)" :key="w.id" class="item">
+            <RouterLink :to="`${base}/word/${w.id}`" class="press">
+              <WordRow :headword="w.headword" :reading="w.reading_kana" :meaning="w.gloss" :english="!!w.gloss_is_en" />
+            </RouterLink>
+            <SpeakButton class="muted" :text="w.reading_kana" />
+          </div>
         </div>
         <button v-if="kanji.words.length > WORDS" type="button" class="more" :aria-expanded="allWords" @click="allWords = !allWords">
           {{ allWords ? "Thu gọn" : "Xem thêm" }}<span v-if="!allWords" class="sr"> từ</span>
@@ -98,5 +102,7 @@ h1 { margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700; }
 dl { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 6px 8px; font-size: 15px; }
 dt { color: var(--muted); }
 dd { margin: 0; }
-.item { display: block; }
+.item { display: flex; align-items: center; padding-right: 4px; }
+.item > a { flex: 1; min-width: 0; }
+.item > a:focus-visible { outline-offset: -2px; } /* .list cắt phần tràn ra ngoài */
 </style>
