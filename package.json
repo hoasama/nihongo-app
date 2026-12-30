@@ -17,7 +17,8 @@
     "test:watch": "cross-env NODE_OPTIONS=--experimental-sqlite vitest",
     "build:seed": "cross-env NODE_OPTIONS=--experimental-sqlite tsx scripts/build-seed/src/buildSeed.ts",
     "seed:mobile": "npm run seed -w japanese-app-mobile --",
-    "test:mobile": "npm run build:mobile && npm run test:e2e -w japanese-app-mobile"
+    "test:mobile": "npm run build:mobile && npm run test:e2e -w japanese-app-mobile",
+    "deploy:mobile": "npm run build:mobile && node apps/mobile/scripts/deploy.mjs"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.1",
