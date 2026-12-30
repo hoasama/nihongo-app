@@ -61,6 +61,7 @@ npm run seed:mobile   # nén resources/seed.sqlite cho bản mobile (lần đầ
 npm run dev:mobile    # http://localhost:5199 (thêm /device.html để xem trong khung máy)
 npm run test:mobile   # build rồi thử bản mobile trong Edge/Chrome ẩn
 npm run build:mobile  # ra apps/mobile/dist/, đưa lên host HTTPS
+npm run deploy:mobile # build rồi đăng lên GitHub Pages (nhánh gh-pages): https://hoasama.github.io/nihongo-app/
 ```
 
 ## Script khác
