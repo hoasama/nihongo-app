@@ -469,9 +469,19 @@ try {
   await go(`${GO("Học N5 Kanji")}.click()`);
   // Xem 10 mục rồi mới hỏi; chạm đúp chỉ tính một lần.
   const cards = [];
+  const badAudio = [];
   for (let i = 1; i <= 10; i++) {
     await tab.until(text(`Kanji mới ${i}/10`));
-    cards.push(await tab.js(`return document.querySelector(".flash .jp").textContent + [...document.querySelectorAll(".flash .readings .muted")].map((e) => e.textContent).join() + (document.querySelector('.flash .example .hl') && document.querySelector('.flash [aria-label="Nghe câu ví dụ"]') ? " câu" : "")`));
+    cards.push(await tab.js(`return document.querySelector(".flash .jp").textContent + [...document.querySelectorAll(".flash .readings > .muted")].map((e) => e.textContent).join() + (document.querySelector('.flash .example .hl') && document.querySelector('.flash [aria-label="Nghe câu ví dụ"]') ? " câu" : "")`));
+    // Mỗi dòng On / Kun có một nút loa ở cuối, đọc đúng các âm của dòng; các nút không chồng lên nhau, không tràn màn.
+    badAudio.push(...await tab.js(`const said = [], old = speechSynthesis.speak; speechSynthesis.speak = (u) => said.push(u.text);
+      const btns = [...document.querySelectorAll(".flash .readings button")];
+      const want = btns.map((b) => b.closest("[lang=ja]").textContent.replace(/[()\\s-]/g, ""));
+      btns.forEach((b) => b.click()); speechSynthesis.speak = old;
+      const box = btns.map((b) => b.getBoundingClientRect());
+      const ok = btns.length === 2 && said.join() === want.join() && !document.querySelector(".flash .jp button")
+        && box.every((b) => b.width === 44 && b.height === 44 && b.right <= innerWidth) && (box[0].bottom <= box[1].top + 1 || box[0].right <= box[1].left || box[1].right <= box[0].left);
+      return ok ? [] : [document.querySelector(".flash .jp").textContent + " " + said + " / " + want + " " + box.map((b) => [b.left, b.top, b.right, b.bottom].map(Math.round))];`));
     await sleep(450);
     await tab.js(`for (let n = 0; n < 2; n++) { document.querySelector(".foot .main-btn").click(); await new Promise((r) => setTimeout(r, 50)); }`);
   }
@@ -479,7 +489,8 @@ try {
   await sleep(450);
   await go(`document.querySelector(".foot .main-btn").click()`);
   await tab.until(`${text("Còn 20 thẻ")} && document.querySelector(".hint")`);
-  check("nghe được trước khi lật, trừ thẻ hỏi bằng nghĩa", await tab.js(`return !!document.querySelector(".ask") !== !!document.querySelector('.flash [aria-label="Nghe lại"]')`));
+  check("mặt trước thẻ kanji không có nút loa, kẻo lộ cách đọc", await tab.js(`return !document.querySelector(".flash button")`));
+  check("thẻ kanji: loa ở cuối dòng On và Kun, đọc đúng âm của dòng", !badAudio.length, badAudio.join(" | "));
   check("thẻ kanji tách On/Kun, có câu ví dụ", cards.every((x) => x.includes("On,Kun")) && cards.filter((x) => x.endsWith("câu")).length === 9, cards.join(" ")); // 九: từ điển chỉ có câu viết ９つ
   check("xem 10 mục mới, báo xem xong rồi mới hỏi thẻ, chạm đúp không nhảy cóc", true);
   await review("good", "Còn 19 thẻ");
