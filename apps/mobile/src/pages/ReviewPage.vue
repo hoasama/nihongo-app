@@ -6,6 +6,8 @@ import { IonContent, IonHeader, IonPage, IonToolbar, onIonViewWillEnter } from "
 import { getActivity, getForecast, getLevelProgress, getTodayByType } from "@nihongo/core/db/progress.repo";
 import { getDeckCounts, listActiveLevels, listDecks, listUpcoming } from "@nihongo/core/db/srs.repo";
 import { getDb } from "../db/client";
+import Bloom from "../shared/Bloom.vue";
+import Flower from "../shared/Flower.vue";
 import Icon from "../shared/Icon.vue";
 import SegmentPicker from "../shared/SegmentPicker.vue";
 import { LEVEL_HINT, LEVELS, NOUN } from "../shared/constants";
@@ -72,7 +74,7 @@ const split = computed(() => due.value.length > 1);
             </div>
             <div class="actions">
               <RouterLink v-if="data" to="/review/progress" class="progress" :aria-label="`Chuỗi ${data.streak} ngày học liên tiếp, xem tiến độ`">
-                <span class="streak"><Icon name="flame" :size="18" />{{ data.streak }}</span>
+                <span class="streak"><Flower :size="18" />{{ data.streak }}</span>
               </RouterLink>
               <RouterLink to="/review/settings" class="ico settings" aria-label="Cài đặt"><Icon name="settings" /></RouterLink>
             </div>
@@ -107,7 +109,8 @@ const split = computed(() => due.value.length > 1);
           </template>
         </section>
         <section v-else class="card today finished">
-          <span class="tick"><Icon name="check" :size="20" /></span>
+          <Bloom v-if="data.reviewedToday" :size="48" />
+          <span v-else class="tick"><Icon name="check" :size="20" /></span>
           <div>
             <p class="title">{{ data.reviewedToday ? "Đã ôn xong hôm nay" : "Hôm nay không có thẻ cần ôn" }}</p>
             <p v-if="data.upcoming" class="sub">Lượt tới: {{ data.upcoming }}</p>
@@ -159,7 +162,6 @@ const split = computed(() => due.value.length > 1);
 .date { margin: 0; min-height: 21px; font-size: 14px; }
 .actions { display: flex; align-items: center; margin-right: -10px; }
 .streak { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 16px; background: var(--panel); font-size: 15px; font-weight: 600; }
-.streak svg { color: var(--flame); }
 .progress { display: flex; align-items: center; min-height: 44px; padding: 0 4px; } /* vùng chạm 44px quanh viên 32px */
 .progress:active .streak { background: var(--line); }
 .settings { color: var(--muted); }

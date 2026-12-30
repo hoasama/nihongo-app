@@ -158,14 +158,14 @@ describe("srs.repo due/content/review", () => {
   });
 
   it("getCardContent (kanji): đủ âm On/Kun và câu ví dụ", async () => {
-    t.raw.exec(`INSERT INTO kanji (id, literal, on_readings, kun_readings) VALUES (900,'力','リョク','ちから');
+    t.raw.exec(`INSERT INTO kanji (id, literal, on_readings, kun_readings, jlpt_level) VALUES (900,'力','リョク','ちから','N4');
       INSERT INTO words (id, headword, reading_kana, is_common) VALUES (901,'協力','きょうりょく',1);
       INSERT INTO kanji_words (kanji_id, word_id) VALUES (900,901);
       INSERT INTO sentences (id, jp_text, translation_vi) VALUES (900,'協力します。','Tôi sẽ hợp tác.');
       INSERT INTO sentence_words (sentence_id, word_id) VALUES (900,901)`);
     const [card] = await getDueCards(t.q, deckId, 1);
     expect(await getCardContent(t.q, { ...card, item_type: "kanji", item_id: 900 })).toMatchObject({
-      reading: "リョク / ちから", exampleJp: "協力します。", exampleVi: "Tôi sẽ hợp tác.",
+      reading: "リョク / ちから", exampleJp: "協力します。", exampleVi: "Tôi sẽ hợp tác.", level: "N4",
     });
   });
 

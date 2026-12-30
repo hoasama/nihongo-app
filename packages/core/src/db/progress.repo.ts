@@ -8,6 +8,10 @@ export const KNOWN_DAYS = 21;
 export interface Activity {
   /** số ngày học liên tiếp; hôm nay chưa ôn thì tính tới hôm qua */
   streak: number;
+  /** chuỗi dài nhất từ trước tới nay */
+  best: number;
+  /** 7 ngày qua, hôm nay ở cuối: ngày đó có học không */
+  week: boolean[];
   reviewedToday: number;
   /** thẻ đã chấm (cả thẻ mới lẫn thẻ ôn) và mục mới đưa vào ôn trong 7 ngày, tính cả hôm nay */
   reviewedWeek: number;
@@ -16,7 +20,7 @@ export interface Activity {
 
 export async function getActivity(db: Queryable): Promise<Activity> {
   // Trong một chuỗi liên tiếp xếp ngược, ngày + số thứ tự không đổi.
-  const rows = await db.select<Activity>(
+  const [row] = await db.select<Omit<Activity, "week">>(
     `WITH days AS (SELECT DISTINCT julianday(date(reviewed_at, 'localtime')) AS day FROM reviews),
           runs AS (SELECT day + row_number() OVER (ORDER BY day DESC) AS run FROM days)
      SELECT
@@ -26,10 +30,15 @@ export async function getActivity(db: Queryable): Promise<Activity> {
          WHERE date(reviewed_at, 'localtime') >= date('now', 'localtime', '-6 days')) AS reviewedWeek,
        (SELECT COUNT(*) FROM (SELECT 1 FROM cards GROUP BY item_type, item_id
          HAVING date(MIN(created_at), 'localtime') >= date('now', 'localtime', '-6 days'))) AS newWeek,
+       (SELECT COALESCE(MAX(n), 0) FROM (SELECT COUNT(*) AS n FROM runs GROUP BY run)) AS best,
        (SELECT COUNT(*) FROM runs WHERE run = (SELECT MAX(day) + 1 FROM days)
          AND (SELECT MAX(day) FROM days) >= julianday(date('now', 'localtime')) - 1) AS streak`,
   );
-  return rows[0];
+  const studied = await db.select<{ ago: number }>(
+    `SELECT DISTINCT CAST(julianday(date('now', 'localtime')) - julianday(date(reviewed_at, 'localtime')) AS INTEGER) AS ago
+     FROM reviews WHERE date(reviewed_at, 'localtime') >= date('now', 'localtime', '-6 days')`,
+  );
+  return { ...row, week: Array.from({ length: 7 }, (_, i) => studied.some((s) => s.ago === 6 - i)) };
 }
 
 export interface LevelProgress {

@@ -272,12 +272,13 @@ export async function getCardContent(
     exampleEn: null,
     exampleVi: null,
     strokeCount: null,
+    level: null,
   };
 
   if (card.item_type === "word") {
     const w = (
-      await db.select<{ headword: string; reading_kana: string }>(
-        "SELECT headword, reading_kana FROM words WHERE id = ?",
+      await db.select<{ headword: string; reading_kana: string; jlpt_level: string | null }>(
+        "SELECT headword, reading_kana, jlpt_level FROM words WHERE id = ?",
         [card.item_id],
       )
     )[0];
@@ -300,6 +301,7 @@ export async function getCardContent(
       ...base,
       japanese: w?.headword ?? "",
       reading: w?.reading_kana ?? null,
+      level: w?.jlpt_level ?? null,
       meaning: s?.m ?? null,
       exampleJp: ex?.jp_text ?? null,
       exampleFurigana: ex?.furigana ?? null,
@@ -318,6 +320,7 @@ export async function getCardContent(
       ...base,
       japanese: g?.title ?? "",
       meaning: g?.meaning_vi ?? null,
+      level: g?.jlpt_level ?? null,
       exampleJp: ex?.jp ?? null,
       exampleFurigana: ex?.furigana ?? null,
       exampleVi: ex?.vi ?? null,
@@ -334,8 +337,9 @@ export async function getCardContent(
       meaning_en: string | null;
       han_viet: string | null;
       stroke_count: number | null;
+      jlpt_level: string | null;
     }>(
-      `SELECT literal, on_readings, kun_readings, meaning_vi, meaning_en, han_viet, stroke_count
+      `SELECT literal, on_readings, kun_readings, meaning_vi, meaning_en, han_viet, stroke_count, jlpt_level
        FROM kanji WHERE id = ?`,
       [card.item_id],
     )
@@ -354,6 +358,7 @@ export async function getCardContent(
     exampleEn: ex?.translation_en ?? null,
     exampleVi: ex?.translation_vi ?? null,
     strokeCount: k?.stroke_count ?? null,
+    level: k?.jlpt_level ?? null,
   };
 }
 
