@@ -1,9 +1,9 @@
-/* Bảng màu theo thiết kế mobile (theme sáng / tối, đổi theo máy).
+/* Bảng màu theo thiết kế mobile (theme sáng / tối; settings.ts gắn lớp ion-palette-dark).
    :root.ios/.md: palette tối của Ionic đặt màu nền ở mức ưu tiên này. */
 :root,
 :root.ios,
 :root.md {
-  color-scheme: light dark; /* thanh cuộn trên máy tính theo theme */
+  color-scheme: light; /* thanh cuộn trên máy tính theo theme */
   --bg: #f8f5f2;
   --panel: #ffffff;
   --line: #e8dce5;
@@ -43,37 +43,36 @@
   --ion-tab-bar-color: var(--muted);
   --ion-tab-bar-color-selected: var(--accent);
 }
-@media (prefers-color-scheme: dark) {
-  :root,
-  :root.ios,
-  :root.md {
-    --bg: #272a3a;
-    --panel: #353a4f;
-    --line: #454a63;
-    --line2: #5e6283;
-    --text: #f8f5f2;
-    --text2: #e3dee8;
-    --muted: #b9b6c8;
-    --accent: #ca8da6;
-    --btn: #ca8da6;
-    --on-btn: #272a3a;
-    --acc-bg: #4b3b4f;
-    --acc-fg: #f0c9d8;
-    --pos-bg: #545674;
-    --pos-fg: #e8dce5;
-    --lv-bg: #3a4535;
-    --lv-fg: #b9c9aa;
-    --well: #1f2230;
-    --slot: #7a7d9c;
-    --danger: #d9667f;
-    --flame: #e9b872;
-    --ion-background-color-rgb: 39, 42, 58;
-    --ion-text-color-rgb: 248, 245, 242;
-    --ion-color-primary-rgb: 202, 141, 166;
-  }
-  /* viền ô trống mặc định của Ionic chìm hẳn vào nền tối */
-  .alert-checkbox[aria-checked="false"] .alert-checkbox-icon { border-color: var(--muted); }
+:root.ion-palette-dark,
+:root.ion-palette-dark.ios,
+:root.ion-palette-dark.md {
+  color-scheme: dark;
+  --bg: #272a3a;
+  --panel: #353a4f;
+  --line: #454a63;
+  --line2: #5e6283;
+  --text: #f8f5f2;
+  --text2: #e3dee8;
+  --muted: #b9b6c8;
+  --accent: #ca8da6;
+  --btn: #ca8da6;
+  --on-btn: #272a3a;
+  --acc-bg: #4b3b4f;
+  --acc-fg: #f0c9d8;
+  --pos-bg: #545674;
+  --pos-fg: #e8dce5;
+  --lv-bg: #3a4535;
+  --lv-fg: #b9c9aa;
+  --well: #1f2230;
+  --slot: #7a7d9c;
+  --danger: #d9667f;
+  --flame: #e9b872;
+  --ion-background-color-rgb: 39, 42, 58;
+  --ion-text-color-rgb: 248, 245, 242;
+  --ion-color-primary-rgb: 202, 141, 166;
 }
+/* viền ô trống mặc định của Ionic chìm hẳn vào nền tối */
+.ion-palette-dark .alert-checkbox[aria-checked="false"] .alert-checkbox-icon { border-color: var(--muted); }
 
 body { line-height: 1.5; }
 button { font: inherit; color: inherit; border: 0; padding: 0; background: transparent; cursor: pointer; }
@@ -119,5 +118,6 @@ ion-content { --padding-start: 16px; --padding-end: 16px; --padding-bottom: 40px
 .muted { color: var(--muted); }
 .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .empty { padding: 24px; text-align: center; color: var(--muted); }
+.no-furigana rt { display: none; }
 /* Chỉ dành cho trình đọc màn hình */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

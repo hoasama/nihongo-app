@@ -20,6 +20,6 @@ const segs = computed(() => {
 </template>
 
 <style scoped>
-span { font-size: 18px; line-height: 2; }
+span { font-size: calc(18px * var(--jp, 1)); line-height: 2; }
 rt { font-size: 10px; font-weight: 400; color: var(--muted); }
 </style>

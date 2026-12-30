@@ -1,6 +1,6 @@
 import type { Queryable } from "./queryable";
 import type { ItemType } from "../shared/types";
-import { ACTIVE } from "./srs.repo";
+import { ACTIVE, DIRECTION_ON, DUE } from "./srs.repo";
 
 /** Khoảng ôn từ mức này (ngày) thì coi là đã thuộc. */
 export const KNOWN_DAYS = 21;
@@ -51,7 +51,7 @@ export function getLevelProgress(db: Queryable, level: string): Promise<LevelPro
         `SELECT COUNT(*) AS total, COUNT(c.item_id) AS started, COALESCE(SUM(c.days >= ?), 0) AS known
          FROM ${table} t LEFT JOIN (
            SELECT item_id, MIN(days) AS days FROM (
-             SELECT item_id, MAX(interval_days) AS days FROM cards WHERE item_type = ? GROUP BY item_id, direction
+             SELECT item_id, MAX(interval_days) AS days FROM cards WHERE item_type = ? AND ${DIRECTION_ON} GROUP BY item_id, direction
            ) GROUP BY item_id
          ) c ON c.item_id = t.id
          WHERE t.jlpt_level = ?`,
@@ -70,14 +70,18 @@ export async function resetProgress(db: Queryable, level: string, types: ItemTyp
   }
 }
 
-/** Số thẻ đến hạn của 7 ngày, bắt đầu từ hôm nay (gồm cả thẻ quá hạn). */
+/** Số thẻ đến hạn của 7 ngày, bắt đầu từ hôm nay (gồm cả thẻ quá hạn). Phần vượt giới hạn ôn hôm nay tính vào ngày mai. */
 export async function getForecast(db: Queryable): Promise<number[]> {
   const rows = await db.select<{ day: number; n: number }>(
     `SELECT MAX(0, CAST(julianday(date(due, 'localtime')) - julianday(date('now', 'localtime')) AS INTEGER)) AS day,
             COUNT(*) AS n
      FROM cards WHERE ${ACTIVE} GROUP BY 1`,
   );
-  return Array.from({ length: 7 }, (_, i) => rows.find((r) => r.day === i)?.n ?? 0);
+  const days = Array.from({ length: 7 }, (_, i) => rows.find((r) => r.day === i)?.n ?? 0);
+  const [{ n: today }] = await db.select<{ n: number }>(`SELECT COUNT(*) AS n FROM cards WHERE ${DUE}`);
+  days[1] += days[0] - today;
+  days[0] = today;
+  return days;
 }
 
 export interface TodayByType {
@@ -90,7 +94,7 @@ export interface TodayByType {
 /** Thẻ đến hạn hôm nay theo loại; loại chưa học thì không có dòng. */
 export const getTodayByType = (db: Queryable): Promise<TodayByType[]> =>
   db.select<TodayByType>(
-    `SELECT item_type AS type, SUM(date(due, 'localtime') <= date('now', 'localtime')) AS due,
+    `SELECT item_type AS type, SUM(${DUE}) AS due,
        MAX(id IN (SELECT card_id FROM reviews WHERE date(reviewed_at, 'localtime') = date('now', 'localtime'))) AS reviewed
      FROM cards WHERE ${ACTIVE} GROUP BY item_type`,
   );
@@ -114,6 +118,6 @@ export const listWeakItems = (db: Queryable): Promise<WeakItem[]> =>
          CASE item_type WHEN 'word' THEN (SELECT COALESCE(gloss_vi, gloss_en) FROM senses WHERE word_id = item_id ORDER BY order_idx LIMIT 1)
            WHEN 'kanji' THEN (SELECT COALESCE(meaning_vi, meaning_en) FROM kanji WHERE id = item_id)
            ELSE (SELECT meaning_vi FROM grammar WHERE id = item_id) END AS meaning
-       FROM cards GROUP BY item_type, item_id HAVING SUM(lapses) >= 2 AND MIN(interval_days) < ${KNOWN_DAYS}
+       FROM cards WHERE ${DIRECTION_ON} GROUP BY item_type, item_id HAVING SUM(lapses) >= 2 AND MIN(interval_days) < ${KNOWN_DAYS}
      ) WHERE label IS NOT NULL ORDER BY lapses DESC, item_id LIMIT 5`,
   );

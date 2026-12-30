@@ -3,12 +3,13 @@ import { ref } from "vue";
 import { IonApp, IonButton, IonProgressBar, IonRouterOutlet } from "@ionic/vue";
 import { ensurePresetDecks } from "@nihongo/core/db/srs.repo";
 import { getDb, initDb, seedProgress } from "./db/client";
+import { loadSettings } from "./shared/settings";
 
 const ready = ref(false);
 const error = ref("");
 const reload = () => location.reload();
 
-initDb().then(() => ensurePresetDecks(getDb())).then(
+initDb().then(() => ensurePresetDecks(getDb())).then(loadSettings).then(
   () => {
     ready.value = true;
     // Xin trình duyệt đừng tự dọn dữ liệu học.

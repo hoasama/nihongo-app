@@ -13,14 +13,14 @@ const props = defineProps<{
   /** che nghĩa để tự nhớ */
   hidden?: boolean;
 }>();
-const size = computed(() => (props.headword.length <= 2 ? "28px" : "22px"));
+const size = computed(() => (props.headword.length <= 2 ? 28 : 22));
 </script>
 
 <template>
   <!-- Từ dài cắt một dòng, trang chi tiết có đủ. Cách đọc cạnh từ (thiếu chỗ thì xuống hàng), nghĩa một dòng bên dưới; từ toàn kana thì không lặp lại cách đọc. -->
   <span class="row">
     <span class="body">
-      <span class="word" lang="ja" :style="{ fontSize: size }">{{ headword }}</span>
+      <span class="word" lang="ja" :style="{ fontSize: `calc(${size}px * var(--jp, 1))` }">{{ headword }}</span>
       <span v-if="(reading && reading !== headword) || hanViet" class="reading">
         <span v-if="reading !== headword" lang="ja">{{ reading }}</span> {{ hanViet }}
       </span>

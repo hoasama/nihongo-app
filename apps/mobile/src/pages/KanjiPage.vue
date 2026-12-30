@@ -4,13 +4,14 @@ import { useQuery } from "@tanstack/vue-query";
 import { RouterLink, useRoute } from "vue-router";
 import { getKanjiDetail, searchKanji } from "@nihongo/core/db/kanji.repo";
 import { parseReadings } from "@nihongo/core/shared/readings";
-import { useSpeak } from "@nihongo/core/shared/useSpeak";
+import { useSpeak } from "../shared/useSpeak";
 import { getDb } from "../db/client";
 import DetailPage from "../shared/DetailPage.vue";
 import Icon from "../shared/Icon.vue";
 import SpeakButton from "../shared/SpeakButton.vue";
 import StrokeOrder from "../shared/StrokeOrder.vue";
 import WordRow from "../shared/WordRow.vue";
+import { settings } from "../shared/settings";
 import { useTab } from "../shared/useTab";
 
 // NFKC đổi 4 bộ này ra chữ cũ, không có trong từ điển.
@@ -50,6 +51,7 @@ const readings = computed(() =>
         <span v-if="kanji.jlpt_level" class="tag level">{{ kanji.jlpt_level }}</span>
       </div>
       <div class="meaning">{{ kanji.meaning_vi || kanji.meaning_en }}</div>
+      <div v-if="settings.showEnglish && kanji.meaning_vi && kanji.meaning_en" lang="en" class="muted">{{ kanji.meaning_en }}</div>
 
       <div v-for="r in readings" :key="r.label" class="readings">
         <span class="muted">{{ r.label }}</span>
@@ -96,7 +98,7 @@ h1 { margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700; }
 .meaning { font-size: 19px; color: var(--text2); }
 .readings { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; margin-top: 10px; }
 .readings > .muted { font-size: 15px; line-height: 44px; }
-.title + .meaning + .readings { margin-top: 16px; }
+.meaning + .readings, .meaning + .muted + .readings { margin-top: 16px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; font-size: 19px; font-weight: 500; }
 dl { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 6px 8px; font-size: 15px; }

@@ -12,6 +12,7 @@ import DetailPage from "../shared/DetailPage.vue";
 import ExampleCard from "../shared/ExampleCard.vue";
 import Icon from "../shared/Icon.vue";
 import SpeakButton from "../shared/SpeakButton.vue";
+import { settings } from "../shared/settings";
 import { useTab } from "../shared/useTab";
 
 const SENSES = 2; // số nghĩa và câu ví dụ hiện sẵn
@@ -27,7 +28,7 @@ const { data: word, isError, isLoading } = useQuery({
 });
 const { data: kanji } = useQuery({ queryKey: ["word-kanji", id], queryFn: () => getWordKanji(getDb(), id) });
 
-// Mặc định chỉ hiện nghĩa tiếng Việt; từ chưa có nghĩa Việt nào thì hiện tiếng Anh.
+// Mặc định chỉ hiện nghĩa tiếng Việt (tiếng Anh kèm theo nếu bật trong Cài đặt); từ chưa có nghĩa Việt nào thì hiện tiếng Anh.
 const senses = computed(() => {
   const all = word.value?.senses ?? [];
   if (allSenses.value) return all;
@@ -65,10 +66,10 @@ const highlight = computed(() => (word.value ? writtenForms(word.value) : []));
       <ol class="card senses">
         <li v-for="(s, i) in senses" :key="i">
           {{ s.gloss_vi || s.gloss_en }}
-          <span v-if="allSenses && s.gloss_vi && s.gloss_en" lang="en" class="en">{{ s.gloss_en }}</span>
+          <span v-if="(allSenses || settings.showEnglish) && s.gloss_vi && s.gloss_en" lang="en" class="en">{{ s.gloss_en }}</span>
         </li>
       </ol>
-      <button v-if="allSenses || moreSenses || hasEn" type="button" class="more" :aria-expanded="allSenses" @click="allSenses = !allSenses">
+      <button v-if="allSenses || moreSenses || (hasEn && !settings.showEnglish)" type="button" class="more" :aria-expanded="allSenses" @click="allSenses = !allSenses">
         {{ allSenses ? "Thu gọn" : "Xem thêm" }}<span v-if="!allSenses" class="sr"> nghĩa</span>
       </button>
 

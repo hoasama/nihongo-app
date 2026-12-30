@@ -8,11 +8,11 @@ import { getDeckCounts, listActiveLevels, listDecks, listUpcoming } from "@nihon
 import { getDb } from "../db/client";
 import Icon from "../shared/Icon.vue";
 import SegmentPicker from "../shared/SegmentPicker.vue";
-import { LEVEL_HINT, LEVELS, NEW_PER_DAY, NOUN } from "../shared/constants";
+import { LEVEL_HINT, LEVELS, MINUTES_PER_NEW, NOUN } from "../shared/constants";
+import { settings } from "../shared/settings";
 
-// Ước chừng để báo thời gian: thẻ ôn mỗi phút, và số phút học một mục mới (xem trước rồi hỏi hai chiều).
+// Ước chừng để báo thời gian: thẻ ôn mỗi phút.
 const CARDS_PER_MINUTE = 5;
-const MINUTES_PER_NEW = { word: 0.8, kanji: 1 };
 const DATE = new Intl.DateTimeFormat("vi-VN", { weekday: "long", day: "numeric", month: "long" });
 const WEEKDAY = new Intl.DateTimeFormat("vi-VN", { weekday: "long" });
 /** Ngày gần nhất có thẻ trong 7 ngày tới, vd "22 thẻ vào thứ Năm". */
@@ -30,18 +30,20 @@ const PARTS = [
 ] as const;
 
 const picked = ref(""); // cấp tự chọn, tới khi đóng app; chưa chọn thì theo cấp học gần nhất
+const chosen = computed(() => (settings.srsLevels ? settings.srsLevels.split(",") : [])); // cấp đang học trong Cài đặt; rỗng: chưa chọn
+const wanted = computed(() => (chosen.value.length && !chosen.value.includes(picked.value) ? "" : picked.value));
 const { data, isError, refetch } = useQuery({
-  queryKey: ["srs-decks", picked],
+  queryKey: ["srs-decks", wanted, chosen],
   placeholderData: keepPreviousData,
   refetchOnWindowFocus: true, // số thẻ đến hạn đổi theo giờ, để app qua đêm vẫn đúng
   queryFn: async () => {
     const db = getDb();
     const active = await listActiveLevels(db);
-    const level = picked.value || active[0];
+    const level = wanted.value || (chosen.value.length ? [...active, ...chosen.value].find((l) => chosen.value.includes(l)) : active[0]);
     const progress = level ? await getLevelProgress(db, level) : [];
     const parts = await Promise.all((level ? PARTS : []).map(async (part) => {
       const deck = (await listDecks(db, part.category)).find((d) => d.level === level)!;
-      const { newRemaining } = await getDeckCounts(db, deck.id, NEW_PER_DAY);
+      const { newRemaining } = await getDeckCounts(db, deck.id, Number(settings.srsNewPerDay));
       return { ...part, deck, newRemaining, total: progress.find((p) => p.type === part.type)!.total, next: (await listUpcoming(db, deck, 1))[0] };
     }));
     const byType = await getTodayByType(db);
@@ -51,8 +53,8 @@ const { data, isError, refetch } = useQuery({
 });
 onIonViewWillEnter(() => void refetch());
 
-const level = computed({ get: () => picked.value || data.value?.level || "", set: (v) => (picked.value = v) });
-const levels = computed(() => LEVELS.map((l) => ({ ...l, mark: data.value?.active.includes(l.value) ? "đang học" : undefined })));
+const level = computed({ get: () => wanted.value || data.value?.level || "", set: (v) => (picked.value = v) });
+const levels = computed(() => LEVELS.filter((l) => !chosen.value.length || chosen.value.includes(l.value)).map((l) => ({ ...l, mark: data.value?.active.includes(l.value) ? "đang học" : undefined })));
 // Chỉ một loại có thẻ thì ôn riêng trùng với nút "Bắt đầu ôn": nút đó mở thẳng phiên của loại ấy.
 const due = computed(() => data.value?.today.filter((t) => t.due) ?? []);
 const split = computed(() => due.value.length > 1);
@@ -69,8 +71,10 @@ const split = computed(() => due.value.length > 1);
               <p class="date muted">{{ data?.date }}</p>
             </div>
             <div class="actions">
-              <span v-if="data?.streak" class="streak" role="img" :aria-label="`${data.streak} ngày liên tiếp`"><Icon name="flame" :size="18" />{{ data.streak }}</span>
-              <RouterLink to="/review/progress" class="ico progress" aria-label="Tiến độ"><Icon name="chart" :size="24" /></RouterLink>
+              <RouterLink v-if="data" to="/review/progress" class="progress" :aria-label="`Chuỗi ${data.streak} ngày học liên tiếp, xem tiến độ`">
+                <span class="streak"><Icon name="flame" :size="18" />{{ data.streak }}</span>
+              </RouterLink>
+              <RouterLink to="/review/settings" class="ico settings" aria-label="Cài đặt"><Icon name="settings" /></RouterLink>
             </div>
           </div>
         </div>
@@ -112,10 +116,10 @@ const split = computed(() => due.value.length > 1);
 
         <template v-if="data.level">
           <div class="new-head">
-            <h2 class="h2">Học mới</h2>
-            <span v-if="data.active.length" class="legend muted" aria-hidden="true">Đang học</span>
+            <h2 class="h2">Học mới{{ levels.length === 1 ? ` ${data.level}` : "" }}</h2>
+            <span v-if="levels.length > 1 && data.active.length" class="legend muted" aria-hidden="true">Đang học</span>
           </div>
-          <SegmentPicker v-model="level" label="Cấp JLPT" :options="levels" />
+          <SegmentPicker v-if="levels.length > 1" v-model="level" label="Cấp JLPT" :options="levels" />
           <div class="card list level">
             <div v-for="{ type, label, deck, newRemaining, total, next } in data.parts" :key="type" class="row">
               <div class="text">
@@ -153,10 +157,12 @@ const split = computed(() => due.value.length > 1);
 <style scoped>
 .head h1 { font-size: 28px; }
 .date { margin: 0; min-height: 21px; font-size: 14px; }
-.actions { display: flex; align-items: center; gap: 8px; }
+.actions { display: flex; align-items: center; margin-right: -10px; }
 .streak { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 16px; background: var(--panel); font-size: 15px; font-weight: 600; }
 .streak svg { color: var(--flame); }
-.progress { color: var(--muted); }
+.progress { display: flex; align-items: center; min-height: 44px; padding: 0 4px; } /* vùng chạm 44px quanh viên 32px */
+.progress:active .streak { background: var(--line); }
+.settings { color: var(--muted); }
 .today { padding: 20px; }
 .today p { margin: 0; }
 .count { font-size: 18px; font-weight: 600; }

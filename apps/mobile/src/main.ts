@@ -18,6 +18,7 @@ import ConjPage from "./pages/ConjPage.vue";
 import ReadingListPage from "./pages/ReadingListPage.vue";
 import ReadingNewPage from "./pages/ReadingNewPage.vue";
 import ReadingPage from "./pages/ReadingPage.vue";
+import SettingsPage from "./pages/SettingsPage.vue";
 import ReviewPage from "./pages/ReviewPage.vue";
 import StudyPage from "./pages/StudyPage.vue";
 import ProgressPage from "./pages/ProgressPage.vue";
@@ -27,12 +28,15 @@ import "@ionic/vue/css/normalize.css";
 import "@ionic/vue/css/structure.css";
 import "@ionic/vue/css/typography.css";
 import "@ionic/vue/css/padding.css";
-import "@ionic/vue/css/palettes/dark.system.css";
+import "@ionic/vue/css/palettes/dark.class.css";
 import "@fontsource/be-vietnam-pro/400.css";
 import "@fontsource/be-vietnam-pro/500.css";
 import "@fontsource/be-vietnam-pro/600.css";
 import "@fontsource/be-vietnam-pro/700.css";
 import "./index.css";
+import { applyTheme } from "./shared/settings";
+
+applyTheme();
 
 /** Trang chi tiết nằm trong từng tab, nên mở từ đâu thì tab đó vẫn sáng và quay lại đúng chỗ. */
 const details = (tab: string) => [
@@ -69,6 +73,8 @@ const router = createRouter({
         { path: "learn/reading/:id", component: ReadingPage },
         { path: "review", component: ReviewPage },
         { path: "review/progress", component: ProgressPage },
+        { path: "review/settings", component: SettingsPage },
+        { path: "review/settings/about", component: AboutPage },
         { path: "saved", component: SavedPage },
         ...["dictionary", "kanji", "learn", "review", "saved"].flatMap(details),
         { path: "review/session/grammar", component: GrammarQuizPage },

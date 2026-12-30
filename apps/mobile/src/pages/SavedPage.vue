@@ -12,7 +12,7 @@ import { getDb } from "../db/client";
 import Icon from "../shared/Icon.vue";
 import SegmentPicker from "../shared/SegmentPicker.vue";
 import WordRow from "../shared/WordRow.vue";
-import { NEW_PER_DAY } from "../shared/constants";
+import { settings } from "../shared/settings";
 
 const TABS: { type: ItemType; title: string }[] = [
   { type: "word", title: "Từ vựng" },
@@ -39,7 +39,7 @@ const { data: decks, refetch } = useQuery({
     return Promise.all(
       all
         .filter((d) => d.kind.startsWith("bookmarks_"))
-        .map(async (d) => ({ ...d, ...(await getDeckCounts(getDb(), d.id, NEW_PER_DAY)) })),
+        .map(async (d) => ({ ...d, ...(await getDeckCounts(getDb(), d.id, Number(settings.srsNewPerDay))) })),
     );
   },
 });
