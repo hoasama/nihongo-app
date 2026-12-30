@@ -1,4 +1,4 @@
-import { reactive } from "vue";
+import { computed, reactive } from "vue";
 import { getSetting, setSetting } from "@nihongo/core/db/user.repo";
 import { getDb } from "../db/client";
 
@@ -17,6 +17,9 @@ export const settings = reactive({
   lastBackup: "",
 });
 type Key = keyof typeof settings;
+
+/** Ước chừng số phút học một mục mới: xem trước rồi hỏi hai chiều; từ vựng chỉ học một chiều thì bớt một câu hỏi (0,2 phút). */
+export const minutesPerNew = computed(() => ({ word: settings.srsWordDirection === "both" ? 0.8 : 0.6, kanji: 1 }));
 
 function applyDom() {
   const root = document.documentElement;

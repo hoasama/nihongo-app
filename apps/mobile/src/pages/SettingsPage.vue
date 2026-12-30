@@ -11,8 +11,8 @@ import seed from "../seed.json";
 import Icon from "../shared/Icon.vue";
 import SegmentPicker from "../shared/SegmentPicker.vue";
 import SwitchRow from "../shared/SwitchRow.vue";
-import { LEVELS, MINUTES_PER_NEW } from "../shared/constants";
-import { getTheme, setTheme, settings, updateSetting, type Theme } from "../shared/settings";
+import { LEVELS } from "../shared/constants";
+import { getTheme, minutesPerNew, setTheme, settings, updateSetting, type Theme } from "../shared/settings";
 import { useSpeak } from "../shared/useSpeak";
 
 const DIRECTIONS = [
@@ -55,7 +55,7 @@ const levels = computed(() => {
   const chosen = settings.srsLevels ? settings.srsLevels.split(",") : (active.value ?? []);
   return LEVELS.map((l) => l.value).filter((l) => chosen.includes(l));
 });
-const minutes = computed(() => Math.round(Number(settings.srsNewPerDay) * (levels.value.length || 1) * (MINUTES_PER_NEW.word + MINUTES_PER_NEW.kanji)));
+const minutes = computed(() => Math.round(Number(settings.srsNewPerDay) * (levels.value.length || 1) * (minutesPerNew.value.word + minutesPerNew.value.kanji)));
 async function askLevels() {
   const alert = await alertController.create({
     header: "Cấp đang học",
@@ -219,7 +219,7 @@ async function askReset() {
           <span class="muted">{{ Math.round(seed.bytes / 1e6) }} MB</span>
         </div>
         <button type="button" class="press row" @click="backup">
-          <span class="text">Sao lưu tiến độ<small class="muted">{{ lastBackup }}</small></span><Icon name="next" :size="16" class="muted" />
+          <span class="text">Sao lưu tiến độ<small class="muted">{{ lastBackup }}</small><small class="muted">Không gồm bài đọc AI và API key</small></span><Icon name="next" :size="16" class="muted" />
         </button>
         <button type="button" class="press row" @click="picker!.click()">
           <span class="text">Khôi phục từ file sao lưu</span><Icon name="next" :size="16" class="muted" />

@@ -8,8 +8,8 @@ import { getDeckCounts, listActiveLevels, listDecks, listUpcoming } from "@nihon
 import { getDb } from "../db/client";
 import Icon from "../shared/Icon.vue";
 import SegmentPicker from "../shared/SegmentPicker.vue";
-import { LEVEL_HINT, LEVELS, MINUTES_PER_NEW, NOUN } from "../shared/constants";
-import { settings } from "../shared/settings";
+import { LEVEL_HINT, LEVELS, NOUN } from "../shared/constants";
+import { minutesPerNew, settings } from "../shared/settings";
 
 // Ước chừng để báo thời gian: thẻ ôn mỗi phút.
 const CARDS_PER_MINUTE = 5;
@@ -128,7 +128,7 @@ const split = computed(() => due.value.length > 1);
                   <template v-if="!data.active.includes(data.level)">{{ total }} {{ NOUN[type] }} · </template>
                   <template v-if="!next">Đã học hết {{ data.level }}</template>
                   <template v-else-if="type === 'grammar'">Bài {{ next.lesson }} · <span lang="ja">{{ next.label }}</span></template>
-                  <template v-else-if="newRemaining">{{ newRemaining }} {{ NOUN[type] }} mới · khoảng {{ Math.ceil(newRemaining * MINUTES_PER_NEW[type]) }} phút</template>
+                  <template v-else-if="newRemaining">{{ newRemaining }} {{ NOUN[type] }} mới · khoảng {{ Math.ceil(newRemaining * minutesPerNew[type]) }} phút</template>
                   <template v-else>Đã học đủ hôm nay</template>
                 </span>
               </div>

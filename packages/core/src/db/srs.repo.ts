@@ -201,14 +201,15 @@ export type ReviewScope = number | ItemType | null;
 const TODAY = "date('now', 'localtime')";
 /** Đến hạn, tính theo ngày như getForecast: thẻ của hôm nay ôn được từ đầu ngày. */
 const IS_DUE = `date(due, 'localtime') <= ${TODAY}`;
+const REVIEWED_TODAY = `id IN (SELECT card_id FROM reviews WHERE date(reviewed_at, 'localtime') = ${TODAY})`;
 /**
  * Thẻ đến hạn còn trong giới hạn ôn mỗi ngày (cài đặt srsReviewLimit, không đặt thì không giới hạn): thẻ quá hạn lâu nhất trước, phần dư để hôm sau.
- * Đã dùng = thẻ cũ ôn hôm nay và không còn đến hạn; thẻ vừa quên vẫn còn đến hạn nên không tính hai lần.
+ * Như Anki: mỗi thẻ cũ đã ôn hôm nay dùng một suất, dù nhớ hay quên; thẻ quên hôm nay (cả thẻ mới học) luôn hiện lại, ngoài giới hạn.
  */
-export const DUE = `id IN (SELECT id FROM cards WHERE ${IS_DUE} AND ${ACTIVE} ORDER BY due, id LIMIT COALESCE(
-  (SELECT MAX(0, CAST(value AS INTEGER) - (SELECT COUNT(*) FROM cards WHERE NOT ${IS_DUE} AND date(created_at, 'localtime') < ${TODAY}
-     AND id IN (SELECT card_id FROM reviews WHERE date(reviewed_at, 'localtime') = ${TODAY})))
-   FROM settings WHERE key = 'srsReviewLimit'), -1))`;
+export const DUE = `(${IS_DUE} AND ${ACTIVE} AND (${REVIEWED_TODAY} OR id IN (
+  SELECT id FROM cards WHERE ${IS_DUE} AND ${ACTIVE} AND NOT ${REVIEWED_TODAY} ORDER BY due, id LIMIT COALESCE(
+    (SELECT MAX(0, CAST(value AS INTEGER) - (SELECT COUNT(*) FROM cards WHERE date(created_at, 'localtime') < ${TODAY} AND ${REVIEWED_TODAY}))
+     FROM settings WHERE key = 'srsReviewLimit'), -1))))`;
 /** Thẻ đến hạn trong một ReviewScope (tham số). */
 const DUE_WHERE = `COALESCE(?, deck_id) IN (deck_id, item_type) AND ${DUE}`;
 

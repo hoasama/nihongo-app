@@ -68,6 +68,22 @@ describe("cài đặt ôn tập", () => {
     expect((await state())[0]).toBe(0);
   });
 
+  it("giới hạn thẻ ôn: quên thẻ cũ không kéo thêm thẻ khác, quên thẻ mới học không chiếm suất", async () => {
+    await learnAll();
+    t.raw.exec("DELETE FROM cards WHERE item_id = 3");
+    await setSetting(t.q, "srsReviewLimit", "2");
+    const ids = async () => (await getDueCards(t.q, null, 99)).map((c) => c.id).sort();
+    const first = await ids();
+    expect(first).toHaveLength(2);
+    for (const id of [...first, ...first]) {
+      await recordReview(t.q, (await getDueCards(t.q, null, 99)).find((c) => c.id === id)!, "again");
+      expect(await ids()).toEqual(first);
+    }
+    t.raw.exec("DELETE FROM reviews");
+    await recordReview(t.q, (await getNewCards(t.q, deck, 1))[0], "again");
+    expect(await ids()).toHaveLength(3);
+  });
+
   it("một chiều: thẻ mới và thẻ đến hạn chỉ còn chiều đó, bật lại thì đủ hai chiều", async () => {
     await setSetting(t.q, "srsWordDirection", "recognition");
     expect((await getNewCards(t.q, deck, 3)).map((c) => c.direction)).toEqual(Array(3).fill("recognition"));

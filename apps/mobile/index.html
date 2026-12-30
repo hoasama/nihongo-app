@@ -9,6 +9,16 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <title>Nihongo</title>
+    <script>
+      {
+        // Bật nền tối trước khi trang hiện; logic đầy đủ ở applyTheme (src/shared/settings.ts).
+        const theme = localStorage.getItem("theme") ?? "auto";
+        if (theme === "dark" || (theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("ion-palette-dark");
+          document.querySelector('meta[name="theme-color"]').content = "#272a3a";
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>

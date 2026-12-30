@@ -8,7 +8,5 @@ export const LEVEL_HINT: Record<string, string> = {
   N2: "Đọc được báo đơn giản",
   N1: "Đọc được bài khó",
 };
-/** Ước chừng số phút học một mục mới (xem trước rồi hỏi hai chiều). */
-export const MINUTES_PER_NEW = { word: 0.8, kanji: 1 };
 
 export const NOUN: Record<ItemType, string> = { word: "từ", kanji: "kanji", grammar: "mẫu" };

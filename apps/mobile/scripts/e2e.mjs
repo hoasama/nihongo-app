@@ -541,7 +541,7 @@ try {
   const saved = await tab.js(`return [${DARK}, document.documentElement.classList.contains("no-furigana"), ${PAGE}.querySelector('[aria-label="Mục mới mỗi ngày"] span').textContent, ${OPTION("Nhật → Việt")}.ariaPressed].join()`);
   check("cài đặt còn sau khi tải lại", saved === "true,true,5,true", saved);
   await go(`${PAGE}.querySelector("ion-back-button").click()`);
-  await tab.until(`${LEVEL_TABS("")} === "N4,N3" && ${text("5 từ mới")}`);
+  await tab.until(`${LEVEL_TABS("")} === "N4,N3" && ${text("5 từ mới · khoảng 3 phút")}`);
   check("màn Hôm nay theo cấp và số mục mới trong Cài đặt", true);
   await openSettings();
   await tab.until(`location.hash === "#/review/settings" && ${OPTION("Tối")}`);
