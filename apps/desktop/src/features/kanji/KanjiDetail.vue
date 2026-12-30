@@ -110,14 +110,15 @@ const next = computed(() => (idx.value >= 0 ? siblings.value![idx.value + 1] ?? 
       <h3 class="mb-2 n-label">Từ chứa kanji này</h3>
       <!-- 2–3 cột tuỳ bề rộng cửa sổ -->
       <ul class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-x-6">
-        <li v-for="w in data.words" :key="w.id" class="min-w-0">
+        <li v-for="w in data.words" :key="w.id" class="flex min-w-0 items-center">
           <RouterLink
             :to="`/word/${w.id}`"
-            class="flex flex-wrap items-baseline gap-x-3 py-1.5 hover:bg-accent-soft"
+            class="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 py-1.5 hover:bg-accent-soft"
           >
             <span class="jp text-lg">{{ w.headword }}</span>
             <span class="jp text-sm text-muted">{{ w.reading_kana }}</span>
           </RouterLink>
+          <SpeakButton :text="w.reading_kana" />
         </li>
       </ul>
     </div>
