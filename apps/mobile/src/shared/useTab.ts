@@ -9,6 +9,7 @@ const LABELS: Record<string, string> = {
   "/learn/reading": "Luyện đọc",
   "/review": "Hôm nay",
   "/review/progress": "Tiến độ",
+  "/review/settings": "Cài đặt",
   "/saved": "Đã lưu",
 };
 

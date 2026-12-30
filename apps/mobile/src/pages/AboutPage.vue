@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from "@ionic/vue";
+import { useTab } from "../shared/useTab";
+
+const { base, backLabel } = useTab();
 </script>
 
 <template>
   <ion-page>
     <ion-header class="ion-no-border">
       <ion-toolbar>
-        <ion-buttons slot="start"><ion-back-button default-href="/dictionary" text="Tra từ" /></ion-buttons>
+        <ion-buttons slot="start"><ion-back-button :default-href="base === '/review' ? '/review/settings' : base" :text="backLabel" /></ion-buttons>
         <ion-title>Nguồn dữ liệu</ion-title>
       </ion-toolbar>
     </ion-header>

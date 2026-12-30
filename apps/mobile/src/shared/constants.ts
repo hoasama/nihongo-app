@@ -8,7 +8,5 @@ export const LEVEL_HINT: Record<string, string> = {
   N2: "Đọc được báo đơn giản",
   N1: "Đọc được bài khó",
 };
-/** Số từ / kanji mới mỗi ngày của một bộ thẻ (mặc định của bản desktop). */
-export const NEW_PER_DAY = 10;
 
 export const NOUN: Record<ItemType, string> = { word: "từ", kanji: "kanji", grammar: "mẫu" };

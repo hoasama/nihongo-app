@@ -8,14 +8,15 @@ import { getWordDetail } from "@nihongo/core/db/words.repo";
 import { hasCloze, highlightsOf } from "@nihongo/core/grammar/pattern";
 import { parseReadings } from "@nihongo/core/shared/readings";
 import type { ItemType, Rating } from "@nihongo/core/shared/types";
-import { useSpeak } from "@nihongo/core/shared/useSpeak";
+import { useSpeak } from "../shared/useSpeak";
 import { schedule } from "@nihongo/core/srs/scheduler";
 import { useStudyQueue, type QueueItem } from "@nihongo/core/srs/useStudyQueue";
 import { getDb } from "../db/client";
 import FuriganaText from "../shared/FuriganaText.vue";
 import Icon from "../shared/Icon.vue";
 import SpeakButton from "../shared/SpeakButton.vue";
-import { NEW_PER_DAY, NOUN } from "../shared/constants";
+import { NOUN } from "../shared/constants";
+import { settings } from "../shared/settings";
 import { useTab } from "../shared/useTab";
 
 const GRADES: { rating: Rating; label: string }[] = [
@@ -30,7 +31,7 @@ const route = useRoute();
 const newOnly = "new" in route.query; // nút "Học" ở màn Hôm nay; nút "Ôn" ở đó chỉ gồm thẻ đến hạn
 const id = route.params.deckId as string; // id bộ thẻ, loại thẻ hoặc "all"
 const { queue, current, done, loading, failed, remaining, left, revealed, grade, start } = useStudyQueue(
-  getDb(), id === "all" ? null : Number(id) || (id as ItemType), base === "/review" && !newOnly ? 0 : NEW_PER_DAY, newOnly,
+  getDb(), id === "all" ? null : Number(id) || (id as ItemType), base === "/review" && !newOnly ? 0 : Number(settings.srsNewPerDay), newOnly,
 );
 const { speak } = useSpeak();
 const router = useIonRouter();
@@ -43,7 +44,7 @@ const ready = computed(() => !!intro.value.length && step.value === intro.value.
 const item = computed(() => (viewing.value ? intro.value[step.value] : current.value));
 const open = computed(() => viewing.value || revealed.value); // đang hiện đủ nghĩa
 watch(loading, () => {
-  if (newOnly) intro.value = [...new Map(queue.value.map((q) => [q.card.item_id, q])).values()]; // mỗi mục có 2 thẻ
+  if (newOnly) intro.value = [...new Map(queue.value.map((q) => [q.card.item_id, q])).values()]; // mỗi mục có 1–2 thẻ
 });
 
 const c = computed(() => item.value?.content);
@@ -79,12 +80,12 @@ function ignoreDoubleTap(e: Event) {
   if (performance.now() - swappedAt < DOUBLE_TAP_MS) e.stopPropagation();
 }
 
-watch(item, () => viewing.value && speak(spoken.value));
+watch(item, () => viewing.value && settings.autoSpeak && speak(spoken.value));
 // Thẻ là div vì bên trong có nút loa; bàn phím và trình đọc màn hình lật bằng nút "Hiện đáp án".
 function flip() {
   if (viewing.value) return speak(spoken.value);
   revealed.value = !revealed.value;
-  if (revealed.value) speak(spoken.value);
+  if (revealed.value && settings.autoSpeak) speak(spoken.value);
 }
 /** Bao lâu nữa gặp lại thẻ nếu chấm mức này. */
 function nextTime(rating: Rating) {
@@ -183,7 +184,7 @@ ion-content { --padding-top: 16px; --padding-bottom: 0; }
 .readings .muted { font-size: 14px; }
 .one { white-space: nowrap; }
 .cloze { text-wrap: balance; }
-.sentence :deep(*) { font-size: 24px; }
+.sentence :deep(*) { font-size: calc(24px * var(--jp, 1)); }
 .sentence :deep(rt) { font-size: 12px; }
 .meaning { font-size: 22px; font-weight: 600; }
 .example { text-wrap: balance; width: 100%; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }

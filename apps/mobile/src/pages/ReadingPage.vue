@@ -4,7 +4,7 @@ import { useRoute } from "vue-router";
 import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonToolbar, alertController, onIonViewWillLeave, useIonRouter } from "@ionic/vue";
 import { READINGS } from "@nihongo/core/reading/readings";
 import { furiganaToPlain } from "@nihongo/core/shared/furigana";
-import { useSpeak } from "@nihongo/core/shared/useSpeak";
+import { useSpeak } from "../shared/useSpeak";
 import { generated, removeGenerated } from "../shared/generated";
 import FuriganaText from "../shared/FuriganaText.vue";
 

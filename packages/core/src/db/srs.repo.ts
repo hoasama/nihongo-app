@@ -3,6 +3,7 @@ import type { Deck, DeckCategory, Card, CardDirection, CardContent, ItemType, Ra
 import { hasCloze } from "../grammar/pattern";
 import { getGrammarDetail, listGrammar } from "./grammar.repo";
 import { getKanjiExample } from "./kanji.repo";
+import { getSetting } from "./user.repo";
 import { schedule } from "../srs/scheduler";
 
 const PRESET_DECKS: Omit<Deck, "id">[] = [
@@ -108,7 +109,7 @@ async function cardedItemIds(db: Queryable, deckId: number): Promise<Set<number>
   return new Set(rows.map((r) => r.item_id));
 }
 
-/** Hai thẻ cho mỗi mục trong tối đa `n` mục mới. Chưa ghi vào DB (id = 0): chấm lần đầu mới tính là đã học. */
+/** Hai thẻ (hoặc một, theo cài đặt chiều thẻ từ vựng) cho mỗi mục trong tối đa `n` mục mới. Chưa ghi vào DB (id = 0): chấm lần đầu mới tính là đã học. */
 export async function getNewCards(
   db: Queryable,
   deckId: number,
@@ -119,9 +120,11 @@ export async function getNewCards(
   if (!deck) return [];
   const pool = await poolItemIds(db, deck);
   const carded = await cardedItemIds(db, deckId);
+  const only = deck.category === "vocab" ? await getSetting(db, "srsWordDirection") : null;
+  const directions = DIRECTIONS.filter((d) => !only || only === "both" || only === d);
   const due = new Date().toISOString();
   return pool.filter((id) => !carded.has(id)).slice(0, n).flatMap((item_id) =>
-    DIRECTIONS.map((direction) => ({
+    directions.map((direction) => ({
       id: 0,
       deck_id: deckId,
       item_type: ITEM_TYPE[deck.category],
@@ -183,16 +186,32 @@ export async function saveNewCard(db: Queryable, card: Card): Promise<number> {
   return row.id;
 }
 
+/** Bỏ thẻ từ vựng của chiều đã tắt trong cài đặt (srsWordDirection); bật lại thì học tiếp. */
+export const DIRECTION_ON = `NOT EXISTS (SELECT 1 FROM settings
+  WHERE key = 'srsWordDirection' AND value <> 'both' AND value <> cards.direction AND cards.item_type = 'word')`;
 /** Thẻ còn trong vùng chứa của deck. Deck "đã lưu" bỏ qua mục đã bỏ lưu, lưu lại thì học tiếp; deck JLPT bỏ qua từ mà từ điển mới đã rút khỏi cấp đó. */
 export const ACTIVE = `(
   deck_id NOT IN (SELECT id FROM decks WHERE kind IN ('bookmarks_vocab', 'bookmarks_kanji'))
   OR EXISTS (SELECT 1 FROM bookmarks b WHERE b.item_type = cards.item_type AND b.item_id = cards.item_id))
   AND NOT EXISTS (SELECT 1 FROM decks d JOIN words w ON w.id = cards.item_id
-    WHERE d.id = cards.deck_id AND d.kind = 'jlpt_vocab' AND w.jlpt_level IS NOT d.level)`;
+    WHERE d.id = cards.deck_id AND d.kind = 'jlpt_vocab' AND w.jlpt_level IS NOT d.level)
+  AND ${DIRECTION_ON}`;
 /** Phạm vi ôn: một deck (id), một loại gộp mọi deck, hoặc tất cả (null). */
 export type ReviewScope = number | ItemType | null;
-/** Thẻ đến hạn trong một ReviewScope (tham số). Tính theo ngày, như getForecast: thẻ của hôm nay ôn được từ đầu ngày. */
-const DUE_WHERE = `COALESCE(?, deck_id) IN (deck_id, item_type) AND date(due, 'localtime') <= date('now', 'localtime') AND ${ACTIVE}`;
+const TODAY = "date('now', 'localtime')";
+/** Đến hạn, tính theo ngày như getForecast: thẻ của hôm nay ôn được từ đầu ngày. */
+const IS_DUE = `date(due, 'localtime') <= ${TODAY}`;
+const REVIEWED_TODAY = `id IN (SELECT card_id FROM reviews WHERE date(reviewed_at, 'localtime') = ${TODAY})`;
+/**
+ * Thẻ đến hạn còn trong giới hạn ôn mỗi ngày (cài đặt srsReviewLimit, không đặt thì không giới hạn): thẻ quá hạn lâu nhất trước, phần dư để hôm sau.
+ * Như Anki: mỗi thẻ cũ đã ôn hôm nay dùng một suất, dù nhớ hay quên; thẻ quên hôm nay (cả thẻ mới học) luôn hiện lại, ngoài giới hạn.
+ */
+export const DUE = `(${IS_DUE} AND ${ACTIVE} AND (${REVIEWED_TODAY} OR id IN (
+  SELECT id FROM cards WHERE ${IS_DUE} AND ${ACTIVE} AND NOT ${REVIEWED_TODAY} ORDER BY due, id LIMIT COALESCE(
+    (SELECT MAX(0, CAST(value AS INTEGER) - (SELECT COUNT(*) FROM cards WHERE date(created_at, 'localtime') < ${TODAY} AND ${REVIEWED_TODAY}))
+     FROM settings WHERE key = 'srsReviewLimit'), -1))))`;
+/** Thẻ đến hạn trong một ReviewScope (tham số). */
+const DUE_WHERE = `COALESCE(?, deck_id) IN (deck_id, item_type) AND ${DUE}`;
 
 /** Số thẻ đến hạn + số mục mới còn được giới thiệu hôm nay (theo newPerDay). Phạm vi nhiều deck thì không có mục mới. */
 export async function getDeckCounts(

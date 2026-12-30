@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useSpeak } from "@nihongo/core/shared/useSpeak";
+import { useSpeak } from "./useSpeak";
 import Icon from "./Icon.vue";
 
 defineProps<{ text: string; label?: string }>();

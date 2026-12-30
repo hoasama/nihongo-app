@@ -239,6 +239,7 @@ try {
     ["learn/conjugation", `document.querySelectorAll('a[href*="/learn/conjugation/verb/"]').length > 25`],
     ["learn/reading", `document.querySelectorAll('a.item[href*="/learn/reading/"]').length === 7`],
     ["learn/reading/n5-watashi-no-ichinichi", text("Mỗi sáng tôi dậy lúc 6 giờ.")],
+    ["review/settings", `${text("Mục mới mỗi ngày")} && ${text("46 MB")} && ${text("Chưa sao lưu lần nào")}`],
     ["review", `${text("Bắt đầu học thôi!")} && document.querySelectorAll(".pick").length === 5`],
   ];
   for (const [path, ready] of SCREENS) {
@@ -421,7 +422,7 @@ try {
   await tab.js(`await window.__sql("UPDATE cards SET lapses = 3 WHERE item_type = 'grammar'")`);
   await sleep(450);
   await go(`document.querySelector(".finish").closest(".ion-page").querySelector(".main-btn").click()`);
-  await tab.until(`${text("Đã ôn xong hôm nay")} && /Lượt tới: \\d+ thẻ vào (ngày mai|thứ |Chủ Nhật)/.test(document.querySelector(".today").innerText.normalize("NFC")) && document.querySelector(".legend") && document.querySelector('.streak[aria-label="1 ngày liên tiếp"]') && ${LEVEL_TABS(":has(.mark)")} === "N5"`);
+  await tab.until(`${text("Đã ôn xong hôm nay")} && /Lượt tới: \\d+ thẻ vào (ngày mai|thứ |Chủ Nhật)/.test(document.querySelector(".today").innerText.normalize("NFC")) && document.querySelector(".legend") && document.querySelector('.progress[aria-label^="Chuỗi 1 ngày"]') && ${LEVEL_TABS(":has(.mark)")} === "N5"`);
   await pickLevel("N5");
   await tab.until(`document.querySelector('.level [aria-label="Học N5 Từ vựng"]')`);
   check("ngữ pháp tiếp theo đúng cấp", (await tab.js(`return document.querySelector('.go[aria-label^="Học ngữ pháp"]').getAttribute("href")`)) === "#/review/grammar/1");
@@ -516,6 +517,58 @@ try {
   await tab.until(`!${AGAIN} && ${text("Đã học 0 / 84")}`);
   const after = await tab.js(`return ${COUNT}`);
   check("học lại từ đầu chỉ xoá phần đã chọn", untouched === before && before.includes("kanji") && after === before.split(",").filter((c) => !c.startsWith("kanji")).join(), `${before} → ${after}`);
+
+  // Cài đặt: áp dụng ngay và còn sau khi tải lại; sao lưu, xoá hết rồi khôi phục được y nguyên.
+  const openSettings = () => go(`${PAGE}.querySelector(".settings").click()`);
+  await goTab("review");
+  await openSettings();
+  const OPTION = (label) => `[...${PAGE}.querySelectorAll(".seg button")].find((b) => b.textContent.trim() === "${label}")`;
+  const DARK = `document.documentElement.classList.contains("ion-palette-dark")`;
+  await tab.until(`location.hash === "#/review/settings" && ${OPTION("Tối")}`);
+  await go(`${OPTION("Sáng")}.click()`);
+  const light = await tab.js(`return !${DARK} && getComputedStyle(document.body).backgroundColor`);
+  await go(`${OPTION("Tối")}.click()`);
+  const dark = await tab.js(`return ${DARK} && getComputedStyle(document.body).backgroundColor`);
+  check("đổi giao diện sáng / tối", light === "rgb(248, 245, 242)" && dark === "rgb(39, 42, 58)", `${light} ${dark}`);
+  await go(`${PAGE}.querySelector('[aria-label="Mục mới mỗi ngày"] [aria-label="Giảm"]').click(); ${OPTION("Nhật → Việt")}.click(); [...${PAGE}.querySelectorAll("[role=switch]")].find((b) => b.textContent.startsWith("Furigana")).click()`);
+  await go(`${PAGE}.querySelector(".row").click()`);
+  await tab.until(inOverlay("ion-alert .alert-checkbox"));
+  await sleep(500);
+  await go(`for (const b of document.querySelectorAll("ion-alert .alert-checkbox")) if ((b.getAttribute("aria-checked") === "true") !== /N4|N3/.test(b.innerText)) b.click(); [...document.querySelectorAll("ion-alert .alert-button")].at(-1).click()`);
+  await tab.until(`[...${PAGE}.querySelectorAll(".chip")].map((e) => e.textContent).join() === "N4,N3"`);
+  await tab.js("window.__old = 1; location.reload()").catch(() => {});
+  await tab.until(`!window.__old && ${text("Mục mới mỗi ngày")}`);
+  const saved = await tab.js(`return [${DARK}, document.documentElement.classList.contains("no-furigana"), ${PAGE}.querySelector('[aria-label="Mục mới mỗi ngày"] span').textContent, ${OPTION("Nhật → Việt")}.ariaPressed].join()`);
+  check("cài đặt còn sau khi tải lại", saved === "true,true,5,true", saved);
+  await go(`${PAGE}.querySelector("ion-back-button").click()`);
+  await tab.until(`${LEVEL_TABS("")} === "N4,N3" && ${text("5 từ mới · khoảng 3 phút")}`);
+  check("màn Hôm nay theo cấp và số mục mới trong Cài đặt", true);
+  await openSettings();
+  await tab.until(`location.hash === "#/review/settings" && ${OPTION("Tối")}`);
+  const ALL = `(await window.__sql("SELECT (SELECT count(*) FROM cards) || '/' || (SELECT count(*) FROM reviews) || '/' || (SELECT count(*) FROM bookmarks) c"))[0].c`;
+  const full = await tab.js(`return ${ALL}`);
+  const ROW = (label) => `[...${PAGE}.querySelectorAll("button.row")].find((b) => b.innerText.normalize("NFC").startsWith("${label}"))`;
+  const backup = await tab.js(`const old = URL.createObjectURL; let file; URL.createObjectURL = (f) => old.call(URL, (file = f)); HTMLAnchorElement.prototype.click = () => {};
+    ${ROW("Sao lưu")}.click(); while (!file) await new Promise((r) => setTimeout(r, 20)); return file.text();`);
+  await tab.until(text("Lần cuối: "));
+  await go(`${ROW("Xoá toàn bộ")}.click()`);
+  await tab.until(inOverlay("ion-alert .alert-button-role-destructive"));
+  await sleep(500);
+  await go(`${inOverlay("ion-alert .alert-button-role-destructive")}.click()`);
+  const wiped = await tab.js(`return ${ALL}`);
+  const pickFile = (body) => tab.js(`const d = new DataTransfer(); d.items.add(new File([${JSON.stringify(body)}], "x.json")); const i = ${PAGE}.querySelector("input[type=file]"); i.files = d.files; i.dispatchEvent(new Event("change"));`);
+  await pickFile("{}");
+  await tab.until(text("File này không phải bản sao lưu của app."));
+  await sleep(500);
+  await go(`${inOverlay("ion-alert .alert-button")}.click()`);
+  await pickFile(backup);
+  await tab.until(inOverlay("ion-alert .alert-button-role-destructive"));
+  await sleep(500);
+  await tab.js(`window.__old = 1; ${inOverlay("ion-alert .alert-button-role-destructive")}.click()`);
+  await tab.until(`!window.__old && ${text("Mục mới mỗi ngày")}`);
+  const restored = await tab.js(`return ${ALL}`);
+  check("sao lưu, xoá toàn bộ, khôi phục", wiped === "0/0/0" && restored === full && full !== wiped && !backup.includes("seedVersion"), `${full} → ${wiped} → ${restored}`);
+
   await tab.js(`[...document.querySelectorAll("ion-tab-button")].find((b) => b.tab === "dictionary").click()`);
   await tab.until(`location.hash.startsWith("#/dictionary") && document.querySelector("ion-tab-button.tab-selected")?.tab === "dictionary"`);
 

@@ -6,10 +6,11 @@ import { getGrammarDetail, listGrammar } from "@nihongo/core/db/grammar.repo";
 import { splitExplanation } from "@nihongo/core/grammar/pattern";
 import { makeQuestion, type GrammarQuestion } from "@nihongo/core/grammar/quiz";
 import type { GrammarDetail, Rating } from "@nihongo/core/shared/types";
-import { useSpeak } from "@nihongo/core/shared/useSpeak";
+import { useSpeak } from "../shared/useSpeak";
 import { schedule } from "@nihongo/core/srs/scheduler";
 import { useStudyQueue } from "@nihongo/core/srs/useStudyQueue";
 import { getDb } from "../db/client";
+import { settings } from "../shared/settings";
 import Icon from "../shared/Icon.vue";
 import SpeakButton from "../shared/SpeakButton.vue";
 
@@ -55,7 +56,7 @@ function ignoreDoubleTap(e: Event) {
 function answer(option: string | null) {
   if (answered.value) return;
   chosen.value = option;
-  if (sentence.value) speak(sentence.value);
+  if (sentence.value && settings.autoSpeak) speak(sentence.value);
 }
 async function leave() {
   if (answered.value) await grade(rating.value); // đã trả lời rồi mới thoát thì vẫn tính
@@ -141,7 +142,7 @@ ion-content { --padding-top: 16px; --padding-bottom: 16px; }
 .ask { padding: 12px 20px 24px; }
 .top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-right: -12px; font-size: 15px; }
 .vi { font-size: 17px; color: var(--text2); }
-.jp { margin-top: 8px; font-size: 26px; line-height: 2; }
+.jp { margin-top: 8px; font-size: calc(26px * var(--jp, 1)); line-height: 2; }
 rt { font-size: 12px; color: var(--muted); }
 .blank { display: inline-block; min-width: 74px; margin: 0 3px; min-height: 1.4em; line-height: 1.4; text-align: center; vertical-align: baseline; border-bottom: 2px solid var(--slot); }
 .blank.shown { padding: 0 8px; border: 0; border-radius: 8px; background: var(--lv-bg); color: var(--lv-fg); font-weight: 700; }
